@@ -2,6 +2,17 @@
 
 Newest first.
 
+## 0.1.0 — 2026-12-17: first build, tested in the PICO Emulator
+
+- Builds to an installable APK (`com.bofadesium.feelthemath`) and runs in PICO Emulator 6.3.1; every step was
+  played through with the PICO CLI's controller input injection. Screenshots in `docs/screenshots/`.
+- The room now turns to face you a moment after start-up, so the board is straight ahead wherever the headset (or
+  emulator) begins.
+- Thinner pointer ray that starts a little in front of the controller.
+- The solid in the spin step is smaller and lower, so it sits in front of the board instead of covering it.
+- Short keyboard taps (Space, Backspace, T) always register.
+- Fixed two compile errors found by the first Unity build.
+
 ## 0.1.0 — 2026-12-17: first lesson (Unity, PICO)
 
 - Unity project created from PICO's official XR template with the PICO CLI (Unity 6.3, PICO XR SDK, URP).

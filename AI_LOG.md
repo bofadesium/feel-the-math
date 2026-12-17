@@ -48,4 +48,23 @@ learning, Calc 1–3 and Physics 1–2 tied to game mechanics) plug in. Test it 
 - *Three input paths (controller, mouse, gaze + keyboard)*: judges test in the emulator, so every step must be
   finishable without a headset.
 
-<!-- Next sessions: Unity install and licensing, first APK build, emulator test with screenshots. -->
+## Session 1, part 2 — 2026-12-17: Unity build and emulator test
+
+**Developer:** installed Unity 6000.3.30f1 with Android, signed in, activated a Personal license and accepted the
+Editor terms (the agent does not accept licenses or sign in on the developer's behalf).
+
+**What the agent did:**
+
+1. Batch-imported the project and ran `Feel the Math > Set Up Project` headless. The first compile found two errors
+   (a namespace that shadowed the `Calculus` class, and `CommonUsages` existing in both XR and Input System); fixed.
+2. Built the APK in batch mode (`FeelTheMathBuilder.BuildApk`, 54 MB) and installed it in the PICO Emulator 6.3.1
+   that the PICO CLI had started.
+3. Played the lesson end to end with **`pico-cli emulator input tap / drag`** (injected controller ray presses and
+   drags) and `adb` key events, reading progress from Unity's logcat lines and checking each step with
+   **`pico-cli capture screenshot`**.
+4. Fixed what the screenshots showed: the emulator's head starts 1.25 m to the side, so the room now recenters on
+   the head after start-up; the pointer ray started at the eye and looked like a big wedge; the spun solid was too
+   large; quick key taps were missed (now edge-detected per frame). Rebuilt and re-verified.
+
+Result: menu, all four interactive steps and the recap work in the emulator with injected controller input.
+Screenshots are in `docs/screenshots/`.

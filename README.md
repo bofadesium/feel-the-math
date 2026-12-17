@@ -12,6 +12,12 @@ headsets, built in Unity. In the first lesson (about 5 minutes) you:
 4. **Roll a curve around an axis** with your hand and watch it sweep out a 3D solid while the volume fills in:
    *a solid of revolution, V = π∫r(x)²dx*.
 
+| Speed is a slope | The derivative | The integral | A solid of revolution |
+| --- | --- | --- | --- |
+| ![Live position and speed graphs](docs/screenshots/2-speed-is-a-slope.png) | ![Tangent line and the slope curve](docs/screenshots/3-tangent-derivative.png) | ![64 blocks under a curve](docs/screenshots/4-blocks-integral.png) | ![Curve swept into a solid](docs/screenshots/5-spin-solid.png) |
+
+*Screenshots from the official PICO Emulator 6.3.1.*
+
 Built for the [Build with AI – PICO Space Program](https://picospaceprogram.devpost.com/) hackathon, **Unity track**.
 It runs in the official **PICO Emulator**; no headset needed.
 

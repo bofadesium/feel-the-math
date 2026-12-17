@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using FeelTheMath.Core;
 
-namespace FeelTheMath.Lessons.Calculus
+namespace FeelTheMath.Lessons.Calc1
 {
     /// <summary>
     /// The first lesson (about 5 minutes): position and speed, the derivative as the slope of a tangent line,

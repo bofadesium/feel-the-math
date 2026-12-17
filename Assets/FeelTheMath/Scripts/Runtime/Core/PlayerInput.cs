@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.XR;
+using CommonUsages = UnityEngine.XR.CommonUsages;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -111,6 +112,16 @@ namespace FeelTheMath.Core
             NextDown = a && !_prevA;
             BackDown = b && !_prevB;
             _prevTrigger = trigger; _prevA = a; _prevB = b;
+#if ENABLE_INPUT_SYSTEM
+            // Short key taps (for example injected by adb) can press and release within one frame.
+            var kb = Keyboard.current;
+            if (kb != null)
+            {
+                NextDown |= kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.nKey.wasPressedThisFrame;
+                BackDown |= kb.backspaceKey.wasPressedThisFrame || kb.bKey.wasPressedThisFrame;
+                TriggerDown |= kb.tKey.wasPressedThisFrame || kb.fKey.wasPressedThisFrame;
+            }
+#endif
             Stick = Vector2.ClampMagnitude(stick, 1f);
 
             float roll = pose.rotation.eulerAngles.z;
@@ -196,11 +207,11 @@ namespace FeelTheMath.Core
             {
                 _controllerVisual.SetPositionAndRotation(PointerPose.position, PointerPose.rotation);
             }
-            Vector3 start = PointerSource == Source.Gaze ? PointerRay.origin + PointerRay.direction * 0.4f : PointerRay.origin;
+            Vector3 start = PointerRay.origin + PointerRay.direction * (PointerSource == Source.Gaze ? 0.4f : 0.1f);
             float len = Physics.Raycast(PointerRay, out RaycastHit hit, 10f) ? hit.distance : 4f;
             _ray.SetPosition(0, start);
             _ray.SetPosition(1, PointerRay.origin + PointerRay.direction * len);
-            _ray.widthMultiplier = TriggerHeld ? 0.007f : 0.004f;
+            _ray.widthMultiplier = TriggerHeld ? 0.005f : 0.003f;
         }
 
         /// <summary>Where the pointer ray crosses a plane, if it does in front of the pointer.</summary>

@@ -4,7 +4,7 @@ using FeelTheMath.Core;
 using FeelTheMath.Maths;
 using UnityEngine;
 
-namespace FeelTheMath.Lessons.Calculus
+namespace FeelTheMath.Lessons.Calc1
 {
     /// <summary>
     /// A curve floats in front of you, hinged on a horizontal axis. Grab it and roll it around the axis: it sweeps
@@ -12,9 +12,9 @@ namespace FeelTheMath.Lessons.Calculus
     /// </summary>
     public sealed class RevolutionStep : LessonStep
     {
-        private const double A = 0, B = 1;          // metres along the axis
+        private const double A = 0, B = 0.8;          // metres along the axis
         private const int XSamples = 48, FullTurnSegments = 72;
-        private static double R(double u) => 0.14 + 0.09 * Math.Sin(3 * u + 0.5) + 0.06 * u;
+        private static double R(double u) => 0.1 + 0.07 * Math.Sin(3.75 * u + 0.5) + 0.06 * u;
 
         private Transform _root;
         private Mesh _mesh;
@@ -40,19 +40,19 @@ namespace FeelTheMath.Lessons.Calculus
             _theta = 0; _dragging = false;
             _full = Calculus.VolumeOfRevolution(R, A, B);
 
-            var board = ctx.Board.AddPlot("Profile", new Rect(0.08f, 0.35f, 0.5f, 0.55f), new Rect(0, 0, 1, 0.35f));
-            board.Axes("x (m)", "radius r(x) (m)", 0.25, 0.1);
+            var board = ctx.Board.AddPlot("Profile", new Rect(0.08f, 0.35f, 0.5f, 0.55f), new Rect(0, 0, 0.8f, 0.25f));
+            board.Axes("x (m)", "radius r(x) (m)", 0.2, 0.1);
             board.Curve(R, Palette.Curve, 0.012f);
             Draw.Text(ctx.Board.Content, "Volume = sum of disks\n= pi x integral of r(x)^2 dx\n= " + Draw.F(_full * 1000, 1) + " litres",
                 new Vector3(ctx.Board.Size.x * 0.22f, ctx.Board.Size.y * 0.2f, -0.01f), 0.034f, Palette.Text, TextAnchor.MiddleLeft);
 
             _root = new GameObject("Revolution").transform;
             _root.SetParent(ctx.StepRoot, false);
-            _root.position = ctx.InFront(1.25f, 1.25f);
+            _root.position = ctx.InFront(1.35f, 1.0f);
             _root.rotation = ctx.Stage.rotation;
 
             // Axis
-            Draw.Shape(PrimitiveType.Cylinder, _root, new Vector3(0, 0, 0), new Vector3(0.012f, 0.62f, 0.012f), ctx.Palette.Lit(Palette.Axis))
+            Draw.Shape(PrimitiveType.Cylinder, _root, new Vector3(0, 0, 0), new Vector3(0.012f, 0.5f, 0.012f), ctx.Palette.Lit(Palette.Axis))
                 .transform.localRotation = Quaternion.Euler(0, 0, 90);
 
             var go = new GameObject("Solid", typeof(MeshFilter), typeof(MeshRenderer));
@@ -71,7 +71,7 @@ namespace FeelTheMath.Lessons.Calculus
             // A grab target around the curve so the pointer ray has something to hit.
             var grab = new GameObject("GrabZone", typeof(BoxCollider));
             grab.transform.SetParent(_root, false);
-            grab.GetComponent<BoxCollider>().size = new Vector3(1.1f, 0.7f, 0.7f);
+            grab.GetComponent<BoxCollider>().size = new Vector3(0.9f, 0.5f, 0.5f);
             _handle = Draw.Shape(PrimitiveType.Sphere, _root, Vector3.zero, Vector3.one * 0.05f, ctx.Palette.Unlit(Palette.Highlight)).transform;
             Rebuild();
         }
@@ -114,13 +114,13 @@ namespace FeelTheMath.Lessons.Calculus
         private static Vector3 Point(double u, double phi)
         {
             double r = R(u);
-            return new Vector3((float)(u - 0.5), (float)(r * Math.Cos(phi)), (float)(-r * Math.Sin(phi)));
+            return new Vector3((float)(u - (A + B) / 2), (float)(r * Math.Cos(phi)), (float)(-r * Math.Sin(phi)));
         }
 
         private void Rebuild()
         {
             Draw.SetPoints(_profile, ProfilePoints(_theta));
-            double umax = 0.5;
+            double umax = (A + B) / 2;
             _handle.localPosition = Point(umax, _theta) * 1.0f;
 
             int rings = Math.Max(1, (int)Math.Ceiling(_theta / (2 * Math.PI) * FullTurnSegments));

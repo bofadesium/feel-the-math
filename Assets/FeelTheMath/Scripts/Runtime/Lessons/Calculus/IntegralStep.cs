@@ -5,7 +5,7 @@ using FeelTheMath.Core;
 using FeelTheMath.Maths;
 using UnityEngine;
 
-namespace FeelTheMath.Lessons.Calculus
+namespace FeelTheMath.Lessons.Calc1
 {
     /// <summary>
     /// Stack blocks under a curve. Each trigger pull splits every block in two; the blocks' total area closes in

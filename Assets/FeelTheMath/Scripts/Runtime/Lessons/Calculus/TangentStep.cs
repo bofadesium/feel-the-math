@@ -4,7 +4,7 @@ using FeelTheMath.Core;
 using FeelTheMath.Maths;
 using UnityEngine;
 
-namespace FeelTheMath.Lessons.Calculus
+namespace FeelTheMath.Lessons.Calc1
 {
     /// <summary>
     /// Drag a point along a curve; the tangent line rides with it and a rise-over-run triangle shows its slope.

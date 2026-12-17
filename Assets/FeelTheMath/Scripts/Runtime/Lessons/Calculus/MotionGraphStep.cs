@@ -3,7 +3,7 @@ using FeelTheMath.Core;
 using FeelTheMath.Maths;
 using UnityEngine;
 
-namespace FeelTheMath.Lessons.Calculus
+namespace FeelTheMath.Lessons.Calc1
 {
     /// <summary>
     /// Walk toward and away from the board. The top graph is your distance over time, drawn live; the orange

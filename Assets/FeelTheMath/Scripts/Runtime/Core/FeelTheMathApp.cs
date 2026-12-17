@@ -60,10 +60,25 @@ namespace FeelTheMath.Core
             };
         }
 
-        private void Start()
+        private System.Collections.IEnumerator Start()
         {
             var auto = string.IsNullOrEmpty(autoStartModuleId) ? null : FindModule(autoStartModuleId);
             if (auto != null) StartModule(auto); else ShowMenu();
+            // Head tracking settles during the first frames; then put the room in front of wherever the learner faces.
+            yield return new WaitForSeconds(0.75f);
+            Recenter();
+        }
+
+        /// <summary>Moves the room so the board is straight ahead of the learner's current head pose.</summary>
+        public void Recenter()
+        {
+            var head = _ctx.Head;
+            var rig = _ctx.Input.Rig;
+            float floorY = rig != null ? rig.position.y : 0f;
+            var fwd = Vector3.ProjectOnPlane(head.forward, Vector3.up);
+            if (fwd.sqrMagnitude < 1e-4f) fwd = Vector3.forward;
+            _ctx.Stage.SetPositionAndRotation(new Vector3(head.position.x, floorY, head.position.z), Quaternion.LookRotation(fwd.normalized, Vector3.up));
+            Debug.Log($"[FeelTheMath] Recentered room to head at {head.position}, yaw {_ctx.Stage.eulerAngles.y:F0}");
         }
 
         private static ILessonModule FindModule(string id)
