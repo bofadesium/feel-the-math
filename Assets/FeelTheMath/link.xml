@@ -1,0 +1,5 @@
+<!-- Lesson modules are found by reflection, so keep the runtime assembly whole in IL2CPP builds. -->
+<linker>
+  <assembly fullname="FeelTheMath.Runtime" preserve="all"/>
+  <assembly fullname="FeelTheMath.Maths" preserve="all"/>
+</linker>
