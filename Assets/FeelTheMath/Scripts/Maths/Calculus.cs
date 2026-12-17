@@ -66,6 +66,34 @@ namespace FeelTheMath.Maths
             return VolumeOfRevolution(r, a, b, n) * fraction;
         }
 
+        /// <summary>
+        /// Every x in [a, b] where f crosses zero: scans <paramref name="samples"/> intervals for a sign change
+        /// and refines each by bisection. Used to grade "point where the slope is zero" questions.
+        /// </summary>
+        public static List<double> FindRoots(Func<double, double> f, double a, double b, int samples = 400, double tolerance = 1e-9)
+        {
+            var roots = new List<double>();
+            double dx = (b - a) / samples;
+            double x0 = a, f0 = f(a);
+            for (int i = 1; i <= samples; i++)
+            {
+                double x1 = a + i * dx, f1 = f(x1);
+                if (f0 == 0) roots.Add(x0);
+                else if (f0 * f1 < 0)
+                {
+                    double lo = x0, hi = x1, flo = f0;
+                    while (hi - lo > tolerance)
+                    {
+                        double mid = 0.5 * (lo + hi), fm = f(mid);
+                        if (flo * fm <= 0) hi = mid; else { lo = mid; flo = fm; }
+                    }
+                    roots.Add(0.5 * (lo + hi));
+                }
+                x0 = x1; f0 = f1;
+            }
+            if (f0 == 0) roots.Add(x0);
+            return roots;
+        }
         public static double Clamp(double v, double lo, double hi) => v < lo ? lo : (v > hi ? hi : v);
     }
 

@@ -93,5 +93,28 @@ namespace FeelTheMath.Tests
             c.Visit(0.5); c.Visit(0.7); c.Visit(9.99); c.Visit(10); c.Visit(42);
             Assert.AreEqual(0.2, c.Fraction, 1e-12);
         }
-    }
+
+        [Test]
+        public void FindRootsFindsFlatSpotsOfTheTangentCurve()
+        {
+            // The tangent step's curve f(x) = sin x + 0.3x - 0.9 is flat where cos x = -0.3.
+            var roots = Calculus.FindRoots(x => Math.Cos(x) + 0.3, 0, 6.2);
+            Assert.AreEqual(2, roots.Count);
+            Assert.AreEqual(Math.Acos(-0.3), roots[0], 1e-6);
+            Assert.AreEqual(2 * Math.PI - Math.Acos(-0.3), roots[1], 1e-6);
+        }
+
+        [Test]
+        public void LeftBlocksUnderestimateARisingCurve()
+        {
+            Func<double, double> g = x => 0.3 + 0.08 * x * x;
+            Assert.Less(Calculus.RiemannSum(g, 0, 4, 4, RiemannRule.Left), Calculus.Integrate(g, 0, 4));
+        }
+
+        [Test]
+        public void DoublingEveryRadiusQuadruplesTheVolume()
+        {
+            Func<double, double> r = u => 0.1 + 0.05 * Math.Sin(4 * u);
+            Assert.AreEqual(4.0, Calculus.VolumeOfRevolution(u => 2 * r(u), 0, 0.8) / Calculus.VolumeOfRevolution(r, 0, 0.8), 1e-9);
+        }    }
 }

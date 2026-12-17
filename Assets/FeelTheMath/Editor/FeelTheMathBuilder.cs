@@ -20,7 +20,7 @@ namespace FeelTheMath.EditorTools
         private const string TemplateScene = "Assets/Scenes/SampleScene.unity";
         private const string MaterialDir = "Assets/FeelTheMath/Resources/FeelTheMath";
         public const string PackageId = "com.bofadesium.feelthemath";
-        public const string Version = "0.1.0";
+        public const string Version = "0.2.0";
         private const string DefaultApk = "Builds/FeelTheMath.apk";
 
         [MenuItem("Feel the Math/Set Up Project")]

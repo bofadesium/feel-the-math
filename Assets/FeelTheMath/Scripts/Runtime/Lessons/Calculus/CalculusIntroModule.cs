@@ -13,7 +13,7 @@ namespace FeelTheMath.Lessons.Calc1
         public string Id => "calc1.intro";
         public string Title => "Calculus in your body";
         public string Subject => "Calculus 1";
-        public string Summary => "Walk to draw a graph, slide a tangent line, stack blocks into an integral and spin a curve into a solid. About 5 minutes.";
+        public string Summary => "Walk to draw a graph, slide a tangent line, stack blocks into an integral and spin a curve into a solid, with a quick check-yourself question after each. About 6 minutes.";
         public int Order => 0;
 
         public IReadOnlyList<LessonStep> CreateSteps() => new LessonStep[]
@@ -22,10 +22,10 @@ namespace FeelTheMath.Lessons.Calc1
                 "Calculus is the math of change. Before any formulas, you'll feel four big ideas with your own body.\n\n" +
                 "Controls: point with the controller and hold the trigger to grab things on the board. A = Next, B = Back. " +
                 "The left stick walks.\n\nNo controller? Gaze and press T to grab, Space for Next, WASD to walk."),
-            new MotionGraphStep(),
-            new TangentStep(),
-            new IntegralStep(),
-            new RevolutionStep(),
+            new MotionGraphStep(), CheckYourself.Speed(),
+            new TangentStep(), CheckYourself.FlatTangent(),
+            new IntegralStep(), CheckYourself.BlockEstimate(),
+            new RevolutionStep(), CheckYourself.DoubleRadius(),
             new TextStep("What you just felt",
                 "1. Speed is the slope of your position graph.\n" +
                 "2. A derivative is the slope of the tangent line at each point.\n" +

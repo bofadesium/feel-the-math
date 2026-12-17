@@ -12,9 +12,9 @@ namespace FeelTheMath.Lessons.Calc1
     /// </summary>
     public sealed class RevolutionStep : LessonStep
     {
-        private const double A = 0, B = 0.8;          // metres along the axis
+        internal const double A = 0, B = 0.8;          // metres along the axis
         private const int XSamples = 48, FullTurnSegments = 72;
-        private static double R(double u) => 0.1 + 0.07 * Math.Sin(3.75 * u + 0.5) + 0.06 * u;
+        internal static double R(double u) => 0.1 + 0.07 * Math.Sin(3.75 * u + 0.5) + 0.06 * u;
 
         private Transform _root;
         private Mesh _mesh;

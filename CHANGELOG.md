@@ -2,6 +2,21 @@
 
 Newest first.
 
+## 0.2.0 — 2026-12-17: check-yourself questions
+
+- After each of the four activities there is now a short question with instant feedback:
+  - **Speed:** a position graph that gets steeper. Is the walker speeding up, slowing down or steady?
+  - **Flat tangent:** point at a spot on the curve where the slope is zero. The tangent is drawn where you point.
+  - **Blocks:** do 4 left-edge blocks under a rising curve over- or underestimate the area?
+  - **Volume:** if every radius of the spun solid doubled, how much bigger would the volume be?
+- A wrong answer says why and greys out so you can try again. The right one turns green and explains the idea.
+- Other modules can reuse the two question types: multiple choice with an optional picture, or point at a curve.
+  Answers also work with the 1 / 2 / 3 keys.
+- New maths helper `Calculus.FindRoots` grades "where is the slope zero" from the curve itself. Three new unit
+  tests cover it (13 in total).
+- Tested in the PICO Emulator: every question was answered wrong and then right with injected controller taps and
+  keys.
+
 ## 0.1.0 — 2026-12-17: first build, tested in the PICO Emulator
 
 - Builds to an installable APK (`com.bofadesium.feelthemath`) and runs in PICO Emulator 6.3.1; every step was

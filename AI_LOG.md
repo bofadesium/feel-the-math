@@ -68,3 +68,20 @@ Editor terms (the agent does not accept licenses or sign in on the developer's b
 
 Result: menu, all four interactive steps and the recap work in the emulator with injected controller input.
 Screenshots are in `docs/screenshots/`.
+
+## Session 1, part 3 — 2026-12-17: check-yourself questions
+
+**Developer prompt (summary):** "Does it give you questions after showing you how to do it?" The agent proposed
+four questions; the developer said yes.
+
+**What the agent did:**
+
+1. Added two reusable question steps to the lesson framework. `ChoiceQuizStep` shows answer buttons with an
+   optional picture. `PointQuizStep` asks you to point at a curve.
+2. Wrote one question for each activity, each with feedback for every wrong answer. The flat-tangent check
+   finds the right spots with a new `Calculus.FindRoots` helper, so the answer can't drift from the curve. Added
+   unit tests for the helper and for the facts two of the questions rely on (left blocks underestimate a rising
+   curve; doubling the radius quadruples the volume).
+3. Rebuilt the APK and answered every question wrong and then right in the PICO Emulator. It used `pico-cli
+   emulator input tap` on the answer buttons and the curve, plus adb number keys, and checked each result in
+   logcat and in screenshots.

@@ -1,7 +1,8 @@
 # Feel the Math
 
 **Learn calculus with your body before you see a formula.** Feel the Math is a series of short VR lessons for PICO
-headsets, built in Unity. In the first lesson (about 5 minutes) you:
+headsets, built in Unity. In the first lesson (about 6 minutes) you do four things, and after each one a quick
+**check-yourself question** (pick an answer, or point at the curve) gives instant feedback and lets you retry:
 
 1. **Walk** toward and away from a board while your distance-over-time graph draws itself live. The orange tangent
    at the newest point is your speed, and a second graph plots it: *speed is the slope of position*.
@@ -15,6 +16,10 @@ headsets, built in Unity. In the first lesson (about 5 minutes) you:
 | Speed is a slope | The derivative | The integral | A solid of revolution |
 | --- | --- | --- | --- |
 | ![Live position and speed graphs](docs/screenshots/2-speed-is-a-slope.png) | ![Tangent line and the slope curve](docs/screenshots/3-tangent-derivative.png) | ![64 blocks under a curve](docs/screenshots/4-blocks-integral.png) | ![Curve swept into a solid](docs/screenshots/5-spin-solid.png) |
+
+| Check: speed | Check: flat tangent | Check: blocks | Check: volume |
+| --- | --- | --- | --- |
+| ![Speed question](docs/screenshots/6-quiz-speed.png) | ![Point where the slope is zero](docs/screenshots/7-quiz-flat-tangent.png) | ![Over- or underestimate](docs/screenshots/8-quiz-blocks.png) | ![Doubling the radius](docs/screenshots/9-quiz-volume.png) |
 
 *Screenshots from the official PICO Emulator 6.3.1.*
 
@@ -73,7 +78,8 @@ Assets/FeelTheMath/
   Scripts/Maths/      Pure C# calculus (derivative, Riemann sums, Simpson, volumes, slope from samples). No Unity.
   Scripts/Runtime/
     Core/             App shell: lesson runner, module catalog, input (controller / mouse / gaze), board, plots, UI.
-    Lessons/Calculus/ The first module: MotionGraphStep, TangentStep, IntegralStep, RevolutionStep.
+    Lessons/Calculus/ The first module: MotionGraphStep, TangentStep, IntegralStep, RevolutionStep,
+                      and CheckYourself (the question after each, built on Core's reusable ChoiceQuizStep / PointQuizStep).
   Editor/             One-click setup and the APK build entry point.
   Tests/EditMode/     NUnit tests for the math.
 ```

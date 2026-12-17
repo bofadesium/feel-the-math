@@ -12,8 +12,8 @@ namespace FeelTheMath.Lessons.Calc1
     /// </summary>
     public sealed class TangentStep : LessonStep
     {
-        private const double A = 0, B = 6.2;
-        private static double F(double x) => Math.Sin(x) + 0.3 * x - 0.9;
+        internal const double A = 0, B = 6.2;
+        internal static double F(double x) => Math.Sin(x) + 0.3 * x - 0.9;
 
         private Plot2D _top, _bottom;
         private LineRenderer _tangent, _run, _rise, _trace, _guide;
