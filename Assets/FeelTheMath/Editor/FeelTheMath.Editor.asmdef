@@ -1,0 +1,19 @@
+{
+    "name": "FeelTheMath.Editor",
+    "rootNamespace": "FeelTheMath.EditorTools",
+    "references": [
+        "FeelTheMath.Runtime",
+        "FeelTheMath.Maths"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
