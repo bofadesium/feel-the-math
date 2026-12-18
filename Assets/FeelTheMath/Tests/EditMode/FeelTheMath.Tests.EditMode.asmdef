@@ -3,6 +3,7 @@
     "rootNamespace": "FeelTheMath.Tests",
     "references": [
         "FeelTheMath.Maths",
+        "FeelTheMath.Learning",
         "FeelTheMath.Runtime",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"

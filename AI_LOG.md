@@ -85,3 +85,39 @@ four questions; the developer said yes.
 3. Rebuilt the APK and answered every question wrong and then right in the PICO Emulator. It used `pico-cli
    emulator input tap` on the answer buttons and the curve, plus adb number keys, and checked each result in
    logcat and in screenshots.
+
+## Session 2 — 2026-12-17: the full Calculus 1 course
+
+**Developer prompt (summary):** follow a standard Calculus 1 course outline, broken into 8 units. You can't move on
+to a unit until you master the one before it. End with a cumulative test of all eight units, set out like an exam,
+where you type or speak every answer.
+
+**What the agent did:**
+
+1. Chose the rules and stated them up front:
+   - A unit is mastered at 80% on its unit test.
+   - Quizzes are practice and don't count.
+   - A Test button lets you test out of a unit.
+   - The exam has 24 questions (3 per unit), a 45-minute timer and a 70% pass mark, and opens after all 8 units are
+     mastered.
+   - All course text is written for this app rather than copied from the outline's source.
+2. Built a pure C# learning layer (`FeelTheMath.Learning`), testable without Unity:
+   - an expression parser that grades answers by meaning, sampling both expressions at many points;
+   - a reader that turns spoken maths into expressions;
+   - answer keys for numbers, expressions, antiderivatives up to a constant, lists and "does not exist";
+   - mastery rules with saved progress.
+3. Wrote the 8 units: 52 sections, each with an idea, a worked example, practice and a question pool, plus 6
+   typed exam questions per unit.
+4. Built the Unity side:
+   - an answer pad with keypad, keyboard and speech-to-text (Android SpeechRecognizer, Windows dictation in the
+     Editor), plus a build step that adds the microphone permission;
+   - practice, quiz and exam steps;
+   - two new hands-on steps: a limit at a hole, and a slope field;
+   - the course map on the menu.
+5. Tests: 87 pass with `dotnet test`. They include a check that every typed answer key accepts its own answer, and
+   independent numeric verification of over 80 answers. Writing these caught four checker bugs and two wrong answers
+   in the content (a washer volume and an unclear prompt); all six were fixed.
+6. No Unity Editor was available in this session. The agent type-checked all runtime code with the .NET compiler
+   against minimal stand-ins for the Unity APIs it uses, including the Android and Windows speech code paths. It
+   compiles cleanly. A real Unity build and an emulator run are still to do.
+

@@ -43,6 +43,15 @@ namespace FeelTheMath.Core
         /// <summary>True once the learner has done the thing; the Next button lights up.</summary>
         public bool Completed { get; protected set; }
 
+        /// <summary>When true, Next stays disabled until <see cref="Completed"/>: practice must be answered correctly, a test finished.</summary>
+        public virtual bool RequiredToContinue => false;
+
+        /// <summary>When true, Back and Next are both disabled (an exam in progress has its own buttons).</summary>
+        public virtual bool LocksNavigation => false;
+
+        /// <summary>The step may use the A button / Enter itself (for example "next question"). Return true if it did.</summary>
+        public virtual bool OnNextPressed() => false;
+
         public virtual void Enter(LessonContext ctx) { }
         public virtual void Tick(LessonContext ctx, float dt) { }
         public virtual void Exit(LessonContext ctx) { }
@@ -75,6 +84,31 @@ namespace FeelTheMath.Core
             return Stage.TransformPoint(new Vector3(0, height, distance));
         }
     }
+
+    /// <summary>
+    /// A course made of units that unlock in order (mastery-based), plus a final exam. Mark the class with
+    /// <see cref="CourseAttribute"/>; the menu shows it as a course map.
+    /// </summary>
+    public interface ICourse
+    {
+        string Id { get; }
+        string Title { get; }
+        /// <summary>One line under the course title on the menu.</summary>
+        string Tagline { get; }
+        Learning.CourseProgress Progress { get; }
+        int UnitCount { get; }
+        /// <summary>Short unit name that fits a menu button.</summary>
+        string UnitLabel(int unit);
+        /// <summary>The whole unit: ideas, practice, quizzes and the unit test.</summary>
+        ILessonModule CreateUnit(int unit);
+        /// <summary>Only the unit test, to test out of a unit you already know.</summary>
+        ILessonModule CreateUnitTest(int unit);
+        /// <summary>The cumulative final exam.</summary>
+        ILessonModule CreateChallenge();
+    }
+
+    [AttributeUsage(AttributeTargets.Class, Inherited = false)]
+    public sealed class CourseAttribute : Attribute { }
 
     /// <summary>A planned module that is not playable yet; listed in the menu so the roadmap is visible.</summary>
     public readonly struct RoadmapEntry

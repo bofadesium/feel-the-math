@@ -58,7 +58,8 @@ namespace FeelTheMath.Core
         private Palette _palette;
         private bool _hover;
 
-        public static WorldButton Create(Transform parent, string label, Vector3 localPos, Vector2 size, Palette palette, Action onPress)
+        /// <param name="labelHeight">Letter height in metres; 0 picks one from the button height.</param>
+        public static WorldButton Create(Transform parent, string label, Vector3 localPos, Vector2 size, Palette palette, Action onPress, float labelHeight = 0f)
         {
             var go = Draw.Shape(PrimitiveType.Cube, parent, localPos, new Vector3(size.x, size.y, 0.03f), palette.Lit(Palette.Button), keepCollider: true);
             go.name = "Button " + label;
@@ -67,12 +68,19 @@ namespace FeelTheMath.Core
             b._palette = palette;
             b.OnPress = onPress;
             // Text is a sibling so the cube's scale does not stretch it.
-            b._label = Draw.Text(parent, label, localPos + new Vector3(0, 0, -0.02f), Mathf.Min(0.035f, size.y * 0.4f), Palette.Text);
+            b._label = Draw.Text(parent, label, localPos + new Vector3(0, 0, -0.02f), labelHeight > 0 ? labelHeight : Mathf.Min(0.035f, size.y * 0.4f), Palette.Text);
             b._label.gameObject.name = "Label " + label;
             return b;
         }
 
-        public string Label { set { if (_label) _label.text = value; } }
+        public string Label { get => _label ? _label.text : ""; set { if (_label) _label.text = value; } }
+
+        /// <summary>Shows or hides the button and its label together.</summary>
+        public void SetVisible(bool visible)
+        {
+            gameObject.SetActive(visible);
+            if (_label) _label.gameObject.SetActive(visible);
+        }
 
         private void OnEnable() => All.Add(this);
         private void OnDisable() => All.Remove(this);

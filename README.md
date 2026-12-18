@@ -21,7 +21,33 @@ headsets, built in Unity. In the first lesson (about 6 minutes) you do four thin
 | --- | --- | --- | --- |
 | ![Speed question](docs/screenshots/6-quiz-speed.png) | ![Point where the slope is zero](docs/screenshots/7-quiz-flat-tangent.png) | ![Over- or underestimate](docs/screenshots/8-quiz-blocks.png) | ![Doubling the radius](docs/screenshots/9-quiz-volume.png) |
 
-*Screenshots from the official PICO Emulator 6.3.1.*
+*Screenshots from the official PICO Emulator 6.3.1 (lesson one).*
+
+### The full Calculus 1 course
+
+Past the intro lesson, the menu shows a **Calculus 1 course map** of 8 units:
+
+| # | Unit | Hands-on step |
+| --- | --- | --- |
+| 1 | Limits and continuity | Approach a hole in a graph from both sides |
+| 2 | Derivatives: definition and basic rules | Drag a tangent along a curve |
+| 3 | Derivatives: chain rule and other advanced rules | |
+| 4 | Applications of derivatives | Walk your own position graph |
+| 5 | Analyzing functions | Point at the relative maximum |
+| 6 | Integrals | Split blocks into an integral |
+| 7 | Differential equations | Plant seeds in a slope field |
+| 8 | Applications of integrals | Spin a curve into a solid |
+
+- **Mastery gates progress:** a unit opens only when you have mastered the one before it, which means 80% or more on
+  its unit test.
+- **Inside a unit:** an overview; for each section, the idea plus a worked example, then a practice question you must
+  get right to go on; short scored quizzes along the way; then the unit test. A **Test** button lets you test out of
+  a unit you already know.
+- **Course challenge:** a final exam that opens once all 8 units are mastered.
+  - 24 questions, 3 from each unit, with a 45-minute timer and no feedback until you submit. 70% passes.
+  - Every answer is **typed** (on-board keypad or keyboard) or **spoken** (speech-to-text). There is no multiple
+    choice.
+  - Answers are graded by meaning, so `3 + 2x`, `2*x+3` and "two x plus three" all count.
 
 Built for the [Build with AI – PICO Space Program](https://picospaceprogram.devpost.com/) hackathon, **Unity track**.
 It runs in the official **PICO Emulator**; no headset needed.
@@ -48,6 +74,8 @@ See **[TESTING.md](TESTING.md)** for step-by-step testing instructions. Short ve
 | Walk | Left stick | W A S D |
 | Nudge the current lesson's value | Right stick | Arrow keys |
 | Twist (spin step) | Roll your wrist while holding the trigger | Q / E |
+| Type an answer | Point at the keypad and pull the trigger, or press **Speak** | Type; Enter submits; Tab presses the pointed button |
+| Exam: next / previous question | Buttons on the board | Page Down / Page Up |
 
 Every lesson can be finished with a controller, a mouse, or gaze plus keyboard.
 
@@ -68,20 +96,27 @@ In the Editor, run **Feel the Math > Set Up Project** once (makes the scene, mat
 unity build . --target Android --execute-method FeelTheMath.EditorTools.FeelTheMathBuilder.BuildApk --output Builds/FeelTheMath.apk --android-export-type apk
 ```
 
-Math tests run without Unity (`dotnet test "Tools~/MathsTests"`) and as Unity EditMode tests
-(`FeelTheMath.Tests.EditMode`).
+Math and course tests (87) run without Unity (`dotnet test "Tools~/MathsTests"`) and as Unity EditMode tests
+(`FeelTheMath.Tests.EditMode`). To try later units without mastering earlier ones, tick **Unlock All Units** on the
+`FeelTheMathApp` object in the scene.
 
 ## How it's built
 
 ```
 Assets/FeelTheMath/
   Scripts/Maths/      Pure C# calculus (derivative, Riemann sums, Simpson, volumes, slope from samples). No Unity.
+  Scripts/Learning/   Pure C# learning layer. No Unity.
+                        MathExpression (parser), SpokenMath (speech to maths), AnswerKey (grading by meaning),
+                        Course / CourseProgress (units, question pools, mastery rules), Calc1/ (the 8 units' content).
   Scripts/Runtime/
-    Core/             App shell: lesson runner, module catalog, input (controller / mouse / gaze), board, plots, UI.
-    Lessons/Calculus/ The first module: MotionGraphStep, TangentStep, IntegralStep, RevolutionStep,
-                      and CheckYourself (the question after each, built on Core's reusable ChoiceQuizStep / PointQuizStep).
-  Editor/             One-click setup and the APK build entry point.
-  Tests/EditMode/     NUnit tests for the math.
+    Core/             App shell: lesson runner, module and course catalog, input (controller / mouse / gaze),
+                      board, plots, UI.
+                        Assessment: AnswerPad (keypad and speech), QuestionView, practice and quiz steps, ExamStep.
+                        SpeechToText: Android SpeechRecognizer, Windows dictation in the Editor.
+    Lessons/Calculus/ Lesson one: MotionGraphStep, TangentStep, IntegralStep, RevolutionStep, CheckYourself.
+                      The course: Calc1CourseModules, LimitApproachStep, SlopeFieldStep.
+  Editor/             One-click setup, the APK build entry point, and the manifest step for the microphone.
+  Tests/EditMode/     NUnit tests for the math, the answer checker, mastery rules and every course question.
 ```
 
 The project started from PICO's official Unity XR template (`pico-cli project create --sdk-type unity --template picoxr`).
@@ -107,9 +142,15 @@ public sealed class RcCircuitModule : ILessonModule
 }
 ```
 
+### Adding a course
+
+A course is an `ICourse` marked `[Course]`. Write its units with the `Learning` types: sections with an idea, an
+example, practice and a question pool, plus an exam pool for each unit. `Calc1MasteryCourse` shows how to turn them
+into steps. The menu draws the course map, the mastery locks and the final exam for any course.
+
 ### Roadmap
 
-The menu already lists what comes next, each tying a course to something you do:
+Calculus 1 is done. The menu lists what comes next, each tying a course to something you do:
 
 - **Calculus 2**: throw a ball; its speed graph integrates into the arc you see.
 - **Calculus 3**: walk a hilly surface; the steepest way up is the gradient.

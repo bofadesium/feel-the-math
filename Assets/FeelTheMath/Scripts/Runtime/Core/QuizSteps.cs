@@ -33,6 +33,10 @@ namespace FeelTheMath.Core
             _title = title; _question = question; _picture = picture; _choices = choices;
         }
 
+        /// <summary>When true, Next stays off until the right answer is picked (mastery practice).</summary>
+        public bool Required { get; set; }
+        public override bool RequiredToContinue => Required;
+
         public override string Title => _title;
         public override string Instructions => _question + "\n\nPoint at an answer and pull the trigger (or press 1, 2, 3).";
         public override string Readout => Completed ? $"Correct{(_tries > 1 ? $" after {_tries} tries" : " first time")}!" : "Check yourself";
@@ -123,6 +127,10 @@ namespace FeelTheMath.Core
         {
             _title = title; _question = question; _f = f; _domain = domain; _isCorrect = isCorrect; _feedback = feedback;
         }
+
+        /// <summary>When true, Next stays off until a correct spot is picked (mastery practice).</summary>
+        public bool Required { get; set; }
+        public override bool RequiredToContinue => Required;
 
         public override string Title => _title;
         public override string Instructions => _question + "\n\nPoint at the curve and pull the trigger to answer. You can try as often as you like.";

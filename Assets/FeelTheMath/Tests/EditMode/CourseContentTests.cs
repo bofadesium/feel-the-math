@@ -1,0 +1,170 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using FeelTheMath.Learning;
+using FeelTheMath.Learning.Calc1;
+using NUnit.Framework;
+
+namespace FeelTheMath.Tests
+{
+    /// <summary>Checks every question in Calculus 1: well-formed, answerable, and (where possible) independently computed.</summary>
+    public class CourseContentTests
+    {
+        private static readonly Course Course = Calc1Course.Build();
+
+        private static IEnumerable<Question> AllQuestions => Course.AllQuestions;
+
+        private static string Where(Question q) => $"Unit {q.Unit}, \"{q.Skill}\": {q.Prompt}";
+
+        [Test]
+        public void EightUnitsInOrder()
+        {
+            Assert.AreEqual(8, Course.Units.Count);
+            for (int i = 0; i < 8; i++) Assert.AreEqual(i + 1, Course.Units[i].Number);
+            CollectionAssert.AreEqual(
+                new[] { "Limits and continuity", "Derivatives: definition and basic rules", "Derivatives: chain rule and other advanced topics",
+                        "Applications of derivatives", "Analyzing functions", "Integrals", "Differential equations", "Applications of integrals" },
+                Course.Units.Select(u => u.Title).ToArray());
+        }
+
+        [Test]
+        public void EveryUnitIsComplete()
+        {
+            foreach (var u in Course.Units)
+            {
+                Assert.GreaterOrEqual(u.Sections.Count, 5, $"Unit {u.Number} sections");
+                Assert.LessOrEqual(u.ShortTitle.Length, 24, $"Unit {u.Number} short title must fit a menu button");
+                Assert.IsNotEmpty(u.Summary);
+                Assert.GreaterOrEqual(u.QuizAfter.Count, 2, $"Unit {u.Number} quizzes");
+                for (int k = 0; k < u.QuizAfter.Count; k++)
+                {
+                    Assert.Less(u.QuizAfter[k], u.Sections.Count, $"Unit {u.Number} quiz {k + 1} is after a real section");
+                    if (k > 0) Assert.Greater(u.QuizAfter[k], u.QuizAfter[k - 1], $"Unit {u.Number} quizzes in order");
+                }
+                foreach (var s in u.Sections)
+                {
+                    string at = $"Unit {u.Number} \"{s.Title}\"";
+                    Assert.IsNotEmpty(s.Idea, at);
+                    Assert.IsNotEmpty(s.Example, at);
+                    Assert.GreaterOrEqual(s.Skills.Count, 1, at);
+                    Assert.GreaterOrEqual(s.Practice.Count, 1, at + " practice");
+                    Assert.GreaterOrEqual(s.Pool.Count, 2, at + " pool");
+                    foreach (var q in s.Practice) Assert.IsNotNull(q.Hint, $"{at}: practice questions need a hint: {q.Prompt}");
+                }
+                Assert.GreaterOrEqual(u.ExamPool.Count, Course.ExamQuestionsPerUnit + 2, $"Unit {u.Number} exam pool");
+                Assert.IsTrue(u.ExamPool.All(q => q.IsTyped), $"Unit {u.Number}: the exam is typed or spoken, so its questions must be typed");
+            }
+        }
+
+        [Test]
+        public void QuestionsAreWellFormed()
+        {
+            var prompts = new HashSet<string>();
+            foreach (var q in AllQuestions)
+            {
+                Assert.IsNotEmpty(q.Prompt, Where(q));
+                Assert.IsNotEmpty(q.Explanation, Where(q));
+                Assert.IsTrue(prompts.Add(q.Prompt), "Duplicate question: " + Where(q));
+                if (q.IsTyped) continue;
+                Assert.GreaterOrEqual(q.Choices.Count, 3, Where(q));
+                Assert.LessOrEqual(q.Choices.Count, 4, Where(q) + " (the board has room for 4 choices)");
+                Assert.AreEqual(q.Choices.Count, q.Choices.Distinct().Count(), "Duplicate choice: " + Where(q));
+            }
+        }
+
+        [Test]
+        public void TypedAnswerKeysAcceptTheirOwnAnswer()
+        {
+            foreach (var q in AllQuestions.Where(q => q.IsTyped))
+            {
+                var key = q.Answer;
+                string answer = key.Kind == AnswerKind.Keyword
+                    ? (key.Word == AnswerWord.DoesNotExist ? "DNE" : key.Word == AnswerWord.Infinity ? "inf" : "-inf")
+                    : key.Display;
+                var r = q.Check(answer);
+                Assert.IsTrue(r.Understood, $"{Where(q)} -> cannot read its own answer \"{answer}\": {r.Note}");
+                Assert.IsTrue(r.Correct, $"{Where(q)} -> rejects its own answer \"{answer}\"");
+                Assert.IsFalse(q.Check("12345.678").Correct, $"{Where(q)} -> accepts nonsense");
+            }
+        }
+
+        [Test]
+        public void IndependentlyComputedAnswersAgree()
+        {
+            int checkedValues = 0, checkedFunctions = 0;
+            foreach (var q in AllQuestions)
+            {
+                if (q.VerifyValue != null)
+                {
+                    Assert.AreEqual(AnswerKind.Number, q.Answer.Kind, Where(q));
+                    double v = q.VerifyValue();
+                    Assert.AreEqual(q.Answer.Value, v, 1e-3 * Math.Max(1, Math.Abs(v)), Where(q));
+                    checkedValues++;
+                }
+                if (q.VerifyFunction != null)
+                {
+                    Assert.AreEqual(AnswerKind.Expression, q.Answer.Kind, Where(q));
+                    var e = q.Answer.Expected;
+                    int compared = 0;
+                    for (double x = 0.11; x < 2.6; x += 0.13)
+                    {
+                        double expected = q.VerifyFunction(x), got = e.Evaluate(x);
+                        if (double.IsNaN(expected) || double.IsNaN(got) || Math.Abs(expected) > 1e6) continue;
+                        Assert.AreEqual(expected, got, 2e-3 * Math.Max(1, Math.Abs(expected)), $"{Where(q)} at x = {x}");
+                        compared++;
+                    }
+                    Assert.GreaterOrEqual(compared, 6, Where(q));
+                    checkedFunctions++;
+                }
+            }
+            Assert.GreaterOrEqual(checkedValues + checkedFunctions, 80, "Most computable answers should be checked independently");
+        }
+
+        [Test]
+        public void UnitTestsCoverEverySection()
+        {
+            var rng = new Random(7);
+            foreach (var u in Course.Units)
+            {
+                for (int trial = 0; trial < 20; trial++)
+                {
+                    var test = u.DrawUnitTest(rng);
+                    Assert.GreaterOrEqual(test.Count, Unit.MinUnitTestLength, $"Unit {u.Number}");
+                    Assert.AreEqual(test.Count, test.Distinct().Count(), $"Unit {u.Number} test repeats a question");
+                    foreach (var s in u.Sections)
+                        Assert.IsTrue(test.Any(q => s.Pool.Contains(q)), $"Unit {u.Number} test misses \"{s.Title}\"");
+                    Assert.IsFalse(test.Any(q => u.Sections.Any(s => s.Practice.Contains(q))), "Practice questions stay out of tests");
+                }
+            }
+        }
+
+        [Test]
+        public void QuizzesDrawFromTheirOwnSections()
+        {
+            var rng = new Random(3);
+            foreach (var u in Course.Units)
+            {
+                for (int k = 0; k < u.QuizAfter.Count; k++)
+                {
+                    var (first, last) = u.QuizRange(k);
+                    var allowed = Enumerable.Range(first, last - first + 1).SelectMany(i => u.Sections[i].Pool).ToList();
+                    var quiz = u.DrawQuiz(k, rng);
+                    Assert.GreaterOrEqual(quiz.Count, Unit.MinQuizLength, $"Unit {u.Number} quiz {k + 1}");
+                    Assert.IsTrue(quiz.All(allowed.Contains), $"Unit {u.Number} quiz {k + 1} uses a later section");
+                }
+            }
+        }
+
+        [Test]
+        public void TheExamCoversAllEightUnits()
+        {
+            var exam = Course.DrawExam(new Random(1));
+            Assert.AreEqual(8 * Course.ExamQuestionsPerUnit, exam.Count);
+            for (int u = 1; u <= 8; u++) Assert.AreEqual(Course.ExamQuestionsPerUnit, exam.Count(q => q.Unit == u), $"Unit {u}");
+            Assert.IsTrue(exam.All(q => q.IsTyped));
+            Assert.AreEqual(exam.Count, exam.Distinct().Count());
+            Assert.AreNotEqual(string.Join("|", exam.Select(q => q.Prompt)), string.Join("|", Course.DrawExam(new Random(2)).Select(q => q.Prompt)),
+                "Retakes draw different questions");
+        }
+    }
+}

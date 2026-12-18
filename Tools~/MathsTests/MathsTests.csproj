@@ -1,4 +1,4 @@
-<!-- Runs the lesson math tests without Unity: dotnet test "Tools~/MathsTests". Unity ignores folders ending in "~". -->
+<!-- Runs the lesson math, answer-checking and course content tests without Unity: dotnet test "Tools~/MathsTests". Unity ignores folders ending in "~". -->
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
@@ -7,7 +7,10 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../Assets/FeelTheMath/Scripts/Maths/**/*.cs" />
+    <Compile Include="../../Assets/FeelTheMath/Scripts/Learning/**/*.cs" />
     <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/CalculusTests.cs" />
+    <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/LearningTests.cs" />
+    <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/CourseContentTests.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
