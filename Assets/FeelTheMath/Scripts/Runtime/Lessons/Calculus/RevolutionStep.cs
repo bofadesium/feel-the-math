@@ -92,7 +92,9 @@ namespace FeelTheMath.Lessons.Calc1
             }
             else _dragging = false;
 
-            if (input.TriggerHeld && !input.TriggerConsumed) _theta += input.RollDelta * Mathf.Deg2Rad;
+            // Wrist roll counts while the trigger is held; Q / E on a keyboard always count.
+            if (input.TriggerHeld && !input.TriggerConsumed) _theta += (input.RollDelta - input.KeyRollDelta) * Mathf.Deg2Rad;
+            _theta += input.KeyRollDelta * Mathf.Deg2Rad;
             _theta += input.Stick.x * 2.0 * dt;
             _theta = Calculus.Clamp(_theta, 0, 2 * Math.PI);
 

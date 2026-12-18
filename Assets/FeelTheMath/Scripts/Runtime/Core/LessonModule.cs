@@ -69,10 +69,18 @@ namespace FeelTheMath.Core
         public Transform Head;
         public float Time;
 
-        /// <summary>A point in front of the learner at standing height, for 3D objects that are not on the board.</summary>
+        /// <summary>Furthest a 3D object may be placed toward the board (stage z), so it never sinks into it.</summary>
+        public float MaxFrontZ = 2.0f;
+
+        /// <summary>
+        /// A point <paramref name="distance"/> metres in front of where the learner stands now (facing the board), at
+        /// <paramref name="height"/> above the floor, for 3D objects that are not on the board. Follows the learner
+        /// if they walked during an earlier step, but never goes past <see cref="MaxFrontZ"/>.
+        /// </summary>
         public Vector3 InFront(float distance, float height)
         {
-            return Stage.TransformPoint(new Vector3(0, height, distance));
+            Vector3 at = Head != null ? Stage.InverseTransformPoint(Head.position) : Vector3.zero;
+            return Stage.TransformPoint(new Vector3(at.x, height, Mathf.Min(at.z + distance, MaxFrontZ)));
         }
     }
 

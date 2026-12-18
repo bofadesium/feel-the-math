@@ -37,6 +37,9 @@ namespace FeelTheMath.Core
         public Vector2 Stick { get; private set; }
         /// <summary>Change of wrist roll this frame, degrees (Q / E on a keyboard).</summary>
         public float RollDelta { get; private set; }
+
+        /// <summary>The keyboard (Q / E) part of <see cref="RollDelta"/>, degrees this frame.</summary>
+        public float KeyRollDelta { get; private set; }
         /// <summary>Change of pointer yaw this frame, degrees.</summary>
         public float YawDelta { get; private set; }
 
@@ -126,6 +129,7 @@ namespace FeelTheMath.Core
 
             float roll = pose.rotation.eulerAngles.z;
             float yaw = Quaternion.LookRotation(ray.direction).eulerAngles.y;
+            KeyRollDelta = keyRoll;
             RollDelta = (haveController && _hasPrevRoll ? Mathf.DeltaAngle(_prevRoll, roll) : 0f) + keyRoll;
             YawDelta = _hasPrevRoll ? Mathf.DeltaAngle(_prevYaw, yaw) : 0f;
             _prevRoll = roll; _prevYaw = yaw; _hasPrevRoll = true;
@@ -195,6 +199,25 @@ namespace FeelTheMath.Core
             Vector3 fwd = Vector3.ProjectOnPlane(Head.forward, Vector3.up).normalized;
             Vector3 right = Vector3.Cross(Vector3.up, fwd);
             Rig.position += (fwd * move.y + right * move.x) * (moveSpeed * Time.deltaTime);
+            KeepInPlayArea();
+        }
+
+        /// <summary>The room the learner may walk in, set by the app; walking stops at its edges.</summary>
+        public Transform PlayAreaSpace;
+        /// <summary>Walkable rectangle in <see cref="PlayAreaSpace"/> local x / z (metres).</summary>
+        public Rect PlayArea = new Rect(-2.5f, -3f, 5f, 4f);
+
+        /// <summary>Stick and keyboard walking never takes the head through the board or off the floor.</summary>
+        private void KeepInPlayArea()
+        {
+            if (PlayAreaSpace == null || Head == null) return;
+            Vector3 local = PlayAreaSpace.InverseTransformPoint(Head.position);
+            float x = Mathf.Clamp(local.x, PlayArea.xMin, PlayArea.xMax);
+            float z = Mathf.Clamp(local.z, PlayArea.yMin, PlayArea.yMax);
+            if (Mathf.Approximately(x, local.x) && Mathf.Approximately(z, local.z)) return;
+            Vector3 target = PlayAreaSpace.TransformPoint(new Vector3(x, local.y, z));
+            Vector3 shift = target - Head.position; shift.y = 0;
+            Rig.position += shift;
         }
 
         private void UpdateVisuals(bool haveController)

@@ -44,6 +44,9 @@ namespace FeelTheMath.Core
             var input = new GameObject("PlayerInput").AddComponent<PlayerInput>();
             input.transform.SetParent(transform, false);
             input.Init(cam.transform, palette.Unlit(Palette.Highlight), palette.Lit(Palette.Muted));
+            // Walk between 3 m behind the start and 1.3 m in front of the board (board front is at z = 2.3), so it stays readable.
+            input.PlayAreaSpace = stage;
+            input.PlayArea = new Rect(-2.5f, -3f, 5f, 4f);
 
             var stepRoot = new GameObject("StepRoot").transform;
             stepRoot.SetParent(stage, false);
@@ -56,7 +59,7 @@ namespace FeelTheMath.Core
                 StepRoot = stepRoot,
                 Head = cam.transform,
                 Board = new Board(stage, new Vector3(0.15f, 1.55f, 2.3f), new Vector2(2.3f, 1.35f), palette),
-                Panel = new InstructionPanel(stage, new Vector3(-1.55f, 1.45f, 1.55f), new Vector3(0, 1.6f, 0), palette, Next, Back),
+                Panel = new InstructionPanel(stage, new Vector3(-1.4f, 1.45f, 1.75f), new Vector3(0, 1.6f, 0), palette, Next, Back),
             };
         }
 

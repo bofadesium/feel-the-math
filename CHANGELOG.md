@@ -2,6 +2,17 @@
 
 Newest first.
 
+## 0.2.1 — 2026-12-18: walking stays in the room
+
+Found while playing the whole lesson in the PICO Emulator:
+
+- **Walking (left stick or WASD) no longer goes through the board or off into the distance.** You can walk
+  from 3 m behind the start up to 1.3 m in front of the board, and 2.5 m to either side, so the board
+  always stays readable.
+- **The instruction panel sits more in view** at the start (it was half off the left edge of the view).
+- **The spinning solid follows you.** If you walked during an earlier step, it now appears in front of where
+  you stand, never inside the board.
+- **Q / E spin the solid** without holding the trigger, as the step's instructions say.
 ## 0.2.0 — 2026-12-17: check-yourself questions
 
 - After each of the four activities there is now a short question with instant feedback:
