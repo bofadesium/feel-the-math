@@ -36,10 +36,37 @@ A panel on your left shows what to do in each step; the **Next** button turns gr
 | Check yourself (after each of the four steps above) | Point at an answer and pull the trigger (or press 1 / 2 / 3). In the flat-tangent check, point at the curve itself | A wrong answer explains why and greys out; the right one turns green with the reason, and the readout says how many tries it took |
 | What you just felt | Press Finish | Back to the menu |
 
-## 4. Optional: run the math tests
+## 4. The Calculus 1 course (8 units and a final exam)
+
+On the right of the menu is the **course map**. Unit 1 is open; the others show a lock until the unit before them
+is mastered (80% or more on its unit test).
+
+| What to try | What to do | What you should see |
+| --- | --- | --- |
+| Start a unit | Press **1 Limits and continuity** | An overview, then for each section an idea and worked example, then a practice question |
+| Practice | Answer wrong once, then right | A hint after the wrong answer; **Next** stays grey ("Get this right to continue") until you get it right; after 3 misses the answer is shown |
+| Type an answer | Use the keypad on the board, or type on the keyboard (Enter submits, Tab presses the button you point at) | The **Reads as** line shows how the answer was understood, e.g. `sqrt(x)/2` |
+| Speak an answer | Press **Speak** and say, for example, "two x plus three" | The words appear in the answer box. If the device has no speech service, a message asks you to type instead |
+| Hands-on step | In Unit 1, drag toward x = 1 from both sides | The limit (3) is read off while the dot at x = 1 sits elsewhere |
+| Quiz | Answer the 3–4 questions | A score with a **Retake with new questions** button. Quizzes don't affect mastery |
+| Unit test | Finish the unit, or press **Test** on the course map to test out | Score out of at least 8. At 80% or more the unit is mastered and the next unit unlocks |
+| Course challenge | After all 8 units are mastered, press **Course challenge: final exam** | 24 typed questions, a 45-minute timer, a question grid (green = answered), Page Up / Page Down to move. Submit shows the score by unit and lets you review missed questions. 70% passes |
+| Reset | Press **Reset progress** twice | Every unit goes back to locked except Unit 1 |
+
+**To skip the locks while testing:** in the Unity scene, select `FeelTheMathApp` and tick **Unlock All Units**.
+Every unit and the final exam then open right away.
+
+**Speech-to-text:** on device it uses Android's built-in speech recognizer, which needs a speech service (such as
+Google's) and microphone permission. The PICO Emulator and some headsets ship without a speech service. In that
+case **Speak** shows "This headset has no speech-to-text service. Type your answer instead." and typing works as normal. In the Unity Editor
+on Windows it uses Windows dictation (turn on online speech recognition in Windows privacy settings).
+
+## 5. Optional: run the tests
 
 ```
 dotnet test "Tools~/MathsTests"
 ```
 
-Expected: all tests pass (derivatives, Riemann sums, Simpson's rule, volumes of revolution, speed from samples).
+Expected: 87 tests pass. They cover the math (derivatives, Riemann sums, Simpson's rule, volumes of revolution,
+speed from samples), the answer checker (typed and spoken maths), the mastery rules, and every course question. Each
+typed answer key is checked against its own answer, and over 80 answers are verified numerically.

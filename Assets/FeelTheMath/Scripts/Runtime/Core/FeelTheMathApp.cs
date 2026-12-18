@@ -12,6 +12,9 @@ namespace FeelTheMath.Core
         [Tooltip("Start this module right away instead of showing the menu (empty = menu).")]
         public string autoStartModuleId = "";
 
+        [Tooltip("Testing only: open every unit and the course challenge without mastering the units before them.")]
+        public bool unlockAllUnits = false;
+
         public static FeelTheMathApp Instance { get; private set; }
 
         private LessonContext _ctx;
@@ -59,8 +62,9 @@ namespace FeelTheMath.Core
                 StepRoot = stepRoot,
                 Head = cam.transform,
                 Board = new Board(stage, new Vector3(0.15f, 1.55f, 2.3f), new Vector2(2.3f, 1.35f), palette),
-                Panel = new InstructionPanel(stage, new Vector3(-1.4f, 1.45f, 1.75f), new Vector3(0, 1.6f, 0), palette, Next, Back),
+                Panel = new InstructionPanel(stage, new Vector3(-1.4f, 1.45f, 1.75f), new Vector3(0, 1.6f, 0), palette, TryNext, TryBack),
             };
+            foreach (var course in ModuleCatalog.Courses) course.Progress.UnlockAll = unlockAllUnits;
         }
 
         private System.Collections.IEnumerator Start()
@@ -105,40 +109,112 @@ namespace FeelTheMath.Core
 
         // ---------------------------------------------------------------- menu
 
+        private bool _confirmReset;
+
         public void ShowMenu()
         {
             EndStep();
             _module = null; _steps = null; _index = -1;
+            PlayerInput.TextEntryActive = false;
             _ctx.Board.ClearContent();
             _ctx.Board.Title = "Feel the Math";
+            var course = ModuleCatalog.Courses.Count > 0 ? ModuleCatalog.Courses[0] : null;
+            string next = "";
+            if (course != null)
+            {
+                int up = course.Progress.UpNext;
+                next = up > 0 ? $"\n\nUp next: Unit {up}, {course.UnitLabel(up)}." : course.Progress.IsExamUnlocked ? "\n\nAll units mastered. The course challenge is open!" : "";
+            }
             _ctx.Panel.Show("Choose a lesson",
-                "Learn the idea with your body first, formulas second.\n\nPoint with your controller and pull the trigger to press a button. " +
-                "No controller? Look at a button and press T. Space = Next, B = Back, WASD walks.",
+                "Learn the idea with your body first, formulas second.\n\n" +
+                "Calculus 1 has 8 units. Each unlocks when you master the one before it: score " + Learning.CourseProgress.MasteryPercent +
+                "% or more on its unit test. Know a unit already? Press Test to test out of it." + next + "\n\n" +
+                "Point and pull the trigger to press a button. No controller? Look at a button and press T. Space = Next, B = Back.",
                 "Menu");
             _ctx.Panel.Next.Interactable = false; _ctx.Panel.Back.Interactable = false;
             _ctx.Panel.Next.Ready = false;
             _ctx.Panel.Hint = "";
+            _confirmReset = false;
 
             _menuRoot = new GameObject("Menu").transform;
             _menuRoot.SetParent(_ctx.Board.Content, false);
-            float y = 0.5f;
-            Draw.Text(_menuRoot, "Play now", new Vector3(-1.05f, y, -0.01f), 0.032f, Palette.Muted, TextAnchor.MiddleLeft);
-            y -= 0.12f;
+            var p = _ctx.Palette;
+
+            // Left column: the warm-up lesson and the roadmap.
+            float lx = -1.08f, y = 0.6f;
+            Draw.Text(_menuRoot, "Start here", new Vector3(lx, y, -0.01f), 0.028f, Palette.Muted, TextAnchor.MiddleLeft);
+            y -= 0.1f;
             foreach (var m in ModuleCatalog.Modules)
             {
                 var module = m;
-                WorldButton.Create(_menuRoot, $"{m.Subject}:  {m.Title}", new Vector3(-0.25f, y, -0.02f), new Vector2(1.6f, 0.12f), _ctx.Palette, () => StartModule(module)).Ready = true;
-                Draw.Text(_menuRoot, Draw.Wrap(m.Summary, 60), new Vector3(-1.05f, y - 0.11f, -0.01f), 0.022f, Palette.Muted, TextAnchor.MiddleLeft);
-                y -= 0.26f;
+                WorldButton.Create(_menuRoot, m.Title, new Vector3(lx + 0.47f, y, -0.02f), new Vector2(0.94f, 0.1f), p, () => StartModule(module), 0.03f).Ready = course == null || course.Progress.MasteredCount == 0;
+                Draw.Text(_menuRoot, Draw.Wrap(m.Summary, 52), new Vector3(lx, y - 0.075f, -0.01f), 0.02f, Palette.Muted, TextAnchor.UpperLeft);
+                y -= 0.32f;
             }
-            Draw.Text(_menuRoot, "Coming next", new Vector3(-1.05f, y, -0.01f), 0.032f, Palette.Muted, TextAnchor.MiddleLeft);
-            y -= 0.09f;
+            Draw.Text(_menuRoot, "Coming next", new Vector3(lx, y, -0.01f), 0.028f, Palette.Muted, TextAnchor.MiddleLeft);
+            y -= 0.07f;
             foreach (var r in ModuleCatalog.Roadmap)
             {
-                Draw.Text(_menuRoot, $"{r.Subject}: {r.Title}", new Vector3(-1.05f, y, -0.01f), 0.025f, Palette.Text, TextAnchor.MiddleLeft);
-                Draw.Text(_menuRoot, r.Hook, new Vector3(-0.05f, y, -0.01f), 0.019f, Palette.Muted, TextAnchor.MiddleLeft);
-                y -= 0.065f;
+                Draw.Text(_menuRoot, $"{r.Subject}: {r.Title}", new Vector3(lx, y, -0.01f), 0.021f, Palette.Text, TextAnchor.MiddleLeft);
+                Draw.Text(_menuRoot, Draw.Wrap(r.Hook, 64), new Vector3(lx, y - 0.032f, -0.01f), 0.016f, Palette.Muted, TextAnchor.MiddleLeft);
+                y -= 0.08f;
             }
+
+            if (course != null) DrawCourseMap(course, p);
+        }
+
+        /// <summary>The course map: one row per unit (locked, new, in progress, mastered) and the final exam.</summary>
+        private void DrawCourseMap(ICourse course, Palette p)
+        {
+            var prog = course.Progress;
+            float x0 = 0.0f, y = 0.6f;
+            Draw.Text(_menuRoot, $"{course.Title}   ·   {prog.MasteredCount} of {course.UnitCount} units mastered", new Vector3(x0, y, -0.01f), 0.028f, Palette.Text, TextAnchor.MiddleLeft);
+            Draw.Text(_menuRoot, course.Tagline, new Vector3(x0, y - 0.045f, -0.01f), 0.018f, Palette.Muted, TextAnchor.MiddleLeft);
+            y -= 0.12f;
+            const float rowStep = 0.107f, rowH = 0.085f;
+            for (int u = 1; u <= course.UnitCount; u++)
+            {
+                int unit = u;
+                var status = prog.Status(u);
+                bool open = status != Learning.UnitStatus.Locked;
+                var main = WorldButton.Create(_menuRoot, $"{u}. {course.UnitLabel(u)}", new Vector3(x0 + 0.36f, y, -0.02f), new Vector2(0.72f, rowH), p,
+                    () => StartModule(course.CreateUnit(unit)), 0.028f);
+                main.Interactable = open;
+                main.Ready = open && prog.UpNext == u;
+                string statusText; Color statusColor;
+                int best = prog.BestTestPercent(u);
+                switch (status)
+                {
+                    case Learning.UnitStatus.Locked: statusText = "Locked"; statusColor = Palette.Muted; break;
+                    case Learning.UnitStatus.Mastered: statusText = $"Mastered\nbest {best}%"; statusColor = Palette.Area; break;
+                    case Learning.UnitStatus.InProgress: statusText = best >= 0 ? $"Best {best}%\nneed {Learning.CourseProgress.MasteryPercent}%" : "Started"; statusColor = Palette.Highlight; break;
+                    default: statusText = "Not started"; statusColor = Palette.Text; break;
+                }
+                Draw.Text(_menuRoot, statusText, new Vector3(x0 + 0.75f, y, -0.01f), 0.017f, statusColor, TextAnchor.MiddleLeft);
+                var test = WorldButton.Create(_menuRoot, "Test", new Vector3(x0 + 1.04f, y, -0.02f), new Vector2(0.15f, rowH), p,
+                    () => StartModule(course.CreateUnitTest(unit)), 0.024f);
+                test.Interactable = open;
+                y -= rowStep;
+            }
+            y -= 0.03f;
+            bool examOpen = prog.IsExamUnlocked;
+            var exam = WorldButton.Create(_menuRoot, "Course challenge: final exam", new Vector3(x0 + 0.48f, y, -0.02f), new Vector2(0.96f, 0.1f), p,
+                () => StartModule(course.CreateChallenge()), 0.03f);
+            exam.Interactable = examOpen;
+            exam.Ready = examOpen;
+            string examText = !examOpen ? $"Master all {course.UnitCount} units to unlock. Typed or spoken answers, {Learning.Course.ExamMinutes} minutes."
+                : prog.BestExamPercent >= 0 ? $"Best score {prog.BestExamPercent}%. Typed or spoken answers, {Learning.Course.ExamMinutes} minutes."
+                : $"All 8 units, typed or spoken answers, {Learning.Course.ExamMinutes} minutes.";
+            Draw.Text(_menuRoot, examText, new Vector3(x0, y - 0.075f, -0.01f), 0.018f, examOpen ? Palette.Text : Palette.Muted, TextAnchor.MiddleLeft);
+
+            WorldButton reset = null;
+            reset = WorldButton.Create(_menuRoot, "Reset progress", new Vector3(x0 + 0.98f, -0.62f, -0.02f), new Vector2(0.26f, 0.06f), p, () =>
+            {
+                if (!_confirmReset) { _confirmReset = true; reset.Label = "Sure? Press again"; return; }
+                prog.Reset();
+                Debug.Log("[FeelTheMath] Progress reset");
+                ShowMenu();
+            }, 0.016f);
         }
 
         // ---------------------------------------------------------------- lesson flow
@@ -153,16 +229,25 @@ namespace FeelTheMath.Core
             GoTo(0);
         }
 
-        private void Next()
+        private LessonStep Current => _steps != null && _index >= 0 && _index < _steps.Count ? _steps[_index] : null;
+
+        private static bool CanGoForward(LessonStep s) => s != null && !s.LocksNavigation && (s.Completed || !s.RequiredToContinue);
+
+        /// <summary>A, Enter or the Next button: the step may use it first (next question); gated steps hold until done.</summary>
+        private void TryNext()
         {
-            if (_steps == null) return;
+            var step = Current;
+            if (step == null) return;
+            if (step.OnNextPressed()) return;
+            if (!CanGoForward(step)) return;
             if (_index >= _steps.Count - 1) { ShowMenu(); return; }
             GoTo(_index + 1);
         }
 
-        private void Back()
+        private void TryBack()
         {
-            if (_steps == null) return;
+            var step = Current;
+            if (step == null || step.LocksNavigation) return;
             if (_index <= 0) { ShowMenu(); return; }
             GoTo(_index - 1);
         }
@@ -175,8 +260,8 @@ namespace FeelTheMath.Core
             _ctx.Board.ClearContent();
             _ctx.Board.Title = $"{_module.Title}  ·  {step.Title}";
             _ctx.Panel.Show(step.Title, step.Instructions, $"{_module.Subject}  ·  step {i + 1} of {_steps.Count}");
-            _ctx.Panel.Back.Interactable = true;
-            _ctx.Panel.Next.Interactable = true;
+            _ctx.Panel.Back.Interactable = !step.LocksNavigation;
+            _ctx.Panel.Next.Interactable = CanGoForward(step);
             _ctx.Panel.Next.Label = i == _steps.Count - 1 ? "Finish" : "Next >";
             Debug.Log($"[FeelTheMath] Step {i + 1}/{_steps.Count}: {step.Title}");
             step.Enter(_ctx);
@@ -185,6 +270,7 @@ namespace FeelTheMath.Core
         private void EndStep()
         {
             if (_steps != null && _index >= 0 && _index < _steps.Count) _steps[_index].Exit(_ctx);
+            PlayerInput.TextEntryActive = false;
             if (_ctx != null) Draw.Clear(_ctx.StepRoot);
         }
 
@@ -195,14 +281,20 @@ namespace FeelTheMath.Core
             WorldButton.Process(input);
 
             if (_steps == null || _index < 0) return;
-            if (input.NextDown) { Next(); return; }
-            if (input.BackDown) { Back(); return; }
+            if (input.NextDown) { TryNext(); return; }
+            if (input.BackDown) { TryBack(); return; }
 
             var step = _steps[_index];
             step.Tick(_ctx, Time.deltaTime);
+            if (_steps == null || Current != step) return;   // the step may have left the lesson (for example, quitting an exam)
             _ctx.Board.Readout = step.Readout;
-            _ctx.Panel.Next.Ready = step.Completed;
-            _ctx.Panel.Hint = step.Completed ? "Nice! Press Next when you're ready." : "";
+            bool forward = CanGoForward(step);
+            _ctx.Panel.Next.Interactable = forward;
+            _ctx.Panel.Back.Interactable = !step.LocksNavigation;
+            _ctx.Panel.Next.Ready = step.Completed && forward;
+            _ctx.Panel.Hint = step.LocksNavigation ? "Exam in progress: use the buttons on the board."
+                : step.Completed ? "Nice! Press Next when you're ready."
+                : step.RequiredToContinue ? "Get this right to continue." : "";
         }
     }
 }

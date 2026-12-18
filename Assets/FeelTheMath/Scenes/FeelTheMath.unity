@@ -421,6 +421,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: FeelTheMath.Runtime::FeelTheMath.Core.FeelTheMathApp
   autoStartModuleId: 
+  unlockAllUnits: 0
 --- !u!4 &760810358
 Transform:
   m_ObjectHideFlags: 0

@@ -3,6 +3,7 @@
     "rootNamespace": "FeelTheMath",
     "references": [
         "FeelTheMath.Maths",
+        "FeelTheMath.Learning",
         "Unity.InputSystem"
     ],
     "includePlatforms": [],

@@ -2,7 +2,7 @@
 
 Newest first.
 
-## 0.2.1 — 2026-12-18: walking stays in the room
+## 0.3.1 — 2026-12-18: walking stays in the room
 
 Found while playing the whole lesson in the PICO Emulator:
 
@@ -13,6 +13,41 @@ Found while playing the whole lesson in the PICO Emulator:
 - **The spinning solid follows you.** If you walked during an earlier step, it now appears in front of where
   you stand, never inside the board.
 - **Q / E spin the solid** without holding the trigger, as the step's instructions say.
+
+## 0.3.0 — 2026-12-17: the full Calculus 1 course, unit by unit, with a typed final exam
+
+- **Calculus 1 is now a course of 8 units:** limits and continuity; derivative definition and basic rules; chain
+  rule and other advanced rules; applications of derivatives; analyzing functions; integrals; differential
+  equations; applications of integrals. There are 52 sections in all, written for this app.
+- **Mastery gates progress.** A unit opens only after the one before it is mastered, which means scoring 80% or more
+  on its unit test. Progress is saved on the device.
+- **Inside each unit:** an overview; for each section, the idea plus a worked example, then a practice question you
+  must get right to go on (a hint after a wrong answer; after 3 tries the answer is shown); short scored quizzes
+  along the way that don't affect mastery; then the unit test (one fresh question per section, at least 8) and a
+  "where you are" summary.
+- **Test out:** each unit on the course map has a **Test** button that goes straight to the unit test.
+- **Course challenge (final exam):** opens after all 8 units are mastered.
+  - 24 questions, 3 from each unit, drawn fresh on every attempt.
+  - Every answer is typed or spoken. There is no multiple choice.
+  - 45-minute timer, a grid to jump between questions, and no feedback until you submit.
+  - 70% to pass. The results show your score by unit and let you review every missed question.
+- **Answers you type or say:** an on-board keypad, the physical keyboard, or **speech-to-text** (Android's speech
+  recognizer on device, Windows dictation in the Editor).
+  - Answers are graded by meaning, not by spelling: `2x+3`, `3 + 2*x` and "two x plus three" all match.
+  - Antiderivatives are accepted with or without `+ C`, and a different constant still counts.
+  - Lists such as `-2, 2` are accepted in any order. "DNE", "infinity" and "-inf" are understood.
+  - A "Reads as" line shows how your answer was understood before you submit.
+- Seven units include a hands-on step:
+  - two new ones: approach a hole in a graph from both sides, and plant seeds in a slope field to grow solution
+    curves;
+  - the lesson-one tangent, motion, block and solid steps, reused in their units.
+- New pure C# assembly `FeelTheMath.Learning` with the expression parser, spoken-math reader, answer checking, course
+  content and mastery rules. Tests rose from 13 to 87. They check every typed answer key against its own answer and
+  verify over 80 answers numerically, independent of the key.
+- Text entry no longer triggers the keyboard shortcuts. While typing, **Tab** acts as the trigger.
+- The menu now shows the course map (units, status, best scores, the exam) next to the lesson-one intro, with
+  **Reset progress**. For testing, tick **Unlock All Units** on the `FeelTheMathApp` object.
+
 ## 0.2.0 — 2026-12-17: check-yourself questions
 
 - After each of the four activities there is now a short question with instant feedback:

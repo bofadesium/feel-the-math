@@ -46,6 +46,12 @@ namespace FeelTheMath.Core
         /// <summary>Set by the UI when the trigger press landed on a button, so lessons ignore it.</summary>
         public bool TriggerConsumed { get; set; }
 
+        /// <summary>
+        /// True while an answer box is taking typing. Keyboard shortcuts (Space, Backspace, T, WASD...) then type
+        /// instead of acting; Tab presses the button you are pointing or looking at.
+        /// </summary>
+        public static bool TextEntryActive { get; set; }
+
         private bool _prevTrigger, _prevA, _prevB;
         private float _prevRoll, _prevYaw;
         private bool _hasPrevRoll;
@@ -118,9 +124,13 @@ namespace FeelTheMath.Core
 #if ENABLE_INPUT_SYSTEM
             // Short key taps (for example injected by adb) can press and release within one frame.
             var kb = Keyboard.current;
-            if (kb != null)
+            if (kb != null && TextEntryActive)
             {
-                NextDown |= kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.nKey.wasPressedThisFrame;
+                TriggerDown |= kb.tabKey.wasPressedThisFrame;
+            }
+            else if (kb != null)
+            {
+                NextDown |= kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame || kb.nKey.wasPressedThisFrame;
                 BackDown |= kb.backspaceKey.wasPressedThisFrame || kb.bKey.wasPressedThisFrame;
                 TriggerDown |= kb.tKey.wasPressedThisFrame || kb.fKey.wasPressedThisFrame;
             }
@@ -180,6 +190,12 @@ namespace FeelTheMath.Core
             if (Mouse.current != null && !XRSettings.isDeviceActive) trigger |= Mouse.current.leftButton.isPressed;
             var k = Keyboard.current;
             if (k == null) return;
+            if (TextEntryActive)
+            {
+                // Letters and Space are being typed into an answer; only Tab acts as the trigger.
+                trigger |= k.tabKey.isPressed;
+                return;
+            }
             trigger |= k.tKey.isPressed || k.fKey.isPressed;
             a |= k.spaceKey.isPressed || k.enterKey.isPressed || k.nKey.isPressed;
             b |= k.backspaceKey.isPressed || k.bKey.isPressed;

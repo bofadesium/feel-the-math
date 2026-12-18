@@ -1,0 +1,180 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace FeelTheMath.Learning
+{
+    /// <summary>
+    /// One question. Multiple choice when <see cref="Choices"/> is set (the first choice is the right one; the
+    /// app shuffles them), typed or spoken when <see cref="Answer"/> is set.
+    /// </summary>
+    public sealed class Question
+    {
+        public string Prompt { get; }
+        public IReadOnlyList<string> Choices { get; }
+        public AnswerKey Answer { get; }
+        /// <summary>Shown after answering: why the answer is what it is.</summary>
+        public string Explanation { get; }
+        /// <summary>Shown after a wrong try in practice, without giving the answer away.</summary>
+        public string Hint { get; private set; }
+
+        public int Unit { get; internal set; }
+        public string Skill { get; internal set; }
+
+        /// <summary>Optional independent computation of the answer, checked by the unit tests.</summary>
+        public Func<double> VerifyValue { get; private set; }
+        /// <summary>Optional independent computation of an expression answer in x, checked by the unit tests.</summary>
+        public Func<double, double> VerifyFunction { get; private set; }
+
+        private Question(string prompt, IReadOnlyList<string> choices, AnswerKey answer, string explanation)
+        {
+            Prompt = prompt; Choices = choices; Answer = answer; Explanation = explanation;
+        }
+
+        public bool IsTyped => Answer != null;
+        public string CorrectText => IsTyped ? Answer.Display : Choices[0];
+
+        public static Question Choice(string prompt, string explanation, string correct, params string[] wrong)
+        {
+            var all = new List<string> { correct };
+            all.AddRange(wrong);
+            return new Question(prompt, all, null, explanation);
+        }
+
+        public static Question Typed(string prompt, AnswerKey answer, string explanation) => new Question(prompt, null, answer, explanation);
+
+        public Question WithHint(string hint) { Hint = hint; return this; }
+        public Question Verify(Func<double> value) { VerifyValue = value; return this; }
+        public Question Verify(Func<double, double> function) { VerifyFunction = function; return this; }
+
+        /// <summary>Checks a typed or spoken answer. Multiple-choice questions are graded by the choice index instead.</summary>
+        public AnswerResult Check(string text) => IsTyped ? Answer.Check(text) : AnswerResult.Unreadable("This is a multiple-choice question.");
+    }
+
+    /// <summary>Short builders so the course content reads like a worksheet.</summary>
+    public static class Q
+    {
+        public static Question Choose(string prompt, string explanation, string correct, params string[] wrong) =>
+            Question.Choice(prompt, explanation, correct, wrong);
+
+        /// <summary>A number answer, written exactly: "1/4", "8pi", "e - 1".</summary>
+        public static Question Num(string prompt, string exact, string explanation) =>
+            Question.Typed(prompt, AnswerKey.Number(exact), explanation);
+
+        /// <summary>An expression answer such as a derivative.</summary>
+        public static Question Expr(string prompt, string expected, string explanation) =>
+            Question.Typed(prompt, AnswerKey.Expression(expected), explanation);
+
+        /// <summary>An antiderivative: any answer that differs by a constant counts.</summary>
+        public static Question Anti(string prompt, string expected, string explanation) =>
+            Question.Typed(prompt, AnswerKey.Expression(expected, upToConstant: true), explanation);
+
+        /// <summary>Several numbers in any order.</summary>
+        public static Question List(string prompt, string explanation, params string[] exact) =>
+            Question.Typed(prompt, AnswerKey.NumberList(exact), explanation);
+
+        /// <summary>DNE, infinity or negative infinity.</summary>
+        public static Question Word(string prompt, AnswerWord word, string explanation) =>
+            Question.Typed(prompt, AnswerKey.Keyword(word), explanation);
+    }
+
+    /// <summary>One lesson inside a unit: an idea, a worked example, practice, and questions for quizzes and tests.</summary>
+    public sealed class Section
+    {
+        public string Title { get; }
+        /// <summary>The skills this section covers, as listed on the unit overview.</summary>
+        public IReadOnlyList<string> Skills { get; }
+        public string Idea { get; }
+        public string Example { get; }
+        /// <summary>Practice right after the idea. Each must be answered correctly to continue.</summary>
+        public IReadOnlyList<Question> Practice { get; }
+        /// <summary>Questions for the quizzes and the unit test.</summary>
+        public IReadOnlyList<Question> Pool { get; }
+
+        public Section(string title, string[] skills, string idea, string example, Question[] practice, Question[] pool)
+        {
+            Title = title; Skills = skills; Idea = idea; Example = example; Practice = practice; Pool = pool;
+        }
+
+        public IEnumerable<Question> AllQuestions => Practice.Concat(Pool);
+    }
+
+    public sealed class Unit
+    {
+        public int Number { get; }
+        public string Title { get; }
+        /// <summary>Fits on a menu button.</summary>
+        public string ShortTitle { get; }
+        public string Summary { get; }
+        public IReadOnlyList<Section> Sections { get; }
+        /// <summary>A quiz follows each of these sections (0-based).</summary>
+        public IReadOnlyList<int> QuizAfter { get; }
+        /// <summary>Typed questions for the course challenge (final exam).</summary>
+        public IReadOnlyList<Question> ExamPool { get; }
+
+        public const int MinUnitTestLength = 8, MinQuizLength = 3;
+
+        public Unit(int number, string title, string shortTitle, string summary, int[] quizAfter, Section[] sections, Question[] examPool)
+        {
+            Number = number; Title = title; ShortTitle = shortTitle; Summary = summary; QuizAfter = quizAfter; Sections = sections; ExamPool = examPool;
+            foreach (var s in sections)
+                foreach (var q in s.AllQuestions) { q.Unit = number; q.Skill = s.Title; }
+            foreach (var q in examPool) { q.Unit = number; q.Skill ??= "Course challenge"; }
+        }
+
+        public IEnumerable<Question> AllQuestions => Sections.SelectMany(s => s.AllQuestions).Concat(ExamPool);
+
+        /// <summary>The sections a quiz covers: those after the previous quiz, up to and including its own.</summary>
+        public (int first, int last) QuizRange(int quizIndex)
+        {
+            int first = quizIndex == 0 ? 0 : QuizAfter[quizIndex - 1] + 1;
+            return (first, QuizAfter[quizIndex]);
+        }
+
+        /// <summary>One question from each covered section, topped up to <see cref="MinQuizLength"/>.</summary>
+        public List<Question> DrawQuiz(int quizIndex, Random rng)
+        {
+            var (first, last) = QuizRange(quizIndex);
+            return Draw(Enumerable.Range(first, last - first + 1).Select(i => Sections[i]).ToList(), MinQuizLength, rng);
+        }
+
+        /// <summary>One question from every section, so the test covers the whole unit, topped up to 8.</summary>
+        public List<Question> DrawUnitTest(Random rng) => Draw(Sections.ToList(), MinUnitTestLength, rng);
+
+        private static List<Question> Draw(List<Section> sections, int minimum, Random rng)
+        {
+            var picked = new List<Question>();
+            foreach (var s in sections)
+                if (s.Pool.Count > 0) picked.Add(s.Pool[rng.Next(s.Pool.Count)]);
+            var spare = sections.SelectMany(s => s.Pool).Where(q => !picked.Contains(q)).OrderBy(_ => rng.Next()).ToList();
+            for (int i = 0; picked.Count < minimum && i < spare.Count; i++) picked.Add(spare[i]);
+            return picked;
+        }
+    }
+
+    public sealed class Course
+    {
+        public string Id { get; }
+        public string Title { get; }
+        public IReadOnlyList<Unit> Units { get; }
+
+        public const int ExamQuestionsPerUnit = 3;
+        /// <summary>Exam time limit in minutes.</summary>
+        public const int ExamMinutes = 45;
+
+        public Course(string id, string title, Unit[] units) { Id = id; Title = title; Units = units; }
+
+        public Unit Unit(int number) => Units[number - 1];
+
+        /// <summary>The course challenge: typed questions from every unit, in unit order.</summary>
+        public List<Question> DrawExam(Random rng, int perUnit = ExamQuestionsPerUnit)
+        {
+            var list = new List<Question>();
+            foreach (var u in Units)
+                list.AddRange(u.ExamPool.OrderBy(_ => rng.Next()).Take(perUnit));
+            return list;
+        }
+
+        public IEnumerable<Question> AllQuestions => Units.SelectMany(u => u.AllQuestions);
+    }
+}
