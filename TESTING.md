@@ -61,12 +61,33 @@ Google's) and microphone permission. The PICO Emulator and some headsets ship wi
 case **Speak** shows "This headset has no speech-to-text service. Type your answer instead." and typing works as normal. In the Unity Editor
 on Windows it uses Windows dictation (turn on online speech recognition in Windows privacy settings).
 
-## 5. Optional: run the tests
+## 5. The 3D graphing calculator
+
+On the menu, under **Start here**, press **3D graphing calculator**. The board shows four graph rows, a keypad, view
+buttons and examples; a cube of 3D space floats to your right (turn your head or the view a little to the right).
+
+| What to try | What to do | What you should see |
+| --- | --- | --- |
+| A surface | Type `z = x^2 - y^2` (keypad or keyboard) and press **Graph** (or Enter) | A blue saddle in the cube, with a darker wire grid. The answer box reads "Reads as: z = x^2 - y^2 (surface)" |
+| A curve on the floor | Press the second row (**+ add a graph**), type `y = sin x`, press **Graph** | An orange wave lying on the cube's floor grid |
+| A curve in space | Press **Helix** under **Try one** | A spiral climbing through the cube |
+| A point | In an empty row, type `(1, 2, 3)` | A small sphere labelled (1.0, 2.0, 3.0) |
+| Sliders | Press **Slider wave**, then **+** and **-** next to `a = 1.00` | The wave gets taller and flatter as a changes |
+| Turn the graph | Point at the cube, hold the trigger and drag; or the right stick; or **< Turn**, **Turn >**, **Tilt up**, **Tilt down**, **Spin** | The cube turns; the axis letters x, y, z stay readable |
+| Read a surface | Point at a surface | A yellow dot on it, and the readout under the board shows x, y, z and the slope along x and along y |
+| Zoom | **Zoom out** / **Zoom in** | The axis ends change (±1 up to ±50) and every graph redraws |
+| Mistakes | Type `x^2 + y^2 + z^2 = 9` and press **Graph** | Nothing is drawn; the message suggests `z = sqrt(9 - x^2 - y^2)` |
+| Delete | Press **x** next to a row | That graph disappears |
+
+While the calculator is open the keyboard types into the answer box, so use the **Next** / **Back** buttons on the
+panel (Tab presses the button you point at). Graphs stay until the app closes, so you can leave and come back.
+
+## 6. Optional: run the tests
 
 ```
 dotnet test "Tools~/MathsTests"
 ```
 
-Expected: 87 tests pass. They cover the math (derivatives, Riemann sums, Simpson's rule, volumes of revolution,
-speed from samples), the answer checker (typed and spoken maths), the mastery rules, and every course question. Each
+Expected: 125 tests pass. They cover the math (derivatives, Riemann sums, Simpson's rule, volumes of revolution,
+speed from samples), the 3D graph reader, the answer checker (typed and spoken maths), the mastery rules, and every course question. Each
 typed answer key is checked against its own answer, and over 80 answers are verified numerically.

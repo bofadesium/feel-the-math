@@ -121,3 +121,21 @@ where you type or speak every answer.
    against minimal stand-ins for the Unity APIs it uses, including the Android and Windows speech code paths. It
    compiles cleanly. A real Unity build and an emulator run are still to do.
 
+
+## Session 3 — 2026-12-19: a 3D graphing calculator
+
+**Prompt (developer):** on another branch, make a graphing calculator in 3D VR for the PICO Emulator.
+
+**What the agent did:**
+
+1. Kept it an original tool built on the app's own parts: the expression parser, the answer pad (keypad, keyboard,
+   speech-to-text), the board and runtime-generated meshes. It is one more `[LessonModule]`, so the menu picks it up.
+2. Wrote a pure C# graph reader (`Learning/Graphing/GraphEntry`): it decides whether a line is a surface, a curve on
+   the floor, a space curve or a point, turns extra letters into sliders, samples surfaces and curves inside the view
+   cube (cutting them where they leave it or have no real value), and gives a plain message for lines it can't draw.
+3. Built the Unity side: `GraphSpace` (the cube, axes, floor grid, double-sided surface meshes with a wire grid,
+   labels that face you) and `GrapherStep` (four graph rows, keypad, sliders, zoom, turn, tilt, spin, examples,
+   grab-to-turn, and pointing at a surface to read its height and slopes).
+4. Tests: 38 new ones for the graph reader, 125 in all with `dotnet test`. No Unity Editor in this session: all runtime
+   code was compiled against Unity's engine reference assemblies with the .NET compiler and builds cleanly. A Unity
+   build and an emulator run are still to do.
