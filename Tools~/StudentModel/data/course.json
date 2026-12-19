@@ -1,0 +1,1956 @@
+{
+  "id": "calc1",
+  "title": "Calculus 1",
+  "units": [
+    {
+      "number": 1,
+      "title": "Limits and continuity",
+      "quizAfter": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "calc1.u1.s0",
+          "title": "What a limit is",
+          "practice": [
+            {
+              "id": "calc1.u1.s0.p0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A graph has a hole at (2, 5) and a solid dot at (2, 1). What is lim x-\u003E2 f(x)?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u1.s0.q0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "As x-\u003E3 from the left, f(x) -\u003E 4. From the right, f(x) -\u003E 6. What is lim x-\u003E3 f(x)?"
+            },
+            {
+              "id": "calc1.u1.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = 2x for x \u003C 1 and f(x) = x \u002B 4 for x \u003E= 1. Find lim x-\u003E1\u002B f(x)."
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "calc1.u1.s1",
+          "title": "Estimating limits from tables",
+          "practice": [
+            {
+              "id": "calc1.u1.s1.p0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "x = 1.9, 1.99, 1.999 gives f(x) = 3.61, 3.9601, 3.996. x = 2.1, 2.01, 2.001 gives 4.41, 4.0401, 4.004. Best estimate of lim x-\u003E2 f(x)?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u1.s1.q0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which x values make the best table for estimating lim x-\u003E5 f(x)?"
+            },
+            {
+              "id": "calc1.u1.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "h(-0.1) = 2.95, h(-0.01) = 2.995, h(-0.001) = 2.9995 and h(0.1) = 3.05, h(0.01) = 3.005, h(0.001) = 3.0005. Estimate lim x-\u003E0 h(x)."
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "calc1.u1.s2",
+          "title": "Properties of limits",
+          "practice": [
+            {
+              "id": "calc1.u1.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "lim x-\u003E1 f(x) = 4 and lim x-\u003E1 g(x) = 2. Find lim x-\u003E1 ( f(x)/g(x) \u002B 3g(x) )."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u1.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "lim x-\u003E2 f(x) = -3 and lim x-\u003E2 g(x) = 5. Find lim x-\u003E2 ( f(x)g(x) - g(x) )."
+            },
+            {
+              "id": "calc1.u1.s2.q1",
+              "typed": false,
+              "choices": 4,
+              "prompt": "lim x-\u003E0 f(x) = 7 and lim x-\u003E0 g(x) = 0. What can you say about lim x-\u003E0 f(x)/g(x)?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "calc1.u1.s3",
+          "title": "Finding limits with algebra",
+          "practice": [
+            {
+              "id": "calc1.u1.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "lim x-\u003E2 (x^2 - 4)/(x - 2)"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u1.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "lim x-\u003E4 (sqrt(x) - 2)/(x - 4)"
+            },
+            {
+              "id": "calc1.u1.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "lim x-\u003E-1 (x^2 \u002B 3x \u002B 2)/(x \u002B 1)"
+            },
+            {
+              "id": "calc1.u1.s3.q2",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Substituting x = 0 into (x \u002B 1)/x gives 1/0. What does that tell you about lim x-\u003E0 (x \u002B 1)/x?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "calc1.u1.s4",
+          "title": "The squeeze theorem",
+          "practice": [
+            {
+              "id": "calc1.u1.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "lim x-\u003E0 sin(5x)/x"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u1.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "lim x-\u003E0 sin(3x)/(2x)"
+            },
+            {
+              "id": "calc1.u1.s4.q1",
+              "typed": false,
+              "choices": 4,
+              "prompt": "1 - x^2 \u003C= f(x) \u003C= 1 \u002B x^2 for every x near 0. What is lim x-\u003E0 f(x)?"
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "key": "calc1.u1.s5",
+          "title": "Continuity",
+          "practice": [
+            {
+              "id": "calc1.u1.s5.p0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "At x = 1 the left and right limits are both 3, but f(1) = 5. What kind of discontinuity is this?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u1.s5.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = (x^2 - 9)/(x - 3) for x not 3, and f(3) = k. Which k makes f continuous at 3?"
+            },
+            {
+              "id": "calc1.u1.s5.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = kx \u002B 1 for x \u003C 2 and f(x) = x^2 for x \u003E= 2. Which k makes f continuous?"
+            },
+            {
+              "id": "calc1.u1.s5.q2",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Where is f(x) = (x \u002B 1)/(x^2 - 4) discontinuous?"
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "key": "calc1.u1.s6",
+          "title": "Infinite limits and limits at infinity",
+          "practice": [
+            {
+              "id": "calc1.u1.s6.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "lim x-\u003Einf (4x^3 - x)/(2x^3 \u002B 7)"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u1.s6.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "lim x-\u003Einf (6x \u002B 1)/(x^2 \u002B 3)"
+            },
+            {
+              "id": "calc1.u1.s6.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "lim x-\u003E0 1/x^2 (type a number, inf, -inf or DNE)"
+            },
+            {
+              "id": "calc1.u1.s6.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "lim x-\u003Einf sqrt(9x^2 \u002B 1)/(x \u002B 2)"
+            },
+            {
+              "id": "calc1.u1.s6.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What is lim x-\u003Einf sin(x)/x?"
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "key": "calc1.u1.s7",
+          "title": "The intermediate value theorem",
+          "practice": [
+            {
+              "id": "calc1.u1.s7.p0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "f is continuous, f(1) = -2 and f(4) = 6. Which statement must be true?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u1.s7.q0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "g(x) = 1/x has g(-1) = -1 and g(1) = 1. Why doesn\u0027t the IVT promise a c in [-1, 1] with g(c) = 0?"
+            },
+            {
+              "id": "calc1.u1.s7.q1",
+              "typed": false,
+              "choices": 4,
+              "prompt": "f is continuous with f(0) = 3, f(1) = -1, f(2) = 2, f(3) = 5. At least how many zeros does f have on [0, 3]?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "calc1.u1.exam",
+        "questions": [
+          {
+            "id": "calc1.u1.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "lim x-\u003E5 (x^2 - 25)/(x - 5)"
+          },
+          {
+            "id": "calc1.u1.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "lim x-\u003E0 sin(6x)/(2x)"
+          },
+          {
+            "id": "calc1.u1.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "lim x-\u003Einf (5x^2 - 2)/(3 - 2x^2)"
+          },
+          {
+            "id": "calc1.u1.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "lim x-\u003E9 (x - 9)/(sqrt(x) - 3)"
+          },
+          {
+            "id": "calc1.u1.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "f(x) = x \u002B a for x \u003C 1 and f(x) = 3x - 1 for x \u003E= 1. Find a so that f is continuous at x = 1."
+          },
+          {
+            "id": "calc1.u1.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "lim x-\u003E2- 1/(x - 2) (type a number, inf, -inf or DNE)"
+          }
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "title": "Derivatives: definition and basic rules",
+      "quizAfter": [
+        2,
+        4,
+        6
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "calc1.u2.s0",
+          "title": "Average and instantaneous rate of change",
+          "practice": [
+            {
+              "id": "calc1.u2.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the average rate of change of f(x) = x^3 on [0, 2]."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u2.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(2) = 5 and f\u0027(2) = 3. Write the tangent line at x = 2 as y = ..."
+            },
+            {
+              "id": "calc1.u2.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the average rate of change of g(x) = 1/x on [1, 4]."
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "calc1.u2.s1",
+          "title": "The derivative as a limit",
+          "practice": [
+            {
+              "id": "calc1.u2.s1.p0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "lim h-\u003E0 ( (2 \u002B h)^3 - 8 )/h is the derivative of which function, at which x?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u2.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Use the limit definition to find f\u0027(x) for f(x) = x^2 \u002B 5x."
+            },
+            {
+              "id": "calc1.u2.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A cart\u0027s position s at times t = 2, 2.5, 3 seconds is 10, 13, 17 metres. Estimate its velocity at t = 2.5 using the points on either side."
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "calc1.u2.s2",
+          "title": "Differentiability",
+          "practice": [
+            {
+              "id": "calc1.u2.s2.p0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Where is f(x) = |x - 3| not differentiable?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u2.s2.q0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "f is continuous at x = 1. Must f be differentiable at x = 1?"
+            },
+            {
+              "id": "calc1.u2.s2.q1",
+              "typed": false,
+              "choices": 4,
+              "prompt": "f(x) = x^2 for x \u003C 1 and f(x) = 2x - 1 for x \u003E= 1. Is f differentiable at x = 1?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "calc1.u2.s3",
+          "title": "The power rule and basic rules",
+          "practice": [
+            {
+              "id": "calc1.u2.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Differentiate f(x) = 5x^4 - 3x^2 \u002B 7x - 9."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u2.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Differentiate y = 6/x^3."
+            },
+            {
+              "id": "calc1.u2.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Differentiate y = 4 sqrt(x)."
+            },
+            {
+              "id": "calc1.u2.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the slope of the tangent to y = x^3 - 2x at x = 2."
+            },
+            {
+              "id": "calc1.u2.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which of these derivatives is wrong?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "calc1.u2.s4",
+          "title": "Derivatives of sin, cos, e^x and ln x",
+          "practice": [
+            {
+              "id": "calc1.u2.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Differentiate y = 3 sin(x) - 2e^x."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u2.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Differentiate y = 4 ln(x) \u002B cos(x)."
+            },
+            {
+              "id": "calc1.u2.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the slope of y = e^x at x = 0."
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "key": "calc1.u2.s5",
+          "title": "The product and quotient rules",
+          "practice": [
+            {
+              "id": "calc1.u2.s5.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Differentiate y = x^3 e^x."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u2.s5.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(2) = 3, f\u0027(2) = -1, g(2) = 4, g\u0027(2) = 5. Find h\u0027(2) for h(x) = f(x)g(x)."
+            },
+            {
+              "id": "calc1.u2.s5.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(2) = 3, f\u0027(2) = -1, g(2) = 4, g\u0027(2) = 5. Find q\u0027(2) for q(x) = f(x)/g(x)."
+            },
+            {
+              "id": "calc1.u2.s5.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Differentiate y = x/(x \u002B 1)."
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "key": "calc1.u2.s6",
+          "title": "Derivatives of tan, cot, sec and csc",
+          "practice": [
+            {
+              "id": "calc1.u2.s6.p0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "d/dx tan(x) = ?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u2.s6.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Differentiate y = sec(x) \u002B 2tan(x)."
+            },
+            {
+              "id": "calc1.u2.s6.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the slope of y = tan(x) at x = 0."
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "calc1.u2.exam",
+        "questions": [
+          {
+            "id": "calc1.u2.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Differentiate f(x) = 3x^5 - 4x \u002B 1/x."
+          },
+          {
+            "id": "calc1.u2.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Differentiate y = x^2 cos(x)."
+          },
+          {
+            "id": "calc1.u2.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Differentiate y = (x^2 \u002B 1)/x."
+          },
+          {
+            "id": "calc1.u2.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Find the tangent line to y = x^2 \u002B 1 at x = 1. y = ..."
+          },
+          {
+            "id": "calc1.u2.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "lim h-\u003E0 ( sqrt(9 \u002B h) - 3 )/h"
+          },
+          {
+            "id": "calc1.u2.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Differentiate y = e^x sin(x)."
+          }
+        ]
+      }
+    },
+    {
+      "number": 3,
+      "title": "Derivatives: chain rule and other advanced topics",
+      "quizAfter": [
+        1,
+        3,
+        5
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "calc1.u3.s0",
+          "title": "The chain rule",
+          "practice": [
+            {
+              "id": "calc1.u3.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Differentiate y = (2x \u002B 1)^3."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u3.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Differentiate y = sin(x^2)."
+            },
+            {
+              "id": "calc1.u3.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "g(1) = 3, g\u0027(1) = 2 and f\u0027(3) = -4. Find the derivative of f(g(x)) at x = 1."
+            },
+            {
+              "id": "calc1.u3.s0.q2",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Write h(x) = sqrt(cos x) as f(g(x))."
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "calc1.u3.s1",
+          "title": "Exponentials and logarithms in any base",
+          "practice": [
+            {
+              "id": "calc1.u3.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Differentiate y = e^(3x)."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u3.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Differentiate y = 2^x."
+            },
+            {
+              "id": "calc1.u3.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Differentiate y = ln(x^2 \u002B 1)."
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "calc1.u3.s2",
+          "title": "Implicit differentiation",
+          "practice": [
+            {
+              "id": "calc1.u3.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x^2 \u002B y^2 = 25. Find dy/dx at the point (3, 4)."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u3.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "xy = 6. Find dy/dx in terms of x and y."
+            },
+            {
+              "id": "calc1.u3.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y^3 \u002B x = 2. Find dy/dx at the point (1, 1)."
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "calc1.u3.s3",
+          "title": "Derivatives of inverse functions",
+          "practice": [
+            {
+              "id": "calc1.u3.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(2) = 5 and f\u0027(2) = 4. g is the inverse of f. Find g\u0027(5)."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u3.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Differentiate y = arctan(2x)."
+            },
+            {
+              "id": "calc1.u3.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = x^3 \u002B 2x and g is its inverse. Find g\u0027(3)."
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "calc1.u3.s4",
+          "title": "Strategy: using several rules",
+          "practice": [
+            {
+              "id": "calc1.u3.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Differentiate y = ln(x^5)."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u3.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Differentiate y = x sin(3x)."
+            },
+            {
+              "id": "calc1.u3.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Differentiate y = e^(cos(x))."
+            },
+            {
+              "id": "calc1.u3.s4.q2",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Ana wrote d/dx (x^2 \u002B 1)^4 = 4(x^2 \u002B 1)^3. What is missing?"
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "key": "calc1.u3.s5",
+          "title": "Second derivatives",
+          "practice": [
+            {
+              "id": "calc1.u3.s5.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = x^4 - 3x^2. Find f\u0027\u0027(x)."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u3.s5.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "s(t) = t^3 - 6t^2 is a position. Find the acceleration s\u0027\u0027(t) at t = 1."
+            },
+            {
+              "id": "calc1.u3.s5.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y = sin(2x). Find y\u0027\u0027."
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "calc1.u3.exam",
+        "questions": [
+          {
+            "id": "calc1.u3.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Differentiate y = sqrt(x^2 \u002B 9)."
+          },
+          {
+            "id": "calc1.u3.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Differentiate y = cos(x)^3."
+          },
+          {
+            "id": "calc1.u3.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Differentiate y = ln(cos(x))."
+          },
+          {
+            "id": "calc1.u3.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "x^2 \u002B xy \u002B y^2 = 7. Find dy/dx at the point (1, 2)."
+          },
+          {
+            "id": "calc1.u3.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Differentiate y = arcsin(x^2)."
+          },
+          {
+            "id": "calc1.u3.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Differentiate y = 5^(2x)."
+          }
+        ]
+      }
+    },
+    {
+      "number": 4,
+      "title": "Applications of derivatives",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "calc1.u4.s0",
+          "title": "The derivative in context",
+          "practice": [
+            {
+              "id": "calc1.u4.s0.p0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "T(t) is a temperature in degrees C, t minutes after noon. What does T\u0027(5) = 2 mean?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u4.s0.q0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "C(x) is the cost in dollars of making x items, and C\u0027(100) = 4. The best interpretation is..."
+            },
+            {
+              "id": "calc1.u4.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "P(t) = 200 \u002B 30t - t^2 people are at a fair t hours after it opens. How fast is the crowd changing at t = 5, in people per hour?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "calc1.u4.s1",
+          "title": "Straight-line motion",
+          "practice": [
+            {
+              "id": "calc1.u4.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "s(t) = t^2 - 4t \u002B 1. At what time t is the particle at rest?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u4.s1.q0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "At t = 3, v(3) = -2 and a(3) = 4. At that moment the object is..."
+            },
+            {
+              "id": "calc1.u4.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "s(t) = t^3 - 3t. Find the acceleration at t = 2."
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "calc1.u4.s2",
+          "title": "Related rates",
+          "practice": [
+            {
+              "id": "calc1.u4.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A square\u0027s side grows at 3 cm/s. How fast is its area growing when the side is 5 cm, in cm^2/s?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u4.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A 10 m ladder leans on a wall. Its foot slides away from the wall at 1 m/s. When the foot is 6 m from the wall, find dy/dt, the rate the top\u0027s height changes (m/s)."
+            },
+            {
+              "id": "calc1.u4.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A sphere\u0027s radius grows at 0.5 cm/s. How fast is its volume growing when r = 2 cm? (V = (4/3) pi r^3)"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "calc1.u4.s3",
+          "title": "Approximating with a tangent line",
+          "practice": [
+            {
+              "id": "calc1.u4.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Use the tangent line at x = 9 to estimate sqrt(9.2)."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u4.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(2) = 7 and f\u0027(2) = -3. Estimate f(2.1) with the tangent line."
+            },
+            {
+              "id": "calc1.u4.s3.q1",
+              "typed": false,
+              "choices": 4,
+              "prompt": "f\u0027\u0027(x) \u003E 0 near x = a. A tangent-line estimate of f(x) near a is..."
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "calc1.u4.s4",
+          "title": "L\u0027Hopital\u0027s rule",
+          "practice": [
+            {
+              "id": "calc1.u4.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "lim x-\u003E0 (e^(2x) - 1)/x"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u4.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "lim x-\u003Einf x^2/e^x"
+            },
+            {
+              "id": "calc1.u4.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "lim x-\u003E0 (1 - cos(x))/x^2"
+            },
+            {
+              "id": "calc1.u4.s4.q2",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Can you use L\u0027Hopital\u0027s rule on lim x-\u003E0 (x \u002B 2)/(x \u002B 1)?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "calc1.u4.exam",
+        "questions": [
+          {
+            "id": "calc1.u4.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "s(t) = 2t^3 - 9t^2 \u002B 12t. At what times t \u003E 0 is the velocity 0? (separate with commas)"
+          },
+          {
+            "id": "calc1.u4.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A cube\u0027s edge grows at 2 cm/s. How fast is its volume growing when the edge is 3 cm, in cm^3/s?"
+          },
+          {
+            "id": "calc1.u4.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Estimate (2.01)^3 with the tangent line at x = 2."
+          },
+          {
+            "id": "calc1.u4.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "lim x-\u003E0 sin(x)/(e^x - 1)"
+          },
+          {
+            "id": "calc1.u4.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "lim x-\u003Einf ln(x)/x"
+          },
+          {
+            "id": "calc1.u4.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A circle\u0027s radius grows at 4 m/s. How fast is its area growing when r = 5 m, in m^2/s?"
+          }
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "title": "Analyzing functions",
+      "quizAfter": [
+        1,
+        3,
+        5
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "calc1.u5.s0",
+          "title": "The mean value theorem",
+          "practice": [
+            {
+              "id": "calc1.u5.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = x^2 on [1, 3]. Find the c promised by the mean value theorem."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u5.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = x^3 on [0, 3]. Find the c in (0, 3) promised by the mean value theorem."
+            },
+            {
+              "id": "calc1.u5.s0.q1",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why can\u0027t the mean value theorem be used for f(x) = |x| on [-1, 1]?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "calc1.u5.s1",
+          "title": "Critical points and the extreme value theorem",
+          "practice": [
+            {
+              "id": "calc1.u5.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the critical points of f(x) = x^3 - 12x. (separate with commas)"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u5.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the critical points of f(x) = x^4 - 2x^2. (separate with commas)"
+            },
+            {
+              "id": "calc1.u5.s1.q1",
+              "typed": false,
+              "choices": 4,
+              "prompt": "f\u0027(0) does not exist, but f(0) does. Is x = 0 a critical point of f?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "calc1.u5.s2",
+          "title": "Increasing, decreasing, and relative extrema",
+          "practice": [
+            {
+              "id": "calc1.u5.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = x^3 - 3x. At which x does f have a relative maximum?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u5.s2.q0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "f\u0027(x) = (x - 2)(x \u002B 1). On which interval is f decreasing?"
+            },
+            {
+              "id": "calc1.u5.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = x e^(-x). At which x does f have a relative maximum?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "calc1.u5.s3",
+          "title": "Absolute extrema",
+          "practice": [
+            {
+              "id": "calc1.u5.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the absolute maximum value of f(x) = x^2 - 4x on [0, 5]?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u5.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the absolute minimum value of f(x) = x^3 - 3x on [0, 2]?"
+            },
+            {
+              "id": "calc1.u5.s3.q1",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Does f(x) = 1/x have an absolute maximum on (0, 1]?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "calc1.u5.s4",
+          "title": "Concavity, inflection points and the second derivative test",
+          "practice": [
+            {
+              "id": "calc1.u5.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = x^3 - 6x^2 \u002B 1. Find the x-coordinate of the inflection point."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u5.s4.q0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "f\u0027(3) = 0 and f\u0027\u0027(3) = -5. At x = 3, f has..."
+            },
+            {
+              "id": "calc1.u5.s4.q1",
+              "typed": false,
+              "choices": 4,
+              "prompt": "f(x) = x^4 has f\u0027\u0027(0) = 0. Is (0, 0) an inflection point?"
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "key": "calc1.u5.s5",
+          "title": "Connecting f, f\u0027 and f\u0027\u0027",
+          "practice": [
+            {
+              "id": "calc1.u5.s5.p0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The graph of f\u0027 crosses the x-axis from below to above at x = 4. What happens to f at x = 4?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u5.s5.q0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "f\u0027 has a relative maximum at x = 1. What does f have at x = 1?"
+            },
+            {
+              "id": "calc1.u5.s5.q1",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which is a complete justification that f has a relative maximum at x = 2?"
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "key": "calc1.u5.s6",
+          "title": "Optimization",
+          "practice": [
+            {
+              "id": "calc1.u5.s6.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Two positive numbers add up to 12. What is the largest their product can be?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u5.s6.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "An open box is made from a 12 cm by 12 cm sheet by cutting squares of side x from the corners and folding up the sides. Which x (cm) gives the largest volume?"
+            },
+            {
+              "id": "calc1.u5.s6.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A farmer fences a rectangle along a river with 100 m of fence. No fence is needed on the river side. What is the largest area, in m^2?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "calc1.u5.exam",
+        "questions": [
+          {
+            "id": "calc1.u5.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Find the critical points of f(x) = 2x^3 - 3x^2 - 12x. (separate with commas)"
+          },
+          {
+            "id": "calc1.u5.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "What is the absolute maximum value of f(x) = 3x - x^3 on [0, 2]?"
+          },
+          {
+            "id": "calc1.u5.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Find the x-coordinate of the inflection point of f(x) = x^3 \u002B 3x^2 - 5."
+          },
+          {
+            "id": "calc1.u5.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "f(x) = x^2 \u002B 16/x for x \u003E 0. At which x is f smallest?"
+          },
+          {
+            "id": "calc1.u5.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "f(x) = sqrt(x) on [0, 4]. Find the c promised by the mean value theorem."
+          },
+          {
+            "id": "calc1.u5.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A rectangle has area 64 cm^2. What is the smallest possible perimeter, in cm?"
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "title": "Integrals",
+      "quizAfter": [
+        2,
+        4,
+        6
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "calc1.u6.s0",
+          "title": "Accumulating change",
+          "practice": [
+            {
+              "id": "calc1.u6.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Water flows into a tank at 5 L/min for 6 minutes, then at 2 L/min for 4 minutes. How many litres flow in?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u6.s0.q0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "r(t) is the rate water leaks from a tank, in litres per hour. What does the area under r from t = 0 to t = 3 mean?"
+            },
+            {
+              "id": "calc1.u6.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A cyclist rides at 6 m/s for 20 s, then at 4 m/s for 30 s. How far do they go, in metres?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "calc1.u6.s1",
+          "title": "Riemann sums",
+          "practice": [
+            {
+              "id": "calc1.u6.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the left Riemann sum of f(x) = x^2 on [0, 2] with 2 equal rectangles."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u6.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the midpoint sum of f(x) = x^2 on [0, 4] with 2 rectangles."
+            },
+            {
+              "id": "calc1.u6.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the trapezoidal sum of f(x) = x^2 on [0, 2] with 2 trapezoids."
+            },
+            {
+              "id": "calc1.u6.s1.q2",
+              "typed": false,
+              "choices": 4,
+              "prompt": "f is decreasing on [a, b]. A right Riemann sum is..."
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "calc1.u6.s2",
+          "title": "Summation notation and the definite integral",
+          "practice": [
+            {
+              "id": "calc1.u6.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Evaluate the sum from i = 1 to 4 of (2i \u002B 1)."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u6.s2.q0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "lim n-\u003Einf of the sum from i = 1 to n of (1 \u002B 2i/n)^2 * (2/n) equals which integral?"
+            },
+            {
+              "id": "calc1.u6.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Evaluate the sum from i = 1 to 3 of i^2."
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "calc1.u6.s3",
+          "title": "The fundamental theorem and accumulation functions",
+          "practice": [
+            {
+              "id": "calc1.u6.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "g(x) = integral from 0 to x of sqrt(1 \u002B t^3) dt. Find g\u0027(x)."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u6.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find d/dx of the integral from 1 to x^2 of cos(t) dt."
+            },
+            {
+              "id": "calc1.u6.s3.q1",
+              "typed": false,
+              "choices": 4,
+              "prompt": "g(x) = integral from 0 to x of f(t) dt, and f is positive on (0, 5). On (0, 5), g is..."
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "calc1.u6.s4",
+          "title": "Properties of definite integrals",
+          "practice": [
+            {
+              "id": "calc1.u6.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "integral from 0 to 3 of f(x) dx = 5 and integral from 3 to 7 of f(x) dx = -2. Find integral from 0 to 7 of f(x) dx."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u6.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "integral from 1 to 4 of f(x) dx = 6. Find integral from 4 to 1 of 2f(x) dx."
+            },
+            {
+              "id": "calc1.u6.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Use geometry: integral from -2 to 2 of sqrt(4 - x^2) dx."
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "key": "calc1.u6.s5",
+          "title": "Antiderivatives and the reverse power rule",
+          "practice": [
+            {
+              "id": "calc1.u6.s5.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the indefinite integral of (3x^2 \u002B 4x) dx."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u6.s5.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the indefinite integral of 1/x^2 dx."
+            },
+            {
+              "id": "calc1.u6.s5.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the indefinite integral of (cos(x) \u002B e^x) dx."
+            },
+            {
+              "id": "calc1.u6.s5.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the indefinite integral of sqrt(x) dx."
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "key": "calc1.u6.s6",
+          "title": "Definite integrals with the fundamental theorem",
+          "practice": [
+            {
+              "id": "calc1.u6.s6.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "integral from 0 to 2 of (x^2 \u002B 1) dx"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u6.s6.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "integral from 0 to pi of sin(x) dx"
+            },
+            {
+              "id": "calc1.u6.s6.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "integral from 1 to e of 1/x dx"
+            },
+            {
+              "id": "calc1.u6.s6.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "integral from -1 to 2 of |x| dx"
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "key": "calc1.u6.s7",
+          "title": "Substitution",
+          "practice": [
+            {
+              "id": "calc1.u6.s7.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the indefinite integral of 2x(x^2 \u002B 1)^3 dx."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u6.s7.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the indefinite integral of e^(5x) dx."
+            },
+            {
+              "id": "calc1.u6.s7.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "integral from 0 to 1 of 2x e^(x^2) dx"
+            },
+            {
+              "id": "calc1.u6.s7.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the indefinite integral of sin(x)^2 cos(x) dx."
+            },
+            {
+              "id": "calc1.u6.s7.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "For the integral of x/(x^2 \u002B 4) dx, the best choice of u is..."
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "calc1.u6.exam",
+        "questions": [
+          {
+            "id": "calc1.u6.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "integral from 1 to 4 of (2x \u002B 3) dx"
+          },
+          {
+            "id": "calc1.u6.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Find the indefinite integral of (6x^2 - 4x \u002B 1) dx."
+          },
+          {
+            "id": "calc1.u6.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Find d/dx of the integral from 2 to x of e^(t^2) dt."
+          },
+          {
+            "id": "calc1.u6.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "integral from 0 to pi/2 of cos(x) dx"
+          },
+          {
+            "id": "calc1.u6.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Find the indefinite integral of x sqrt(x^2 \u002B 1) dx."
+          },
+          {
+            "id": "calc1.u6.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Find the right Riemann sum of f(x) = x^3 on [0, 2] with 2 equal rectangles."
+          }
+        ]
+      }
+    },
+    {
+      "number": 7,
+      "title": "Differential equations",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "calc1.u7.s0",
+          "title": "Writing and checking differential equations",
+          "practice": [
+            {
+              "id": "calc1.u7.s0.p0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The rate of change of a population P is proportional to P. Which equation says that?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u7.s0.q0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which function solves dy/dx = 2y?"
+            },
+            {
+              "id": "calc1.u7.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y = x^3 \u002B C solves dy/dx = f(x). What is f(x)?"
+            },
+            {
+              "id": "calc1.u7.s0.q2",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Does y = cos(x) solve y\u0027\u0027 \u002B y = 0?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "calc1.u7.s1",
+          "title": "Slope fields",
+          "practice": [
+            {
+              "id": "calc1.u7.s1.p0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "In the slope field for dy/dx = x - y, what slope is drawn at the point (2, 2)?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u7.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What slope is drawn at the point (3, 1) in the slope field for dy/dx = x y^2?"
+            },
+            {
+              "id": "calc1.u7.s1.q1",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A slope field has flat dashes everywhere along the line y = 2, and the slopes don\u0027t change from left to right. Which equation could it be?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "calc1.u7.s2",
+          "title": "Separation of variables",
+          "practice": [
+            {
+              "id": "calc1.u7.s2.p0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which equation is separable?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u7.s2.q0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Solving dy/dx = y/x, Lee wrote dy/y = dx/x and then ln|y| = ln|x|. What is missing?"
+            },
+            {
+              "id": "calc1.u7.s2.q1",
+              "typed": false,
+              "choices": 4,
+              "prompt": "After separating dy/dx = 3x^2 y^2, what do you integrate?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "calc1.u7.s3",
+          "title": "Particular solutions",
+          "practice": [
+            {
+              "id": "calc1.u7.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Solve dy/dx = 2x with y(0) = 3. y = ..."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u7.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Solve dy/dx = y with y(0) = 4. y = ..."
+            },
+            {
+              "id": "calc1.u7.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Solve dy/dx = x/y with y(0) = 2, where y \u003E 0. y = ..."
+            },
+            {
+              "id": "calc1.u7.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "dy/dx = 6x^2 and y(1) = 5. Find y(2)."
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "calc1.u7.s4",
+          "title": "Exponential models",
+          "practice": [
+            {
+              "id": "calc1.u7.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "dP/dt = 0.03P and P(0) = 500. Find P(10), rounded to the nearest whole number."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u7.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A sample decays by dA/dt = -0.1A, with A(0) = 80 g. Find A(5) in grams, to 2 decimal places."
+            },
+            {
+              "id": "calc1.u7.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Write the solution of dy/dt = -2y with y(0) = 7. y = ..."
+            },
+            {
+              "id": "calc1.u7.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Bacteria double every 3 hours. Find k in dN/dt = kN, to 3 decimal places."
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "calc1.u7.exam",
+        "questions": [
+          {
+            "id": "calc1.u7.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Solve dy/dx = 3x^2 with y(0) = -1. y = ..."
+          },
+          {
+            "id": "calc1.u7.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Solve dy/dx = 2y with y(0) = 5. y = ..."
+          },
+          {
+            "id": "calc1.u7.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "What slope is drawn at (1, 2) in the slope field for dy/dx = x^2 - y?"
+          },
+          {
+            "id": "calc1.u7.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "dy/dt = 0.05y and y(0) = 200. Find y(20), to 2 decimal places."
+          },
+          {
+            "id": "calc1.u7.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Solve dy/dx = e^x with y(0) = 3. y = ..."
+          },
+          {
+            "id": "calc1.u7.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Solve dy/dx = 4y with y(0) = 2. y = ..."
+          }
+        ]
+      }
+    },
+    {
+      "number": 8,
+      "title": "Applications of integrals",
+      "quizAfter": [
+        2,
+        4
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "calc1.u8.s0",
+          "title": "Average value of a function",
+          "practice": [
+            {
+              "id": "calc1.u8.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the average value of f(x) = x^2 on [0, 3]."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u8.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the average value of sin(x) on [0, pi]."
+            },
+            {
+              "id": "calc1.u8.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the average value of f(x) = 2x \u002B 1 on [1, 5]."
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "calc1.u8.s1",
+          "title": "Motion with integrals",
+          "practice": [
+            {
+              "id": "calc1.u8.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "v(t) = 3t^2 m/s. Find the displacement from t = 0 to t = 2, in metres."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u8.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "v(t) = t - 2 m/s on [0, 4]. Find the total distance travelled, in metres."
+            },
+            {
+              "id": "calc1.u8.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "v(t) = 2t m/s and s(0) = 5 m. Find s(3)."
+            },
+            {
+              "id": "calc1.u8.s1.q2",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does the integral from 0 to 4 of |v(t)| dt measure?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "calc1.u8.s2",
+          "title": "Definite integrals in context",
+          "practice": [
+            {
+              "id": "calc1.u8.s2.p0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "R(t) is the rate people enter a park, in people per hour. What is the integral from 9 to 12 of R(t) dt?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u8.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Oil leaks at r(t) = 4t litres per hour. How many litres leak in the first 3 hours?"
+            },
+            {
+              "id": "calc1.u8.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A tank holds 100 L at t = 0. Water flows in at r(t) = 6 - 2t L/min for 0 \u003C= t \u003C= 5. How much water is in the tank at t = 5, in litres?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "calc1.u8.s3",
+          "title": "Area between curves",
+          "practice": [
+            {
+              "id": "calc1.u8.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the area between y = x and y = x^2 from x = 0 to x = 1."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u8.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the area enclosed by y = 4 - x^2 and the x-axis."
+            },
+            {
+              "id": "calc1.u8.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the area between y = 2x and y = x^2."
+            },
+            {
+              "id": "calc1.u8.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the area between x = y^2 and x = 9, integrating in y."
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "calc1.u8.s4",
+          "title": "Volumes with cross sections",
+          "practice": [
+            {
+              "id": "calc1.u8.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A solid\u0027s base is the region under y = x on [0, 3]. Slices perpendicular to the x-axis are squares. Find its volume."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u8.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A solid\u0027s base is the region under y = sqrt(x) on [0, 4]. Slices perpendicular to the x-axis are squares. Find its volume."
+            },
+            {
+              "id": "calc1.u8.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A solid\u0027s base is the region under y = 2x on [0, 2]. Slices perpendicular to the x-axis are semicircles with their diameter in the base. Find its volume."
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "key": "calc1.u8.s5",
+          "title": "Solids of revolution: discs and washers",
+          "practice": [
+            {
+              "id": "calc1.u8.s5.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Spin y = sqrt(x) on [0, 4] around the x-axis. Find the volume."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc1.u8.s5.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Spin the region between y = x and y = x^2 around the x-axis. Find the volume."
+            },
+            {
+              "id": "calc1.u8.s5.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Spin y = x^2 on [0, 1] around the x-axis. Find the volume."
+            },
+            {
+              "id": "calc1.u8.s5.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Spin the region between y = 2 and the x-axis, for 0 \u003C= x \u003C= 3, around the line y = -1. Find the volume."
+            },
+            {
+              "id": "calc1.u8.s5.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The region under y = sqrt(x) on [0, 4] is spun around the line y = 2. What is the inner radius of the washer at x?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "calc1.u8.exam",
+        "questions": [
+          {
+            "id": "calc1.u8.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Find the average value of f(x) = 3x^2 on [0, 2]."
+          },
+          {
+            "id": "calc1.u8.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Find the area between y = x^2 and y = 4."
+          },
+          {
+            "id": "calc1.u8.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Spin y = x on [0, 2] around the x-axis. Find the volume."
+          },
+          {
+            "id": "calc1.u8.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "v(t) = 4 - t^2 m/s. Find the total distance travelled from t = 0 to t = 3, in metres."
+          },
+          {
+            "id": "calc1.u8.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Spin the region between y = x^2 and y = 1 around the x-axis. Find the volume."
+          },
+          {
+            "id": "calc1.u8.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A solid\u0027s base is the region between y = 1 - x^2 and the x-axis. Slices perpendicular to the x-axis are squares. Find its volume."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using FeelTheMath.Core;
 using FeelTheMath.Learning;
 using FeelTheMath.Learning.Calc1;
@@ -33,6 +34,26 @@ namespace FeelTheMath.Lessons.Calc1
         public ILessonModule CreateUnit(int unit) => new UnitModule(this, _course.Unit(unit), testOnly: false);
         public ILessonModule CreateUnitTest(int unit) => new UnitModule(this, _course.Unit(unit), testOnly: true);
         public ILessonModule CreateChallenge() => new ChallengeModule(this);
+        public ILessonModule CreateSmartPractice() => new SmartPracticeModule(this);
+
+        public double UnitPassChance(int unit)
+        {
+            var learner = Tutor.Learner;
+            if (learner == null || !Tutor.HasAnswersIn(unit)) return -1;
+            return learner.UnitTestPassChance(_course.Unit(unit));
+        }
+
+        /// <summary>What the model says about a unit, for the end of a unit: pass chance and weakest sections.</summary>
+        private string ModelSummary(Unit unit)
+        {
+            var learner = Tutor.Learner;
+            if (learner == null || !Tutor.HasAnswersIn(unit.Number)) return "";
+            var m = learner.UnitMastery(unit);
+            var weak = Enumerable.Range(0, m.Length).OrderBy(i => m[i]).Take(2)
+                .Select(i => $"{unit.Sections[i].Title} ({SmartPractice.Percent(m[i])})");
+            return $"\n\nThe student model gives you a {SmartPractice.Percent(StudentModel.PassChance(m))} chance of mastering the unit test right now. " +
+                   $"Your weakest sections: {string.Join(" and ", weak)}. Smart practice on the menu works on them.";
+        }
 
         // ------------------------------------------------------------------ hands-on activities
 
@@ -146,8 +167,28 @@ namespace FeelTheMath.Lessons.Calc1
                     ? (n < _owner.UnitCount ? $"\n\nUp next: Unit {n + 1}, {_owner.UnitLabel(n + 1)}." :
                         p.IsExamUnlocked ? "\n\nAll units mastered: the course challenge is open on the menu." : "")
                     : "";
-                return status + next + $"\n\nCourse progress: {p.MasteredCount} of {_owner.UnitCount} units mastered.\n\nPress Finish to go back to the menu.";
+                return status + next + _owner.ModelSummary(_unit) + $"\n\nCourse progress: {p.MasteredCount} of {_owner.UnitCount} units mastered.\n\nPress Finish to go back to the menu.";
             }
+        }
+
+        private sealed class SmartPracticeModule : ILessonModule
+        {
+            private readonly Calc1MasteryCourse _owner;
+            public SmartPracticeModule(Calc1MasteryCourse owner) { _owner = owner; }
+
+            public string Id => $"{Calc1Course.Id}.smart";
+            public string Title => "Smart practice";
+            public string Subject => "Calculus 1 · student model";
+            public string Summary => "Questions the student model picks from your weakest sections.";
+            public int Order => 90;
+
+            private List<(Unit unit, int section)> Open() => SmartPractice.Candidates(_owner._course, _owner.Progress);
+
+            public IReadOnlyList<LessonStep> CreateSteps() => new LessonStep[]
+            {
+                new SkillReportStep(_owner._course, _owner.UnitLabel, Open),
+                new SmartPracticeStep(Open),
+            };
         }
 
         private sealed class ChallengeModule : ILessonModule

@@ -121,3 +121,33 @@ where you type or speak every answer.
    against minimal stand-ins for the Unity APIs it uses, including the Android and Windows speech code paths. It
    compiles cleanly. A real Unity build and an emulator run are still to do.
 
+
+## Session 3 — 2026-12-19: a trained student model
+
+**Developer prompt (summary):** plan the next phase, then "max out my Claude usage by training a model that makes
+math easier to study in a 3D world in the PICO Simulator". The agent proposed a four-step plan (gamification, fresh
+problems from free sources, a trained model, an AI tutor); the developer made the model the priority.
+
+**What the agent did (in a cloud session, no Unity Editor or emulator):**
+
+1. Gave every question a stable id and skill key, and wrote `Tools~/CourseExport` to dump the course as JSON.
+2. Looked for real learner data. The open knowledge-tracing datasets it tried (on Hugging Face) were blocked by the
+   session's network, and none matches this course's sections anyway, so it wrote a learner simulator
+   (`Tools~/StudentModel/simulate.py`) grounded in item response theory, prerequisite-gated learning, forgetting,
+   and the app's real flow (mastery gates, test-outs, retakes, the exam).
+3. Trained deep knowledge tracing (GRU) in JAX, compared it with baselines, and checked its estimates against the
+   simulator's hidden truth. Four rounds, each driven by a failing check:
+   - The C# tests found that five wrong answers *raised* an estimate. Added the DKT+ regularisers (Yeung and Yeung,
+     2018) and made the simulator's wrong-answer feedback teach less.
+   - The model rated a section answered wrong nine times as the learner's best. Cause: simulated learners had no
+     uneven gaps, so per-section evidence wasn't worth learning. Added per-section knacks and misconceptions to the
+     simulator, and per-section right / wrong counts to the model.
+   - A 128-unit model didn't beat the 64-unit one, so the small, fast one ships.
+4. Evaluated ways of picking practice questions on simulated learners (`evaluate_policy.py`). Finding, stated
+   plainly in the report: in simulation, *which* section you practise matters much less than practising at all; the
+   model's picks beat random by under a point. The model's strong result is its pass-chance prediction (correlation
+   0.84 with the hidden truth), which became the course map's "pass chance".
+5. Wrote the C# runtime: the model (`StudentModel.cs`, a GRU forward pass matching the Python reference to 1e-4), the
+   saved answer history, smart practice, the skill report, and hooks in every graded step.
+6. Tests: 96 pass with `dotnet test`. All Unity scripts type-check against Unity's reference assemblies
+   (UnityEngine.Modules from NuGet). A Unity build and an emulator run are still to do.
