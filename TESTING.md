@@ -70,7 +70,7 @@ press **Test** on Unit 1).
 | --- | --- | --- |
 | Pass chance | After answering questions in a unit, go back to the menu | The unit's row on the course map shows **pass chance NN%** under its status |
 | Your skills | Press **Smart practice** (top right of the course map) | One row per open unit: a coloured block per section (orange = not yet, green = solid), "pass NN%", and your three weakest sections |
-| Smart practice | Press Next | 10 questions, each from the section the model rates lowest. The panel says why it was picked; under 50% it also shows the section's idea again |
+| Smart practice | Press Next | 10 questions, each from the section the model rates lowest. The panel says why it was picked. Under 50%, the section's idea and worked example come back on the board first (press A for the question) |
 | Estimates move | Answer a question | The feedback ends with "Model estimate for this section: 48% -> 61%" (it goes down after a wrong answer) |
 | Results | Finish the 10 | How each practised section's estimate moved, and a **10 more questions** button |
 | Where you are | Finish a unit | The summary gives the model's pass chance and your two weakest sections |
@@ -85,7 +85,7 @@ Logcat shows each update, for example `[FeelTheMath] Model: calc1.u1.s3.q0 wrong
 dotnet test "Tools~/MathsTests"
 ```
 
-Expected: 96 tests pass. They cover the math (derivatives, Riemann sums, Simpson's rule, volumes of revolution,
+Expected: 97 tests pass. They cover the math (derivatives, Riemann sums, Simpson's rule, volumes of revolution,
 speed from samples), the answer checker (typed and spoken maths), the mastery rules, and every course question. Each
 typed answer key is checked against its own answer, and over 80 answers are verified numerically. The student-model
 tests check that the C# model gives the same numbers as the Python one it was trained with, that right answers raise

@@ -70,7 +70,8 @@ namespace FeelTheMath.Core
     /// <summary>
     /// Smart practice: questions chosen one at a time by the student model, always from the section it rates lowest
     /// among the units you have opened. One try per question, with the answer and the reason after it, and the
-    /// model's estimate for that section before and after your answer. You can stop any time.
+    /// model's estimate for that section before and after your answer. When the estimate is under even odds the
+    /// section's idea and worked example come back on the board first. You can stop any time.
     /// </summary>
     public sealed class SmartPracticeStep : LessonStep
     {
@@ -87,7 +88,7 @@ namespace FeelTheMath.Core
         private QuestionView _view;
         private WorldButton _nextButton;
         private int _index, _correct, _answered;
-        private bool _showingFeedback, _finished;
+        private bool _showingFeedback, _finished, _reviewing;
 
         public SmartPracticeStep(Func<List<(Unit unit, int section)>> open) { _open = open; }
 
@@ -99,7 +100,7 @@ namespace FeelTheMath.Core
         public override void Enter(LessonContext ctx)
         {
             _ctx = ctx;
-            _index = 0; _correct = 0; _answered = 0; _finished = false; Completed = false;
+            _index = 0; _correct = 0; _answered = 0; _finished = false; _reviewing = false; Completed = false;
             _skills.Clear(); _recent.Clear(); _changes.Clear();
             if (Tutor.Learner == null)
             {
@@ -110,9 +111,12 @@ namespace FeelTheMath.Core
             ShowQuestion();
         }
 
+        private string Progress => $"Smart practice  ·  question {_index + 1} of {Length}";
+
+        /// <summary>Picks the next question; for a section under even odds, shows its idea again before the question.</summary>
         private void ShowQuestion()
         {
-            _view?.Dispose();
+            _view?.Dispose(); _view = null;
             _ctx.Board.ClearContent();
             _showingFeedback = false;
             _pick = SmartPractice.Next(Tutor.Learner, _open(), _skills, _recent, _rng);
@@ -120,11 +124,31 @@ namespace FeelTheMath.Core
             _skills.Add(q.SkillKey);
             _recent.Add(q.Id);
             if (_recent.Count > 4) _recent.RemoveAt(0);
-            Debug.Log($"[FeelTheMath] Smart practice {_index + 1}: {q.Id} ({_pick.Mastery:P0})");
+            Debug.Log($"[FeelTheMath] Smart practice {_index + 1}: {q.Id} ({_pick.Mastery:P0}){(_pick.ShowIdea ? ", idea first" : "")}");
+            if (_pick.ShowIdea)
+            {
+                _reviewing = true;
+                float bottom = ConceptStep.DrawIdea(_ctx.Board, _pick.Section, $"The idea again: {_pick.Section.Title}");
+                var board = _ctx.Board;
+                // Under the worked example when there's room, else in the bottom corner.
+                float by = Mathf.Max(-board.Size.y / 2 + 0.06f, Mathf.Min(bottom - 0.08f, -board.Size.y / 2 + 0.2f));
+                var b = WorldButton.Create(board.Content, "Show me the question >",
+                    new Vector3(board.Size.x / 2 - 0.35f, by, -0.02f), new Vector2(0.6f, 0.1f), _ctx.Palette, AskQuestion);
+                b.Ready = true;
+                _ctx.Panel.Show("Smart practice", _pick.Reason + "\n\nRead the idea and the worked example on the board, then press A (or the button) for the question.", Progress);
+                return;
+            }
+            AskQuestion();
+        }
 
-            string body = _pick.Reason + (_pick.ShowIdea ? "\n\nThe idea:\n" + _pick.Section.Idea : "") +
-                          "\n\nPoint at an answer and pull the trigger (or press 1-4), or type / speak it. A = next question. Back = stop.";
-            _ctx.Panel.Show("Smart practice", body, $"Smart practice  ·  question {_index + 1} of {Length}");
+        private void AskQuestion()
+        {
+            _reviewing = false;
+            _view?.Dispose();
+            _ctx.Board.ClearContent();
+            var q = _pick.Question;
+            _ctx.Panel.Show("Smart practice", _pick.Reason +
+                "\n\nPoint at an answer and pull the trigger (or press 1-4), or type or speak it. A = next question. B = back to your skills.", Progress);
 
             _view = new QuestionView(_ctx, QuestionView.Layout.FullBoard(_ctx.Board), q,
                 $"Smart practice {_index + 1} of {Length}   ·   Unit {q.Unit}: {q.Skill}", _rng);
@@ -192,7 +216,7 @@ namespace FeelTheMath.Core
             }
             WorldButton.Create(c, "10 more questions", new Vector3(-0.4f, -0.52f, -0.02f), new Vector2(0.6f, 0.1f), _ctx.Palette, () =>
             {
-                _index = 0; _correct = 0; _answered = 0; _finished = false; Completed = false; _changes.Clear();
+                _index = 0; _correct = 0; _answered = 0; _finished = false; _reviewing = false; Completed = false; _changes.Clear();
                 ShowQuestion();
             });
             Draw.Text(c, "or press Next to finish", new Vector3(0.0f, -0.52f, -0.01f), 0.026f, Palette.Muted, TextAnchor.MiddleLeft);
@@ -202,7 +226,8 @@ namespace FeelTheMath.Core
         public override bool OnNextPressed()
         {
             if (_finished) return false;
-            if (_showingFeedback) Advance();
+            if (_reviewing) AskQuestion();
+            else if (_showingFeedback) Advance();
             return true;
         }
 

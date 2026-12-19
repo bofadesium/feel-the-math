@@ -128,6 +128,22 @@ namespace FeelTheMath.Tests
         }
 
         [Test]
+        public void LongHistoriesKeepTheMostRecentAnswers()
+        {
+            var a = new Learner(Model);
+            var rng = new Random(5);
+            var qs = Course.AllQuestions.ToList();
+            long t = 1_700_000_000;
+            for (int i = 0; i < 600; i++) a.Record(qs[rng.Next(qs.Count)], rng.NextDouble() < 0.7, t += 120);
+            Assert.LessOrEqual(a.Answers.Count, Learner.MaxAnswers, "stays within the length the model was trained on");
+            Assert.GreaterOrEqual(a.Answers.Count, Learner.KeepAnswers);
+            Assert.AreEqual(t, a.LastTime, "the newest answer is kept");
+            var b = new Learner(Model);
+            b.Load(a.Save());
+            foreach (var s in Model.Skills) Assert.AreEqual(a.Mastery(s), b.Mastery(s), 1e-12, s);
+        }
+
+        [Test]
         public void PassChanceFollowsTheMasteryRule()
         {
             Assert.AreEqual(1.0, StudentModel.PassChance(new[] { 1.0, 1.0, 1.0, 1.0, 1.0 }), 1e-12);

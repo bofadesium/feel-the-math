@@ -181,8 +181,11 @@ namespace FeelTheMath.Learning
     /// </summary>
     public sealed class Learner
     {
-        /// <summary>Oldest answers are dropped beyond this; the model was trained on sequences up to 512 long.</summary>
-        public const int MaxAnswers = 1500;
+        /// <summary>
+        /// The model was trained on answer sequences up to 512 long, so only the most recent answers are kept: past
+        /// <see cref="MaxAnswers"/>, the oldest are dropped down to <see cref="KeepAnswers"/> and the state is rebuilt.
+        /// </summary>
+        public const int MaxAnswers = 512, KeepAnswers = 448;
 
         public StudentModel Model { get; }
         private StudentModel.State _h;
@@ -203,7 +206,7 @@ namespace FeelTheMath.Learning
             double gap = DaysSinceLast(a.Time);
             _answers.Add(a);
             Model.Observe(_h, a.SkillKey, a.Correct, a.IsChoice, gap);
-            if (_answers.Count > MaxAnswers) { _answers.RemoveRange(0, _answers.Count - MaxAnswers); Replay(); }
+            if (_answers.Count > MaxAnswers) { _answers.RemoveRange(0, _answers.Count - KeepAnswers); Replay(); }
             return (before, Model.Mastery(_h, a.SkillKey));
         }
 
@@ -273,7 +276,7 @@ namespace FeelTheMath.Learning
                     if (p.Length != 5 || !long.TryParse(p[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out long time)) continue;
                     _answers.Add(new AnswerRecord(p[1], p[2] == "-" ? null : p[2], p[3] == "1", p[4] == "c", time));
                 }
-                if (_answers.Count > MaxAnswers) _answers.RemoveRange(0, _answers.Count - MaxAnswers);
+                if (_answers.Count > MaxAnswers) _answers.RemoveRange(0, _answers.Count - KeepAnswers);
             }
             Replay();
         }

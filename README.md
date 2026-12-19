@@ -58,8 +58,8 @@ device.
 
 - **Pass chance** on the course map: the model's chance that you'd master each unit test if you took it now.
 - **Smart practice** (button on the course map): 10 questions at a time from the sections the model rates lowest.
-  When a section is rated under 50%, its idea is shown again before the question. After each answer you see the
-  section's estimate move, for example "48% -> 61%".
+  When a section is rated under 50%, its idea and worked example come back on the board before the question.
+  After each answer you see the section's estimate move, for example "48% -> 61%".
 - **What the model thinks you know**: one coloured block per section, orange to green, with the pass chance per unit.
 - **Where you are** at the end of a unit names your two weakest sections.
 
@@ -118,7 +118,7 @@ In the Editor, run **Feel the Math > Set Up Project** once (makes the scene, mat
 unity build . --target Android --execute-method FeelTheMath.EditorTools.FeelTheMathBuilder.BuildApk --output Builds/FeelTheMath.apk --android-export-type apk
 ```
 
-Math, course and student-model tests (96) run without Unity (`dotnet test "Tools~/MathsTests"`) and as Unity EditMode tests
+Math, course and student-model tests (97) run without Unity (`dotnet test "Tools~/MathsTests"`) and as Unity EditMode tests
 (`FeelTheMath.Tests.EditMode`). To try later units without mastering earlier ones, tick **Unlock All Units** on the
 `FeelTheMathApp` object in the scene.
 

@@ -10,13 +10,13 @@ Newest first.
   answers are saved on the device.
 - **Pass chance** on the course map: the model's chance that you'd master each unit test today.
 - **Smart practice** on the course map: 10 questions at a time from your weakest sections, with the idea shown again
-  when a section is under 50%, and each section's estimate shown before and after your answer.
+  on the board first when a section is under 50%, and each section's estimate shown before and after your answer.
 - **What the model thinks you know**: a block per section, orange to green, with a pass chance per unit.
 - **Where you are** at the end of a unit now names your two weakest sections.
 - **Reset progress** also clears the model's saved answers.
 - Every question now has a stable id (such as `calc1.u2.s3.q1`) and a skill key, used by the model.
 - New `Tools~/StudentModel` (simulator, training, evaluation, reports) and `Tools~/CourseExport`.
-- 96 tests (9 new), including a check that the C# model matches the Python reference to 1e-4.
+- 97 tests (10 new), including a check that the C# model matches the Python reference to 1e-4.
 
 ## 0.3.1 — 2026-12-18: walking stays in the room
 

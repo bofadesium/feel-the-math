@@ -149,5 +149,5 @@ problems from free sources, a trained model, an AI tutor); the developer made th
    0.84 with the hidden truth), which became the course map's "pass chance".
 5. Wrote the C# runtime: the model (`StudentModel.cs`, a GRU forward pass matching the Python reference to 1e-4), the
    saved answer history, smart practice, the skill report, and hooks in every graded step.
-6. Tests: 96 pass with `dotnet test`. All Unity scripts type-check against Unity's reference assemblies
+6. Tests: 97 pass with `dotnet test`. All Unity scripts type-check against Unity's reference assemblies
    (UnityEngine.Modules from NuGet). A Unity build and an emulator run are still to do.
