@@ -27,7 +27,7 @@ namespace FeelTheMath.Core
         {
             get
             {
-                if (_courses == null) _courses = Create<ICourse, CourseAttribute>().OrderBy(c => c.Title).ToList();
+                if (_courses == null) _courses = Create<ICourse, CourseAttribute>().OrderBy(c => c.Order).ThenBy(c => c.Title).ToList();
                 return _courses;
             }
         }

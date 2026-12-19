@@ -3,28 +3,47 @@ using System.Collections.Generic;
 using System.Linq;
 using FeelTheMath.Learning;
 using FeelTheMath.Learning.Calc1;
+using FeelTheMath.Learning.Precalc;
 using NUnit.Framework;
 
 namespace FeelTheMath.Tests
 {
-    /// <summary>Checks every question in Calculus 1: well-formed, answerable, and (where possible) independently computed.</summary>
+    /// <summary>
+    /// Checks every question in each course (Calculus 1 and Pre-calculus): well-formed, answerable, and (where
+    /// possible) independently computed. Each test runs once per course.
+    /// </summary>
+    [TestFixture(Calc1Course.Id)]
+    [TestFixture(PrecalcCourse.Id)]
     public class CourseContentTests
     {
-        private static readonly Course Course = Calc1Course.Build();
+        private readonly Course Course;
+        private readonly string[] _expectedTitles;
 
-        private static IEnumerable<Question> AllQuestions => Course.AllQuestions;
+        public CourseContentTests(string courseId)
+        {
+            if (courseId == Calc1Course.Id)
+            {
+                Course = Calc1Course.Build();
+                _expectedTitles = new[] { "Limits and continuity", "Derivatives: definition and basic rules", "Derivatives: chain rule and other advanced topics",
+                        "Applications of derivatives", "Analyzing functions", "Integrals", "Differential equations", "Applications of integrals" };
+            }
+            else
+            {
+                Course = PrecalcCourse.Build();
+                _expectedTitles = new[] { "Lines and rate of change" };
+            }
+        }
+
+        private IEnumerable<Question> AllQuestions => Course.AllQuestions;
 
         private static string Where(Question q) => $"Unit {q.Unit}, \"{q.Skill}\": {q.Prompt}";
 
         [Test]
-        public void EightUnitsInOrder()
+        public void UnitsInOrder()
         {
-            Assert.AreEqual(8, Course.Units.Count);
-            for (int i = 0; i < 8; i++) Assert.AreEqual(i + 1, Course.Units[i].Number);
-            CollectionAssert.AreEqual(
-                new[] { "Limits and continuity", "Derivatives: definition and basic rules", "Derivatives: chain rule and other advanced topics",
-                        "Applications of derivatives", "Analyzing functions", "Integrals", "Differential equations", "Applications of integrals" },
-                Course.Units.Select(u => u.Title).ToArray());
+            Assert.AreEqual(_expectedTitles.Length, Course.Units.Count);
+            for (int i = 0; i < Course.Units.Count; i++) Assert.AreEqual(i + 1, Course.Units[i].Number);
+            CollectionAssert.AreEqual(_expectedTitles, Course.Units.Select(u => u.Title).ToArray());
         }
 
         [Test]
@@ -117,7 +136,7 @@ namespace FeelTheMath.Tests
                     checkedFunctions++;
                 }
             }
-            Assert.GreaterOrEqual(checkedValues + checkedFunctions, 80, "Most computable answers should be checked independently");
+            Assert.GreaterOrEqual(checkedValues + checkedFunctions, 10 * Course.Units.Count, "Most computable answers should be checked independently");
         }
 
         [Test]
@@ -156,11 +175,11 @@ namespace FeelTheMath.Tests
         }
 
         [Test]
-        public void TheExamCoversAllEightUnits()
+        public void TheExamCoversEveryUnit()
         {
             var exam = Course.DrawExam(new Random(1));
-            Assert.AreEqual(8 * Course.ExamQuestionsPerUnit, exam.Count);
-            for (int u = 1; u <= 8; u++) Assert.AreEqual(Course.ExamQuestionsPerUnit, exam.Count(q => q.Unit == u), $"Unit {u}");
+            Assert.AreEqual(Course.Units.Count * Course.ExamQuestionsPerUnit, exam.Count);
+            for (int u = 1; u <= Course.Units.Count; u++) Assert.AreEqual(Course.ExamQuestionsPerUnit, exam.Count(q => q.Unit == u), $"Unit {u}");
             Assert.IsTrue(exam.All(q => q.IsTyped));
             Assert.AreEqual(exam.Count, exam.Distinct().Count());
             Assert.AreNotEqual(string.Join("|", exam.Select(q => q.Prompt)), string.Join("|", Course.DrawExam(new Random(2)).Select(q => q.Prompt)),

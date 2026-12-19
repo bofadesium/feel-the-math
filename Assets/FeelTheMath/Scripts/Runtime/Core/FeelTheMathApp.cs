@@ -110,6 +110,8 @@ namespace FeelTheMath.Core
         // ---------------------------------------------------------------- menu
 
         private bool _confirmReset;
+        /// <summary>Which course the menu's course map shows (Pre-calculus first).</summary>
+        private int _courseIndex;
 
         public void ShowMenu()
         {
@@ -118,16 +120,18 @@ namespace FeelTheMath.Core
             PlayerInput.TextEntryActive = false;
             _ctx.Board.ClearContent();
             _ctx.Board.Title = "Feel the Math";
-            var course = ModuleCatalog.Courses.Count > 0 ? ModuleCatalog.Courses[0] : null;
+            var courses = ModuleCatalog.Courses;
+            _courseIndex = Mathf.Clamp(_courseIndex, 0, Mathf.Max(0, courses.Count - 1));
+            var course = courses.Count > 0 ? courses[_courseIndex] : null;
             string next = "";
             if (course != null)
             {
                 int up = course.Progress.UpNext;
-                next = up > 0 ? $"\n\nUp next: Unit {up}, {course.UnitLabel(up)}." : course.Progress.IsExamUnlocked ? "\n\nAll units mastered. The course challenge is open!" : "";
+                next = up > 0 ? $"\n\n{course.Title}, up next: Unit {up}, {course.UnitLabel(up)}." : course.Progress.IsExamUnlocked ? $"\n\nAll units mastered. The {course.ChallengeName} is open!" : "";
             }
             _ctx.Panel.Show("Choose a lesson",
                 "Learn the idea with your body first, formulas second.\n\n" +
-                "Calculus 1 has 8 units. Each unlocks when you master the one before it: score " + Learning.CourseProgress.MasteryPercent +
+                "Pre-calculus gets you ready for Calculus 1. In each course, a unit unlocks when you master the one before it: score " + Learning.CourseProgress.MasteryPercent +
                 "% or more on its unit test. Know a unit already? Press Test to test out of it." + next + "\n\n" +
                 "Point and pull the trigger to press a button. No controller? Look at a button and press T. Space = Next, B = Back.",
                 "Menu");
@@ -149,7 +153,7 @@ namespace FeelTheMath.Core
                 var module = m;
                 WorldButton.Create(_menuRoot, m.Title, new Vector3(lx + 0.47f, y, -0.02f), new Vector2(0.94f, 0.1f), p, () => StartModule(module), 0.03f).Ready = course == null || course.Progress.MasteredCount == 0;
                 Draw.Text(_menuRoot, Draw.Wrap(m.Summary, 52), new Vector3(lx, y - 0.075f, -0.01f), 0.02f, Palette.Muted, TextAnchor.UpperLeft);
-                y -= 0.32f;
+                y -= ModuleCatalog.Modules.Count > 1 ? 0.27f : 0.32f;   // tighter with two warm-ups, so the roadmap still fits
             }
             Draw.Text(_menuRoot, "Coming next", new Vector3(lx, y, -0.01f), 0.028f, Palette.Muted, TextAnchor.MiddleLeft);
             y -= 0.07f;
@@ -168,10 +172,26 @@ namespace FeelTheMath.Core
         {
             var prog = course.Progress;
             float x0 = 0.0f, y = 0.6f;
-            Draw.Text(_menuRoot, $"{course.Title}   ·   {prog.MasteredCount} of {course.UnitCount} units mastered", new Vector3(x0, y, -0.01f), 0.028f, Palette.Text, TextAnchor.MiddleLeft);
+            var courses = ModuleCatalog.Courses;
+            bool tabs = courses.Count > 1;
+            if (tabs)
+            {
+                // One tab per course; the one shown glows.
+                float tabW = 1.12f / courses.Count;
+                for (int i = 0; i < courses.Count; i++)
+                {
+                    int index = i;
+                    var tab = WorldButton.Create(_menuRoot, courses[i].Title, new Vector3(x0 + tabW * (i + 0.5f), y, -0.02f), new Vector2(tabW - 0.04f, 0.08f), p,
+                        () => { _courseIndex = index; ShowMenu(); }, 0.028f);
+                    tab.Ready = i == _courseIndex;
+                }
+                y -= 0.12f;
+            }
+            Draw.Text(_menuRoot, $"{course.Title}: {prog.MasteredCount} of {course.UnitCount} units mastered", new Vector3(x0, y, -0.01f), 0.028f, Palette.Text, TextAnchor.MiddleLeft);
             Draw.Text(_menuRoot, course.Tagline, new Vector3(x0, y - 0.045f, -0.01f), 0.018f, Palette.Muted, TextAnchor.MiddleLeft);
             y -= 0.12f;
-            const float rowStep = 0.107f, rowH = 0.085f;
+            float rowStep = tabs ? 0.1f : 0.107f;
+            const float rowH = 0.085f;
             for (int u = 1; u <= course.UnitCount; u++)
             {
                 int unit = u;
@@ -196,15 +216,23 @@ namespace FeelTheMath.Core
                 test.Interactable = open;
                 y -= rowStep;
             }
+            // Units still to come, so the whole course is visible.
+            for (int i = 0; i < course.PlannedUnits.Count; i++)
+            {
+                Draw.Text(_menuRoot, $"{course.UnitCount + i + 1}. {course.PlannedUnits[i]}", new Vector3(x0 + 0.02f, y, -0.01f), 0.02f, Palette.Muted, TextAnchor.MiddleLeft);
+                Draw.Text(_menuRoot, "coming soon", new Vector3(x0 + 1.12f, y, -0.01f), 0.017f, Palette.Muted, TextAnchor.MiddleRight);
+                y -= rowStep * 0.75f;
+            }
             y -= 0.03f;
             bool examOpen = prog.IsExamUnlocked;
-            var exam = WorldButton.Create(_menuRoot, "Course challenge: final exam", new Vector3(x0 + 0.48f, y, -0.02f), new Vector2(0.96f, 0.1f), p,
+            var exam = WorldButton.Create(_menuRoot, $"{course.ChallengeName}: final exam", new Vector3(x0 + 0.48f, y, -0.02f), new Vector2(0.96f, 0.1f), p,
                 () => StartModule(course.CreateChallenge()), 0.03f);
             exam.Interactable = examOpen;
             exam.Ready = examOpen;
-            string examText = !examOpen ? $"Master all {course.UnitCount} units to unlock. Typed or spoken answers, {Learning.Course.ExamMinutes} minutes."
+            string allUnits = course.UnitCount == 1 ? "the unit" : $"all {course.UnitCount} units";
+            string examText = !examOpen ? $"Master {allUnits} to unlock. Typed or spoken answers, {Learning.Course.ExamMinutes} minutes."
                 : prog.BestExamPercent >= 0 ? $"Best score {prog.BestExamPercent}%. Typed or spoken answers, {Learning.Course.ExamMinutes} minutes."
-                : $"All 8 units, typed or spoken answers, {Learning.Course.ExamMinutes} minutes.";
+                : $"Covers {allUnits}. Typed or spoken answers, {Learning.Course.ExamMinutes} minutes.";
             Draw.Text(_menuRoot, examText, new Vector3(x0, y - 0.075f, -0.01f), 0.018f, examOpen ? Palette.Text : Palette.Muted, TextAnchor.MiddleLeft);
 
             WorldButton reset = null;

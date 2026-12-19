@@ -103,6 +103,12 @@ namespace FeelTheMath.Core
         string Title { get; }
         /// <summary>One line under the course title on the menu.</summary>
         string Tagline { get; }
+        /// <summary>Menu order; lower first (Pre-calculus comes before Calculus 1).</summary>
+        int Order { get; }
+        /// <summary>Name of the final exam, such as "Course challenge".</summary>
+        string ChallengeName { get; }
+        /// <summary>Units still to be built, shown as "coming soon" rows on the course map.</summary>
+        IReadOnlyList<string> PlannedUnits { get; }
         Learning.CourseProgress Progress { get; }
         int UnitCount { get; }
         /// <summary>Short unit name that fits a menu button.</summary>

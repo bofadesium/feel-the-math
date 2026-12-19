@@ -2,6 +2,26 @@
 
 Newest first.
 
+## 0.4.0 — 2026-12-19: Pre-calculus, Unit 1 (not yet built in Unity)
+
+A Pre-calculus course before Calculus 1, aimed at one gap: students arriving at college calculus without the
+pre-calc skills it leans on.
+
+- **New course on the menu: Pre-calculus**, listed before Calculus 1 with a tab for each course. Calculus 1
+  stays open to everyone. Its final exam is the **Calc 1 readiness check**.
+- **Unit 1: Lines and rate of change**, with 6 sections: slope, y = mx + b, the line through two points, rates
+  with units, the average rate of change of a curve, and secant to tangent. It has practice, two quizzes, a
+  unit test and 6 typed exam questions.
+- **Three new hands-on steps:**
+  - *Build a ramp*: drag a line's ends and count rise over run, while a 3D ramp in front of you tilts to the same
+    slope and a ball rolls down it.
+  - *Dial in the line*: m and b sliders drive y = mx + b through two stars.
+  - *Secant on a hill* and *Squeeze the gap*: the secant's slope is the average rate. Shrink the gap and it
+    becomes the tangent, which is the derivative.
+- **A 5-minute demo lesson, "Lines in your hands"**: the new steps back to back, first on the menu.
+- Under the hood, Calculus 1 and Pre-calculus share one mastery-course class (`MasteryCourse`). The menu and
+  messages no longer assume 8 units, and the content tests run for both courses.
+
 ## 0.3.1 — 2026-12-18: walking stays in the room
 
 Found while playing the whole lesson in the PICO Emulator:

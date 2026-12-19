@@ -121,3 +121,33 @@ where you type or speak every answer.
    against minimal stand-ins for the Unity APIs it uses, including the Android and Windows speech code paths. It
    compiles cleanly. A real Unity build and an emulator run are still to do.
 
+## Session 3 — 2026-12-19: Pre-calculus, Unit 1
+
+**Request (developer, summarized):** add pre-calculus as a visual way to close the gap of students not being ready for
+calculus in college. Put it as a course before Calc 1, and make Unit 1 a really good, visual, intuitive VR demo.
+
+1. The agent read the course code, then planned the course around Calc 1 readiness: each pre-calc unit builds what
+   a Calc 1 unit needs. Unit 1, lines and rate of change, ends on the secant becoming a tangent.
+2. It wrote Unit 1's content: 6 sections, quizzes, a unit test and a typed exam pool. Most answers have an
+   independent numeric check.
+3. It wrote three new hands-on steps (ramp, line sliders, secant squeeze) and a 5-minute demo lesson.
+4. It moved the shared mastery-course logic out of the Calculus 1 class into `MasteryCourse`, and added course tabs
+   to the menu.
+5. It made the content tests run for both courses.
+6. Checked on Linux without a Unity Editor. The agent installed the .NET 10 SDK in the developer's home folder
+   (no system changes) and ran `dotnet test "Tools~/MathsTests"`: 95 of 95 passed, including the 8 content tests
+   for each course. It type-checked all code against minimal Unity stand-ins, one assembly per asmdef (Maths,
+   Learning, Runtime, EditMode tests), on .NET Standard 2.1 like Unity, in three build setups (Android, desktop,
+   Windows editor with tests): 0 errors and 0 warnings in the project's code. A small harness then
+   loaded the module catalog: both courses appear in order (Pre-calculus, then Calculus 1), every unit and exam
+   builds its steps, and Calculus 1 keeps all 7 of its hands-on activities.
+7. Then checked in the real Unity Editor (6000.3.30f1 on Linux, installed in the developer's home folder, project
+   opened as a separate sandbox copy so the repo got no Library or settings changes). Two PICO packages
+   (SpatialAdapter, MCP extensions) don't compile on a Linux editor without Android Build Support, so the sandbox
+   copy left them out; the project's own code then compiled with 0 errors and the 95 EditMode tests passed inside
+   Unity. A sandbox-only script played the "Lines in your hands" demo through Unity's real keyboard and mouse input
+   and recorded it: all four hands-on steps were completed by their own logic. The recording showed the intro and
+   wrap-up text overflowing the panel, so both were shortened.
+8. Not yet checked: the Android/PICO build (APK), play on the headset, and the Windows editor with the PICO
+   packages. A ChatGPT design critique was skipped because that account had hit its usage limit.
+
