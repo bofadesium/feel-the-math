@@ -23,6 +23,20 @@ headsets, built in Unity. In the first lesson (about 6 minutes) you do four thin
 
 *Screenshots from the official PICO Emulator 6.3.1 (lesson one).*
 
+### Pre-calculus: Lines in your hands
+
+A course **before** Calculus 1, aimed at the gap that sinks many first-year students: arriving at calculus without
+the pre-calc it leans on. Unit 1, *Lines and rate of change*, is hands-on first:
+
+1. **Build a ramp.** Drag the ends of a line to slopes 2, -1/2 and 0, and a ramp in front of you tilts to match.
+2. **Ride the slope.** Predict which slope is faster, then ride a big version of each in a little car with the ball
+   rolling just ahead of you. Steeper is faster; flat goes nowhere. (Prefer not to move? **Watch** from the side.)
+3. **Match lines** with m and b sliders, and **walk the graph**: your walking speed is the slope.
+4. **Squeeze a secant into a tangent** on a hill, then open the same hill in the **3D graphing calculator**.
+
+Then quizzes, a unit test and the **Calc 1 readiness check**. The intro module *Lines in your hands* plays the
+highlights in a few minutes.
+
 ### The full Calculus 1 course
 
 Past the intro lesson, the menu shows a **Calculus 1 course map** of 8 units:

@@ -12,6 +12,7 @@ chat history is available on request.
 | **PICO agentic tools plugin** (installed by `pico-cli setup`) | Skills for Unity init, APK build, emulator use; `pico-dev-knowledge` knowledge-base queries |
 | **Unity CLI** 1.3 | Editor install, licensing, open, batch build |
 | **dotnet** 10 | Running the lesson math tests outside Unity |
+| **Codex** (OpenAI's coding agent) | Session 6: deep research with web search, a VR plan, and two lesson steps written in its own git worktree, each reviewed by Claude before merging |
 
 Only public PICO tools are used.
 
@@ -200,3 +201,44 @@ problems from free sources, a trained model, an AI tutor); the developer made th
    saved answer history, smart practice, the skill report, and hooks in every graded step.
 6. Tests: 97 pass with `dotnet test`. All Unity scripts type-check against Unity's reference assemblies
    (UnityEngine.Modules from NuGet). A Unity build and an emulator run are still to do.
+
+## Session 6 — 2026-12-19: one app, research-led teaching, and riding the slope
+
+**Request (developer, summarized):** merge the teammate's two branches with the Pre-calculus work, improve it a lot
+using new ways to teach backed by deep research, understand VR design for what we're building, plan it with Codex
+and delegate work to Codex, make the slope lesson immersive (the player rides down the slope with the ball instead
+of the ball popping off the ramp), and come back with a finished app and a full demo.
+
+**How the agents split the work**
+
+| Agent | Did |
+| --- | --- |
+| Claude Code (Claude Opus, on the developer's Arch Linux laptop) | Merges and conflict fixes, the student-model integration fix, the ride, the comfort tunnel, wiring, reviews, Unity compiles, tests, the demo recording |
+| Codex, read-only with web search | [Teaching methods research](docs/research/teaching-methods.md), [VR design guide](docs/research/vr-design-guide.md), [VR plan](docs/research/vr-plan.md) |
+| Codex, writing in its own worktree | The grapher's lesson presets and the *Walk the graph* step; Claude read the diff, checked it touched no other file, then compiled and ran it in Unity |
+
+**What happened**
+
+1. Merged the three 0.4.0 branches on a local integration branch, so the original folders stayed untouched. The
+   docs conflicts were additive. The real conflict was the Calculus 1 course file, which Pre-calc had moved onto a
+   shared `MasteryCourse` base; the student model's smart practice and pass chance were moved onto that base.
+2. **Caught a bug only the merge could show:** the student model's skill keys hard-coded `calc1`, so Pre-calc
+   Unit 1 answers would have been recorded as Calculus 1 Unit 1 skills. Keys now carry the course id; the model
+   only records skills it was trained on; a new test checks every question's key belongs to its own course. Codex's
+   plan, written independently, flagged the same bug.
+3. **Conflict between agents, settled by the developer's choice:** Codex's plan proposed a constant 0.5 m/s cart
+   for comfort; the developer had chosen "sled with comfort tunnel, speed builds with the slope". Claude kept the
+   developer's design and applied the VR guide's limits: level car floor, no camera tilt, a gentle 1 s start and
+   stop, steady speed in between (top 2 m/s), an 80 degree tunnel, fades for jumps, B to stop, and a Watch mode.
+4. Ride numbers live in pure C# (`SlopeRide`) with tests: the track's drop over run equals the slope, steeper is
+   faster, flat never moves, and no frame jumps further than top speed allows.
+5. **Verified in Unity 6000.3.30f1** (Linux editor, sandbox copy): 0 compile errors, 153 of 153 EditMode tests.
+   A scripted demo drove the intro through Unity's real Input System; every step finished through its own logic.
+6. Reviewing recorded frames found the ride's dashboard covering the track and the ball; it moved low and to the
+   right, like a car dashboard. The first full recording also failed *Walk the graph*: the scripted player
+   started 2.86 m from the board, past the step's 2.10 m start mark, so every segment was about 0.8 m off even
+   though the slopes matched. The script now walks to the mark first; the final recording matched all three
+   segments (mean error 0.02 to 0.03 m), and every step of the intro finished.
+7. **Not checked:** the APK build, a PICO headset (so ride comfort is untested on real people), and the Windows
+   editor with the PICO packages.
+

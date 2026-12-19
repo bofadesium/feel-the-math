@@ -311,10 +311,14 @@ namespace FeelTheMath.Lessons.Precalc
             dashHolder.SetParent(_watch ? _world : _car, false);
             dashHolder.localPosition = _watch ? new Vector3(3.9f, 0, run / 2) : Vector3.zero;
             dashHolder.localRotation = _watch ? Quaternion.Euler(0, -90, 0) : Quaternion.identity;
-            var back = Draw.Shape(PrimitiveType.Cube, dashHolder, new Vector3(0, 1.32f, 0.82f), new Vector3(0.95f, 0.42f, 0.02f), p.Unlit(Palette.BoardColor));
-            back.transform.localRotation = Quaternion.Euler(-20, 0, 0);
-            _dash = Draw.Text(dashHolder, "", new Vector3(0, 1.32f, 0.8f), 0.04f, Palette.Text);
-            _dash.transform.localRotation = Quaternion.Euler(-20, 0, 0);
+            // Riding, it sits low and to the right like a car's dashboard, so the track and the ball stay in view;
+            // a glance down reads it. Watching, it stands at chest height in front of you.
+            Vector3 dashAt = _watch ? new Vector3(0, 1.3f, 0.8f) : new Vector3(0.36f, 1.0f, 0.68f);
+            float dashTilt = _watch ? -20 : -40;
+            var back = Draw.Shape(PrimitiveType.Cube, dashHolder, dashAt + new Vector3(0, 0, 0.02f), new Vector3(0.56f, 0.3f, 0.02f), p.Unlit(Palette.BoardColor));
+            back.transform.localRotation = Quaternion.Euler(dashTilt, 0, 0);
+            _dash = Draw.Text(dashHolder, "", dashAt, 0.026f, Palette.Text);
+            _dash.transform.localRotation = Quaternion.Euler(dashTilt, 0, 0);
 
             _ball = Draw.Shape(PrimitiveType.Sphere, _world, Vector3.zero, Vector3.one * BallRadius * 2, p.Lit(Palette.Highlight)).transform;
             SetCar(0);

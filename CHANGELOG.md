@@ -2,7 +2,29 @@
 
 Newest first.
 
-## 0.4.0 — 2026-12-19: Pre-calculus, Unit 1 (not yet built in Unity)
+## 0.5.0 — 2026-12-19: one app, and ride the slope
+
+The three 0.4.0 branches (Pre-calculus, the 3D graphing calculator, the student model) merged into one build, plus
+new hands-on steps chosen from learning-science and VR-comfort research.
+
+- **Ride the slope** (Pre-calc Unit 1 and the intro). Predict which slope is faster, then ride a big version of
+  slope -1/2, slope 2 and slope 0 in a little car with the ball rolling just ahead of you. Steeper carries you
+  faster; flat doesn't move; the dashboard builds rise / run as you go, including why slope 2 is ridden to the left.
+  - Comfort: the car's floor stays level and your view is never tilted, speed builds gently and then holds steady
+    (top speed 2 m/s), the edges of the view darken while moving, jumps hide behind a fade, and B stops the ride.
+  - **Watch** mode shows the same ride from beside the track, for anyone who prefers not to move.
+- **The tabletop ramp's ball** rests against an end stop at the bottom instead of jumping back to the top, and
+  starts again from the top when you change the slope.
+- **Walk the graph** (Pre-calc Unit 1 and the intro): walk away, stand still and walk back to match a
+  distance-time graph; each part's slope is your speed. Replaces the Calculus 1 motion step in Pre-calc.
+- **The hill in 3D**: after squeezing the secant, the same hill opens in the 3D graphing calculator with its
+  tangent at P. The calculator now takes lesson presets that never touch your own saved graphs.
+- **Student model fixes from the merge**: skill keys carry the course id (`precalc.u1.s0`, `calc1.u1.s0`), so
+  Pre-calc answers are no longer recorded as Calculus 1 skills; pass chance and Smart practice show only for
+  courses the model was trained on (Calculus 1 for now); resetting Pre-calc no longer clears the Calculus 1 model.
+- 153 tests (8 new: the ride's numbers, lesson graph presets, and skill keys per course).
+
+## 0.4.0 — 2026-12-19: Pre-calculus, Unit 1
 
 A Pre-calculus course before Calculus 1, aimed at one gap: students arriving at college calculus without the
 pre-calc skills it leans on.
