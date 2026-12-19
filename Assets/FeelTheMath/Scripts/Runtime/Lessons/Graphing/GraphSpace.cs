@@ -13,9 +13,17 @@ namespace FeelTheMath.Lessons.Graphing
     /// </summary>
     public sealed class GraphSpace
     {
-        /// <summary>Half the cube's edge, metres.</summary>
+        /// <summary>Half the desk-size cube's edge, metres.</summary>
         public const float HalfSize = 0.28f;
-        private const int SurfaceCells = 40, CurveSamples = 480, WireEvery = 5;
+        private const int CurveSamples = 480;
+
+        /// <summary>Half this cube's edge, metres: <see cref="HalfSize"/> on the desk, metres wide in Graph world.</summary>
+        public readonly float Half;
+        // Line widths and text sizes grow with the cube; a room-size surface gets a finer mesh, wire every unit.
+        private readonly float _k;
+        // Text and the point marker stop growing at 4x: at room size full scaling made labels half a metre tall, right in your face.
+        private readonly float _t;
+        private readonly int _cells, _wireEvery;
         public const float DefaultYaw = -30f, DefaultPitch = 12f;
         public const float MinPitch = -45f, MaxPitch = 80f;
 
@@ -33,8 +41,14 @@ namespace FeelTheMath.Lessons.Graphing
         private readonly Dictionary<Collider, int> _surfaceSlot = new Dictionary<Collider, int>();
         private readonly List<Transform> _labels = new List<Transform>();
 
-        public GraphSpace(Transform parent, Vector3 worldPosition, Quaternion worldRotation, Palette palette, int slots)
+        public GraphSpace(Transform parent, Vector3 worldPosition, Quaternion worldRotation, Palette palette, int slots, float half = HalfSize)
         {
+            Half = half;
+            _k = half / HalfSize;
+            _t = Mathf.Min(_k, 4f);
+            bool big = half > HalfSize * 2;
+            _cells = big ? 90 : 40;
+            _wireEvery = big ? 9 : 5;
             _palette = palette;
             Root = new GameObject("GraphSpace").transform;
             Root.SetParent(parent, false);
@@ -56,10 +70,27 @@ namespace FeelTheMath.Lessons.Graphing
             BuildFrame();
         }
 
-        private float Scale => HalfSize / (float)Range;
+        private float Scale => Half / (float)Range;
 
         /// <summary>Math (x, y, z) to the pivot's local space.</summary>
         public Vector3 ToLocal(double x, double y, double z) => new Vector3((float)x, (float)z, (float)y) * Scale;
+
+        /// <summary>Math (x, y, z) to a world position.</summary>
+        public Vector3 ToWorld(double x, double y, double z) => Pivot.TransformPoint(ToLocal(x, y, z));
+
+        /// <summary>A world position to math (x, y, z).</summary>
+        public (double x, double y, double z) ToMath(Vector3 world)
+        {
+            var l = Pivot.InverseTransformPoint(world) / Scale;
+            return (l.x, l.z, l.y);
+        }
+
+        /// <summary>A world direction to math (x, y, z) components (no scaling).</summary>
+        public (double x, double y, double z) DirectionToMath(Vector3 world)
+        {
+            var l = Pivot.InverseTransformDirection(world);
+            return (l.x, l.z, l.y);
+        }
 
         // ------------------------------------------------------------------ view
 
@@ -67,6 +98,13 @@ namespace FeelTheMath.Lessons.Graphing
         {
             Yaw = Mathf.Repeat(Yaw + yawDegrees + 180f, 360f) - 180f;
             Pitch = Mathf.Clamp(Pitch + pitchDegrees, MinPitch, MaxPitch);
+            ApplyRotation();
+        }
+
+        /// <summary>Sets the view outright: Graph world uses (0, 0) so the floor is level.</summary>
+        public void SetView(float yaw, float pitch)
+        {
+            Yaw = yaw; Pitch = pitch;
             ApplyRotation();
         }
 
@@ -101,14 +139,14 @@ namespace FeelTheMath.Lessons.Graphing
         public bool RayHitsCube(Ray worldRay)
         {
             var local = new Ray(Pivot.InverseTransformPoint(worldRay.origin), Pivot.InverseTransformDirection(worldRay.direction));
-            return new Bounds(Vector3.zero, Vector3.one * HalfSize * 2.3f).IntersectRay(local);
+            return new Bounds(Vector3.zero, Vector3.one * Half * 2.3f).IntersectRay(local);
         }
 
         /// <summary>Where the ray first meets a surface graph: its slot and the math (x, y) under the hit.</summary>
         public bool TryTrace(Ray worldRay, out int slot, out double x, out double y)
         {
             slot = -1; x = y = 0;
-            if (!Physics.Raycast(worldRay, out var hit, 10f)) return false;
+            if (!Physics.Raycast(worldRay, out var hit, 10f * Mathf.Max(1f, _k))) return false;
             if (!_surfaceSlot.TryGetValue(hit.collider, out slot)) { slot = -1; return false; }
             var l = Pivot.InverseTransformPoint(hit.point);
             x = l.x / Scale;
@@ -122,7 +160,7 @@ namespace FeelTheMath.Lessons.Graphing
         {
             _labels.RemoveAll(t => t == null || t.IsChildOf(_frame));
             Draw.Clear(_frame);
-            float h = HalfSize;
+            float h = Half;
 
             // Cube edges.
             var c = new[]
@@ -131,15 +169,15 @@ namespace FeelTheMath.Lessons.Graphing
                 new Vector3(-h, h, -h), new Vector3(h, h, -h), new Vector3(h, h, h), new Vector3(-h, h, h),
             };
             int[,] edges = { { 0, 1 }, { 1, 2 }, { 2, 3 }, { 3, 0 }, { 4, 5 }, { 5, 6 }, { 6, 7 }, { 7, 4 }, { 0, 4 }, { 1, 5 }, { 2, 6 }, { 3, 7 } };
-            for (int e = 0; e < edges.GetLength(0); e++) Line3D(_frame, Palette.Grid, 0.0018f, c[edges[e, 0]], c[edges[e, 1]]);
+            for (int e = 0; e < edges.GetLength(0); e++) Line3D(_frame, Palette.Grid, 0.0018f * _k, c[edges[e, 0]], c[edges[e, 1]]);
 
             // Floor grid on z = 0, ten squares a side.
             for (int k = -5; k <= 5; k++)
             {
                 if (k == 0) continue;
                 float g = h * k / 5f;
-                Line3D(_frame, Palette.Grid, 0.0009f, new Vector3(g, 0, -h), new Vector3(g, 0, h));
-                Line3D(_frame, Palette.Grid, 0.0009f, new Vector3(-h, 0, g), new Vector3(h, 0, g));
+                Line3D(_frame, Palette.Grid, 0.0009f * _k, new Vector3(g, 0, -h), new Vector3(g, 0, h));
+                Line3D(_frame, Palette.Grid, 0.0009f * _k, new Vector3(-h, 0, g), new Vector3(h, 0, g));
             }
 
             // Axes through the origin, with their letters past the positive end and the range at both ends.
@@ -151,11 +189,11 @@ namespace FeelTheMath.Lessons.Graphing
 
         private void Axis(Vector3 dir, string name, string range)
         {
-            float h = HalfSize;
-            Line3D(_frame, Palette.Axis, 0.003f, -dir * h, dir * h);
-            Label(_frame, name, dir * (h + 0.04f), 0.03f, Palette.Axis);
-            Label(_frame, range, dir * h + new Vector3(0, -0.025f, 0), 0.016f, Palette.Muted);
-            Label(_frame, "-" + range, -dir * h + new Vector3(0, -0.025f, 0), 0.016f, Palette.Muted);
+            float h = Half;
+            Line3D(_frame, Palette.Axis, 0.003f * _k, -dir * h, dir * h);
+            Label(_frame, name, dir * (h + 0.04f * _t), 0.03f * _t, Palette.Axis);
+            Label(_frame, range, dir * h + new Vector3(0, -0.025f * _t, 0), 0.016f * _t, Palette.Muted);
+            Label(_frame, "-" + range, -dir * h + new Vector3(0, -0.025f * _t, 0), 0.016f * _t, Palette.Muted);
         }
 
         private void Label(Transform parent, string text, Vector3 local, float height, Color color)
@@ -200,15 +238,15 @@ namespace FeelTheMath.Lessons.Graphing
                     {
                         var pts = new Vector3[run.Count];
                         for (int i = 0; i < run.Count; i++) pts[i] = ToLocal(run[i].x, run[i].y, run[i].z);
-                        Line3D(root, col, 0.006f, pts);
+                        Line3D(root, col, 0.006f * _k, pts);
                     }
                     break;
                 case GraphKind.Point:
                     var p = entry.At(0);
                     if (Math.Abs(p.x) > Range || Math.Abs(p.y) > Range || Math.Abs(p.z) > Range) break;
                     var at = ToLocal(p.x, p.y, p.z);
-                    Draw.Shape(PrimitiveType.Sphere, root, at, Vector3.one * 0.022f, _palette.Lit(col));
-                    Label(root, $"({Draw.F(p.x, 1)}, {Draw.F(p.y, 1)}, {Draw.F(p.z, 1)})", at + new Vector3(0, 0.035f, 0), 0.018f, col);
+                    Draw.Shape(PrimitiveType.Sphere, root, at, Vector3.one * 0.022f * _t, _palette.Lit(col));
+                    Label(root, $"({Draw.F(p.x, 1)}, {Draw.F(p.y, 1)}, {Draw.F(p.z, 1)})", at + new Vector3(0, 0.035f * _t, 0), 0.018f * _t, col);
                     break;
             }
         }
@@ -217,7 +255,7 @@ namespace FeelTheMath.Lessons.Graphing
 
         private void BuildSurface(int slot, Transform root, GraphEntry entry, Color color)
         {
-            int n = SurfaceCells, cols = n + 1, count = cols * cols;
+            int n = _cells, cols = n + 1, count = cols * cols;
             var h = entry.SampleSurface(Range, n);
             var verts = new Vector3[count * 2];
             var ok = new bool[count];
@@ -270,22 +308,22 @@ namespace FeelTheMath.Lessons.Graphing
 
             // A darker wire grid on the surface makes its shape easy to read in depth.
             var wire = Color.Lerp(color, Color.black, 0.5f);
-            var lift = new Vector3(0, 0.0012f, 0);
-            for (int line = 0; line <= n; line += WireEvery)
+            var lift = new Vector3(0, 0.0012f * _k, 0);
+            for (int line = 0; line <= n; line += _wireEvery)
             {
-                WireRun(root, wire, lift, verts, ok, cols, i => i * cols + line);   // along x at fixed y
-                WireRun(root, wire, lift, verts, ok, cols, j => line * cols + j);   // along y at fixed x
+                WireRun(root, wire, 0.0016f * _k, lift, verts, ok, cols, i => i * cols + line);   // along x at fixed y
+                WireRun(root, wire, 0.0016f * _k, lift, verts, ok, cols, j => line * cols + j);   // along y at fixed x
             }
         }
 
-        private static void WireRun(Transform root, Color color, Vector3 lift, Vector3[] verts, bool[] ok, int cols, Func<int, int> index)
+        private static void WireRun(Transform root, Color color, float width, Vector3 lift, Vector3[] verts, bool[] ok, int cols, Func<int, int> index)
         {
             var run = new List<Vector3>();
             for (int s = 0; s <= cols; s++)
             {
                 int k = s < cols ? index(s) : -1;
                 if (k >= 0 && ok[k]) { run.Add(verts[k] + lift); continue; }
-                if (run.Count >= 2) Line3D(root, color, 0.0016f, run.ToArray());
+                if (run.Count >= 2) Line3D(root, color, width, run.ToArray());
                 run.Clear();
             }
         }

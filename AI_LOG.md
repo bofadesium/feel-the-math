@@ -246,3 +246,43 @@ of the ball popping off the ramp), and come back with a finished app and a full 
 7. **Not checked:** the APK build, a PICO headset (so ride comfort is untested on real people), and the Windows
    editor with the PICO packages.
 
+
+## Session 7 — 2026-12-19: Graph world
+
+**Request (developer, summarized):** after watching the 0.5.0 demo: make it more immersive and intuitive, with
+more wow; the 3D graph was the best part, so make it bigger. Of three options Claude offered, the developer
+picked **Graph world**: grow the 3D graph from desk size to room size and stand on it, with less text and more
+show-don't-tell.
+
+**How the agents split the work**
+
+| Agent | Did |
+| --- | --- |
+| Claude Code (Opus) | Design, the walking and rolling maths (`SurfaceMotion`) with tests, Graph world, the calculator changes, the scripted demo and frame review |
+| Advisor model | Critique of the design before building, and review of the recorded frames |
+| Codex (ChatGPT) | Asked for a design critique, but it had hit its usage limit, so the advisor's critique was used instead |
+
+**What happened**
+
+1. The motion is pure C# with tests, before any Unity code: walking speed is measured along the ground (so a
+   steep climb covers less floor), edges, gaps and walls stop you, and a ball accelerates downhill by the
+   surface's gradient with friction, settles in a bowl, stays put on flat ground and stops at the edge.
+2. **Bug found while building:** the hill lesson's ridge curve, tangent line and point P were all drawn at
+   height 0, on the floor under the hill, in the earlier 3D step. They now lie on the surface; a new test checks
+   that every lesson graph passes through P.
+3. Comfort choices from the VR research of session 6: you never fall or jump, the height under your feet is
+   smoothed, the view's edges darken while you walk, and entering and leaving fade. There is a **Step inside**
+   button, not a pinch-to-grow gesture: a button works the same with a controller, a mouse or gaze.
+4. **Found by reviewing the recorded frames, not by the logs:** the first recording passed every logged check,
+   but the frames showed the coordinate and axis labels scaled up with the world, half a metre tall in your face,
+   and the scripted ball drops aimed at the sky, so no ball fell. Labels now stop growing at 4x and the script
+   aims at real points on the hill. The second recording showed the height and slope readout sitting in the middle
+   of the view whenever you look down at the hill; it moved low and to the left, like a wrist display.
+   The third recording found the second scripted ball aimed at the hill's far edge, where the flat mesh dips
+   below the true curved surface, so the click missed; the script now aims at the slope facing you.
+5. **Verified in Unity 6000.3.30f1** (Linux editor, sandbox copy): 0 compile errors, 162 of 162 EditMode tests.
+   The final scripted demo walked the whole intro, stepped inside the hill, walked up toward P with the feet
+   staying on the surface (gap 0.000 m), dropped two balls that each rolled from height 3.8 down to the hill's
+   foot, and came back with the player exactly where they had stood (0.000 m) and normal walking restored.
+6. **Not checked:** a PICO headset (so how walking on a moving hill feels is untested on real people), the APK
+   build, and the Windows editor with the PICO packages.

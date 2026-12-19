@@ -14,6 +14,7 @@
     <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/GraphingTests.cs" />
     <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/StudentModelTests.cs" />
     <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/SlopeRideTests.cs" />
+    <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/SurfaceMotionTests.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />

@@ -33,6 +33,8 @@ the pre-calc it leans on. Unit 1, *Lines and rate of change*, is hands-on first:
    rolling just ahead of you. Steeper is faster; flat goes nowhere. (Prefer not to move? **Watch** from the side.)
 3. **Match lines** with m and b sliders, and **walk the graph**: your walking speed is the slope.
 4. **Squeeze a secant into a tangent** on a hill, then open the same hill in the **3D graphing calculator**.
+5. **Step inside the graph.** The hill grows to room size and you stand on it: walk up to P, read your height
+   and slope under your feet, follow the arrow uphill, and drop balls to watch which way is down.
 
 Then quizzes, a unit test and the **Calc 1 readiness check**. The intro module *Lines in your hands* plays the
 highlights in a few minutes.
@@ -217,7 +219,7 @@ into steps. The menu draws the course map, the mastery locks and the final exam 
 Calculus 1 is done. The menu lists what comes next, each tying a course to something you do:
 
 - **Calculus 2**: throw a ball; its speed graph integrates into the arc you see.
-- **Calculus 3**: walk a hilly surface; the steepest way up is the gradient.
+- **Calculus 3**: walk a hilly surface; the steepest way up is the gradient. (Graph world in Pre-calc is the first taste.)
 - **Differential equations**: RC circuits you can touch (dV/dt = −V/RC).
 - **Linear algebra**: grab basis vectors and warp the room, then train a tiny neural net by hand.
 - **Physics 1 & 2**: springs and swings; electric fields around your hands.

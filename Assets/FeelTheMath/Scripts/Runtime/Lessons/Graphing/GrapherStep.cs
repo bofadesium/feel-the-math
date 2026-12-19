@@ -9,6 +9,7 @@ namespace FeelTheMath.Lessons.Graphing
     /// The 3D graphing calculator. Up to four lines on the board (type, tap the keypad, or speak), each drawn in its
     /// own colour in a cube of space that floats to the learner's right. Turn the cube by grabbing it, walk around it,
     /// point at a surface to read its height and slopes, and move sliders for any extra letter in a line.
+    /// Step inside grows the cube to room size and stands you on the first surface (<see cref="GraphWorld"/>).
     /// </summary>
     public sealed class GrapherStep : LessonStep
     {
@@ -50,6 +51,12 @@ namespace FeelTheMath.Lessons.Graphing
         private bool _spin, _dragging, _haveLast;
         private Vector2 _lastDrag;
         private string _trace = "";
+        private GraphWorld _world;
+        private WorldButton _insideButton;
+
+        /// <summary>Where Step inside stands you (math x, y), and which way you face; default: the origin, facing uphill.</summary>
+        public (double x, double y) WorldStart { get; set; }
+        public (double x, double y) WorldFacing { get; set; }
 
         public GrapherStep()
         {
@@ -78,7 +85,8 @@ namespace FeelTheMath.Lessons.Graphing
             "(cos t, sin t, t/4)   a curve in space\n" +
             "(1, 2, 3)   a point\n\n" +
             "Other letters, like a, become sliders.\n\n" +
-            "The graph floats on your right. Hold the trigger on it to turn it, or walk around it. Point at a surface to read it.";
+            "The graph floats on your right. Hold the trigger on it to turn it, or walk around it. Point at a surface to read it.\n\n" +
+            "Step inside grows it to room size and stands you on your first surface.";
 
         public override string Readout
         {
@@ -99,6 +107,8 @@ namespace FeelTheMath.Lessons.Graphing
             _dragging = false;
             _trace = "";
             _sliderTexts.Clear();
+            _world = new GraphWorld(ctx);
+            _world.Left += () => { if (_pad != null) _pad.Locked = false; };
 
             // Rebuild the lesson on each visit so edits and slider changes stay temporary.
             if (_presetLines != null)
@@ -174,14 +184,39 @@ namespace FeelTheMath.Lessons.Graphing
                 var pos = new Vector3(i % 2 == 0 ? colA : colB, -0.4f - (i / 2) * 0.09f, -0.02f);
                 WorldButton.Create(c, ex.label, pos, new Vector2(w, bh), p, () => TryExample(ex.text), 0.024f);
             }
+            // The big one: step into the graph.
+            _insideButton = WorldButton.Create(c, "Step inside", new Vector3((colA + colB) / 2, 0.15f, -0.02f), new Vector2(colB - colA + w, 0.085f), p, StepInside, 0.03f);
             RefreshView();
         }
+
+        private void StepInside()
+        {
+            if (_world == null || _world.Active) return;
+            if (_world.Enter(_entries, Colors, Ranges[RangeIndex], WorldStart.x, WorldStart.y, WorldFacing.x, WorldFacing.y))
+            {
+                _pad.Locked = true;   // the keypad gives the keyboard back: WASD walks, B comes home
+                _trace = "";
+                _traceDot.gameObject.SetActive(false);
+            }
+            else _pad.SetStatus("Graph a surface (z = ...) first, then step inside it.");
+        }
+
+        public override bool OnBackPressed() => _world != null && _world.OnBack();
 
         private void RefreshView()
         {
             string r = Draw.F(Ranges[RangeIndex], 0);
             if (_viewTitle) _viewTitle.text = $"View   (axes from -{r} to {r})";
             if (_spinButton) _spinButton.Label = _spin ? "Spin: on" : "Spin: off";
+            RefreshInside();
+        }
+
+        private void RefreshInside()
+        {
+            if (!_insideButton) return;
+            bool can = GraphWorld.GroundSlot(_entries) >= 0;
+            _insideButton.Interactable = can;
+            _insideButton.Ready = can;
         }
 
         private void RefreshRows()
@@ -195,6 +230,7 @@ namespace FeelTheMath.Lessons.Graphing
                 _rows[i].Ready = i == _selected;
                 _deletes[i].Interactable = e != null;
             }
+            RefreshInside();
         }
 
         /// <summary>Sliders for the selected line's extra letters: "a = 1.00" with - and + buttons.</summary>
@@ -204,18 +240,18 @@ namespace FeelTheMath.Lessons.Graphing
             _sliderTexts.Clear();
             var p = _ctx.Palette;
             const float x0 = 0.3f;
-            Draw.Text(_sliderRoot, "Sliders", new Vector3(x0, 0.135f, -0.01f), 0.026f, Palette.Muted, TextAnchor.MiddleLeft);
+            Draw.Text(_sliderRoot, "Sliders", new Vector3(x0, 0.065f, -0.01f), 0.026f, Palette.Muted, TextAnchor.MiddleLeft);
             var e = _entries[_selected];
             if (e == null || e.Parameters.Count == 0)
             {
                 Draw.Text(_sliderRoot, Draw.Wrap("Use a letter other than x, y, z or t, like z = a x^2, and a slider for it appears here.", 46),
-                    new Vector3(x0, 0.09f, -0.01f), 0.019f, Palette.Muted, TextAnchor.UpperLeft);
+                    new Vector3(x0, 0.02f, -0.01f), 0.019f, Palette.Muted, TextAnchor.UpperLeft);
                 return;
             }
             for (int k = 0; k < e.Parameters.Count; k++)
             {
                 string name = e.Parameters[k];
-                float y = 0.06f - k * 0.085f;
+                float y = -0.01f - k * 0.085f;
                 var text = Draw.Text(_sliderRoot, "", new Vector3(x0, y, -0.01f), 0.028f, Colors[_selected], TextAnchor.MiddleLeft);
                 _sliderTexts.Add((name, text));
                 WorldButton.Create(_sliderRoot, "-", new Vector3(0.79f, y, -0.02f), new Vector2(0.14f, 0.075f), p, () => Nudge(name, -SliderStep), 0.032f);
@@ -312,6 +348,7 @@ namespace FeelTheMath.Lessons.Graphing
 
         public override void Tick(LessonContext ctx, float dt)
         {
+            if (_world != null && _world.Active) { _world.Tick(dt); return; }
             _pad?.Tick();
             var input = ctx.Input;
 
@@ -361,6 +398,8 @@ namespace FeelTheMath.Lessons.Graphing
 
         public override void Exit(LessonContext ctx)
         {
+            _world?.Abort();
+            _world = null;
             if (_pad != null) { _pad.Submitted -= OnSubmit; _pad.Dispose(); _pad = null; }
             _space?.Dispose();
             _space = null;

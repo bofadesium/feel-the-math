@@ -35,6 +35,8 @@ namespace FeelTheMath.Core
         public bool BackDown { get; private set; }
         /// <summary>Right stick (or arrow keys), each axis in [-1, 1].</summary>
         public Vector2 Stick { get; private set; }
+        /// <summary>The walking stick (left stick, or WASD): steps that move the player themselves read it.</summary>
+        public Vector2 Move { get; private set; }
         /// <summary>Change of wrist roll this frame, degrees (Q / E on a keyboard).</summary>
         public float RollDelta { get; private set; }
 
@@ -144,6 +146,7 @@ namespace FeelTheMath.Core
             YawDelta = _hasPrevRoll ? Mathf.DeltaAngle(_prevYaw, yaw) : 0f;
             _prevRoll = roll; _prevYaw = yaw; _hasPrevRoll = true;
 
+            Move = moveStick;
             if (!Riding) Walk(moveStick);   // a step is carrying the player (the slope ride): no walking, no room edges
             UpdateVisuals(haveController);
         }

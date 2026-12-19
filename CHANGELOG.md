@@ -2,6 +2,19 @@
 
 Newest first.
 
+## 0.6.0 — 2026-12-19: Graph world
+
+- **Step inside the graph** (Pre-calc Unit 1 and the intro, on *The hill in 3D*). Press **Step inside** and the
+  desk-size 3D graph grows to room size (1 unit = 1.2 m) and stands you on the hill. Walk with the left stick and
+  your feet follow the surface; a tile under your feet and a readout show your height and slope, and an arrow
+  points uphill. Point and pull the trigger to drop up to three balls: each rolls downhill and leaves a trail.
+  B brings you back to the board, exactly where you stood.
+  - Comfort: you never fall or jump, height changes are smoothed, steep walls and gaps stop you, the edges of
+    the view darken while you walk, and going in and out fades.
+- **The hill's ridge, tangent and P now sit on the hill** (they were drawn on the floor before).
+- The 3D calculator's cube can be any size; labels and the point marker stop growing at 4x so they stay readable.
+- 162 tests (9 new: walking on a surface, edges and walls, balls rolling downhill and settling).
+
 ## 0.5.0 — 2026-12-19: one app, and ride the slope
 
 The three 0.4.0 branches (Pre-calculus, the 3D graphing calculator, the student model) merged into one build, plus
