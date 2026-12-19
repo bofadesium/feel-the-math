@@ -250,7 +250,7 @@ namespace FeelTheMath.Core
             {
                 if (!_confirmReset) { _confirmReset = true; reset.Label = "Sure? Press again"; return; }
                 prog.Reset();
-                Tutor.Reset();
+                if (course.HasStudentModel) Tutor.Reset();   // resetting Pre-calc leaves the Calculus 1 model history alone
                 Debug.Log("[FeelTheMath] Progress reset");
                 ShowMenu();
             }, 0.016f);
