@@ -133,6 +133,7 @@ namespace FeelTheMath.Core
                 "Learn the idea with your body first, formulas second.\n\n" +
                 "Pre-calculus gets you ready for Calculus 1. In each course, a unit unlocks when you master the one before it: score " + Learning.CourseProgress.MasteryPercent +
                 "% or more on its unit test. Know a unit already? Press Test to test out of it." + next + "\n\n" +
+                (course != null && course.HasStudentModel ? "A student model watches your answers: \"pass chance\" is its estimate for each unit test, and Smart practice gives you questions from your weakest sections.\n\n" : "") +
                 "Point and pull the trigger to press a button. No controller? Look at a button and press T. Space = Next, B = Back.",
                 "Menu");
             _ctx.Panel.Next.Interactable = false; _ctx.Panel.Back.Interactable = false;
@@ -189,6 +190,12 @@ namespace FeelTheMath.Core
             }
             Draw.Text(_menuRoot, $"{course.Title}: {prog.MasteredCount} of {course.UnitCount} units mastered", new Vector3(x0, y, -0.01f), 0.028f, Palette.Text, TextAnchor.MiddleLeft);
             Draw.Text(_menuRoot, course.Tagline, new Vector3(x0, y - 0.045f, -0.01f), 0.018f, Palette.Muted, TextAnchor.MiddleLeft);
+            if (course.HasStudentModel)
+            {
+                var smart = WorldButton.Create(_menuRoot, "Smart practice", new Vector3(x0 + 0.98f, y, -0.02f), new Vector2(0.26f, 0.07f), p,
+                    () => StartModule(course.CreateSmartPractice()), 0.02f);
+                smart.Ready = Tutor.Learner.Answers.Count >= 10;
+            }
             y -= 0.12f;
             float rowStep = tabs ? 0.1f : 0.107f;
             const float rowH = 0.085f;
@@ -210,6 +217,9 @@ namespace FeelTheMath.Core
                     case Learning.UnitStatus.InProgress: statusText = best >= 0 ? $"Best {best}%\nneed {Learning.CourseProgress.MasteryPercent}%" : "Started"; statusColor = Palette.Highlight; break;
                     default: statusText = "Not started"; statusColor = Palette.Text; break;
                 }
+                // The student model's chance of passing the unit test today, once there are answers in the unit.
+                double pass = status == Learning.UnitStatus.Locked || status == Learning.UnitStatus.Mastered ? -1 : course.UnitPassChance(u);
+                if (pass >= 0) statusText = (best >= 0 ? $"Best {best}%" : "Started") + $"\npass chance {Learning.SmartPractice.Percent(pass)}";
                 Draw.Text(_menuRoot, statusText, new Vector3(x0 + 0.75f, y, -0.01f), 0.017f, statusColor, TextAnchor.MiddleLeft);
                 var test = WorldButton.Create(_menuRoot, "Test", new Vector3(x0 + 1.04f, y, -0.02f), new Vector2(0.15f, rowH), p,
                     () => StartModule(course.CreateUnitTest(unit)), 0.024f);
@@ -240,6 +250,7 @@ namespace FeelTheMath.Core
             {
                 if (!_confirmReset) { _confirmReset = true; reset.Label = "Sure? Press again"; return; }
                 prog.Reset();
+                Tutor.Reset();
                 Debug.Log("[FeelTheMath] Progress reset");
                 ShowMenu();
             }, 0.016f);

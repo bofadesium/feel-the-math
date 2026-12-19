@@ -20,6 +20,15 @@ namespace FeelTheMath.Learning
 
         public int Unit { get; internal set; }
         public string Skill { get; internal set; }
+        /// <summary>0-based section of <see cref="Unit"/> this question belongs to, or -1 for a course-challenge question.</summary>
+        public int SectionIndex { get; internal set; } = -1;
+        /// <summary>
+        /// Stable id of the skill this question practises, as the student model knows it: "calc1.u2.s3" for a
+        /// section, "calc1.u2.exam" for a course-challenge question. Set when the unit is built.
+        /// </summary>
+        public string SkillKey { get; internal set; }
+        /// <summary>Stable id of the question: its skill key, then "p" (practice), "q" (quiz and test pool) or "x" (exam), and its index.</summary>
+        public string Id { get; internal set; }
 
         /// <summary>Optional independent computation of the answer, checked by the unit tests.</summary>
         public Func<double> VerifyValue { get; private set; }
@@ -114,12 +123,42 @@ namespace FeelTheMath.Learning
 
         public const int MinUnitTestLength = 8, MinQuizLength = 3;
 
+        /// <summary>
+        /// The course id the skill keys start with, set by <see cref="Course"/> when the unit joins a course
+        /// ("calc1", "precalc"), so two courses' Unit 1 never share a skill key.
+        /// </summary>
+        public string CourseKey { get; private set; } = Calc1Key;
+        /// <summary>The course the trained student model knows.</summary>
+        public const string Calc1Key = "calc1";
+        public static string SectionSkillKey(int unit, int section, string course = Calc1Key) => $"{course}.u{unit}.s{section}";
+        public static string ExamSkillKey(int unit, string course = Calc1Key) => $"{course}.u{unit}.exam";
+        public string SectionKey(int section) => SectionSkillKey(Number, section, CourseKey);
+
         public Unit(int number, string title, string shortTitle, string summary, int[] quizAfter, Section[] sections, Question[] examPool)
         {
             Number = number; Title = title; ShortTitle = shortTitle; Summary = summary; QuizAfter = quizAfter; Sections = sections; ExamPool = examPool;
-            foreach (var s in sections)
-                foreach (var q in s.AllQuestions) { q.Unit = number; q.Skill = s.Title; }
-            foreach (var q in examPool) { q.Unit = number; q.Skill ??= "Course challenge"; }
+            for (int i = 0; i < sections.Length; i++)
+                foreach (var q in sections[i].AllQuestions) { q.Unit = number; q.Skill = sections[i].Title; q.SectionIndex = i; }
+            foreach (var q in examPool) { q.Unit = number; q.Skill ??= "Course challenge"; q.SectionIndex = -1; }
+            AssignKeys(Calc1Key);
+        }
+
+        /// <summary>Gives every question its skill key and stable id under a course, such as "precalc.u1.s2.q0".</summary>
+        internal void AssignKeys(string course)
+        {
+            CourseKey = course;
+            for (int i = 0; i < Sections.Count; i++)
+            {
+                var s = Sections[i];
+                foreach (var q in s.AllQuestions) q.SkillKey = SectionKey(i);
+                for (int k = 0; k < s.Practice.Count; k++) s.Practice[k].Id = $"{s.Practice[k].SkillKey}.p{k}";
+                for (int k = 0; k < s.Pool.Count; k++) s.Pool[k].Id = $"{s.Pool[k].SkillKey}.q{k}";
+            }
+            for (int k = 0; k < ExamPool.Count; k++)
+            {
+                var q = ExamPool[k];
+                q.SkillKey = ExamSkillKey(Number, course); q.Id = $"{q.SkillKey}.x{k}";
+            }
         }
 
         public IEnumerable<Question> AllQuestions => Sections.SelectMany(s => s.AllQuestions).Concat(ExamPool);
@@ -162,7 +201,11 @@ namespace FeelTheMath.Learning
         /// <summary>Exam time limit in minutes.</summary>
         public const int ExamMinutes = 45;
 
-        public Course(string id, string title, Unit[] units) { Id = id; Title = title; Units = units; }
+        public Course(string id, string title, Unit[] units)
+        {
+            Id = id; Title = title; Units = units;
+            foreach (var u in units) u.AssignKeys(id);
+        }
 
         public Unit Unit(int number) => Units[number - 1];
 

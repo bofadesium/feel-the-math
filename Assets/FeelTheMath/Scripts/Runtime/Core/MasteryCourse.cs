@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using FeelTheMath.Learning;
 
 namespace FeelTheMath.Core
@@ -36,6 +37,27 @@ namespace FeelTheMath.Core
         public ILessonModule CreateUnit(int unit) => new UnitModule(this, Content.Unit(unit), testOnly: false);
         public ILessonModule CreateUnitTest(int unit) => new UnitModule(this, Content.Unit(unit), testOnly: true);
         public ILessonModule CreateChallenge() => new ChallengeModule(this);
+        public ILessonModule CreateSmartPractice() => new SmartPracticeModule(this);
+
+        /// <summary>Does the trained student model know this course? Only then are pass chances and smart practice shown.</summary>
+        public bool HasStudentModel => Tutor.Covers(Id);
+
+        public double UnitPassChance(int unit)
+        {
+            if (!HasStudentModel || !Tutor.HasAnswersIn(Id, unit)) return -1;
+            return Tutor.Learner.UnitTestPassChance(Content.Unit(unit));
+        }
+
+        /// <summary>What the model says about a unit, for the end of a unit: pass chance and weakest sections.</summary>
+        private string ModelSummary(Unit unit)
+        {
+            if (!HasStudentModel || !Tutor.HasAnswersIn(Id, unit.Number)) return "";
+            var m = Tutor.Learner.UnitMastery(unit);
+            var weak = Enumerable.Range(0, m.Length).OrderBy(i => m[i]).Take(2)
+                .Select(i => $"{unit.Sections[i].Title} ({SmartPractice.Percent(m[i])})");
+            return $"\n\nThe student model gives you a {SmartPractice.Percent(StudentModel.PassChance(m))} chance of mastering the unit test right now. " +
+                   $"Your weakest sections: {string.Join(" and ", weak)}. Smart practice on the menu works on them.";
+        }
 
         /// <summary>Interactive steps that follow a section's idea, keyed by (unit, section index), both as numbered in the content.</summary>
         protected abstract IReadOnlyDictionary<(int unit, int section), Func<LessonStep[]>> Activities { get; }
@@ -123,8 +145,28 @@ namespace FeelTheMath.Core
                     ? (n < _owner.UnitCount ? $"\n\nUp next: Unit {n + 1}, {_owner.UnitLabel(n + 1)}." :
                         p.IsExamUnlocked ? $"\n\n{(_owner.UnitCount == 1 ? "The unit is" : $"All {_owner.UnitCount} units are")} mastered: the {_owner.ChallengeName} is open on the menu." : "")
                     : "";
-                return status + next + $"\n\nCourse progress: {p.MasteredCount} of {_owner.UnitCount} units mastered.\n\nPress Finish to go back to the menu.";
+                return status + next + _owner.ModelSummary(_unit) + $"\n\nCourse progress: {p.MasteredCount} of {_owner.UnitCount} units mastered.\n\nPress Finish to go back to the menu.";
             }
+        }
+
+        private sealed class SmartPracticeModule : ILessonModule
+        {
+            private readonly MasteryCourse _owner;
+            public SmartPracticeModule(MasteryCourse owner) { _owner = owner; }
+
+            public string Id => $"{_owner.Id}.smart";
+            public string Title => "Smart practice";
+            public string Subject => $"{_owner.Title}, student model";
+            public string Summary => "Questions the student model picks from your weakest sections.";
+            public int Order => 90;
+
+            private List<(Unit unit, int section)> Open() => SmartPractice.Candidates(_owner.Content, _owner.Progress);
+
+            public IReadOnlyList<LessonStep> CreateSteps() => new LessonStep[]
+            {
+                new SkillReportStep(_owner.Content, _owner.UnitLabel, Open),
+                new SmartPracticeStep(Open),
+            };
         }
 
         private sealed class ChallengeModule : ILessonModule

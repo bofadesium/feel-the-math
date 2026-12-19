@@ -1,0 +1,4 @@
+numpy>=2.0
+jax[cpu]>=0.4
+optax>=0.2
+scikit-learn>=1.4

@@ -185,5 +185,18 @@ namespace FeelTheMath.Tests
             Assert.AreNotEqual(string.Join("|", exam.Select(q => q.Prompt)), string.Join("|", Course.DrawExam(new Random(2)).Select(q => q.Prompt)),
                 "Retakes draw different questions");
         }
+
+        [Test]
+        public void SkillKeysAndIdsBelongToThisCourse()
+        {
+            // The student model looks answers up by skill key: two courses' Unit 1 must never share one.
+            var all = Course.Units.SelectMany(u => u.AllQuestions).ToList();
+            foreach (var q in all)
+            {
+                StringAssert.StartsWith(Course.Id + ".u", q.SkillKey, q.Prompt);
+                StringAssert.StartsWith(q.SkillKey + ".", q.Id, q.Prompt);
+            }
+            Assert.AreEqual(all.Count, all.Select(q => q.Id).Distinct().Count(), "question ids must be unique");
+        }
     }
 }
