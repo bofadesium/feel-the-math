@@ -277,12 +277,16 @@ show-don't-tell.
    but the frames showed the coordinate and axis labels scaled up with the world, half a metre tall in your face,
    and the scripted ball drops aimed at the sky, so no ball fell. Labels now stop growing at 4x and the script
    aims at real points on the hill. The second recording showed the height and slope readout sitting in the middle
-   of the view whenever you look down at the hill; it moved low and to the left, like a wrist display.
-   The third recording found the second scripted ball aimed at the hill's far edge, where the flat mesh dips
-   below the true curved surface, so the click missed; the script now aims at the slope facing you.
+   of the view whenever you look down at the hill. It moved low and to the left, then (when the fourth recording
+   showed it cut off at the edge of the view) back in and narrower. In the final video it still overlaps the hill
+   when you look down; where it should sit needs a headset check.
+   In the third recording the second scripted ball, aimed just past the summit, did not drop; the cause was not
+   diagnosed. The script now aims at the slope facing you, and both balls drop.
 5. **Verified in Unity 6000.3.30f1** (Linux editor, sandbox copy): 0 compile errors, 162 of 162 EditMode tests.
    The final scripted demo walked the whole intro, stepped inside the hill, walked up toward P with the feet
    staying on the surface (gap 0.000 m), dropped two balls that each rolled from height 3.8 down to the hill's
    foot, and came back with the player exactly where they had stood (0.000 m) and normal walking restored.
-6. **Not checked:** a PICO headset (so how walking on a moving hill feels is untested on real people), the APK
-   build, and the Windows editor with the PICO packages.
+6. **Read, not run:** leaving Graph world by pressing Next or leaving the step (not B) restores the rig the same way.
+7. **Not checked:** a PICO headset (so how walking on a moving hill feels is untested on real people), why a
+   trigger pull just past the summit can drop nothing, Step inside on your own free-play surfaces (only the hill
+   preset was run), the APK build, and the Windows editor with the PICO packages.
