@@ -239,6 +239,10 @@ of the ball popping off the ramp), and come back with a finished app and a full 
    started 2.86 m from the board, past the step's 2.10 m start mark, so every segment was about 0.8 m off even
    though the slopes matched. The script now walks to the mark first; the final recording matched all three
    segments (mean error 0.02 to 0.03 m), and every step of the intro finished.
+   A review of that recording (by the advisor model) then caught that, riding, the ball and the track were never
+   on screen: on the steep slope the car's floor stuck out far enough to hide them, so a real rider would not have
+   seen them either. The floor now ends just past your toes and the ball rolls 2.4 m ahead; the final recording
+   logs the ball on screen in every ride. The same review caught the hill-in-3D text running past its panel.
 7. **Not checked:** the APK build, a PICO headset (so ride comfort is untested on real people), and the Windows
    editor with the PICO packages.
 
