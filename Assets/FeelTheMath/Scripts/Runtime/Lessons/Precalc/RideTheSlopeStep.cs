@@ -24,6 +24,7 @@ namespace FeelTheMath.Lessons.Precalc
         private TextMesh _boardText;
         private Transform _buttons;
         private int _prediction = -1;            // index into Slopes, or 2 = "same speed"
+        private bool _watch;                      // comfort option: watch from beside the track instead of riding
         private readonly float[] _times = new float[3];
         private readonly bool[] _ridden = new bool[3];
 
@@ -45,7 +46,7 @@ namespace FeelTheMath.Lessons.Precalc
         public override string Instructions =>
             "Now feel slope with your whole body. Pick a slope on the board and ride it in a little car, with the ball rolling just ahead of you.\n\n" +
             "First, predict: which slope will carry you faster?\n\n" +
-            "Point and pull the trigger to press a button. During a ride, press B to stop.";
+            "Point and pull the trigger to press a button. During a ride, press B to stop. If moving makes you uneasy, switch to Watch and see it from the side.";
 
         public override string Readout => _stage != Stage.None ? $"riding slope {Slopes[_ride].name}" :
             $"rides done: {Count(_ridden)} of {Slopes.Length}";
@@ -90,6 +91,7 @@ namespace FeelTheMath.Lessons.Precalc
                 var b = Button($"Ride slope {Slopes[i].name}", (i - 1) * 0.3f * w, y, () => StartRide(k));
                 b.Ready = !_ridden[i];
             }
+            Button(_watch ? "Mode: watch from the side" : "Mode: ride in the car", 0, y - 0.13f * board.Size.y, () => { _watch = !_watch; ShowBoard(); });
         }
 
         private WorldButton Button(string label, float x, float y, System.Action onPress) =>
@@ -190,7 +192,7 @@ namespace FeelTheMath.Lessons.Precalc
             float s = (float)SlopeRide.Distance(_slope, t);
             float speed = (float)SlopeRide.Speed(_slope, t);
             SetCar(s);
-            _comfort.SetTunnel(speed / (float)SlopeRide.MaxSpeed);
+            if (!_watch) _comfort.SetTunnel(speed / (float)SlopeRide.MaxSpeed);
 
             float run = s * Mathf.Cos((float)SlopeRide.Angle(_slope)), drop = s * Mathf.Sin((float)SlopeRide.Angle(_slope));
             _dash.text = $"slope {Slopes[_ride].name}\n\nrun {run:0.0} m   drop {drop:0.0} m\ndrop / run = {Mathf.Abs((float)_slope):0.##}\nspeed {speed:0.0} m/s";
@@ -304,9 +306,14 @@ namespace FeelTheMath.Lessons.Precalc
                 Draw.Shape(PrimitiveType.Cube, _car, new Vector3(side, 0.47f, 0.62f), new Vector3(0.05f, 0.95f, 0.05f), p.Lit(Palette.Axis));
                 Draw.Shape(PrimitiveType.Cube, _car, new Vector3(side, 0.6f, 0), new Vector3(0.05f, 0.05f, 1.3f), p.Lit(Palette.Axis));
             }
-            var back = Draw.Shape(PrimitiveType.Cube, _car, new Vector3(0, 1.32f, 0.82f), new Vector3(0.95f, 0.42f, 0.02f), p.Unlit(Palette.BoardColor));
+            // The dashboard: on the car's front rail when riding, on a stand in front of you when watching.
+            var dashHolder = new GameObject("Dashboard").transform;
+            dashHolder.SetParent(_watch ? _world : _car, false);
+            dashHolder.localPosition = _watch ? new Vector3(3.9f, 0, run / 2) : Vector3.zero;
+            dashHolder.localRotation = _watch ? Quaternion.Euler(0, -90, 0) : Quaternion.identity;
+            var back = Draw.Shape(PrimitiveType.Cube, dashHolder, new Vector3(0, 1.32f, 0.82f), new Vector3(0.95f, 0.42f, 0.02f), p.Unlit(Palette.BoardColor));
             back.transform.localRotation = Quaternion.Euler(-20, 0, 0);
-            _dash = Draw.Text(_car, "", new Vector3(0, 1.32f, 0.8f), 0.04f, Palette.Text);
+            _dash = Draw.Text(dashHolder, "", new Vector3(0, 1.32f, 0.8f), 0.04f, Palette.Text);
             _dash.transform.localRotation = Quaternion.Euler(-20, 0, 0);
 
             _ball = Draw.Shape(PrimitiveType.Sphere, _world, Vector3.zero, Vector3.one * BallRadius * 2, p.Lit(Palette.Highlight)).transform;
@@ -330,7 +337,7 @@ namespace FeelTheMath.Lessons.Precalc
 
             // Carry the player with the car.
             Vector3 carWorld = _car.position;
-            if (_stage == Stage.Moving || _stage == Stage.Arrived) _ctx.Input.Rig.position += carWorld - _lastCarWorld;
+            if (!_watch && (_stage == Stage.Moving || _stage == Stage.Arrived)) _ctx.Input.Rig.position += carWorld - _lastCarWorld;
             _lastCarWorld = carWorld;
         }
 
@@ -343,13 +350,19 @@ namespace FeelTheMath.Lessons.Precalc
             _savedRigRot = rig.rotation;
             _ctx.Input.Riding = true;
 
+            // Riding: stand in the car facing down the track. Watching: stand on the ground beside the track's
+            // middle, facing it, so the whole slope and the triangle are in view.
+            float run = (float)SlopeRide.Run(_slope);
+            Vector3 spot = _watch ? _world.TransformPoint(new Vector3(5f, 0, run / 2)) : _car.position;
+            Vector3 face = _watch ? -_world.right : _world.forward;
+
             Vector3 look = Vector3.ProjectOnPlane(head.forward, Vector3.up);
             if (look.sqrMagnitude < 1e-4f) look = Vector3.ProjectOnPlane(head.up, Vector3.up);
-            rig.RotateAround(head.position, Vector3.up, Vector3.SignedAngle(look, _world.forward, Vector3.up));
+            rig.RotateAround(head.position, Vector3.up, Vector3.SignedAngle(look, face, Vector3.up));
 
             Vector3 headOffset = head.position - rig.position;
             headOffset.y = 0;
-            rig.position = _car.position - headOffset;   // feet on the floor, head over the middle of the car
+            rig.position = spot - headOffset;   // feet on the floor, head over the spot
             _lastCarWorld = _car.position;
         }
 

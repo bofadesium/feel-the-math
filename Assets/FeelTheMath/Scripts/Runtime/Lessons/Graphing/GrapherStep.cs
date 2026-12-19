@@ -28,7 +28,13 @@ namespace FeelTheMath.Lessons.Graphing
 
         // Graphs survive leaving and coming back, for as long as the app runs.
         private static readonly GraphEntry[] Saved = new GraphEntry[Slots];
-        private static int _rangeIndex = DefaultRange;
+        private static int _savedRangeIndex = DefaultRange;
+
+        private readonly GraphEntry[] _entries;
+        private readonly string[] _presetLines;
+        private readonly string _intro;
+        private int _presetRangeIndex;
+        private int RangeIndex => _presetLines == null ? _savedRangeIndex : _presetRangeIndex;
 
         private LessonContext _ctx;
         private GraphSpace _space;
@@ -45,10 +51,27 @@ namespace FeelTheMath.Lessons.Graphing
         private Vector2 _lastDrag;
         private string _trace = "";
 
-        public override string Title => "Graph anything in 3D";
+        public GrapherStep()
+        {
+            Title = "Graph anything in 3D";
+            _intro = "Type on the keypad or keyboard, or press Speak, then press Graph.";
+            _entries = Saved;
+        }
+
+        public GrapherStep(string title, string intro, params string[] presetLines)
+        {
+            Title = title;
+            _intro = intro;
+            _presetLines = presetLines ?? System.Array.Empty<string>();
+            _entries = new GraphEntry[Slots];
+            _presetRangeIndex = DefaultRange;
+            Completed = true;
+        }
+
+        public override string Title { get; }
 
         public override string Instructions =>
-            "Type on the keypad or keyboard, or press Speak, then press Graph.\n\n" +
+            _intro + "\n\n" +
             "z = x^2 - y^2   a surface\n" +
             "y = sin x   a curve on the floor\n" +
             "(cos t, sin t, t/4)   a curve in space\n" +
@@ -62,9 +85,9 @@ namespace FeelTheMath.Lessons.Graphing
             {
                 if (_trace.Length > 0) return _trace;
                 int count = 0;
-                foreach (var e in Saved) if (e != null) count++;
-                string r = Draw.F(Ranges[_rangeIndex], 0);
-                return count == 0 ? "Graph something to see it in 3D." : $"{count} graph{(count == 1 ? "" : "s")}   ·   every axis from -{r} to {r}";
+                foreach (var e in _entries) if (e != null) count++;
+                string r = Draw.F(Ranges[RangeIndex], 0);
+                return count == 0 ? "Graph something to see it in 3D." : $"{count} graph{(count == 1 ? "" : "s")}      every axis from -{r} to {r}";
             }
         }
 
@@ -76,11 +99,19 @@ namespace FeelTheMath.Lessons.Graphing
             _trace = "";
             _sliderTexts.Clear();
 
+            // Rebuild the lesson on each visit so edits and slider changes stay temporary.
+            if (_presetLines != null)
+            {
+                _presetRangeIndex = DefaultRange;
+                for (int i = 0; i < Slots; i++)
+                    _entries[i] = i < _presetLines.Length ? GraphEntry.Parse(_presetLines[i]) : null;
+            }
+
             PlaceSpace(ctx);
             BuildBoard(ctx);
 
             _selected = FirstEmpty() >= 0 ? FirstEmpty() : 0;
-            for (int i = 0; i < Slots; i++) _space.Render(i, Saved[i], Colors[i]);
+            for (int i = 0; i < Slots; i++) _space.Render(i, _entries[i], Colors[i]);
             Select(_selected);
         }
 
@@ -95,7 +126,7 @@ namespace FeelTheMath.Lessons.Graphing
             var toCube = local - new Vector3(at.x, local.y, at.z);
             var rot = ctx.Stage.rotation * Quaternion.LookRotation(toCube.normalized, Vector3.up);
             _space = new GraphSpace(ctx.StepRoot, ctx.Stage.TransformPoint(local), rot, ctx.Palette, Slots);
-            _space.SetRange(Ranges[_rangeIndex]);
+            _space.SetRange(Ranges[RangeIndex]);
 
             _traceDot = Draw.Shape(PrimitiveType.Sphere, _space.Pivot, Vector3.zero, Vector3.one * 0.016f, ctx.Palette.Unlit(Palette.Highlight)).transform;
             _traceDot.gameObject.SetActive(false);
@@ -147,7 +178,7 @@ namespace FeelTheMath.Lessons.Graphing
 
         private void RefreshView()
         {
-            string r = Draw.F(Ranges[_rangeIndex], 0);
+            string r = Draw.F(Ranges[RangeIndex], 0);
             if (_viewTitle) _viewTitle.text = $"View   (axes from -{r} to {r})";
             if (_spinButton) _spinButton.Label = _spin ? "Spin: on" : "Spin: off";
         }
@@ -156,7 +187,7 @@ namespace FeelTheMath.Lessons.Graphing
         {
             for (int i = 0; i < Slots; i++)
             {
-                var e = Saved[i];
+                var e = _entries[i];
                 string label = e == null ? "+ add a graph" : e.Source;
                 if (label.Length > 34) label = label.Substring(0, 32) + "...";
                 _rows[i].Label = label;
@@ -173,7 +204,7 @@ namespace FeelTheMath.Lessons.Graphing
             var p = _ctx.Palette;
             const float x0 = 0.3f;
             Draw.Text(_sliderRoot, "Sliders", new Vector3(x0, 0.135f, -0.01f), 0.026f, Palette.Muted, TextAnchor.MiddleLeft);
-            var e = Saved[_selected];
+            var e = _entries[_selected];
             if (e == null || e.Parameters.Count == 0)
             {
                 Draw.Text(_sliderRoot, Draw.Wrap("Use a letter other than x, y, z or t, like z = a x^2, and a slider for it appears here.", 46),
@@ -194,7 +225,7 @@ namespace FeelTheMath.Lessons.Graphing
 
         private void RefreshSliders()
         {
-            var e = Saved[_selected];
+            var e = _entries[_selected];
             if (e == null) return;
             foreach (var (name, text) in _sliderTexts)
                 if (text) text.text = $"{name} = {Draw.F(e.GetParameter(name), 2)}";
@@ -202,24 +233,24 @@ namespace FeelTheMath.Lessons.Graphing
 
         // ------------------------------------------------------------------ actions
 
-        private static int FirstEmpty()
+        private int FirstEmpty()
         {
-            for (int i = 0; i < Slots; i++) if (Saved[i] == null) return i;
+            for (int i = 0; i < Slots; i++) if (_entries[i] == null) return i;
             return -1;
         }
 
         private void Select(int slot)
         {
             _selected = slot;
-            _pad.SetText(Saved[slot]?.Source ?? "");
-            _pad.SetStatus(Saved[slot] == null ? $"Graph {slot + 1}: type a line and press Graph." : $"Editing graph {slot + 1}.");
+            _pad.SetText(_entries[slot]?.Source ?? "");
+            _pad.SetStatus(_entries[slot] == null ? $"Graph {slot + 1}: type a line and press Graph." : $"Editing graph {slot + 1}.");
             RefreshRows();
             BuildSliders();
         }
 
         private void Delete(int slot)
         {
-            Saved[slot] = null;
+            _entries[slot] = null;
             _space.Clear(slot);
             if (slot == _selected) Select(slot); else RefreshRows();
         }
@@ -231,8 +262,8 @@ namespace FeelTheMath.Lessons.Graphing
                 _pad.SetStatus(error);
                 return;
             }
-            entry.CopyParametersFrom(Saved[_selected]);
-            Saved[_selected] = entry;
+            entry.CopyParametersFrom(_entries[_selected]);
+            _entries[_selected] = entry;
             _space.Render(_selected, entry, Colors[_selected]);
             Debug.Log($"[FeelTheMath] Graph {_selected + 1}: {entry.Pretty} ({entry.KindName})");
             _pad.SetStatus($"Graphed as a {entry.KindName}." + (FirstEmpty() >= 0 ? " Press + add a graph for another." : ""));
@@ -242,7 +273,7 @@ namespace FeelTheMath.Lessons.Graphing
 
         private void TryExample(string text)
         {
-            int slot = Saved[_selected] == null ? _selected : FirstEmpty() >= 0 ? FirstEmpty() : _selected;
+            int slot = _entries[_selected] == null ? _selected : FirstEmpty() >= 0 ? FirstEmpty() : _selected;
             Select(slot);
             _pad.SetText(text);
             OnSubmit(text);
@@ -250,7 +281,7 @@ namespace FeelTheMath.Lessons.Graphing
 
         private void Nudge(string name, double by)
         {
-            var e = Saved[_selected];
+            var e = _entries[_selected];
             if (e == null) return;
             double v = System.Math.Round((e.GetParameter(name) + by) / SliderStep) * SliderStep;
             e.SetParameter(name, v);
@@ -260,10 +291,11 @@ namespace FeelTheMath.Lessons.Graphing
 
         private void Zoom(int direction)
         {
-            int next = Mathf.Clamp(_rangeIndex + direction, 0, Ranges.Length - 1);
-            if (next == _rangeIndex) return;
-            _rangeIndex = next;
-            _space.SetRange(Ranges[_rangeIndex]);
+            int next = Mathf.Clamp(RangeIndex + direction, 0, Ranges.Length - 1);
+            if (next == RangeIndex) return;
+            if (_presetLines == null) _savedRangeIndex = next;
+            else _presetRangeIndex = next;
+            _space.SetRange(Ranges[RangeIndex]);
             RefreshView();
         }
 
@@ -310,9 +342,9 @@ namespace FeelTheMath.Lessons.Graphing
         private void UpdateTrace()
         {
             _trace = "";
-            if (!_dragging && _space.TryTrace(_ctx.Input.PointerRay, out int slot, out double x, out double y) && Saved[slot] != null)
+            if (!_dragging && _space.TryTrace(_ctx.Input.PointerRay, out int slot, out double x, out double y) && _entries[slot] != null)
             {
-                var e = Saved[slot];
+                var e = _entries[slot];
                 double z = e.Height(x, y);
                 if (!double.IsNaN(z))
                 {

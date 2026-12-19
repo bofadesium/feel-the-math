@@ -1,4 +1,5 @@
 using System;
+using FeelTheMath.Learning.Graphing;
 using FeelTheMath.Learning.Precalc;
 using NUnit.Framework;
 
@@ -54,6 +55,17 @@ namespace FeelTheMath.Tests
                 Assert.LessOrEqual(d - prev, SlopeRide.MaxSpeed * dt + 1e-9);
                 prev = d;
             }
+        }
+
+        [Test]
+        public void LessonGraphsAllParse()
+        {
+            Assert.LessOrEqual(LessonGraphs.SecantHill3D.Length, 4, "the calculator has 4 graph slots");
+            foreach (var line in LessonGraphs.SecantHill3D) Assert.DoesNotThrow(() => GraphEntry.Parse(line), line);
+            // The tangent really touches the hill at P with the hill's slope there.
+            double f(double x) => 4 - 0.4 * (x - 3) * (x - 3);
+            Assert.AreEqual(f(1.5), 1.2 * 1.5 + 1.3, 1e-12);
+            Assert.AreEqual(1.2, (f(1.5 + 1e-6) - f(1.5 - 1e-6)) / 2e-6, 1e-6);
         }
     }
 }

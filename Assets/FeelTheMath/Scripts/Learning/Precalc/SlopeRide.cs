@@ -13,11 +13,15 @@ namespace FeelTheMath.Learning.Precalc
     public static class SlopeRide
     {
         /// <summary>Length of the track along the slope, in metres.</summary>
-        public const double TrackLength = 8;
+        public const double TrackLength = 6;
         /// <summary>Seconds spent speeding up at the start, and again slowing down at the end.</summary>
         public const double EaseTime = 1.0;
-        /// <summary>Top speed along the track, in metres per second.</summary>
-        public const double MaxSpeed = 3.2;
+        /// <summary>
+        /// Top speed along the track, in metres per second. Comfort research puts the onset of sickness near
+        /// 1 to 1.5 m/s of steady forward motion without help; the level car, steady horizon and tunnel let us go a
+        /// little faster, so steep slopes still feel faster than gentle ones.
+        /// </summary>
+        public const double MaxSpeed = 2.0;
 
         /// <summary>A vertical line (run 0) has no slope, so there is nothing to ride.</summary>
         public static bool CanRide(int run) => run != 0;
@@ -27,7 +31,7 @@ namespace FeelTheMath.Learning.Precalc
 
         /// <summary>Steady speed along the track: 0 when flat, faster when steeper (scaled like gravity along a ramp).</summary>
         public static double CruiseSpeed(double slope) =>
-            slope == 0 ? 0 : Math.Min(MaxSpeed, 1.2 + 2.2 * Math.Sin(Angle(slope)));
+            slope == 0 ? 0 : Math.Min(MaxSpeed, 0.8 + 1.2 * Math.Sin(Angle(slope)));
 
         /// <summary>Horizontal distance the ride covers (the run), in metres.</summary>
         public static double Run(double slope) => TrackLength * Math.Cos(Angle(slope));

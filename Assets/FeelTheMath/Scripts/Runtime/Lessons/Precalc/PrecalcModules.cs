@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using FeelTheMath.Core;
 using FeelTheMath.Learning.Precalc;
 using FeelTheMath.Lessons.Calc1;
+using FeelTheMath.Lessons.Graphing;
 
 namespace FeelTheMath.Lessons.Precalc
 {
@@ -29,9 +30,9 @@ namespace FeelTheMath.Lessons.Precalc
         {
             [(1, 0)] = () => new LessonStep[] { new SlopeRampStep(), new RideTheSlopeStep() },
             [(1, 1)] = () => new LessonStep[] { new LineMatchStep() },
-            [(1, 3)] = () => new LessonStep[] { new MotionGraphStep() },
+            [(1, 3)] = () => new LessonStep[] { new WalkTheGraphStep() },
             [(1, 4)] = () => new LessonStep[] { new SecantStep(squeeze: false) },
-            [(1, 5)] = () => new LessonStep[] { new SecantStep(squeeze: true) },
+            [(1, 5)] = () => new LessonStep[] { new SecantStep(squeeze: true), PrecalcSteps.HillIn3D() },
         };
     }
 
@@ -58,8 +59,10 @@ namespace FeelTheMath.Lessons.Precalc
             new SlopeRampStep(),
             new RideTheSlopeStep(),
             new LineMatchStep(),
+            new WalkTheGraphStep(),
             new SecantStep(squeeze: false),
             new SecantStep(squeeze: true),
+            PrecalcSteps.HillIn3D(),
             new TextStep("What you just felt",
                 "1. Slope is rise over run.\n" +
                 "2. In y = mx + b, m tilts the line and b slides it.\n" +
@@ -67,5 +70,15 @@ namespace FeelTheMath.Lessons.Precalc
                 "4. Squeeze the secant into the tangent: its slope is the derivative.\n\n" +
                 "That's where Calculus 1 begins. The Pre-calculus course builds every skill it needs."),
         };
+    }
+
+    /// <summary>Steps shared by the Pre-calculus unit and the intro.</summary>
+    internal static class PrecalcSteps
+    {
+        /// <summary>"Explore in 3D": the secant lesson's hill opened in the graphing calculator.</summary>
+        public static LessonStep HillIn3D() => new GrapherStep("The hill in 3D",
+            "The hill from the secant lesson, now in 3D. The blue curve is its outline, the orange line is the tangent at P (slope 1.2), and the surface is the hill you could walk on.\n\n" +
+            "Grab the cube and turn it, or walk around it. Point at the surface to read its slope in two directions: slope in 3D is where calculus goes next.",
+            LessonGraphs.SecantHill3D);
     }
 }

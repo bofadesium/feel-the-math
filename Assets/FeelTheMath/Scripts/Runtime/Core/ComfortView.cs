@@ -16,7 +16,7 @@ namespace FeelTheMath.Core
         private const int Segments = 48;
         private const float TunnelDistance = 0.3f, FadeDistance = 0.25f;
         // Ring radii at the tunnel's distance: clear centre, soft edge, then solid out past the edge of view.
-        private const float ClearWhenOff = 0.62f, ClearWhenFull = 0.17f, SoftEdge = 0.1f, Outer = 2f;
+        private const float ClearWhenOff = 0.62f, ClearWhenFull = 0.25f, SoftEdge = 0.1f, Outer = 2f;
 
         private readonly GameObject _root, _tunnel;
         private readonly Mesh _mesh;
@@ -76,7 +76,7 @@ namespace FeelTheMath.Core
             SetFade(0);
         }
 
-        /// <summary>0 = no tunnel; 1 = strongest (about a 60 degree clear circle in the middle).</summary>
+        /// <summary>0 = no tunnel; 1 = strongest (about an 80 degree clear circle in the middle).</summary>
         public void SetTunnel(float strength)
         {
             strength = Mathf.Clamp01(strength);
