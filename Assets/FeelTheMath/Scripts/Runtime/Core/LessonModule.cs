@@ -51,6 +51,10 @@ namespace FeelTheMath.Core
 
         /// <summary>The step may use the A button / Enter itself (for example "next question"). Return true if it did.</summary>
         public virtual bool OnNextPressed() => false;
+        /// <summary>B or Back pressed: return true if the step used it (for example, to stop a ride).</summary>
+        public virtual bool OnBackPressed() => false;
+        /// <summary>A hint under the panel buttons while this step is on, or null for the usual one.</summary>
+        public virtual string Hint => null;
 
         public virtual void Enter(LessonContext ctx) { }
         public virtual void Tick(LessonContext ctx, float dt) { }

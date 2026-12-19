@@ -27,7 +27,7 @@ namespace FeelTheMath.Lessons.Precalc
         /// <summary>Hands-on steps after a section's idea, keyed by (unit, section index).</summary>
         private static readonly Dictionary<(int unit, int section), Func<LessonStep[]>> ActivitySteps = new Dictionary<(int, int), Func<LessonStep[]>>
         {
-            [(1, 0)] = () => new LessonStep[] { new SlopeRampStep() },
+            [(1, 0)] = () => new LessonStep[] { new SlopeRampStep(), new RideTheSlopeStep() },
             [(1, 1)] = () => new LessonStep[] { new LineMatchStep() },
             [(1, 3)] = () => new LessonStep[] { new MotionGraphStep() },
             [(1, 4)] = () => new LessonStep[] { new SecantStep(squeeze: false) },
@@ -56,6 +56,7 @@ namespace FeelTheMath.Lessons.Precalc
                 "Point and hold the trigger to grab. A = Next, B = Back.\n" +
                 "Keyboard: T grabs, arrows nudge, Space = Next."),
             new SlopeRampStep(),
+            new RideTheSlopeStep(),
             new LineMatchStep(),
             new SecantStep(squeeze: false),
             new SecantStep(squeeze: true),

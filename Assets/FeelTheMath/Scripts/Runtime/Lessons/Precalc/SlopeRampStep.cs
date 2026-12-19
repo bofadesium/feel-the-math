@@ -32,6 +32,7 @@ namespace FeelTheMath.Lessons.Precalc
         private Transform _pivot, _ball;
         private TextMesh _rampLabel;
         private float _ballPos, _ballSpeed;
+        private int _ballRise = int.MinValue, _ballRun;   // the slope the ball last started rolling on
         private const float RampLength = 0.8f, PlankThickness = 0.025f, BallRadius = 0.035f;
 
         public override string Title => "Build a ramp";
@@ -82,6 +83,8 @@ namespace FeelTheMath.Lessons.Precalc
             _pivot = new GameObject("Pivot").transform;
             _pivot.SetParent(root, false);
             Draw.Shape(PrimitiveType.Cube, _pivot, Vector3.zero, new Vector3(RampLength, PlankThickness, 0.16f), ctx.Palette.Lit(Palette.Curve));
+            foreach (float end in new[] { -RampLength / 2, RampLength / 2 })
+                Draw.Shape(PrimitiveType.Cube, _pivot, new Vector3(end, PlankThickness / 2 + 0.025f, 0), new Vector3(0.015f, 0.05f, 0.16f), ctx.Palette.Lit(Palette.Axis));
             _ball = Draw.Shape(PrimitiveType.Sphere, _pivot, Vector3.zero, Vector3.one * BallRadius * 2, ctx.Palette.Lit(Palette.Highlight)).transform;
             _rampLabel = Draw.Text(root, "", new Vector3(0, 0.5f, 0), 0.035f, Palette.Text);
         }
@@ -208,11 +211,14 @@ namespace FeelTheMath.Lessons.Precalc
             }
             else
             {
+                // A new slope: put the ball back at the top of the ramp so you can watch it roll again.
+                if (_rise != _ballRise || _run != _ballRun) { _ballPos = accel < 0 ? half : -half; _ballSpeed = 0; }
                 _ballSpeed += accel * dt;
                 _ballPos += _ballSpeed * dt;
-                // Reached the bottom: start again from the top, so it keeps rolling.
-                if (_ballPos < -half || _ballPos > half) { _ballPos = accel < 0 ? half : -half; _ballSpeed = 0; }
+                // Reached the bottom: it rests against the end stop instead of leaving the ramp.
+                if (_ballPos < -half || _ballPos > half) { _ballPos = Mathf.Clamp(_ballPos, -half, half); _ballSpeed = 0; }
             }
+            _ballRise = _rise; _ballRun = _run;
             _ball.localPosition = new Vector3(_ballPos, PlankThickness / 2 + BallRadius, 0);
 
             _rampLabel.text = _run == 0 ? "vertical: slope undefined"

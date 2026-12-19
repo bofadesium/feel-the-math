@@ -144,7 +144,7 @@ namespace FeelTheMath.Core
             YawDelta = _hasPrevRoll ? Mathf.DeltaAngle(_prevYaw, yaw) : 0f;
             _prevRoll = roll; _prevYaw = yaw; _hasPrevRoll = true;
 
-            Walk(moveStick);
+            if (!Riding) Walk(moveStick);   // a step is carrying the player (the slope ride): no walking, no room edges
             UpdateVisuals(haveController);
         }
 
@@ -217,6 +217,9 @@ namespace FeelTheMath.Core
             Rig.position += (fwd * move.y + right * move.x) * (moveSpeed * Time.deltaTime);
             KeepInPlayArea();
         }
+
+        /// <summary>True while a step moves the rig itself (the slope ride): stick walking and the room edges are off.</summary>
+        public bool Riding;
 
         /// <summary>The room the learner may walk in, set by the app; walking stops at its edges.</summary>
         public Transform PlayAreaSpace;

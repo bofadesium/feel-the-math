@@ -321,7 +321,7 @@ namespace FeelTheMath.Core
 
             if (_steps == null || _index < 0) return;
             if (input.NextDown) { TryNext(); return; }
-            if (input.BackDown) { TryBack(); return; }
+            if (input.BackDown) { if (Current == null || !Current.OnBackPressed()) TryBack(); return; }
 
             var step = _steps[_index];
             step.Tick(_ctx, Time.deltaTime);
@@ -331,9 +331,9 @@ namespace FeelTheMath.Core
             _ctx.Panel.Next.Interactable = forward;
             _ctx.Panel.Back.Interactable = !step.LocksNavigation;
             _ctx.Panel.Next.Ready = step.Completed && forward;
-            _ctx.Panel.Hint = step.LocksNavigation ? "Exam in progress: use the buttons on the board."
+            _ctx.Panel.Hint = step.Hint ?? (step.LocksNavigation ? "Exam in progress: use the buttons on the board."
                 : step.Completed ? "Nice! Press Next when you're ready."
-                : step.RequiredToContinue ? "Get this right to continue." : "";
+                : step.RequiredToContinue ? "Get this right to continue." : "");
         }
     }
 }
