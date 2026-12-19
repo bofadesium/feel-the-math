@@ -78,7 +78,7 @@ namespace FeelTheMath.Lessons.Precalc
         /// <summary>"Explore in 3D": the secant lesson's hill opened in the graphing calculator.</summary>
         public static LessonStep HillIn3D() => new GrapherStep("The hill in 3D",
             "The hill from the secant lesson, now in 3D. The blue curve is its outline, the orange line is the tangent at P (slope 1.2), and the surface is the hill you could walk on.\n\n" +
-            "Grab the cube and turn it, or walk around it. Point at the surface to read its slope in two directions: slope in 3D is where calculus goes next.",
+            "The graph floats on your right. Hold the trigger on it to turn it, or walk around it. Point at the surface to read its slope in two directions: slope in 3D is where calculus goes next.",
             LessonGraphs.SecantHill3D);
     }
 }

@@ -16,7 +16,7 @@ namespace FeelTheMath.Lessons.Precalc
     public sealed class RideTheSlopeStep : LessonStep
     {
         private static readonly (int rise, int run, string name)[] Slopes = { (-1, 2, "-1/2"), (2, 1, "2"), (0, 1, "0") };
-        private const float FadeTime = 0.35f, CountdownTime = 3f, ArrivedTime = 4.5f, BallAhead = 1.7f, BallRadius = 0.16f;
+        private const float FadeTime = 0.35f, CountdownTime = 3f, ArrivedTime = 4.5f, BallAhead = 2.4f, BallRadius = 0.16f;
 
         private enum Stage { None, FadeOut, Countdown, Moving, Arrived, FadeHome, FadeIn }
 
@@ -296,15 +296,18 @@ namespace FeelTheMath.Lessons.Precalc
                 Label($"rise -{drop:0.0} m", corner + new Vector3(-0.3f, -drop / 2, 0), Palette.Slope);
             }
 
-            // The car: a level floor (so you stay upright), a front rail and a dashboard.
+            // The car: a level floor (so you stay upright), a front rail and a dashboard. The floor ends just past
+            // your toes (FrontEdge), so looking down over the front rail you see the track and the ball below;
+            // a longer nose would hide them on steep slopes.
+            const float FrontEdge = 0.3f;
             _car = new GameObject("Car").transform;
             _car.SetParent(_world, false);
-            Draw.Shape(PrimitiveType.Cube, _car, new Vector3(0, -0.05f, 0), new Vector3(1.2f, 0.1f, 1.3f), p.Lit(Palette.Button));
-            Draw.Shape(PrimitiveType.Cube, _car, new Vector3(0, 0.95f, 0.62f), new Vector3(1.2f, 0.05f, 0.05f), p.Lit(Palette.Axis));
+            Draw.Shape(PrimitiveType.Cube, _car, new Vector3(0, -0.05f, FrontEdge - 0.65f), new Vector3(1.2f, 0.1f, 1.3f), p.Lit(Palette.Button));
+            Draw.Shape(PrimitiveType.Cube, _car, new Vector3(0, 0.95f, FrontEdge), new Vector3(1.2f, 0.05f, 0.05f), p.Lit(Palette.Axis));
             foreach (float side in new[] { -0.6f, 0.6f })
             {
-                Draw.Shape(PrimitiveType.Cube, _car, new Vector3(side, 0.47f, 0.62f), new Vector3(0.05f, 0.95f, 0.05f), p.Lit(Palette.Axis));
-                Draw.Shape(PrimitiveType.Cube, _car, new Vector3(side, 0.6f, 0), new Vector3(0.05f, 0.05f, 1.3f), p.Lit(Palette.Axis));
+                Draw.Shape(PrimitiveType.Cube, _car, new Vector3(side, 0.47f, FrontEdge), new Vector3(0.05f, 0.95f, 0.05f), p.Lit(Palette.Axis));
+                Draw.Shape(PrimitiveType.Cube, _car, new Vector3(side, 0.6f, FrontEdge - 0.65f), new Vector3(0.05f, 0.05f, 1.3f), p.Lit(Palette.Axis));
             }
             // The dashboard: on the car's front rail when riding, on a stand in front of you when watching.
             var dashHolder = new GameObject("Dashboard").transform;
@@ -313,7 +316,7 @@ namespace FeelTheMath.Lessons.Precalc
             dashHolder.localRotation = _watch ? Quaternion.Euler(0, -90, 0) : Quaternion.identity;
             // Riding, it sits low and to the right like a car's dashboard, so the track and the ball stay in view;
             // a glance down reads it. Watching, it stands at chest height in front of you.
-            Vector3 dashAt = _watch ? new Vector3(0, 1.3f, 0.8f) : new Vector3(0.36f, 1.0f, 0.68f);
+            Vector3 dashAt = _watch ? new Vector3(0, 1.3f, 0.8f) : new Vector3(0.45f, 1.0f, 0.36f);
             float dashTilt = _watch ? -20 : -40;
             var back = Draw.Shape(PrimitiveType.Cube, dashHolder, dashAt + new Vector3(0, 0, 0.02f), new Vector3(0.56f, 0.3f, 0.02f), p.Unlit(Palette.BoardColor));
             back.transform.localRotation = Quaternion.Euler(dashTilt, 0, 0);

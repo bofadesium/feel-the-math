@@ -70,7 +70,8 @@ namespace FeelTheMath.Lessons.Graphing
 
         public override string Title { get; }
 
-        public override string Instructions =>
+        // A lesson preset shows only its own text; the syntax help is for free play.
+        public override string Instructions => _presetLines != null ? _intro :
             _intro + "\n\n" +
             "z = x^2 - y^2   a surface\n" +
             "y = sin x   a curve on the floor\n" +
