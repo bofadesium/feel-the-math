@@ -151,3 +151,21 @@ calculus in college. Put it as a course before Calc 1, and make Unit 1 a really 
 8. Not yet checked: the Android/PICO build (APK), play on the headset, and the Windows editor with the PICO
    packages. A ChatGPT design critique was skipped because that account had hit its usage limit.
 
+
+## Session 4 — 2026-12-19: a 3D graphing calculator (teammate branch, merged)
+
+**Prompt (developer):** on another branch, make a graphing calculator in 3D VR for the PICO Emulator.
+
+**What the agent did:**
+
+1. Kept it an original tool built on the app's own parts: the expression parser, the answer pad (keypad, keyboard,
+   speech-to-text), the board and runtime-generated meshes. It is one more `[LessonModule]`, so the menu picks it up.
+2. Wrote a pure C# graph reader (`Learning/Graphing/GraphEntry`): it decides whether a line is a surface, a curve on
+   the floor, a space curve or a point, turns extra letters into sliders, samples surfaces and curves inside the view
+   cube (cutting them where they leave it or have no real value), and gives a plain message for lines it can't draw.
+3. Built the Unity side: `GraphSpace` (the cube, axes, floor grid, double-sided surface meshes with a wire grid,
+   labels that face you) and `GrapherStep` (four graph rows, keypad, sliders, zoom, turn, tilt, spin, examples,
+   grab-to-turn, and pointing at a surface to read its height and slopes).
+4. Tests: 38 new ones for the graph reader, 125 in all with `dotnet test`. No Unity Editor in this session: all runtime
+   code was compiled against Unity's engine reference assemblies with the .NET compiler and builds cleanly. A Unity
+   build and an emulator run are still to do.

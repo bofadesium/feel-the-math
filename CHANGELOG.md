@@ -21,6 +21,18 @@ pre-calc skills it leans on.
 - **A 5-minute demo lesson, "Lines in your hands"**: the new steps back to back, first on the menu.
 - Under the hood, Calculus 1 and Pre-calculus share one mastery-course class (`MasteryCourse`). The menu and
   messages no longer assume 8 units, and the content tests run for both courses.
+## 0.4.0 (teammate branch) — 2026-12-19: a 3D graphing calculator
+
+- **New on the menu: 3D graphing calculator**, a free-play tool next to the first lesson.
+  - Type a line on the keypad or keyboard, or say it with speech-to-text, then press **Graph**.
+  - `z = f(x, y)` (or just `f(x, y)`) draws a surface; `y = f(x)` a curve on the floor plane;
+    `(f(t), g(t), h(t))` a curve through space; `(a, b, c)` a point. Up to 4 graphs, each in its own colour.
+  - Any other letter becomes a slider with - and + buttons.
+  - The graphs float in a cube to your right. Grab it with the trigger and drag to turn it, use the right stick or
+    the Turn, Tilt and Spin buttons, or walk around it. Zoom sets every axis from ±1 to ±50.
+  - Point at a surface to read x, y, z and the slope along x and along y there.
+  - Clear messages for lines it can't draw yet, such as `x^2 + y^2 + z^2 = 9` (it suggests solving for z).
+- 38 new tests for the graph reader (125 in all).
 
 ## 0.3.1 — 2026-12-18: walking stays in the room
 
