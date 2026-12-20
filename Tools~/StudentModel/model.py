@@ -34,12 +34,15 @@ class NumpyModel:
         self.p = {k: np.asarray(v, dtype=np.float64) for k, v in p.items()}
         self.S = n_skills
         self.H = self.p["Wh"].shape[0]
+        self.K = self.p["Wx"].shape[0] - (2 * n_skills + 2)   # kinds of question in the input (0 = not used)
 
-    def input_vector(self, skill: int, correct: int, is_choice: int, gap_days: float) -> np.ndarray:
-        x = np.zeros(2 * self.S + 2)
+    def input_vector(self, skill: int, correct: int, is_choice: int, gap_days: float, kind: int = 0) -> np.ndarray:
+        x = np.zeros(2 * self.S + 2 + self.K)
         x[2 * skill + correct] = 1.0
         x[2 * self.S] = is_choice
         x[2 * self.S + 1] = math.log1p(gap_days)
+        if self.K:
+            x[2 * self.S + 2 + kind] = 1.0
         return x
 
     def step(self, h: np.ndarray, x: np.ndarray) -> np.ndarray:
@@ -55,8 +58,8 @@ class NumpyModel:
     def new_state(self) -> dict:
         return {"h": np.zeros(self.H), "right": np.zeros(self.S), "wrong": np.zeros(self.S)}
 
-    def observe(self, st: dict, skill: int, correct: int, is_choice: int, gap_days: float) -> None:
-        st["h"] = self.step(st["h"], self.input_vector(skill, correct, is_choice, gap_days))
+    def observe(self, st: dict, skill: int, correct: int, is_choice: int, gap_days: float, kind: int = 0) -> None:
+        st["h"] = self.step(st["h"], self.input_vector(skill, correct, is_choice, gap_days, kind))
         if correct:
             st["right"][skill] += 1
         else:
@@ -78,7 +81,8 @@ class NumpyModel:
 def load_json(path: str) -> tuple[NumpyModel, dict]:
     with open(path, encoding="utf-8") as f:
         j = json.load(f)
-    S, H, I = len(j["skills"]), j["hidden"], 2 * len(j["skills"]) + 2
+    S, H = len(j["skills"]), j["hidden"]
+    I = 2 * S + 2 + j.get("kindInputs", 0)
     p = {
         "Wx": np.array(j["Wx"]).reshape(I, 3 * H),
         "Wh": np.array(j["Wh"]).reshape(H, 3 * H),

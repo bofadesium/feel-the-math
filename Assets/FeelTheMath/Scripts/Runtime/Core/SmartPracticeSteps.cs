@@ -171,7 +171,7 @@ namespace FeelTheMath.Core
             var q = _pick.Question;
             _answered++;
             if (correct) _correct++;
-            Tutor.RecordAnswer(q, correct);
+            Tutor.RecordAnswer(q, correct, AnswerSource.SmartPractice);
             double after = Tutor.Learner.Mastery(q.SkillKey);
             if (_changes.TryGetValue(q.SkillKey, out var ch)) _changes[q.SkillKey] = (ch.title, ch.start, after);
             else _changes[q.SkillKey] = ($"Unit {q.Unit}: {q.Skill}", _pick.Mastery, after);

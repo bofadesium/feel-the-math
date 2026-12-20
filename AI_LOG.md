@@ -151,3 +151,23 @@ problems from free sources, a trained model, an AI tutor); the developer made th
    saved answer history, smart practice, the skill report, and hooks in every graded step.
 6. Tests: 97 pass with `dotnet test`. All Unity scripts type-check against Unity's reference assemblies
    (UnityEngine.Modules from NuGet). A Unity build and an emulator run are still to do.
+
+## Session 3, part 2 — 2026-12-20: a fuller training pass
+
+**Developer prompt:** "start training" (and earlier: max out the usage on training the model).
+
+**What the agent did:**
+
+1. Simulated 4 times more learners (48,000, about 7.2 million answers) in parallel, keeping the same 600 held-out
+   learners so every model is compared on the same people (`compare.py`, [comparison.md](Tools~/StudentModel/comparison.md)).
+2. Tried one change at a time and kept what helped:
+   - 4 times the data: about the same. 128 hidden units instead of 64: about the same. So neither data nor size was
+     the limit.
+   - Training against the simulator's true chance of each answer instead of the 0/1 outcome: mastery error 0.130 to
+     0.108. The noise in right / wrong answers was the limit.
+   - Telling the model the kind of question each answer was: no gain, so the model doesn't use it (the app still
+     records it, to match the training log).
+   - Also training every mastery estimate against the learners' hidden knowledge: the best, with mastery error 0.106
+     and the pass-chance correlation up from 0.73 to 0.83.
+3. Shipped the best model, re-ran the 97 tests (the C# model still matches the Python one to 1e-4) and the
+   practice-policy comparison, and updated the reports.

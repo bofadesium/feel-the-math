@@ -10,14 +10,14 @@ sections (the expected unit-test score), right after the session.
 | none | 0.569 ± 0.008 | +0.0000 | -0.0138 ± 0.0003 | 0.515 | 16.8% |
 | random | 0.583 ± 0.008 | +0.0138 | +0.0000 ± 0.0000 | 0.529 | 18.1% |
 | own-average | 0.582 ± 0.008 | +0.0135 | -0.0003 ± 0.0002 | 0.532 | 18.2% |
-| model-weakest | 0.583 ± 0.008 | +0.0143 | +0.0005 ± 0.0002 | 0.532 | 18.4% |
-| model-zone | 0.584 ± 0.008 | +0.0150 | +0.0011 ± 0.0001 | 0.531 | 18.3% |
-| model-ready | 0.583 ± 0.008 | +0.0138 | +0.0000 ± 0.0002 | 0.531 | 18.3% |
+| model-weakest | 0.583 ± 0.008 | +0.0142 | +0.0004 ± 0.0002 | 0.531 | 18.5% |
+| model-zone | 0.584 ± 0.008 | +0.0148 | +0.0010 ± 0.0001 | 0.530 | 18.4% |
+| model-ready | 0.583 ± 0.008 | +0.0139 | +0.0001 ± 0.0002 | 0.530 | 18.5% |
 
-Predicting the chance of passing each unit test (80%) from the model's estimates: mean error 0.079, correlation 0.839 with the hidden truth (mean predicted 18.2%, mean true 18.4%).
+Predicting the chance of passing each unit test (80%) from the model's estimates: mean error 0.073, correlation 0.868 with the hidden truth (mean predicted 15.3%, mean true 18.5%).
 
-The model-zone policy gains 1.08x what random practice gains, and the
-model-weakest policy 1.04x. The app uses model-weakest (the
+The model-zone policy gains 1.07x what random practice gains, and the
+model-weakest policy 1.03x. The app uses model-weakest (the
 section the model rates lowest, never three times running): it does as well as any policy here and is the easiest
 for a learner to understand ("your weakest section"). When that estimate is very low, the app shows the section's
 idea again before the question.

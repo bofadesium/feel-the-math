@@ -6,6 +6,9 @@ using System.Text;
 
 namespace FeelTheMath.Learning
 {
+    /// <summary>Where an answer was given (the "kind" of answer). The numbers match <c>KIND_*</c> in <c>Tools~/StudentModel/simulate.py</c>.</summary>
+    public enum AnswerSource { Practice = 0, Quiz = 1, UnitTest = 2, Exam = 3, SmartPractice = 4 }
+
     /// <summary>
     /// The trained student model: deep knowledge tracing with a GRU, trained by <c>Tools~/StudentModel/train.py</c>
     /// and shipped as JSON in <c>Resources/StudentModel</c>. After every answer it updates a short summary of the
@@ -16,7 +19,7 @@ namespace FeelTheMath.Learning
     {
         public const string Format = "feelthemath-dkt-gru-2";
 
-        private readonly int _s, _h, _in;
+        private readonly int _s, _h, _in, _kinds;
         private readonly double[] _wx, _wh, _bx, _bh, _wo, _bo, _bq, _g, _wr, _ww;
         private readonly double _cChoice;
         private readonly Dictionary<string, int> _skillIndex = new Dictionary<string, int>();
@@ -39,7 +42,8 @@ namespace FeelTheMath.Learning
             SkillTitles = root.TryGetValue("skillTitles", out var t) ? MiniJson.Strings(t) : skills;
             var questions = MiniJson.Strings(root["questions"]);
             _s = skills.Length;
-            _in = 2 * _s + 2;
+            _kinds = root.TryGetValue("kindInputs", out var k) ? (int)(double)k : 0;
+            _in = 2 * _s + 2 + _kinds;
             for (int i = 0; i < skills.Length; i++) _skillIndex[skills[i]] = i;
             for (int i = 0; i < questions.Length; i++) _questionIndex[questions[i]] = i;
             _wx = Read(root, "Wx", _in * 3 * _h);
@@ -82,7 +86,8 @@ namespace FeelTheMath.Learning
         private static double Sigmoid(double x) => 1.0 / (1.0 + Math.Exp(-x));
 
         /// <summary>Updates the state with one answer (the GRU step). Unknown skills leave the state as it is.</summary>
-        public void Observe(State state, string skillKey, bool correct, bool isChoice, double gapDays)
+        /// <param name="kind">Where the answer was given; used by models trained with the kind of question as an input.</param>
+        public void Observe(State state, string skillKey, bool correct, bool isChoice, double gapDays, AnswerSource kind = AnswerSource.Quiz)
         {
             int s = SkillIndex(skillKey);
             if (s < 0) return;
@@ -91,11 +96,13 @@ namespace FeelTheMath.Learning
             int H = _h, H3 = 3 * H;
             int row = 2 * s + (correct ? 1 : 0);
             double logGap = Math.Log(1 + Math.Max(0, gapDays));
+            int kindRow = _kinds > 0 && (int)kind >= 0 && (int)kind < _kinds ? 2 * _s + 2 + (int)kind : -1;
             var gx = new double[H3];
             var gh = new double[H3];
             for (int j = 0; j < H3; j++)
             {
-                gx[j] = _wx[row * H3 + j] + (isChoice ? _wx[(2 * _s) * H3 + j] : 0) + logGap * _wx[(2 * _s + 1) * H3 + j] + _bx[j];
+                gx[j] = _wx[row * H3 + j] + (isChoice ? _wx[(2 * _s) * H3 + j] : 0) + logGap * _wx[(2 * _s + 1) * H3 + j] + _bx[j]
+                        + (kindRow >= 0 ? _wx[kindRow * H3 + j] : 0);
                 double acc = _bh[j];
                 for (int k = 0; k < H; k++) acc += h[k] * _wh[k * H3 + j];
                 gh[j] = acc;
@@ -168,10 +175,11 @@ namespace FeelTheMath.Learning
         public readonly bool Correct, IsChoice;
         /// <summary>When it was answered, in seconds since 1970 (UTC).</summary>
         public readonly long Time;
+        public readonly AnswerSource Kind;
 
-        public AnswerRecord(string skillKey, string questionId, bool correct, bool isChoice, long time)
+        public AnswerRecord(string skillKey, string questionId, bool correct, bool isChoice, long time, AnswerSource kind = AnswerSource.Quiz)
         {
-            SkillKey = skillKey; QuestionId = questionId; Correct = correct; IsChoice = isChoice; Time = time;
+            SkillKey = skillKey; QuestionId = questionId; Correct = correct; IsChoice = isChoice; Time = time; Kind = kind;
         }
     }
 
@@ -205,13 +213,13 @@ namespace FeelTheMath.Learning
             double before = Model.Mastery(_h, a.SkillKey);
             double gap = DaysSinceLast(a.Time);
             _answers.Add(a);
-            Model.Observe(_h, a.SkillKey, a.Correct, a.IsChoice, gap);
+            Model.Observe(_h, a.SkillKey, a.Correct, a.IsChoice, gap, a.Kind);
             if (_answers.Count > MaxAnswers) { _answers.RemoveRange(0, _answers.Count - KeepAnswers); Replay(); }
             return (before, Model.Mastery(_h, a.SkillKey));
         }
 
-        public (double before, double after) Record(Question q, bool correct, long time) =>
-            Record(new AnswerRecord(q.SkillKey, q.Id, correct, !q.IsTyped, time));
+        public (double before, double after) Record(Question q, bool correct, long time, AnswerSource kind = AnswerSource.Quiz) =>
+            Record(new AnswerRecord(q.SkillKey, q.Id, correct, !q.IsTyped, time, kind));
 
         private void Replay()
         {
@@ -221,7 +229,7 @@ namespace FeelTheMath.Learning
             {
                 var a = _answers[i];
                 double gap = i == 0 ? 0 : Math.Max(0, (a.Time - prev) / 86400.0);
-                Model.Observe(_h, a.SkillKey, a.Correct, a.IsChoice, gap);
+                Model.Observe(_h, a.SkillKey, a.Correct, a.IsChoice, gap, a.Kind);
                 prev = a.Time;
             }
         }
@@ -254,13 +262,14 @@ namespace FeelTheMath.Learning
 
         // ---------------------------------------------------------------- saving
 
-        /// <summary>One answer per line: time, skill key, question id, 1 or 0 for right, c or t for choice or typed.</summary>
+        /// <summary>One answer per line: time, skill key, question id, 1 or 0 for right, c or t for choice or typed, and the kind (0-4).</summary>
         public string Save()
         {
             var sb = new StringBuilder();
             foreach (var a in _answers)
                 sb.Append(a.Time.ToString(CultureInfo.InvariantCulture)).Append(' ').Append(a.SkillKey).Append(' ')
-                  .Append(a.QuestionId ?? "-").Append(' ').Append(a.Correct ? '1' : '0').Append(' ').Append(a.IsChoice ? 'c' : 't').Append('\n');
+                  .Append(a.QuestionId ?? "-").Append(' ').Append(a.Correct ? '1' : '0').Append(' ').Append(a.IsChoice ? 'c' : 't').Append(' ')
+                  .Append(((int)a.Kind).ToString(CultureInfo.InvariantCulture)).Append('\n');
             return sb.ToString();
         }
 
@@ -273,8 +282,11 @@ namespace FeelTheMath.Learning
                 foreach (var line in saved.Split('\n'))
                 {
                     var p = line.Trim().Split(' ');
-                    if (p.Length != 5 || !long.TryParse(p[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out long time)) continue;
-                    _answers.Add(new AnswerRecord(p[1], p[2] == "-" ? null : p[2], p[3] == "1", p[4] == "c", time));
+                    if (p.Length < 5 || p.Length > 6 || !long.TryParse(p[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out long time)) continue;
+                    // Lines saved before the kind was recorded have 5 fields; those count as quiz answers.
+                    var kind = AnswerSource.Quiz;
+                    if (p.Length == 6 && int.TryParse(p[5], NumberStyles.Integer, CultureInfo.InvariantCulture, out int k) && k >= 0 && k <= 4) kind = (AnswerSource)k;
+                    _answers.Add(new AnswerRecord(p[1], p[2] == "-" ? null : p[2], p[3] == "1", p[4] == "c", time, kind));
                 }
                 if (_answers.Count > MaxAnswers) _answers.RemoveRange(0, _answers.Count - KeepAnswers);
             }

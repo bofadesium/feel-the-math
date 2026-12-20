@@ -42,9 +42,9 @@ class Tracker:
         self.seen = np.zeros(course.n_skills)
         self.recent: list[int] = []
 
-    def __call__(self, skill, q, correct, gap):
+    def __call__(self, skill, q, correct, gap, kind):
         ch = int(self.c.q_choices[q] > 0)
-        self.nm.observe(self.st, skill, correct, ch, gap)
+        self.nm.observe(self.st, skill, correct, ch, gap, kind)
         self.right[skill] += correct
         self.seen[skill] += 1
         self.recent = (self.recent + [q])[-4:]

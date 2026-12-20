@@ -63,13 +63,15 @@ device.
 - **What the model thinks you know**: one coloured block per section, orange to green, with the pass chance per unit.
 - **Where you are** at the end of a unit names your two weakest sections.
 
-How it was trained: deep knowledge tracing (a GRU neural network) on 12,000 simulated learners who play the real
-course, about 1.8 million answers. On learners it never saw, it predicts the next answer better than the standard
-baseline (AUC 0.671 against 0.657 for performance factors analysis), and it predicts the chance of passing a unit
-test with a mean error of 8 points (correlation 0.84 with the learners' hidden knowledge). There are no real-learner
-logs yet, so these numbers come from simulation; the app saves your answers on the device in the training format, so
-real data can retrain it later. Details, honest limits included, are in
-[Tools~/StudentModel](Tools~/StudentModel/README.md).
+How it was trained: deep knowledge tracing (a GRU neural network) on 48,000 simulated learners who play the real
+course, about 7.2 million answers. Because the learners are simulated, it learns not only from right and wrong
+answers but also from each answer's true chance of being right and from what each learner really knows, which made
+its skill estimates about 19% more accurate than training on right and wrong alone. On learners it never saw, it
+predicts the next answer better than the standard baseline (AUC 0.683 against 0.658 for performance factors
+analysis), and it predicts the chance of passing a unit test with a mean error of 7 points (correlation 0.87 with
+the learners' hidden knowledge). There are no real-learner logs yet, so these numbers come from simulation; the app
+saves your answers on the device in the training format, so real data can retrain it later. Details, honest limits
+included, are in [Tools~/StudentModel](Tools~/StudentModel/README.md).
 
 Built for the [Build with AI – PICO Space Program](https://picospaceprogram.devpost.com/) hackathon, **Unity track**.
 It runs in the official **PICO Emulator**; no headset needed.

@@ -149,7 +149,7 @@ namespace FeelTheMath.Lessons.Calc1
                 steps.Add(new ScoredQuizStep("Unit test",
                     $"Unit {_unit.Number} test: one question from every section. Score {CourseProgress.MasteryPercent}% or more to master the unit.",
                     rng => _unit.DrawUnitTest(rng),
-                    (correct, total) => _owner.UnitTestMessage(_unit, correct, total)));
+                    (correct, total) => _owner.UnitTestMessage(_unit, correct, total)) { Kind = AnswerSource.UnitTest });
                 steps.Add(new LiveTextStep("Where you are", () => WrapUp()));
                 return steps;
             }

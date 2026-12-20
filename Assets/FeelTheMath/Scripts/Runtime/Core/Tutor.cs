@@ -56,13 +56,13 @@ namespace FeelTheMath.Core
         }
 
         /// <summary>Records a graded first answer. Questions outside the course (no skill key) are ignored.</summary>
-        public static void RecordAnswer(Question q, bool correct)
+        public static void RecordAnswer(Question q, bool correct, AnswerSource kind)
         {
             if (q == null || string.IsNullOrEmpty(q.SkillKey) || Learner == null) return;
-            var (before, after) = _learner.Record(q, correct, Now);
+            var (before, after) = _learner.Record(q, correct, Now, kind);
             PlayerPrefs.SetString(HistoryKey, _learner.Save());
             PlayerPrefs.Save();
-            Debug.Log($"[FeelTheMath] Model: {q.Id} {(correct ? "right" : "wrong")}, {q.SkillKey} {before:P0} -> {after:P0}");
+            Debug.Log($"[FeelTheMath] Model: {q.Id} {(correct ? "right" : "wrong")} ({kind}), {q.SkillKey} {before:P0} -> {after:P0}");
             Recorded?.Invoke(q, correct, before, after);
         }
 

@@ -30,6 +30,9 @@ namespace FeelTheMath.Core
             _title = title; _intro = intro; _draw = draw; _onFinished = onFinished;
         }
 
+        /// <summary>What the student model is told this set is: a quiz (the default) or a unit test.</summary>
+        public AnswerSource Kind { get; set; } = AnswerSource.Quiz;
+
         public override string Title => _title;
         public override string Instructions =>
             _intro + "\n\nOne try per question. After each one you'll see the right answer and why.\n\n" +
@@ -81,7 +84,7 @@ namespace FeelTheMath.Core
             _answered++;
             if (correct) _correct++;
             Debug.Log($"[FeelTheMath] {_title} Q{_index + 1}: {(correct ? "right" : "wrong")} ({readAs})");
-            Tutor.RecordAnswer(q, correct);
+            Tutor.RecordAnswer(q, correct, Kind);
             if (q.IsTyped) _view.Pad.Locked = true;
             else _view.RevealChoices(choice);
             _view.ShowFeedback(QuestionView.GradedText(q, correct, readAs, note), correct ? Palette.Area : Palette.Slope);
@@ -164,7 +167,7 @@ namespace FeelTheMath.Core
             if (!r.Understood) { _view.Pad.SetStatus(r.Note); return; }
             _tries++;
             Debug.Log($"[FeelTheMath] Practice '{_q.Skill}': {(r.Correct ? "right" : "wrong")} ({r.ReadAs})");
-            if (_tries == 1) Tutor.RecordAnswer(_q, r.Correct);   // the model learns from first tries only, as in training
+            if (_tries == 1) Tutor.RecordAnswer(_q, r.Correct, AnswerSource.Practice);   // the model learns from first tries only, as in training
             if (r.Correct)
             {
                 Completed = true;
@@ -211,7 +214,7 @@ namespace FeelTheMath.Core
             if (Completed) return;
             _tries++;
             Debug.Log($"[FeelTheMath] Practice '{_q.Skill}': picked choice {choice} ({(choice == 0 ? "right" : "wrong")})");
-            if (_tries == 1) Tutor.RecordAnswer(_q, choice == 0);
+            if (_tries == 1) Tutor.RecordAnswer(_q, choice == 0, AnswerSource.Practice);
             if (choice == 0)
             {
                 Completed = true;

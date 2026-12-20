@@ -1,7 +1,7 @@
 """
 Trains the student model on the simulated learners and exports it for the app.
 
-  python3 train.py                       # trains, evaluates, writes the model and a report
+  python3 train.py                       # the shipped settings: trains, evaluates, writes the model and a report
   python3 train.py --epochs 2 --quick    # a fast smoke run
 
 Outputs:
@@ -41,7 +41,7 @@ MAX_LEN = 512
 def split_sequences(d: dict, prefix: str = "") -> list[dict]:
     lengths = d[prefix + "lengths"]
     starts = np.concatenate([[0], np.cumsum(lengths)[:-1]])
-    keys = ["skill", "question", "correct", "kind", "gap", "p_true"] + (["truth"] if prefix else [])
+    keys = ["skill", "question", "correct", "kind", "gap", "p_true"] + (["truth"] if (prefix + "truth") in d else [])
     arrays = {k: np.asarray(d[prefix + k]) for k in keys}   # read each array from the .npz once
     return [{k: arrays[k][s:s + n] for k in keys} for s, n in zip(starts, lengths)]
 
@@ -54,12 +54,17 @@ def batchify(seqs: list[dict], q_choices: np.ndarray, S: int, B: int | None = No
     inp_idx = np.zeros((B, T), np.int32)       # 2*skill + correct of answer t (input)
     inp_choice = np.zeros((B, T), np.float32)
     inp_gap = np.zeros((B, T), np.float32)
+    inp_kind = np.zeros((B, T), np.int32)      # practice, quiz, unit test, exam, smart practice (simulate.KIND_*)
     tgt_skill = np.zeros((B, T), np.int32)     # answer t (target), predicted from the state after answers < t
     tgt_q = np.zeros((B, T), np.int32)
     tgt_choice = np.zeros((B, T), np.float32)
     tgt_gap = np.zeros((B, T), np.float32)
     tgt_y = np.zeros((B, T), np.float32)
+    tgt_p = np.zeros((B, T), np.float32)       # the simulator's true chance of that answer being right
     mask = np.zeros((B, T), np.float32)
+    has_truth = all("truth" in s for s in seqs)
+    S_all = seqs[0]["truth"].shape[1] if has_truth else 0
+    tgt_truth = np.zeros((B, T, S_all), np.float32)   # hidden knowledge just before answer t (simulation only)
     for b, s in enumerate(seqs):
         n = min(T, len(s["skill"]))
         sk, q, y, g = s["skill"][:n], s["question"][:n], s["correct"][:n], s["gap"][:n]
@@ -68,17 +73,22 @@ def batchify(seqs: list[dict], q_choices: np.ndarray, S: int, B: int | None = No
         inp_idx[b, :n] = 2 * sk + y
         inp_choice[b, :n] = ch
         inp_gap[b, :n] = lg
+        inp_kind[b, :n] = s["kind"][:n]
         tgt_skill[b, :n], tgt_q[b, :n], tgt_choice[b, :n], tgt_gap[b, :n], tgt_y[b, :n] = sk, q, ch, lg, y
+        tgt_p[b, :n] = s["p_true"][:n]
+        if has_truth:
+            tgt_truth[b, :n] = s["truth"][:n]
         mask[b, :n] = 1
-    return dict(inp_idx=inp_idx, inp_choice=inp_choice, inp_gap=inp_gap, tgt_skill=tgt_skill, tgt_q=tgt_q,
-                tgt_choice=tgt_choice, tgt_gap=tgt_gap, tgt_y=tgt_y, mask=mask)
+    return dict(inp_idx=inp_idx, inp_choice=inp_choice, inp_gap=inp_gap, inp_kind=inp_kind, tgt_skill=tgt_skill, tgt_q=tgt_q,
+                tgt_choice=tgt_choice, tgt_gap=tgt_gap, tgt_y=tgt_y, tgt_p=tgt_p, mask=mask,
+                **({"tgt_truth": tgt_truth} if has_truth else {}))
 
 
 # ---------------------------------------------------------------------------------------------- model
 
 
-def init_params(key, S: int, Q: int, H: int):
-    I = 2 * S + 2
+def init_params(key, S: int, Q: int, H: int, kinds: int = 0):
+    I = 2 * S + 2 + kinds
     k1, k2, k3 = jax.random.split(key, 3)
     return {
         "Wx": jax.random.normal(k1, (I, 3 * H)) * (1.0 / math.sqrt(4)),
@@ -93,7 +103,10 @@ def init_params(key, S: int, Q: int, H: int):
 def gru_inputs(p, batch, S):
     """Wx @ x for every step, using that x is one-hot plus two numbers (no dense one-hot matrix needed)."""
     Wx = p["Wx"]
-    return Wx[batch["inp_idx"]] + batch["inp_choice"][..., None] * Wx[2 * S] + batch["inp_gap"][..., None] * Wx[2 * S + 1] + p["bx"]
+    g = Wx[batch["inp_idx"]] + batch["inp_choice"][..., None] * Wx[2 * S] + batch["inp_gap"][..., None] * Wx[2 * S + 1] + p["bx"]
+    if Wx.shape[0] > 2 * S + 2:   # optional one-hot of the kind of question (practice, quiz, unit test, exam, smart practice)
+        g = g + Wx[2 * S + 2 + batch["inp_kind"]]
+    return g
 
 
 def forward(p, batch, S):
@@ -130,10 +143,12 @@ def forward(p, batch, S):
     return z, skill_logits, z_rec, post_logits
 
 
-def make_fns(S, l2_q, lam_r=0.1, lam_w1=0.003, lam_w2=3.0):
+def make_fns(S, l2_q, lam_r=0.1, lam_w1=0.003, lam_w2=3.0, soft=False, truth_weight=0.0):
     def loss_fn(p, batch):
-        z, _, z_rec, post = forward(p, batch, S)
-        y, m = batch["tgt_y"], batch["mask"]
+        z, skill_logits, z_rec, post = forward(p, batch, S)
+        # Soft targets: the simulator knows the true chance of each answer being right. Cross-entropy against that
+        # chance has the same expected gradient as against the 0/1 outcome, with far less noise.
+        y, m = (batch["tgt_p"] if soft else batch["tgt_y"]), batch["mask"]
         n = m.sum()
         bce = (optax.sigmoid_binary_cross_entropy(z, y) * m).sum() / n
         rec = (optax.sigmoid_binary_cross_entropy(z_rec, y) * m).sum() / n
@@ -143,7 +158,15 @@ def make_fns(S, l2_q, lam_r=0.1, lam_w1=0.003, lam_w2=3.0):
         diff = (pr[:, 1:] - pr[:, :-1]) * dm
         w1 = jnp.abs(diff).sum() / (dm.sum() * S + 1e-9)
         w2 = (diff ** 2).sum() / (dm.sum() * S + 1e-9)
-        return bce + lam_r * rec + lam_w1 * w1 + lam_w2 * w2 + l2_q * jnp.mean(p["bq"] ** 2)
+        loss = bce + lam_r * rec + lam_w1 * w1 + lam_w2 * w2 + l2_q * jnp.mean(p["bq"] ** 2)
+        if truth_weight > 0 and "tgt_truth" in batch:
+            # Privileged information: in simulation we know what the learner really knows, so the mastery estimates
+            # (every skill, before every answer) are also trained straight against it.
+            tt = jnp.clip(batch["tgt_truth"], 1e-4, 1 - 1e-4)   # padding is 0; keep the log finite
+            # Cross-entropy minus the truth's own entropy (a KL divergence): 0 when the estimate is exactly right.
+            ce = optax.sigmoid_binary_cross_entropy(skill_logits, tt) - optax.sigmoid_binary_cross_entropy(jnp.log(tt / (1 - tt)), tt)
+            loss = loss + truth_weight * (ce * m[..., None]).sum() / (n * S)
+        return loss
 
     @jax.jit
     def predict(p, batch):
@@ -187,14 +210,20 @@ def main() -> None:
     ap.add_argument("--data", default=os.path.join(HERE, "data", "sim.npz"))
     ap.add_argument("--hidden", type=int, default=64)
     ap.add_argument("--epochs", type=int, default=12)
-    ap.add_argument("--batch", type=int, default=64)
-    ap.add_argument("--lr", type=float, default=3e-3)
+    ap.add_argument("--batch", type=int, default=128)
+    ap.add_argument("--lr", type=float, default=4e-3)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--quick", action="store_true", help="use 1500 learners")
     ap.add_argument("--lam-r", type=float, default=0.1, help="DKT+ reconstruction weight")
     ap.add_argument("--lam-w1", type=float, default=0.003, help="DKT+ waviness (L1) weight")
     ap.add_argument("--lam-w2", type=float, default=0.3, help="DKT+ waviness (L2) weight")
     ap.add_argument("--out", default=MODEL_OUT)
+    ap.add_argument("--report", default=REPORT_OUT)
+    ap.add_argument("--kind-input", action="store_true", help="also tell the model what kind of question each answer was")
+    ap.add_argument("--soft-targets", action=argparse.BooleanOptionalAction, default=True,
+                    help="train on the simulator's true chance of each answer instead of the 0/1 outcome")
+    ap.add_argument("--truth-weight", type=float, default=1.0,
+                    help="also train the mastery estimates against the learners' hidden knowledge (when the data has it: simulate.py --train-truth)")
     a = ap.parse_args()
 
     course = sim.load_course()
@@ -223,8 +252,10 @@ def main() -> None:
         for c in chunks:
             yield batchify([data[i] for i in c], course.q_choices, S, a.batch)
 
-    loss_fn, predict = make_fns(S, l2_q=0.02, lam_r=a.lam_r, lam_w1=a.lam_w1, lam_w2=a.lam_w2)
-    params = init_params(jax.random.PRNGKey(a.seed), S, Q, a.hidden)
+    loss_fn, predict = make_fns(S, l2_q=0.02, lam_r=a.lam_r, lam_w1=a.lam_w1, lam_w2=a.lam_w2, soft=a.soft_targets,
+                                truth_weight=a.truth_weight)
+    kinds = len(sim.KIND_NAMES) if a.kind_input else 0
+    params = init_params(jax.random.PRNGKey(a.seed), S, Q, a.hidden, kinds)
     steps_per_epoch = math.ceil(len(train) / a.batch)
     sched = optax.cosine_decay_schedule(a.lr, steps_per_epoch * a.epochs, alpha=0.05)
     opt = optax.chain(optax.clip_by_global_norm(1.0), optax.adamw(sched, weight_decay=1e-4))
@@ -298,7 +329,7 @@ def main() -> None:
             sk, q, y = int(s["skill"][t]), int(s["question"][t]), int(s["correct"][t])
             pn = nm.p_next(st, sk, q, int(course.q_choices[q] > 0), float(s["gap"][t]))
             b = min(9, int(pn * 10)); calib_bins[b] += (1, pn, y)
-            nm.observe(st, sk, y, int(course.q_choices[q] > 0), float(s["gap"][t]))
+            nm.observe(st, sk, y, int(course.q_choices[q] > 0), float(s["gap"][t]), int(s["kind"][t]))
             seen[sk] += 1; right[sk] += y
     corr = float(np.corrcoef(trues, ests)[0, 1])
     mae, mae_naive = float(np.mean(errs)), float(np.mean(errs_naive))
@@ -310,7 +341,7 @@ def main() -> None:
            {"testAuc": round(auc, 4), "pfaAuc": round(auc_pfa, 4), "ceilingAuc": round(auc_oracle, 4),
             "masteryError": round(mae, 4), "masteryCorrelation": round(corr, 4), "trainLearners": len(train)})
     write_report(a, len(train), len(val), len(test), d, auc, ll, auc_pfa, auc_q, auc_oracle, mae, mae_naive, corr, calib_bins)
-    print(f"wrote {os.path.relpath(a.out, REPO)} and {os.path.relpath(REPORT_OUT, REPO)}")
+    print(f"wrote {os.path.relpath(a.out, REPO)} and {os.path.relpath(a.report, REPO)}")
 
 
 def make_golden(nm: NumpyModel, seq: dict, course: sim.Course, n: int = 25) -> dict:
@@ -319,11 +350,12 @@ def make_golden(nm: NumpyModel, seq: dict, course: sim.Course, n: int = 25) -> d
     steps = []
     for t in range(min(n, len(seq["skill"]))):
         sk, q, y, g = int(seq["skill"][t]), int(seq["question"][t]), int(seq["correct"][t]), float(seq["gap"][t])
+        kind = int(seq["kind"][t])
         ch = int(course.q_choices[q] > 0)
         p = nm.p_next(st, sk, q, ch, g)
-        nm.observe(st, sk, y, ch, g)
+        nm.observe(st, sk, y, ch, g, kind)
         steps.append({"skill": course.skills[sk], "question": course.questions[q], "correct": bool(y), "choice": bool(ch),
-                      "gapDays": round(g, 6), "pBefore": round(p, 6)})
+                      "gapDays": round(g, 6), "kind": sim.KIND_NAMES[kind], "pBefore": round(p, 6)})
     return {"answers": steps, "masteryAfter": [round(float(v), 6) for v in nm.mastery(st)]}
 
 
@@ -335,6 +367,8 @@ def export(params, course: sim.Course, H: int, golden: dict, path: str, metrics:
         "format": "feelthemath-dkt-gru-2",
         "about": "Calculus 1 student model (deep knowledge tracing, GRU). Trained by Tools~/StudentModel/train.py on simulated learners; see report.md there.",
         "hidden": H,
+        "kindInputs": int(np.asarray(params["Wx"]).shape[0] - 2 * course.n_skills - 2),
+        "kinds": sim.KIND_NAMES,
         "skills": course.skills,
         "skillTitles": course.titles,
         "questions": course.questions,
@@ -356,11 +390,19 @@ def write_report(a, n_train, n_val, n_test, d, auc, ll, auc_pfa, auc_q, auc_orac
         n, ps, ys = calib[i]
         if n > 0:
             rows.append(f"| {i / 10:.1f}–{(i + 1) / 10:.1f} | {int(n)} | {ps / n:.2f} | {ys / n:.2f} |")
+    how = []
+    if a.soft_targets:
+        how.append("against the simulator's true chance of each answer (soft targets) rather than the 0/1 outcome")
+    if a.truth_weight > 0 and "truth" in d:
+        how.append(f"with its mastery estimates also trained against the learners' hidden knowledge (weight {a.truth_weight})")
+    how_text = (" It was trained " + ", and ".join(how) + ".") if how else ""
     text = f"""# Student model report
 
-Written by `train.py`. The model is a GRU deep-knowledge-tracing network ({a.hidden} hidden units, plus per-skill right and wrong counts and the DKT+ regularisers) trained on
-{n_train} simulated learners ({int(d['lengths'].sum())} answers in the whole data set), {a.epochs} epochs.
-Validation used {n_val} learners and the test {n_test} learners that the model never saw.
+Written by `train.py`. The model is a GRU deep-knowledge-tracing network ({a.hidden} hidden units, plus per-skill right
+and wrong counts and the DKT+ regularisers) trained on {n_train} simulated learners ({int(d['lengths'].sum())} answers
+in the whole data set), {a.epochs} epochs.{how_text} Validation used {n_val} learners and the test {n_test} learners
+that the model never saw. For a comparison of the models tried, on one fixed set of held-out learners, see
+[comparison.md](comparison.md).
 
 ## Predicting the next answer (test learners)
 
@@ -396,7 +438,7 @@ When the model says "70%", about 70% of those answers should be right.
 | --- | --- | --- | --- |
 {chr(10).join(rows)}
 """
-    with open(REPORT_OUT, "w", encoding="utf-8") as f:
+    with open(a.report, "w", encoding="utf-8") as f:
         f.write(text)
 
 

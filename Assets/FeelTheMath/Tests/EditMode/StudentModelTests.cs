@@ -57,15 +57,17 @@ namespace FeelTheMath.Tests
             var golden = (Dictionary<string, object>)root["golden"];
             var answers = (List<object>)golden["answers"];
             Assert.Greater(answers.Count, 5);
+            var kinds = root.TryGetValue("kinds", out var kn) ? MiniJson.Strings(kn) : new string[0];
             var h = Model.NewState();
             foreach (Dictionary<string, object> a in answers)
             {
                 string skill = (string)a["skill"], question = (string)a["question"];
                 bool correct = (bool)a["correct"], choice = (bool)a["choice"];
                 double gap = (double)a["gapDays"];
+                var kind = a.TryGetValue("kind", out var kv) ? (AnswerSource)Array.IndexOf(kinds, (string)kv) : AnswerSource.Quiz;
                 double p = Model.PredictCorrect(h, skill, question, choice, gap);
                 Assert.AreEqual((double)a["pBefore"], p, 1e-4, $"prediction before {question}");
-                Model.Observe(h, skill, correct, choice, gap);
+                Model.Observe(h, skill, correct, choice, gap, kind);
             }
             var after = MiniJson.Numbers(golden["masteryAfter"]);
             for (int s = 0; s < after.Length; s++)

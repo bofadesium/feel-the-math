@@ -23,7 +23,7 @@ Every answer the app would see is logged as one event: (skill, question, right o
 since the last answer). The hidden truth (each learner's real chance of answering every skill) is logged alongside,
 so the trained model can be checked against what the learner actually knows, not only against their answers.
 
-Run:  python3 simulate.py --students 12000 --out data/sim.npz
+Run:  python3 simulate.py            (48,000 learners on 4 processes, about 3 minutes; writes data/sim.npz, ~150 MB)
 """
 
 from __future__ import annotations
@@ -192,7 +192,23 @@ def p_correct(course: Course, world: World, L: Learner, q: int) -> float:
 
 
 def true_skill_probs(course: Course, world: World, L: Learner) -> np.ndarray:
-    """The learner's real chance of answering a typed question of average difficulty, for every skill."""
+    """The learner's real chance of answering a typed question of average difficulty, for every skill (vectorised)."""
+    n = course.n_section_skills
+    k = np.empty(course.n_skills)
+    kn = np.empty(course.n_skills)
+    k[:n] = L.k
+    kn[:n] = L.knack
+    for u, e in course.exam_skill.items():   # an exam skill: its unit's sections, a little lower (mixed questions)
+        secs = course.section_skills[u]
+        k[e] = float(np.mean(L.k[secs])) * 0.95
+        kn[e] = float(np.mean(L.knack[secs]))
+    d = world.skill_difficulty + 0.3
+    z = 5.0 * (k - 0.5) + 0.7 * L.ability + kn - d
+    return (TYPED_GUESS + (1 - TYPED_GUESS - L.slip) / (1 + np.exp(-z))).astype(np.float32)
+
+
+def true_skill_probs_loop(course: Course, world: World, L: Learner) -> np.ndarray:
+    """The same, one skill at a time (kept to check the vectorised version)."""
     out = np.empty(course.n_skills, dtype=np.float32)
     for s in range(course.n_skills):
         k = knowledge(course, L, s)
@@ -251,7 +267,7 @@ class Session:
 
     def __init__(self, course: Course, world: World, L: Learner, rng: np.random.Generator, log_truth: bool, observer=None):
         self.c, self.w, self.L, self.rng, self.log_truth = course, world, L, rng, log_truth
-        self.observer = observer   # called with (skill, question, correct, gap_days) after every logged answer
+        self.observer = observer   # called with (skill, question, correct, gap_days, kind) after every logged answer
         self.log = Log()
         self.events_this_session = 0
         self.session_length = self._session_length()
@@ -286,7 +302,7 @@ class Session:
         if self.log_truth:
             lg.truth.append(true_skill_probs(self.c, self.w, L))
         if self.observer is not None:
-            self.observer(s, q, int(ok), gap)
+            self.observer(s, q, int(ok), gap, kind)
         # Seeing the right answer and the reason teaches, a wrong answer a little more.
         learn(self.c, L, s, feedback * (0.18 if not ok else 0.10))
         self._tick_time()
@@ -442,9 +458,26 @@ def pack(logs: list[Log], with_truth: bool, n_skills: int) -> dict[str, np.ndarr
     return out
 
 
+def _chunk(job):
+    """One worker's share of the learners (multiprocessing)."""
+    n, world_seed, seed, with_truth = job
+    course = load_course()
+    world = World.make(course, np.random.default_rng(world_seed))
+    logs, _ = simulate(course, world, n, seed, log_truth=with_truth)
+    return pack(logs, with_truth, course.n_skills)
+
+
+def concat(packs: list[dict]) -> dict:
+    return {k: np.concatenate([p[k] for p in packs]) for k in packs[0]}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--students", type=int, default=12000)
+    ap.add_argument("--students", type=int, default=48000)
+    ap.add_argument("--workers", type=int, default=min(4, os.cpu_count() or 1),
+                    help="processes to simulate in; the learners depend on this number (the shipped model used 4)")
+    ap.add_argument("--train-truth", action=argparse.BooleanOptionalAction, default=True,
+                    help="also log the training learners' hidden knowledge, for train.py --truth-weight (about 120 bytes per answer)")
     ap.add_argument("--truth-students", type=int, default=600, help="extra held-out learners logged with their hidden knowledge")
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--out", default=os.path.join(HERE, "data", "sim.npz"))
@@ -452,16 +485,27 @@ def main() -> None:
 
     course = load_course()
     world = World.make(course, np.random.default_rng(a.seed))
-    logs, _ = simulate(course, world, a.students, a.seed + 1, log_truth=False)
+    if a.workers > 1:
+        import multiprocessing as mp
+        seeds = np.random.SeedSequence(a.seed + 1).spawn(a.workers)
+        sizes = [a.students // a.workers + (1 if i < a.students % a.workers else 0) for i in range(a.workers)]
+        with mp.Pool(a.workers) as pool:
+            data = concat(pool.map(_chunk, [(n, a.seed, sd, a.train_truth) for n, sd in zip(sizes, seeds)]))
+        n_logs = len(data["lengths"])
+    else:
+        logs, _ = simulate(course, world, a.students, a.seed + 1, log_truth=a.train_truth)
+        data = pack(logs, a.train_truth, course.n_skills)
+        n_logs = len(logs)
+    # The held-out learners with hidden knowledge are always the same ones (same seed), so models trained on
+    # different amounts of data are compared on the same learners.
     truth_logs, _ = simulate(course, world, a.truth_students, a.seed + 2, log_truth=True)
-    data = pack(logs, False, course.n_skills)
     truth = {f"truth_{k}": v for k, v in pack(truth_logs, True, course.n_skills).items()}
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     np.savez_compressed(a.out, **data, **truth, skill_difficulty=world.skill_difficulty, q_difficulty=world.q_difficulty)
 
     ev = data["lengths"].sum()
     kinds = np.bincount(data["kind"], minlength=5)
-    print(f"{len(logs)} learners, {ev} answers (median {int(np.median(data['lengths']))} per learner), "
+    print(f"{n_logs} learners, {ev} answers (median {int(np.median(data['lengths']))} per learner), "
           f"{data['correct'].mean():.1%} right.")
     print("  by kind: " + ", ".join(f"{KIND_NAMES[i]} {kinds[i]}" for i in range(5)))
     print(f"  plus {len(truth_logs)} held-out learners with hidden knowledge logged ({truth['truth_lengths'].sum()} answers).")
