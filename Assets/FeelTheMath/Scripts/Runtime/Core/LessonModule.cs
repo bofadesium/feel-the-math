@@ -113,7 +113,9 @@ namespace FeelTheMath.Core
         ILessonModule CreateUnitTest(int unit);
         /// <summary>The cumulative final exam.</summary>
         ILessonModule CreateChallenge();
-        /// <summary>Questions picked by the student model from your weakest sections (see <see cref="Tutor"/>).</summary>
+        /// <summary>True when the trained student model covers this course, so pass chances and smart practice are shown.</summary>
+        bool HasStudentModel { get; }
+        /// <summary>Questions picked by the student model from your weakest sections (see <see cref="Tutor"/>), or null without the model.</summary>
         ILessonModule CreateSmartPractice();
         /// <summary>The student model's chance that you would master this unit's test now, or -1 before you've answered anything in it.</summary>
         double UnitPassChance(int unit);

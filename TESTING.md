@@ -51,7 +51,7 @@ is mastered (80% or more on its unit test).
 | Quiz | Answer the 3–4 questions | A score with a **Retake with new questions** button. Quizzes don't affect mastery |
 | Unit test | Finish the unit, or press **Test** on the course map to test out | Score out of at least 8. At 80% or more the unit is mastered and the next unit unlocks |
 | Course challenge | After all 8 units are mastered, press **Course challenge: final exam** | 24 typed questions, a 45-minute timer, a question grid (green = answered), Page Up / Page Down to move. Submit shows the score by unit and lets you review missed questions. 70% passes |
-| Reset | Press **Reset progress** twice | Every unit goes back to locked except Unit 1 |
+| Reset | Press **Reset Calculus 1** twice | Every unit of that course goes back to locked except Unit 1 |
 
 **To skip the locks while testing:** in the Unity scene, select `FeelTheMathApp` and tick **Unlock All Units**.
 Every unit and the final exam then open right away.
@@ -61,9 +61,27 @@ Google's) and microphone permission. The PICO Emulator and some headsets ship wi
 case **Speak** shows "This headset has no speech-to-text service. Type your answer instead." and typing works as normal. In the Unity Editor
 on Windows it uses Windows dictation (turn on online speech recognition in Windows privacy settings).
 
-## 5. The student model and smart practice
+## 5. The Calculus 2 course (6 units and a final exam)
 
-The model starts knowing nothing about you. Answer some questions first (for example, work through part of Unit 1, or
+Under **Courses** on the left of the menu, press **Calculus 2**. The course map on the right switches to its 6
+units: Integrals review, Integration techniques, Differential equations, Applying integrals, Parametric & polar, and
+Series. It works like Calculus 1, and Unit 1 is open without finishing Calculus 1. The plan is in
+[`Assets/FeelTheMath/Scripts/Learning/Calculus 2/LESSON_PLAN.md`](Assets/FeelTheMath/Scripts/Learning/Calculus%202/LESSON_PLAN.md).
+
+| What to try | Where | What to do | What you should see |
+| --- | --- | --- | --- |
+| Throw it: a parametric path | Unit 5, section 1 | Point on the board to aim (direction = angle, distance = speed) or use the right stick / arrow keys, then pull the trigger (T) | The ball flies along its path with the orange velocity arrow; the readout shows x, y, dx/dt, dy/dt and dy/dx. A note says where it landed and where dy/dt = 0. Next turns green after a basket at x = 9 m, or after 3 throws |
+| Add it up: partial sums | Unit 6, section 1 | Pull the trigger (or right stick up) to add terms; stick down removes one | The unit square fills by halves (green); the partial sums of 1/2 + 1/4 + ... close in on 1 while 1 + 1/2 + 1/3 + ... keeps climbing. Done at 12 terms |
+| Build sin x from polynomials | Unit 6, section 7 | Pull the trigger (or right stick up) to add a term; point at the graph (or left / right) to move the probe | The orange polynomial matches the blue sine curve over a wider stretch each time; the readout compares sin x and P(x) at the probe. Done at 5 terms (degree 9) |
+| Course challenge | After all 6 units are mastered | As in Calculus 1 | 18 typed questions, 3 per unit, 45 minutes, 70% passes |
+
+The other hands-on steps in Calculus 2 (blocks, slope field, walking, spinning a solid) are the Calculus 1 ones.
+**Unlock All Units** opens both courses.
+
+## 6. The student model and smart practice
+
+The model covers Calculus 1 (it was trained on that course), so pass chances and **Smart practice** appear on the
+Calculus 1 course map only. It starts knowing nothing about you. Answer some questions first (for example, work through part of Unit 1, or
 press **Test** on Unit 1).
 
 | What to try | What to do | What you should see |
@@ -79,7 +97,7 @@ press **Test** on Unit 1).
 
 Logcat shows each update, for example `[FeelTheMath] Model: calc1.u1.s3.q0 wrong, calc1.u1.s3 62% -> 55%`.
 
-## 6. The 3D graphing calculator
+## 7. The 3D graphing calculator
 
 On the menu, under **Start here**, press **3D graphing calculator**. The board shows four graph rows, a keypad, view
 buttons and examples; a cube of 3D space floats to your right (turn your head or the view a little to the right).
@@ -100,15 +118,16 @@ buttons and examples; a cube of 3D space floats to your right (turn your head or
 While the calculator is open the keyboard types into the answer box, so use the **Next** / **Back** buttons on the
 panel (Tab presses the button you point at). Graphs stay until the app closes, so you can leave and come back.
 
-## 7. Optional: run the tests
+## 8. Optional: run the tests
 
 ```
 dotnet test "Tools~/MathsTests"
 ```
 
-Expected: @@COUNT@@ tests pass. They cover the math (derivatives, Riemann sums, Simpson's rule, volumes of revolution,
-speed from samples), the 3D graph reader, the answer checker (typed and spoken maths), the mastery rules, and every course question. Each
-typed answer key is checked against its own answer, and over 80 answers are verified numerically. The student-model
+Expected: 143 tests pass. They cover the math (derivatives, Riemann sums, Simpson's rule, volumes of revolution,
+speed from samples), the 3D graph reader, the answer checker (typed and spoken maths), the mastery rules, and every
+question in both courses. Each typed answer key is checked against its own answer, and over 80 answers per course are
+verified numerically. The student-model
 tests check that the C# model gives the same numbers as the Python one it was trained with, that right answers raise
 an estimate and wrong ones lower it, that saved answers rebuild the same estimates, and that smart practice goes for
 your weakest section.

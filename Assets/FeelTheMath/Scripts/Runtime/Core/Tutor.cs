@@ -55,10 +55,13 @@ namespace FeelTheMath.Core
             }
         }
 
-        /// <summary>Records a graded first answer. Questions outside the course (no skill key) are ignored.</summary>
+        /// <summary>
+        /// Records a graded first answer. Questions the model was not trained on (no skill key, or another course
+        /// such as Calculus 2) are ignored.
+        /// </summary>
         public static void RecordAnswer(Question q, bool correct, AnswerSource kind)
         {
-            if (q == null || string.IsNullOrEmpty(q.SkillKey) || Learner == null) return;
+            if (q == null || string.IsNullOrEmpty(q.SkillKey) || Learner == null || !_learner.Model.KnowsSkill(q.SkillKey)) return;
             var (before, after) = _learner.Record(q, correct, Now, kind);
             PlayerPrefs.SetString(HistoryKey, _learner.Save());
             PlayerPrefs.Save();
@@ -75,11 +78,14 @@ namespace FeelTheMath.Core
             Debug.Log("[FeelTheMath] Model history cleared");
         }
 
-        /// <summary>Has the learner answered anything in this unit yet?</summary>
-        public static bool HasAnswersIn(int unit)
+        /// <summary>Does the trained model cover this course? (It was trained on Calculus 1 only.)</summary>
+        public static bool Covers(string courseId) => Learner != null && _learner.Model.KnowsSkill(Unit.SectionSkillKey(1, 0, courseId));
+
+        /// <summary>Has the learner answered anything in this unit of the course yet?</summary>
+        public static bool HasAnswersIn(int unit, string courseId = Unit.CourseKey)
         {
             if (Learner == null) return false;
-            string prefix = $"{Unit.CourseKey}.u{unit}.";
+            string prefix = $"{courseId}.u{unit}.";
             foreach (var a in _learner.Answers) if (a.SkillKey != null && a.SkillKey.StartsWith(prefix, StringComparison.Ordinal)) return true;
             return false;
         }
