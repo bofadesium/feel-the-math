@@ -6,6 +6,13 @@ and builds as a separate Android app (`com.bofadesium.sunnybackyard`, version `0
 existing Feel the Math lesson, scene (`Assets/FeelTheMath/Scenes/FeelTheMath.unity`) and APK
 (`com.bofadesium.feelthemath`, `0.3.1`) are not replaced.
 
+## Demo video
+
+`Builds/SunnyBackyardDemo.mp4` — a 39-second, 1920×1080 walkthrough of the loop, the QA scenario,
+and the build/test evidence. It is a **stylized explainer, not captured emulator/VR footage**:
+the PICO Emulator was not running in this environment, so no gameplay was recorded. On-screen
+copy says so explicitly.
+
 ## The loop
 
 - 15 items: 5 Recycle, 5 Compost, 5 Landfill (including greasy pizza box → Compost, clean can → Recycle,
