@@ -2,7 +2,10 @@
 
 Newest first.
 
-## 0.4.0 — 2026-12-19: a trained student model and smart practice
+## 0.4.0 — 2026-12-20: a trained student model, a 3D graphing calculator and Calculus 2
+
+@@C2@@### A trained student model and smart practice
+
 
 - **A trained AI model now tracks what you know.** It is a deep-knowledge-tracing network (a GRU with 64 units, plus
   per-section right and wrong counts) trained on 48,000 simulated learners playing the real course, against each
@@ -18,7 +21,20 @@ Newest first.
 - Every question now has a stable id (such as `calc1.u2.s3.q1`) and a skill key, used by the model.
 - New `Tools~/StudentModel` (simulator, training, model comparison, policy evaluation, reports) and
   `Tools~/CourseExport`.
-- 97 tests (10 new), including a check that the C# model matches the Python reference to 1e-4.
+- 10 new tests, including a check that the C# model matches the Python reference to 1e-4.
+
+### A 3D graphing calculator
+
+- **New on the menu: 3D graphing calculator**, a free-play tool next to the first lesson.
+  - Type a line on the keypad or keyboard, or say it with speech-to-text, then press **Graph**.
+  - `z = f(x, y)` (or just `f(x, y)`) draws a surface; `y = f(x)` a curve on the floor plane;
+    `(f(t), g(t), h(t))` a curve through space; `(a, b, c)` a point. Up to 4 graphs, each in its own colour.
+  - Any other letter becomes a slider with - and + buttons.
+  - The graphs float in a cube to your right. Grab it with the trigger and drag to turn it, use the right stick or
+    the Turn, Tilt and Spin buttons, or walk around it. Zoom sets every axis from ±1 to ±50.
+  - Point at a surface to read x, y, z and the slope along x and along y there.
+  - Clear messages for lines it can't draw yet, such as `x^2 + y^2 + z^2 = 9` (it suggests solving for z).
+- 38 new tests for the graph reader.
 
 ## 0.3.1 — 2026-12-18: walking stays in the room
 

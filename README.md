@@ -73,6 +73,26 @@ the learners' hidden knowledge). There are no real-learner logs yet, so these nu
 saves your answers on the device in the training format, so real data can retrain it later. Details, honest limits
 included, are in [Tools~/StudentModel](Tools~/StudentModel/README.md).
 
+### 3D graphing calculator
+
+Under **Start here** on the menu, **3D graphing calculator** is a free-play tool for graphing in VR:
+
+- Type a line on the board's keypad or keyboard, or press **Speak** and say it, then press **Graph**. Up to 4 graphs,
+  each in its own colour.
+
+  | Type | You get |
+  | --- | --- |
+  | `z = x^2 - y^2` or just `x^2 - y^2` | A surface over the floor plane |
+  | `y = sin x` | A curve lying on the floor plane (z = 0) |
+  | `(cos t, sin t, t/4)` | A curve through space, for t from -2π to 2π |
+  | `(1, 2, 3)` | A point |
+
+- **Sliders:** any other letter, such as `a` in `z = a sin(x) cos(y)`, becomes a slider with - and + buttons.
+- The graph floats in a cube to your right. **Grab it with the trigger and drag to turn it**, use the right stick,
+  the Turn and Tilt buttons, or Spin, or just walk around it. Zoom changes the range from ±1 to ±50.
+- **Point at a surface** to read x, y and z there, and the slope along x and along y (the partial derivatives).
+- Equations such as `x^2 + y^2 + z^2 = 9` aren't graphed yet; the calculator suggests solving for z instead.
+
 Built for the [Build with AI – PICO Space Program](https://picospaceprogram.devpost.com/) hackathon, **Unity track**.
 It runs in the official **PICO Emulator**; no headset needed.
 
@@ -120,7 +140,7 @@ In the Editor, run **Feel the Math > Set Up Project** once (makes the scene, mat
 unity build . --target Android --execute-method FeelTheMath.EditorTools.FeelTheMathBuilder.BuildApk --output Builds/FeelTheMath.apk --android-export-type apk
 ```
 
-Math, course and student-model tests (97) run without Unity (`dotnet test "Tools~/MathsTests"`) and as Unity EditMode tests
+Math, course, student-model and graphing tests (@@COUNT@@) run without Unity (`dotnet test "Tools~/MathsTests"`) and as Unity EditMode tests
 (`FeelTheMath.Tests.EditMode`). To try later units without mastering earlier ones, tick **Unlock All Units** on the
 `FeelTheMathApp` object in the scene.
 
@@ -133,6 +153,9 @@ Assets/FeelTheMath/
                         MathExpression (parser), SpokenMath (speech to maths), AnswerKey (grading by meaning),
                         Course / CourseProgress (units, question pools, mastery rules), Calc1/ (the 8 units' content).
                         StudentModel (the trained knowledge-tracing model, its saved answer history, smart practice).
+
+                        Course / CourseProgress (units, question pools, mastery rules), Calc1/ (the 8 units' content),
+                        Graphing/GraphEntry (reads a graph line: surface, curve, space curve or point, with sliders).
   Scripts/Runtime/
     Core/             App shell: lesson runner, module and course catalog, input (controller / mouse / gaze),
                       board, plots, UI.
@@ -141,6 +164,7 @@ Assets/FeelTheMath/
                         Tutor (runs the student model, saves answers), SmartPracticeSteps (skill report, smart practice).
     Lessons/Calculus/ Lesson one: MotionGraphStep, TangentStep, IntegralStep, RevolutionStep, CheckYourself.
                       The course: Calc1CourseModules, LimitApproachStep, SlopeFieldStep.
+    Lessons/Graphing/ The 3D graphing calculator: GrapherStep (board, keypad, sliders), GraphSpace (the 3D cube).
   Editor/             One-click setup, the APK build entry point, and the manifest step for the microphone.
   Resources/StudentModel/  The trained model's weights (JSON, 400 KB).
   Tests/EditMode/     NUnit tests for the math, the answer checker, mastery rules, every course question, and the
