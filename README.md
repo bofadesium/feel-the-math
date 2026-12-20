@@ -197,6 +197,17 @@ The project started from PICO's official Unity XR template (`pico-cli project cr
 Everything in the room (board, graphs, blocks, the swept solid) is generated at runtime from code, so a lesson is
 just C#.
 
+### Sunny Backyard prototype (additive, separate build)
+
+A second, playable VR experience lives in `Assets/SunnyBackyard/`: a cozy trash-sorting yard with 15 items,
+three bins, XR direct hand grab/carry, world-space UI, procedural audio/haptics, a built-in QA auto-run,
+and EditMode/PlayMode tests. It is additive and builds as a separate APK
+(`com.bofadesium.sunnybackyard`, `0.1.0`) so the Feel the Math lesson and its `0.3.1` APK are untouched.
+
+See [Assets/SunnyBackyard/README.md](Assets/SunnyBackyard/README.md) for the loop, build command,
+latest APK hash, test commands and the AC-01–AC-15 QA status. Latest result: EditMode 91/91,
+PlayMode 2/2, APK build succeeded with 0 errors.
+
 ### Adding a lesson module
 
 A module is a class that implements `ILessonModule` and is marked `[LessonModule]`. It returns a list of
