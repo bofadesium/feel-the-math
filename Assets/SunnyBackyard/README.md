@@ -98,8 +98,11 @@ Automated evidence is in `Logs/final-editmode2.xml`, `Logs/final-playmode2.xml`,
 (emulator log, launch PNG, fresh PlayMode XML, 60 s Perfetto trace, and a 58.57 s recording).
 
 The PICO Emulator (`Walkitecture_Test`, emulator-5554) is running; the APK installs, launches,
-and holds ~60 FPS with no app crash/ANR. The recording and Perfetto trace are **idle**, not a
-scripted 15-sort/wrong-bin/outside-drop/reset playthrough; that device run is still pending.
+and holds ~60 FPS with no app crash/ANR. QA's report is on `c9c4989` (`8fd1307a...`); final
+`98159eb` adds log-message-only fixes and is `444d340e621570e589f662984b63e78364fd64b33a97215a48b2c16ea00e4a69`
+(54,332,121 bytes). Re-run PlayMode on the final hash; the device trace/recording are logically
+representative but hash-stale. The recording and Perfetto trace are **idle**, not a scripted
+15-sort/wrong-bin/outside-drop/reset playthrough; that device run is still pending.
 
 | ID | Status | Note |
 |---|---|---|
