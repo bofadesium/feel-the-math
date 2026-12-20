@@ -20,6 +20,15 @@ namespace FeelTheMath.Learning
 
         public int Unit { get; internal set; }
         public string Skill { get; internal set; }
+        /// <summary>0-based section of <see cref="Unit"/> this question belongs to, or -1 for a course-challenge question.</summary>
+        public int SectionIndex { get; internal set; } = -1;
+        /// <summary>
+        /// Stable id of the skill this question practises, as the student model knows it: "calc1.u2.s3" for a
+        /// section, "calc1.u2.exam" for a course-challenge question. Set when the unit is built.
+        /// </summary>
+        public string SkillKey { get; internal set; }
+        /// <summary>Stable id of the question: its skill key, then "p" (practice), "q" (quiz and test pool) or "x" (exam), and its index.</summary>
+        public string Id { get; internal set; }
 
         /// <summary>Optional independent computation of the answer, checked by the unit tests.</summary>
         public Func<double> VerifyValue { get; private set; }
@@ -114,12 +123,26 @@ namespace FeelTheMath.Learning
 
         public const int MinUnitTestLength = 8, MinQuizLength = 3;
 
+        /// <summary>The course id the skill keys start with. Calculus 1 is the only course so far.</summary>
+        public const string CourseKey = "calc1";
+        public static string SectionSkillKey(int unit, int section) => $"{CourseKey}.u{unit}.s{section}";
+        public static string ExamSkillKey(int unit) => $"{CourseKey}.u{unit}.exam";
+
         public Unit(int number, string title, string shortTitle, string summary, int[] quizAfter, Section[] sections, Question[] examPool)
         {
             Number = number; Title = title; ShortTitle = shortTitle; Summary = summary; QuizAfter = quizAfter; Sections = sections; ExamPool = examPool;
-            foreach (var s in sections)
-                foreach (var q in s.AllQuestions) { q.Unit = number; q.Skill = s.Title; }
-            foreach (var q in examPool) { q.Unit = number; q.Skill ??= "Course challenge"; }
+            for (int i = 0; i < sections.Length; i++)
+            {
+                var s = sections[i];
+                foreach (var q in s.AllQuestions) { q.Unit = number; q.Skill = s.Title; q.SectionIndex = i; q.SkillKey = SectionSkillKey(number, i); }
+                for (int k = 0; k < s.Practice.Count; k++) s.Practice[k].Id = $"{s.Practice[k].SkillKey}.p{k}";
+                for (int k = 0; k < s.Pool.Count; k++) s.Pool[k].Id = $"{s.Pool[k].SkillKey}.q{k}";
+            }
+            for (int k = 0; k < examPool.Length; k++)
+            {
+                var q = examPool[k];
+                q.Unit = number; q.Skill ??= "Course challenge"; q.SectionIndex = -1; q.SkillKey = ExamSkillKey(number); q.Id = $"{q.SkillKey}.x{k}";
+            }
         }
 
         public IEnumerable<Question> AllQuestions => Sections.SelectMany(s => s.AllQuestions).Concat(ExamPool);

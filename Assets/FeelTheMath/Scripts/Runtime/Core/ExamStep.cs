@@ -218,6 +218,7 @@ namespace FeelTheMath.Core
             {
                 _graded[i] = !string.IsNullOrWhiteSpace(_answers[i]) && _questions[i].Check(_answers[i]).Correct;
                 if (_graded[i]) _correct++;
+                Tutor.RecordAnswer(_questions[i], _graded[i], AnswerSource.Exam);
             }
             Debug.Log($"[FeelTheMath] Exam submitted: {_correct}/{_questions.Count}");
             _phase = Phase.Results;

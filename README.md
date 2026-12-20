@@ -49,6 +49,30 @@ Past the intro lesson, the menu shows a **Calculus 1 course map** of 8 units:
     choice.
   - Answers are graded by meaning, so `3 + 2x`, `2*x+3` and "two x plus three" all count.
 
+### A trained student model that adapts to you
+
+The course carries a small **AI model trained to make studying easier**. It watches every answer you give (practice,
+quizzes, unit tests, the exam) and estimates, for each of the 52 sections, how likely you are to get a fresh
+question right. It runs on the headset, offline, in well under a millisecond per answer, and nothing leaves the
+device.
+
+- **Pass chance** on the course map: the model's chance that you'd master each unit test if you took it now.
+- **Smart practice** (button on the course map): 10 questions at a time from the sections the model rates lowest.
+  When a section is rated under 50%, its idea and worked example come back on the board before the question.
+  After each answer you see the section's estimate move, for example "48% -> 61%".
+- **What the model thinks you know**: one coloured block per section, orange to green, with the pass chance per unit.
+- **Where you are** at the end of a unit names your two weakest sections.
+
+How it was trained: deep knowledge tracing (a GRU neural network) on 48,000 simulated learners who play the real
+course, about 7.2 million answers. Because the learners are simulated, it learns not only from right and wrong
+answers but also from each answer's true chance of being right and from what each learner really knows, which made
+its skill estimates about 19% more accurate than training on right and wrong alone. On learners it never saw, it
+predicts the next answer better than the standard baseline (AUC 0.683 against 0.658 for performance factors
+analysis), and it predicts the chance of passing a unit test with a mean error of 7 points (correlation 0.87 with
+the learners' hidden knowledge). There are no real-learner logs yet, so these numbers come from simulation; the app
+saves your answers on the device in the training format, so real data can retrain it later. Details, honest limits
+included, are in [Tools~/StudentModel](Tools~/StudentModel/README.md).
+
 Built for the [Build with AI – PICO Space Program](https://picospaceprogram.devpost.com/) hackathon, **Unity track**.
 It runs in the official **PICO Emulator**; no headset needed.
 
@@ -96,7 +120,7 @@ In the Editor, run **Feel the Math > Set Up Project** once (makes the scene, mat
 unity build . --target Android --execute-method FeelTheMath.EditorTools.FeelTheMathBuilder.BuildApk --output Builds/FeelTheMath.apk --android-export-type apk
 ```
 
-Math and course tests (87) run without Unity (`dotnet test "Tools~/MathsTests"`) and as Unity EditMode tests
+Math, course and student-model tests (97) run without Unity (`dotnet test "Tools~/MathsTests"`) and as Unity EditMode tests
 (`FeelTheMath.Tests.EditMode`). To try later units without mastering earlier ones, tick **Unlock All Units** on the
 `FeelTheMathApp` object in the scene.
 
@@ -108,15 +132,21 @@ Assets/FeelTheMath/
   Scripts/Learning/   Pure C# learning layer. No Unity.
                         MathExpression (parser), SpokenMath (speech to maths), AnswerKey (grading by meaning),
                         Course / CourseProgress (units, question pools, mastery rules), Calc1/ (the 8 units' content).
+                        StudentModel (the trained knowledge-tracing model, its saved answer history, smart practice).
   Scripts/Runtime/
     Core/             App shell: lesson runner, module and course catalog, input (controller / mouse / gaze),
                       board, plots, UI.
                         Assessment: AnswerPad (keypad and speech), QuestionView, practice and quiz steps, ExamStep.
                         SpeechToText: Android SpeechRecognizer, Windows dictation in the Editor.
+                        Tutor (runs the student model, saves answers), SmartPracticeSteps (skill report, smart practice).
     Lessons/Calculus/ Lesson one: MotionGraphStep, TangentStep, IntegralStep, RevolutionStep, CheckYourself.
                       The course: Calc1CourseModules, LimitApproachStep, SlopeFieldStep.
   Editor/             One-click setup, the APK build entry point, and the manifest step for the microphone.
-  Tests/EditMode/     NUnit tests for the math, the answer checker, mastery rules and every course question.
+  Resources/StudentModel/  The trained model's weights (JSON, 400 KB).
+  Tests/EditMode/     NUnit tests for the math, the answer checker, mastery rules, every course question, and the
+                      student model (it must match the Python reference to 1e-4).
+Tools~/StudentModel/  Python: the learner simulator, training (JAX), policy evaluation, and the reports.
+Tools~/CourseExport/  Writes the course structure as JSON for training.
 ```
 
 The project started from PICO's official Unity XR template (`pico-cli project create --sdk-type unity --template picoxr`).

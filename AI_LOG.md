@@ -121,3 +121,55 @@ where you type or speak every answer.
    against minimal stand-ins for the Unity APIs it uses, including the Android and Windows speech code paths. It
    compiles cleanly. A real Unity build and an emulator run are still to do.
 
+
+## Session 3 — 2026-12-19: a trained student model
+
+**Developer prompt (summary):** plan the next phase, then "max out my Claude usage by training a model that makes
+math easier to study in a 3D world in the PICO Simulator". The agent proposed a four-step plan (gamification, fresh
+problems from free sources, a trained model, an AI tutor); the developer made the model the priority.
+
+**What the agent did (in a cloud session, no Unity Editor or emulator):**
+
+1. Gave every question a stable id and skill key, and wrote `Tools~/CourseExport` to dump the course as JSON.
+2. Looked for real learner data. The open knowledge-tracing datasets it tried (on Hugging Face) were blocked by the
+   session's network, and none matches this course's sections anyway, so it wrote a learner simulator
+   (`Tools~/StudentModel/simulate.py`) grounded in item response theory, prerequisite-gated learning, forgetting,
+   and the app's real flow (mastery gates, test-outs, retakes, the exam).
+3. Trained deep knowledge tracing (GRU) in JAX, compared it with baselines, and checked its estimates against the
+   simulator's hidden truth. Four rounds, each driven by a failing check:
+   - The C# tests found that five wrong answers *raised* an estimate. Added the DKT+ regularisers (Yeung and Yeung,
+     2018) and made the simulator's wrong-answer feedback teach less.
+   - The model rated a section answered wrong nine times as the learner's best. Cause: simulated learners had no
+     uneven gaps, so per-section evidence wasn't worth learning. Added per-section knacks and misconceptions to the
+     simulator, and per-section right / wrong counts to the model.
+   - A 128-unit model didn't beat the 64-unit one, so the small, fast one ships.
+4. Evaluated ways of picking practice questions on simulated learners (`evaluate_policy.py`). Finding, stated
+   plainly in the report: in simulation, *which* section you practise matters much less than practising at all; the
+   model's picks beat random by under a point. The model's strong result is its pass-chance prediction (correlation
+   0.84 with the hidden truth), which became the course map's "pass chance".
+5. Wrote the C# runtime: the model (`StudentModel.cs`, a GRU forward pass matching the Python reference to 1e-4), the
+   saved answer history, smart practice, the skill report, and hooks in every graded step.
+6. Tests: 97 pass with `dotnet test`. All Unity scripts type-check against Unity's reference assemblies
+   (UnityEngine.Modules from NuGet). A Unity build and an emulator run are still to do.
+
+## Session 3, part 2 — 2026-12-20: a fuller training pass
+
+**Developer prompt:** "start training" (and earlier: max out the usage on training the model).
+
+**What the agent did:**
+
+1. Simulated 4 times more learners (48,000, about 7.2 million answers) in parallel, keeping the same 600 held-out
+   learners so every model is compared on the same people (`compare.py`, [comparison.md](Tools~/StudentModel/comparison.md)).
+2. Tried one change at a time and kept what helped:
+   - 4 times the data: about the same. 128 hidden units instead of 64: about the same. So neither data nor size was
+     the limit.
+   - Training against the simulator's true chance of each answer instead of the 0/1 outcome: mastery error 0.130 to
+     0.108. The noise in right / wrong answers was the limit.
+   - Telling the model the kind of question each answer was: no gain, so the model doesn't use it (the app still
+     records it, to match the training log).
+   - Also training every mastery estimate against the learners' hidden knowledge: the best, with mastery error 0.106
+     and the pass-chance correlation up from 0.73 to 0.83.
+   - The best recipe at 128 units: a little better on every measure, but 2.6 times the size and work per answer
+     on the headset, so the 64-unit model ships.
+3. Shipped the best model, re-ran the 97 tests (the C# model still matches the Python one to 1e-4) and the
+   practice-policy comparison, and updated the reports.

@@ -23,22 +23,28 @@ namespace FeelTheMath.Core
             "Skills here:\n- " + string.Join("\n- ", _section.Skills);
         public override string Readout => $"Section {_number} of {_count}";
 
-        public override void Enter(LessonContext ctx)
+        public override void Enter(LessonContext ctx) => DrawIdea(ctx.Board, _section, "The idea");
+
+        /// <summary>
+        /// Writes a section's idea and worked example on the board (also used by smart practice to review a section).
+        /// Returns the board-local y just below the text.
+        /// </summary>
+        public static float DrawIdea(Board board, Section section, string heading)
         {
-            var board = ctx.Board;
             var c = board.Content;
             float left = -board.Size.x / 2 + 0.06f, width = board.Size.x - 0.12f;
             float y = board.Size.y / 2 - 0.04f;
-            Draw.Text(c, "The idea", new Vector3(left, y, -0.01f), 0.026f, Palette.Curve, TextAnchor.MiddleLeft);
+            Draw.Text(c, heading, new Vector3(left, y, -0.01f), 0.026f, Palette.Curve, TextAnchor.MiddleLeft);
             y -= 0.05f;
             const float h = 0.033f;
-            var idea = Draw.Wrap(_section.Idea, QuestionView.CharsFor(width, h));
+            var idea = Draw.Wrap(section.Idea, QuestionView.CharsFor(width, h));
             Draw.Text(c, idea, new Vector3(left, y, -0.01f), h, Palette.Text, TextAnchor.UpperLeft);
             y -= idea.Split('\n').Length * h * QuestionView.LineFactor + 0.07f;
             Draw.Text(c, "Worked example", new Vector3(left, y, -0.01f), 0.026f, Palette.Highlight, TextAnchor.MiddleLeft);
             y -= 0.05f;
-            var example = Draw.Wrap(_section.Example, QuestionView.CharsFor(width, h));
+            var example = Draw.Wrap(section.Example, QuestionView.CharsFor(width, h));
             Draw.Text(c, example, new Vector3(left, y, -0.01f), h, Palette.Text, TextAnchor.UpperLeft);
+            return y - example.Split('\n').Length * h * QuestionView.LineFactor;
         }
     }
 

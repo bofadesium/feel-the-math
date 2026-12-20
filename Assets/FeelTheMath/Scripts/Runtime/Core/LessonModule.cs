@@ -113,6 +113,10 @@ namespace FeelTheMath.Core
         ILessonModule CreateUnitTest(int unit);
         /// <summary>The cumulative final exam.</summary>
         ILessonModule CreateChallenge();
+        /// <summary>Questions picked by the student model from your weakest sections (see <see cref="Tutor"/>).</summary>
+        ILessonModule CreateSmartPractice();
+        /// <summary>The student model's chance that you would master this unit's test now, or -1 before you've answered anything in it.</summary>
+        double UnitPassChance(int unit);
     }
 
     [AttributeUsage(AttributeTargets.Class, Inherited = false)]

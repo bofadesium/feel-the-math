@@ -2,6 +2,24 @@
 
 Newest first.
 
+## 0.4.0 — 2026-12-19: a trained student model and smart practice
+
+- **A trained AI model now tracks what you know.** It is a deep-knowledge-tracing network (a GRU with 64 units, plus
+  per-section right and wrong counts) trained on 48,000 simulated learners playing the real course, against each
+  answer's true chance of being right and each learner's hidden knowledge as well as right and wrong. Every graded
+  first answer updates it: practice, quizzes, unit tests, the final exam. It runs on the headset, offline, and your
+  answers are saved on the device, with where each was given (practice, quiz, unit test, exam or smart practice).
+- **Pass chance** on the course map: the model's chance that you'd master each unit test today.
+- **Smart practice** on the course map: 10 questions at a time from your weakest sections, with the idea shown again
+  on the board first when a section is under 50%, and each section's estimate shown before and after your answer.
+- **What the model thinks you know**: a block per section, orange to green, with a pass chance per unit.
+- **Where you are** at the end of a unit now names your two weakest sections.
+- **Reset progress** also clears the model's saved answers.
+- Every question now has a stable id (such as `calc1.u2.s3.q1`) and a skill key, used by the model.
+- New `Tools~/StudentModel` (simulator, training, model comparison, policy evaluation, reports) and
+  `Tools~/CourseExport`.
+- 97 tests (10 new), including a check that the C# model matches the Python reference to 1e-4.
+
 ## 0.3.1 — 2026-12-18: walking stays in the room
 
 Found while playing the whole lesson in the PICO Emulator:
