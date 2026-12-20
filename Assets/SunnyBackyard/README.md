@@ -92,22 +92,24 @@ minimum pair distance of 1.00 m and minimum bin clearance of 2.16 m.
 
 ## QA status (AC-01–AC-15)
 
-Automated evidence is in `Logs/final-editmode2.xml`, `Logs/final-playmode2.xml`,
+Automated evidence is in `Logs/final-editmode2.xml`, `Logs/final-playmode3.xml`,
 `Logs/sunnybackyard-build.log`, and the build/APK above. Device evidence is in QA's package:
 `C:\Users\Nj\AppData\Local\hermes\profiles\qa-tester\cache\scratch\sunny-qa-evidence\QA_REPORT.md`
-(emulator log, launch PNG, fresh PlayMode XML, 60 s Perfetto trace, and a 58.57 s recording).
+(final PlayMode XML, 60 s Perfetto trace, and `final-build-recording-60s.mp4`).
 
-The PICO Emulator (`Walkitecture_Test`, emulator-5554) is running; the APK installs, launches,
-and holds ~60 FPS with no app crash/ANR. QA's report is on `c9c4989` (`8fd1307a...`); final
-`98159eb` adds log-message-only fixes and is `444d340e621570e589f662984b63e78364fd64b33a97215a48b2c16ea00e4a69`
-(54,332,121 bytes). Re-run PlayMode on the final hash; the device trace/recording are logically
-representative but hash-stale. The recording and Perfetto trace are **idle**, not a scripted
-15-sort/wrong-bin/outside-drop/reset playthrough; that device run is still pending.
+The PICO Emulator (`Walkitecture_Test`, emulator-5554) is running; the final `98159eb` APK
+(`444d340e621570e589f662984b63e78364fd64b33a97215a48b2c16ea00e4a69`, 54,332,121 bytes)
+installs, launches (PID 25292), and holds ~60 FPS with no app crash/ANR. Final PlayMode is
+3/3, the final 60 s trace has 3,580 frames / avg 0.866 ms / p99 5.166 ms / max 10.647 ms /
+0 jank frames across 30 two-second buckets, and the final recording is 59.47 s. The trace and
+recording are **idle**, not a scripted 15-sort/wrong-bin/outside-drop/reset playthrough; the
+scripted device UI pass remains blocked by the emulator's forward-only ray / off-axis start
+sign, so AC-12 is PASS only with the idle caveat and AC-15 is conditional.
 
 | ID | Status | Note |
 |---|---|---|
-| AC-01 build/launch | PASS | Installed/launched on PICO Emulator 6.3.1; PID 8049; ~60 FPS; no fatal/crash/ANR. Non-critical warnings: `SpatialAdapter: Spatial Camera missing...` and emulator debug-messenger limitation. |
-| AC-02 level contents | PASS (automated; device re-run pending) | 3 bins, 15 items, 5/5/5; hard PlayMode test enforces 0.80 m min pair, 1.00 m min bin clearance, and a clear walkway. Current layout: 1.00 m min pair, 2.16 m min bin clearance. |
+| AC-01 build/launch | PASS | Installed/launched final 98159eb on PICO Emulator 6.3.1; PID 25292; ~60 FPS; no fatal/crash/ANR. Non-critical warnings: `SpatialAdapter: Spatial Camera missing...` and emulator debug-messenger limitation. |
+| AC-02 level contents | PASS | 3 bins, 15 items, 5/5/5; hard PlayMode test enforces 0.80 m min pair, 1.00 m min bin clearance, and a clear walkway. Current layout: 1.00 m min pair, 2.16 m min bin clearance. |
 | AC-03 grab/carry | PARTIAL | XR direct interactors/two hands and release logic pass; actual XR grab/two-hand carry needs device/hands. |
 | AC-04 correct sorting | PASS | 15/15, 1/15 increments, 93.3% at 14, 100% and completion panel asserted. |
 | AC-05 wrong-bin rejection | PASS | Four wrong-bin trials assert no progress, 1.8–2.2 m/s upward ejection with ≤0.35 sideways, >0.05 m rise, and not collected. |
@@ -117,12 +119,12 @@ representative but hash-stale. The recording and Perfetto trace are **idle**, no
 | AC-09 eject physics | PASS | QA asserts vy 1.8–2.2 m/s, sideways ≤0.35 m/s, rise >0.05 m, no progress, not collected. |
 | AC-10 reset/replay | PASS | Reset to 0/15, 0 collected, 15 items; Play Again/replay reaches 100 again. |
 | AC-11 comfort/accessibility | PARTIAL | Locomotion providers and world-space labels/icons asserted; seated/standing height and reach need device. |
-| AC-12 stability/performance | PASS (idle trace; scripted device run pending) | 60 s trace: 3268 frames, avg 1.704 ms, p95 6.479 ms, p99 16.293 ms, max 48.016 ms, jank ≤4.85% per 2 s bucket. It was idle, not a scripted playthrough. |
+| AC-12 stability/performance | PASS (idle trace; scripted device UI pass blocked) | Final 60 s trace: 3,580 frames, avg 0.866 ms, p99 5.166 ms, max 10.647 ms, 0 jank frames across 30 two-second buckets. It was idle, not a scripted playthrough. |
 | AC-13 audio | PARTIAL | Procedural clips and event logs exist; audible/non-clipping check needs device/listener. |
 | AC-14 haptics | PARTIAL | Haptic payloads/logs emitted; emulator logs `no_device`, physical vibration not verifiable. |
-| AC-15 evidence | PASS (evidence package; idle recording, scripted device run pending) | APK hash, emulator log, launch PNG, fresh PlayMode XML, 60 s trace, and 58.57 s recording are present; the recording is idle, not scripted. |
+| AC-15 evidence | Conditional until scripted device pass | APK hash, emulator log, launch PNG, final PlayMode 3/3 XML, final 60 s trace, and 59.47 s idle recording are present; the recording is idle, not scripted. |
 
-Overall: **build, automated logic, and the evidence package are green**; the remaining gaps are
-device-only evidence (actual XR carry, audio/haptic perception, seated/reach, and a scripted
-60 s device recording for full AC-12/AC-15). QA's report notes the idle-only trace/recording
-caveat; a device re-run after this APK is the next step.
+Overall: final build, automated logic, and the evidence package are green; AC-12 is accepted
+only with the idle caveat and AC-15 remains conditional. The remaining gaps are device-only
+evidence (actual XR carry, audio/haptic perception, seated/reach) and the scripted device UI
+pass, which is blocked by the emulator's forward-only ray / off-axis start sign.
