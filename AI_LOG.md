@@ -169,5 +169,7 @@ problems from free sources, a trained model, an AI tutor); the developer made th
      records it, to match the training log).
    - Also training every mastery estimate against the learners' hidden knowledge: the best, with mastery error 0.106
      and the pass-chance correlation up from 0.73 to 0.83.
+   - The best recipe at 128 units: a little better on every measure, but 2.6 times the size and work per answer
+     on the headset, so the 64-unit model ships.
 3. Shipped the best model, re-ran the 97 tests (the C# model still matches the Python one to 1e-4) and the
    practice-policy comparison, and updated the reports.

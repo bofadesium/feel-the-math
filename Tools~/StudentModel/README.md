@@ -56,7 +56,8 @@ The fuller training pass compared these on the 600 held-out learners ([compariso
 | 128 hidden units instead of 64 | About the same |
 | Soft targets (the true chance of each answer) | Clearly better: mastery error 0.130 to 0.108, pass-chance correlation 0.73 to 0.81 |
 | Telling the model the kind of question (practice, quiz, test, ...) | No gain, so the shipped model doesn't use it (`--kind-input`) |
-| Also training mastery against hidden knowledge | Best: mastery error 0.106, correlation 0.73, pass-chance error 0.094, correlation 0.83 |
+| Also training mastery against hidden knowledge | Best: mastery error 0.106, correlation 0.73, pass-chance error 0.094, correlation 0.83 (shipped) |
+| The same at 128 units | A little better again (pass-chance error 0.090, correlation 0.84), but 2.6 times the size and work, so not shipped |
 
 [report.md](report.md) has the shipped model's own test results and calibration, and
 [policy-report.md](policy-report.md) compares ways of picking smart-practice questions.

@@ -17,3 +17,9 @@ knowledge is logged and that no model trains on, whatever data set it was traine
 | 4x data, soft targets | 64 | 40800 | 0.6869 | 0.5843 | 0.1076 | 0.710 | 0.0988 | 0.808 |
 | 4x data, soft targets, question kind as input | 64 | 40800 | 0.6872 | 0.5841 | 0.1076 | 0.708 | 0.0992 | 0.808 |
 | **4x data, soft targets, mastery trained on hidden knowledge (shipped)** | 64 | 40800 | 0.6862 | 0.5848 | 0.1056 | 0.729 | 0.0938 | 0.833 |
+| The same at 128 units | 128 | 40800 | 0.6868 | 0.5844 | 0.1049 | 0.735 | 0.0904 | 0.843 |
+
+The 128-unit version of the shipped recipe is a little better on every measure (most on the pass chance), but it is
+2.6 times the size (1 MB of JSON) and 2.5 times the work per answer, which the headset pays when the app starts and
+replays your saved answers. For gains this small the app keeps the 64-unit model; `python3 train.py --hidden 128`
+builds the other one.
