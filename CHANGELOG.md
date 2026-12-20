@@ -2,6 +2,30 @@
 
 Newest first.
 
+## 0.4.0 — 2026-12-20: the Calculus 2 course
+
+- **Calculus 2 is a new course of 6 units:** integrals review; integration techniques; differential equations;
+  applications of integrals; parametric equations, polar coordinates and vector-valued functions; series. There are
+  42 sections and 243 questions, written for this app. The plan is in
+  `Assets/FeelTheMath/Scripts/Learning/Calculus 2/LESSON_PLAN.md`.
+- **It works like Calculus 1:** an overview, idea and worked example for each section, practice you must get right,
+  quizzes, a unit test that needs 80% to unlock the next unit, a Test button to test out, and a typed or spoken
+  course challenge (18 questions, 3 per unit, 45 minutes, 70% to pass). It doesn't need Calculus 1 to be finished.
+- **Three new hands-on steps:**
+  - **Throw it:** aim and throw a ball into a basket. Its path is drawn as x(t), y(t) with the velocity vector, and
+    the readout shows dx/dt, dy/dt and the slope dy/dx.
+  - **Add it up:** add a series term by term. 1/2 + 1/4 + ... fills a unit square and settles on 1, while the
+    harmonic series keeps climbing.
+  - **Build sin x:** add Maclaurin terms and watch the polynomial hug the sine curve over a wider stretch.
+  - Four Calculus 1 steps come back where their idea does: blocks, slope field, walking and spinning a solid.
+- **Menu:** a **Courses** list switches the course map between Calculus 1 and Calculus 2, with each course's mastered
+  count. The reset button resets only the course shown.
+- The unit, quiz and exam flow moved into a shared `MasteryCourse` class, so a new course is its content plus a short
+  subclass. The exam's rules now give the right number of units and questions for each course.
+- Tests rose from 87 to 95: every content check now runs for both courses, and 93 Calculus 2 answers are verified by
+  an independent computation (numerical integrals, partial sums, Euler steps and RK4 solutions of the differential
+  equations).
+
 ## 0.3.1 — 2026-12-18: walking stays in the room
 
 Found while playing the whole lesson in the PICO Emulator:

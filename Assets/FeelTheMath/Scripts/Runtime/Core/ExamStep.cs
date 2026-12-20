@@ -42,10 +42,14 @@ namespace FeelTheMath.Core
         private string _resultMessage = "";
 
         public ExamStep(string title, Func<System.Random, List<Question>> draw, Func<int, string> unitName, int minutes, int passPercent,
-                        Func<int, int, string> onFinished)
+                        Func<int, int, string> onFinished, int unitCount = 8)
         {
             _title = title; _draw = draw; _unitName = unitName; _minutes = minutes; _passPercent = passPercent; _onFinished = onFinished;
+            _unitCount = unitCount;
         }
+
+        /// <summary>Units in the course, for the rules shown before the questions are drawn.</summary>
+        private readonly int _unitCount;
 
         public override string Title => _title;
         public override bool RequiredToContinue => true;
@@ -57,8 +61,8 @@ namespace FeelTheMath.Core
             : RulesText;
 
         private string RulesText =>
-            $"Covers all {(_questions == null ? 8 : _questions.Select(q => q.Unit).Distinct().Count())} units of the course.\n\n" +
-            $"- {(_questions?.Count ?? 24)} questions, {_minutes} minutes.\n" +
+            $"Covers all {(_questions == null ? _unitCount : _questions.Select(q => q.Unit).Distinct().Count())} units of the course.\n\n" +
+            $"- {(_questions?.Count ?? _unitCount * Course.ExamQuestionsPerUnit)} questions, {_minutes} minutes.\n" +
             "- Every answer is typed or spoken: no multiple choice.\n" +
             "- No feedback until you submit. You can go back and change answers.\n" +
             $"- {_passPercent}% passes. When time runs out, the exam is submitted as it is.";

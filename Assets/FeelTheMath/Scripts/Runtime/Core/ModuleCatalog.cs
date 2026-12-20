@@ -32,10 +32,9 @@ namespace FeelTheMath.Core
             }
         }
 
-        /// <summary>What comes after Calculus 1. Each maps a math course to something you do with your body.</summary>
+        /// <summary>What comes after Calculus 1 and 2. Each maps a math course to something you do with your body.</summary>
         public static readonly RoadmapEntry[] Roadmap =
         {
-            new RoadmapEntry("Calculus 2", "Throw it: integrals of motion", "Throw a ball; its speed graph integrates into the arc you see."),
             new RoadmapEntry("Calculus 3", "Climb the surface: gradients", "Walk a hilly function; the steepest way up is the gradient."),
             new RoadmapEntry("Differential equations", "Circuits you can touch", "Charge a capacitor through a resistor and watch dV/dt = -V/RC fill up."),
             new RoadmapEntry("Linear algebra", "Matrices that move the room", "Grab basis vectors and warp space; then train a tiny neural net by hand."),

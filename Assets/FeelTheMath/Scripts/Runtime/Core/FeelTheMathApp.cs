@@ -111,6 +111,9 @@ namespace FeelTheMath.Core
 
         private bool _confirmReset;
 
+        /// <summary>The course shown on the course map (Calculus 1, Calculus 2, ...). Kept while the app runs.</summary>
+        private static int _courseIndex;
+
         public void ShowMenu()
         {
             EndStep();
@@ -118,17 +121,21 @@ namespace FeelTheMath.Core
             PlayerInput.TextEntryActive = false;
             _ctx.Board.ClearContent();
             _ctx.Board.Title = "Feel the Math";
-            var course = ModuleCatalog.Courses.Count > 0 ? ModuleCatalog.Courses[0] : null;
-            string next = "";
+            var courses = ModuleCatalog.Courses;
+            if (_courseIndex < 0 || _courseIndex >= courses.Count) _courseIndex = 0;
+            var course = courses.Count > 0 ? courses[_courseIndex] : null;
+            var first = courses.Count > 0 ? courses[0] : null;
+            string about = "";
             if (course != null)
             {
                 int up = course.Progress.UpNext;
-                next = up > 0 ? $"\n\nUp next: Unit {up}, {course.UnitLabel(up)}." : course.Progress.IsExamUnlocked ? "\n\nAll units mastered. The course challenge is open!" : "";
+                string next = up > 0 ? $"\n\nUp next: Unit {up}, {course.UnitLabel(up)}." : course.Progress.IsExamUnlocked ? "\n\nAll units mastered. The course challenge is open!" : "";
+                about = $"{course.Title} has {course.UnitCount} units. Each unlocks when you master the one before it: score " + Learning.CourseProgress.MasteryPercent +
+                        "% or more on its unit test. Know a unit already? Press Test to test out of it." + next +
+                        (courses.Count > 1 ? "\n\nSwitch course with the buttons under Courses." : "") + "\n\n";
             }
             _ctx.Panel.Show("Choose a lesson",
-                "Learn the idea with your body first, formulas second.\n\n" +
-                "Calculus 1 has 8 units. Each unlocks when you master the one before it: score " + Learning.CourseProgress.MasteryPercent +
-                "% or more on its unit test. Know a unit already? Press Test to test out of it." + next + "\n\n" +
+                "Learn the idea with your body first, formulas second.\n\n" + about +
                 "Point and pull the trigger to press a button. No controller? Look at a button and press T. Space = Next, B = Back.",
                 "Menu");
             _ctx.Panel.Next.Interactable = false; _ctx.Panel.Back.Interactable = false;
@@ -140,16 +147,35 @@ namespace FeelTheMath.Core
             _menuRoot.SetParent(_ctx.Board.Content, false);
             var p = _ctx.Palette;
 
-            // Left column: the warm-up lesson and the roadmap.
+            // Left column: the warm-up lesson, the courses, and the roadmap.
             float lx = -1.08f, y = 0.6f;
             Draw.Text(_menuRoot, "Start here", new Vector3(lx, y, -0.01f), 0.028f, Palette.Muted, TextAnchor.MiddleLeft);
             y -= 0.1f;
             foreach (var m in ModuleCatalog.Modules)
             {
                 var module = m;
-                WorldButton.Create(_menuRoot, m.Title, new Vector3(lx + 0.47f, y, -0.02f), new Vector2(0.94f, 0.1f), p, () => StartModule(module), 0.03f).Ready = course == null || course.Progress.MasteredCount == 0;
+                WorldButton.Create(_menuRoot, m.Title, new Vector3(lx + 0.47f, y, -0.02f), new Vector2(0.94f, 0.1f), p, () => StartModule(module), 0.03f).Ready = first == null || first.Progress.MasteredCount == 0;
                 Draw.Text(_menuRoot, Draw.Wrap(m.Summary, 52), new Vector3(lx, y - 0.075f, -0.01f), 0.02f, Palette.Muted, TextAnchor.UpperLeft);
                 y -= 0.32f;
+            }
+            if (courses.Count > 1)
+            {
+                Draw.Text(_menuRoot, "Courses", new Vector3(lx, y, -0.01f), 0.028f, Palette.Muted, TextAnchor.MiddleLeft);
+                y -= 0.085f;
+                for (int i = 0; i < courses.Count; i++)
+                {
+                    int index = i;
+                    var c = courses[i];
+                    string label = (i == _courseIndex ? "> " : "") + $"{c.Title}   {c.Progress.MasteredCount} / {c.UnitCount} mastered";
+                    WorldButton.Create(_menuRoot, label, new Vector3(lx + 0.47f, y, -0.02f), new Vector2(0.94f, 0.08f), p, () =>
+                    {
+                        _courseIndex = index;
+                        Debug.Log($"[FeelTheMath] Course map: {courses[index].Title}");
+                        ShowMenu();
+                    }, 0.026f);
+                    y -= 0.1f;
+                }
+                y -= 0.01f;
             }
             Draw.Text(_menuRoot, "Coming next", new Vector3(lx, y, -0.01f), 0.028f, Palette.Muted, TextAnchor.MiddleLeft);
             y -= 0.07f;
@@ -157,7 +183,7 @@ namespace FeelTheMath.Core
             {
                 Draw.Text(_menuRoot, $"{r.Subject}: {r.Title}", new Vector3(lx, y, -0.01f), 0.021f, Palette.Text, TextAnchor.MiddleLeft);
                 Draw.Text(_menuRoot, Draw.Wrap(r.Hook, 64), new Vector3(lx, y - 0.032f, -0.01f), 0.016f, Palette.Muted, TextAnchor.MiddleLeft);
-                y -= 0.08f;
+                y -= 0.075f;
             }
 
             if (course != null) DrawCourseMap(course, p);
@@ -204,15 +230,15 @@ namespace FeelTheMath.Core
             exam.Ready = examOpen;
             string examText = !examOpen ? $"Master all {course.UnitCount} units to unlock. Typed or spoken answers, {Learning.Course.ExamMinutes} minutes."
                 : prog.BestExamPercent >= 0 ? $"Best score {prog.BestExamPercent}%. Typed or spoken answers, {Learning.Course.ExamMinutes} minutes."
-                : $"All 8 units, typed or spoken answers, {Learning.Course.ExamMinutes} minutes.";
+                : $"All {course.UnitCount} units, typed or spoken answers, {Learning.Course.ExamMinutes} minutes.";
             Draw.Text(_menuRoot, examText, new Vector3(x0, y - 0.075f, -0.01f), 0.018f, examOpen ? Palette.Text : Palette.Muted, TextAnchor.MiddleLeft);
 
             WorldButton reset = null;
-            reset = WorldButton.Create(_menuRoot, "Reset progress", new Vector3(x0 + 0.98f, -0.62f, -0.02f), new Vector2(0.26f, 0.06f), p, () =>
+            reset = WorldButton.Create(_menuRoot, $"Reset {course.Title}", new Vector3(x0 + 0.98f, -0.62f, -0.02f), new Vector2(0.26f, 0.06f), p, () =>
             {
                 if (!_confirmReset) { _confirmReset = true; reset.Label = "Sure? Press again"; return; }
                 prog.Reset();
-                Debug.Log("[FeelTheMath] Progress reset");
+                Debug.Log($"[FeelTheMath] Progress reset: {course.Title}");
                 ShowMenu();
             }, 0.016f);
         }

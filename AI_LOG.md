@@ -121,3 +121,24 @@ where you type or speak every answer.
    against minimal stand-ins for the Unity APIs it uses, including the Android and Windows speech code paths. It
    compiles cleanly. A real Unity build and an emulator run are still to do.
 
+## Session 3 — 2026-12-20: the Calculus 2 course
+
+**Developer prompt (summary):** create a Calculus 2 branch and a Calculus 2 folder, build a lesson plan for Calculus 2
+from a pasted course outline (6 units), and do the same as for Calculus 1.
+
+**What the agent did:**
+
+1. Mapped the outline's 6 units and their topics onto 42 sections, and wrote the plan
+   (`Assets/FeelTheMath/Scripts/Learning/Calculus 2/LESSON_PLAN.md`). It left out the outline's proof videos and
+   calculator-only practice, and says why in the plan. All text is written for this app.
+2. Wrote the content in the same format as Calculus 1: each section has an idea, a worked example, practice with a
+   hint and a question pool; each unit has quizzes and 6 typed exam questions. 243 questions in all.
+3. Moved the unit, quiz and exam flow out of the Calculus 1 course class into a shared `MasteryCourse`, so both
+   courses use the same code. Added a course switcher to the menu.
+4. Built three new hands-on steps: throwing a ball along a parametric path, partial sums of a geometric and the
+   harmonic series, and Taylor polynomials of sin x.
+5. Tests: the content tests now run for both courses (95 pass). For Calculus 2 they verify 93 answers by an
+   independent computation, including RK4 solutions of the differential equations.
+6. No Unity Editor was available. The agent type-checked all runtime code with the .NET compiler against
+   stand-ins for the Unity APIs; it compiles cleanly. A Unity build and an emulator run are still to do.
+
