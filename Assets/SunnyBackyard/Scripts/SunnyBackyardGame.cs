@@ -32,7 +32,7 @@ namespace SunnyBackyard
         public bool IsComplete => _finished;
         public bool QaRunning => _qaRoutine != null;
         public int QaFailures => _qaFailures;
-        public bool IsReady => _yardRoot != null && _items.Count == TotalItems && _bins.Count == 3;
+        public bool IsReady => _yardRoot != null && _items.Count == TotalItems && _bins.Count == 3 && _layoutValid;
 
         private Transform _yardRoot;
         private readonly List<TrashItem> _items = new();
@@ -67,6 +67,7 @@ namespace SunnyBackyard
         private bool _qaRunning;
         private Coroutine _qaRoutine;
         private int _qaFailures;
+        private bool _layoutValid;
         private float _lastWrongFeedback = -10f;
         private readonly Dictionary<string, float> _lastHapticByHand = new();
         private readonly List<GameObject> _transientEffects = new();
@@ -126,7 +127,9 @@ namespace SunnyBackyard
             EnsureAudio();
             EnsureControllers();
 
-            ValidateLayout();
+            _layoutValid = ValidateLayout();
+            if (!_layoutValid)
+                Debug.LogError("[SunnyBackyard] Layout validation failed; see warnings above.");
             UpdateProgressVisuals(force: true);
         }
 
@@ -334,25 +337,26 @@ namespace SunnyBackyard
 
         private static Vector3[] ItemSpawnPoints()
         {
-            // 15 positions within ~3 m of the origin, outside the bins and the central walkway.
+            // 15 positions on three rows. The minimum pair distance is 1.00 m and the
+            // nearest item is 2.16 m from every drop center, with no item in the walkway.
             // The order matches SortingRules.Items so the yard is playable without locomotion.
             return new[]
             {
-                new Vector3(-1.6f, 0f, 0.8f),  // can
-                new Vector3(1.6f, 0f, 1.0f),   // glass bottle
-                new Vector3(-2.2f, 0f, -0.4f), // newspaper
-                new Vector3(2.2f, 0f, -0.2f),  // plastic bottle
-                new Vector3(-1.8f, 0f, -1.8f), // cereal box
-                new Vector3(1.8f, 0f, -2.0f),  // pizza box
-                new Vector3(-2.2f, 0f, -1.2f), // banana peel
-                new Vector3(0.6f, 0f, -2.2f),  // coffee grounds
-                new Vector3(-0.8f, 0f, -2.8f), // leaves
-                new Vector3(2.2f, 0f, -2.2f),  // carrot tops
-                new Vector3(-1.4f, 0f, -2.4f), // styrofoam cup
-                new Vector3(1.4f, 0f, -2.6f),  // chip bag
-                new Vector3(-2.6f, 0f, 1.4f),  // ceramic mug
-                new Vector3(2.6f, 0f, 1.6f),   // napkin
-                new Vector3(0f, 0f, -1.6f)     // battery
+                new Vector3(-2.8f, 0f, -2.4f), // can
+                new Vector3(-1.8f, 0f, -2.4f), // glass bottle
+                new Vector3(-0.8f, 0f, -2.4f), // newspaper
+                new Vector3(0.2f, 0f, -2.4f),  // plastic bottle
+                new Vector3(1.2f, 0f, -2.4f),  // cereal box
+                new Vector3(2.2f, 0f, -2.4f),  // pizza box
+                new Vector3(0.0f, 0f, -3.4f),  // banana peel
+                new Vector3(-2.4f, 0f, -0.8f), // coffee grounds
+                new Vector3(-1.4f, 0f, -0.8f), // leaves
+                new Vector3(1.4f, 0f, -0.8f),  // carrot tops
+                new Vector3(2.4f, 0f, -0.8f),  // chip bag
+                new Vector3(-2.4f, 0f, 0.8f),  // styrofoam cup
+                new Vector3(-1.4f, 0f, 0.8f),  // ceramic mug
+                new Vector3(1.4f, 0f, 0.8f),   // napkin
+                new Vector3(2.4f, 0f, 0.8f)    // battery
             };
         }
 
@@ -944,12 +948,21 @@ namespace SunnyBackyard
                 PlaceItemInBin(item, wrongBin);
                 var beforeY = item.transform.position.y;
                 item.SimulateRelease();
+
+                var velocity = item.Body != null ? item.Body.linearVelocity : Vector3.zero;
+                var sideways = new Vector2(velocity.x, velocity.z).magnitude;
+                QaAssert(item.Body != null &&
+                         velocity.y >= 1.8f - 1e-3f && velocity.y <= 2.2f + 1e-3f &&
+                         sideways <= 0.35f,
+                    $"wrong-bin {itemId} -> {wrongBinId} ejected upward at vy={velocity.y:F2} m/s, sideways={sideways:F2} m/s (expected 1.8-2.2 m/s up, <=0.35 sideways).");
+
                 yield return new WaitForSecondsRealtime(0.08f);
-                QaAssert(item.Body != null && item.transform.position.y > beforeY + 0.05f,
-                    $"wrong-bin {itemId} -> {wrongBinId} did not eject upward (dy={item.transform.position.y - beforeY:F2}).");
+                QaAssert(item.transform.position.y > beforeY + 0.05f,
+                    $"wrong-bin {itemId} -> {wrongBinId} rose {item.transform.position.y - beforeY:F2} m after eject (expected >0.05 m).");
+
                 yield return new WaitForSecondsRealtime(0.72f);
-                QaAssert(_correct == 0, $"wrong-bin {itemId} -> {wrongBinId} did not increase progress (actual {_correct})");
-                QaAssert(!item.Collected, $"wrong-bin {itemId} -> {wrongBinId} collected the item");
+                QaAssert(_correct == 0, $"wrong-bin {itemId} -> {wrongBinId} rejected; progress stayed at 0/15 (actual {_correct}).");
+                QaAssert(!item.Collected, $"wrong-bin {itemId} -> {wrongBinId} was collected after eject (collected=true).");
                 item.ResetItem();
                 yield return new WaitForSecondsRealtime(0.2f);
             }
@@ -960,8 +973,8 @@ namespace SunnyBackyard
             outsideItem.transform.SetPositionAndRotation(new Vector3(5.0f, 0.25f, -4.0f), Quaternion.identity);
             outsideItem.SimulateRelease();
             yield return new WaitForSecondsRealtime(0.6f);
-            QaAssert(_correct == 0, "outside drop increased progress");
-            QaAssert(!outsideItem.Collected, "outside drop was collected");
+            QaAssert(_correct == 0, $"outside drop rejected; progress stayed at 0/15 (actual {_correct}/{TotalItems}).");
+            QaAssert(!outsideItem.Collected, "outside drop was collected (collected=true).");
             outsideItem.ResetItem();
 
             // Correct run, with a 93.3% checkpoint after 14.
@@ -978,8 +991,8 @@ namespace SunnyBackyard
                 QaAssert(_correct == i + 1, $"correct sort {i + 1}/{order.Length} progress {_correct}");
                 if (i == 13)
                 {
-                    QaAssert(ProgressCalculator.Percent(_correct) == "93.3%", $"after 14 progress was {ProgressCalculator.Percent(_correct)}");
-                    QaAssert(!IsComplete, "game completed after only 14 sorts");
+                    QaAssert(ProgressCalculator.Percent(_correct) == "93.3%", $"after 14 progress was {ProgressCalculator.Percent(_correct)} (expected 93.3%).");
+                    QaAssert(!IsComplete, $"game remained incomplete after 14 sorts (IsComplete={IsComplete}, progress {_correct}/{TotalItems}).");
                 }
             }
             QaAssert(IsComplete, $"completion not reached (progress {_correct}/{TotalItems})");
@@ -988,14 +1001,14 @@ namespace SunnyBackyard
             // Reset mid/after completion and replay.
             ResetGame();
             yield return new WaitForSecondsRealtime(0.4f);
-            QaAssert(_correct == 0 && !IsComplete, "reset did not return to 0%");
-            QaAssert(_items.Count(i => i.Collected) == 0, "reset left collected items");
+            QaAssert(_correct == 0 && !IsComplete, $"reset returned to 0/15 and was not complete (actual {_correct}/{TotalItems}, IsComplete={IsComplete}).");
+            QaAssert(_items.Count(i => i.Collected) == 0, $"reset left 0 collected items (actual {_items.Count(i => i.Collected)}).");
             QaAssert(_items.Count == 15, $"reset item count is {_items.Count}");
 
             // Play Again path: from completion, reset and run clean to 100 again.
             PlayAgain();
             yield return new WaitForSecondsRealtime(0.4f);
-            QaAssert(_correct == 0, "Play Again did not reset to 0%");
+            QaAssert(_correct == 0, $"Play Again returned to 0/15 (actual {_correct}/{TotalItems}).");
 
             var replayOrder = Enumerable.Range(0, _items.Count).OrderBy(_ => rng.Next()).ToArray();
             for (var i = 0; i < replayOrder.Length; i++)
@@ -1061,25 +1074,53 @@ namespace SunnyBackyard
             };
         }
 
-        private void ValidateLayout()
+        private bool ValidateLayout()
         {
+            var violations = new List<string>();
+            var minPair = float.PositiveInfinity;
+            var minPairText = string.Empty;
+
             for (var i = 0; i < _items.Count; i++)
             {
                 for (var j = i + 1; j < _items.Count; j++)
                 {
                     var distance = Vector3.Distance(_items[i].transform.position, _items[j].transform.position);
-                    if (distance < 0.8f)
-                        Debug.LogWarning($"[SunnyBackyard] Items {_items[i].Definition.Id} and {_items[j].Definition.Id} are {distance:F2} m apart (min 0.8 m).");
+                    if (distance < minPair)
+                    {
+                        minPair = distance;
+                        minPairText = $"{_items[i].Definition.Id}/{_items[j].Definition.Id}";
+                    }
+                    if (distance < 0.8f - 1e-4f)
+                        violations.Add($"items {_items[i].Definition.Id}/{_items[j].Definition.Id} are {distance:F2} m apart (min 0.80 m)");
                 }
             }
 
+            var minBin = float.PositiveInfinity;
             foreach (var item in _items)
             {
-                if (IsNearBin(item.transform.position.x, item.transform.position.z, 1.3f))
-                    Debug.LogWarning($"[SunnyBackyard] Item {item.Definition.Id} is close to a bin.");
+                foreach (var bin in _bins)
+                {
+                    var distance = Vector2.Distance(
+                        new Vector2(item.transform.position.x, item.transform.position.z),
+                        new Vector2(bin.DropTransform.position.x, bin.DropTransform.position.z));
+                    minBin = Mathf.Min(minBin, distance);
+                    if (distance < 1.0f - 1e-4f)
+                        violations.Add($"item {item.Definition.Id} is {distance:F2} m from the {bin.Label} drop center (min 1.00 m)");
+                }
+
                 if (IsInWalkway(item.transform.position.x, item.transform.position.z))
-                    Debug.LogWarning($"[SunnyBackyard] Item {item.Definition.Id} is in the main walkway.");
+                    violations.Add($"item {item.Definition.Id} is in the main walkway");
             }
+
+            if (violations.Count > 0)
+            {
+                foreach (var violation in violations)
+                    Debug.LogWarning($"[SunnyBackyard] Layout violation: {violation}");
+                return false;
+            }
+
+            Debug.Log($"[SunnyBackyard] Layout valid: {minPairText} is closest at {minPair:F2} m, min bin clearance {minBin:F2} m, walkway clear.");
+            return true;
         }
 
         private bool IsNearBin(float x, float z, float radius)

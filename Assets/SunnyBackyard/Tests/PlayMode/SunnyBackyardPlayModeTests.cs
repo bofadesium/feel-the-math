@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
@@ -50,6 +51,50 @@ namespace SunnyBackyard.Tests
                 foreach (var bin in bins)
                     Assert.Greater(Vector3.Distance(item.transform.position, bin.DropTransform.position), 0.75f,
                         $"{item.Definition.Id} spawns inside the {bin.Label} drop volume.");
+        }
+
+        [UnityTest]
+        public IEnumerator SpawnLayoutMeetsHardRules()
+        {
+            yield return SceneManager.LoadSceneAsync(ScenePath, LoadSceneMode.Single);
+
+            var game = Object.FindFirstObjectByType<SunnyBackyardGame>();
+            Assert.IsNotNull(game, "SunnyBackyardGame component missing from the scene.");
+            var deadline = Time.realtimeSinceStartup + 20f;
+            while (game != null && !game.IsReady && Time.realtimeSinceStartup < deadline)
+                yield return null;
+
+            Assert.IsTrue(game.IsReady, "Sunny Backyard layout failed hard validation (spacing, bin clearance, or walkway).");
+
+            var items = Object.FindObjectsByType<TrashItem>(FindObjectsSortMode.None);
+            var bins = Object.FindObjectsByType<TrashBin>(FindObjectsSortMode.None);
+            var violations = new List<string>();
+
+            for (var i = 0; i < items.Length; i++)
+            {
+                for (var j = i + 1; j < items.Length; j++)
+                {
+                    var distance = Vector3.Distance(items[i].transform.position, items[j].transform.position);
+                    if (distance < 0.8f - 1e-4f)
+                        violations.Add($"{items[i].Definition.Id}/{items[j].Definition.Id}={distance:F2} m");
+                }
+
+                foreach (var bin in bins)
+                {
+                    var distance = Vector3.Distance(items[i].transform.position, bin.DropTransform.position);
+                    if (distance < 1.0f - 1e-4f)
+                        violations.Add($"{items[i].Definition.Id}->{bin.Label}={distance:F2} m");
+                }
+
+                var inWalkway = Mathf.Abs(items[i].transform.position.x) < 0.9f &&
+                                items[i].transform.position.z > -0.5f &&
+                                items[i].transform.position.z < 2.6f;
+                if (inWalkway)
+                    violations.Add($"{items[i].Definition.Id} in walkway");
+            }
+
+            Assert.AreEqual(0, violations.Count,
+                $"Spawn layout violations (min pair 0.80 m, min bin 1.00 m, walkway clear): {string.Join("; ", violations)}");
         }
 
         [UnityTest]

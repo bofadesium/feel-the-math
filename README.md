@@ -206,7 +206,7 @@ and EditMode/PlayMode tests. It is additive and builds as a separate APK
 
 See [Assets/SunnyBackyard/README.md](Assets/SunnyBackyard/README.md) for the loop, build command,
 latest APK hash, test commands and the AC-01–AC-15 QA status. Latest result: EditMode 91/91,
-PlayMode 2/2, APK build succeeded with 0 errors.
+PlayMode 3/3, APK build succeeded with 0 errors.
 
 ### Adding a lesson module
 

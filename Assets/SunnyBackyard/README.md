@@ -9,9 +9,10 @@ existing Feel the Math lesson, scene (`Assets/FeelTheMath/Scenes/FeelTheMath.uni
 ## Demo video
 
 `Builds/SunnyBackyardDemo.mp4` — a 39-second, 1920×1080 walkthrough of the loop, the QA scenario,
-and the build/test evidence. It is a **stylized explainer, not captured emulator/VR footage**:
-the PICO Emulator was not running in this environment, so no gameplay was recorded. On-screen
-copy says so explicitly.
+and the build/test evidence. It is a **stylized explainer, not captured emulator/VR gameplay**:
+the MP4 is a motion-graphics walkthrough. QA has since launched the APK on PICO Emulator 6.3.1
+(`Walkitecture_Test`, emulator-5554) and observed ~60 FPS with no crash/ANR, but the video itself
+is not that recording. On-screen copy says so explicitly.
 
 ## The loop
 
@@ -47,8 +48,8 @@ scene with the separate bundle id, and restores the Feel the Math player setting
 Latest build:
 
 - APK: `Builds/SunnyBackyard.apk`
-- Size: `54,331,437` bytes
-- SHA-256: `20889047b5208e557c6a85c0fd8b005fcaa73f3d644bdb1c5e24ea9f6654efb7`
+- Size: `54,331,605` bytes
+- SHA-256: `8fd1307a982c66dffdab9919eab31f286f877f605eb73b2db2dd721862e807db`
 - Build log: `Logs/sunnybackyard-build.log`
 - Result: `Build Succeeded ... 0 errors`
 
@@ -58,21 +59,27 @@ Latest build:
 # 91 EditMode tests (87 Feel the Math + 4 Sunny Backyard rules)
 unity test "C:/repos/feel-the-math" --mode EditMode --output Logs/final-editmode.xml --report-format nunit
 
-# 2 PlayMode tests: bin/spawn balance + the built-in QA scenario (wrong bins, eject, 15/15,
-# 93.3% checkpoint, reset, Play Again/replay)
+# 3 PlayMode tests: bin/spawn balance, hard spawn-layout rules (0.80 m min pair,
+# 1.00 m min bin clearance, walkway clear), and the built-in QA scenario (wrong bins,
+# eject velocity/rise, 15/15, 93.3% checkpoint, reset, Play Again/replay)
 unity test "C:/repos/feel-the-math" --mode PlayMode --output Logs/final-playmode.xml --report-format nunit
 ```
 
-Latest results: EditMode `91/91 passed`; PlayMode `2/2 passed`.
+Latest results: EditMode `91/91 passed`; PlayMode `3/3 passed`.
 
 The PlayMode QA scenario drives the real release/validation path through `TrashItem.SimulateRelease()`
 (the XR-free equivalent of a release) and asserts:
 
 - wrong-bin trials (`pizza_box`→Recycle, `can`→Compost, `styrofoam_cup`→Compost,
-  `battery`→Recycle) add no progress and eject upward;
+  `battery`→Recycle) add no progress, eject at 1.8–2.2 m/s upward with ≤0.35 m/s sideways,
+  rise >0.05 m, and are not collected;
 - an outside drop adds no progress and is not collected;
 - 15 correct sorts reach 15/15 and completion, with a 93.3% checkpoint after 14;
 - reset returns to 0/15 with no collected items; Play Again/replay reaches 100 again.
+
+`SpawnLayoutMeetsHardRules` additionally fails the suite if any pair is <0.80 m, any item is
+<1.00 m from a drop center, or any item is in the main walkway. The current layout has a
+minimum pair distance of 1.00 m and minimum bin clearance of 2.16 m.
 
 ## Controls / setup
 
@@ -85,30 +92,34 @@ The PlayMode QA scenario drives the real release/validation path through `TrashI
 
 ## QA status (AC-01–AC-15)
 
-Automated evidence is in `Logs/final-editmode.xml`, `Logs/final-playmode.xml`,
-`Logs/sunnybackyard-build.log`, and the build/APK above. The PICO Emulator is **not running** in
-this environment (`pico-cli emulator input status` → `ECONNREFUSED 127.0.0.1:20178`), and `adb`
-is not on PATH, so device/emulator install, launch, haptics, audio perception, performance and
-screen-recording evidence cannot be produced here.
+Automated evidence is in `Logs/final-editmode2.xml`, `Logs/final-playmode2.xml`,
+`Logs/sunnybackyard-build.log`, and the build/APK above. Device evidence is in QA's package:
+`C:\Users\Nj\AppData\Local\hermes\profiles\qa-tester\cache\scratch\sunny-qa-evidence\QA_REPORT.md`
+(emulator log, launch PNG, fresh PlayMode XML, 60 s Perfetto trace, and a 58.57 s recording).
+
+The PICO Emulator (`Walkitecture_Test`, emulator-5554) is running; the APK installs, launches,
+and holds ~60 FPS with no app crash/ANR. The recording and Perfetto trace are **idle**, not a
+scripted 15-sort/wrong-bin/outside-drop/reset playthrough; that device run is still pending.
 
 | ID | Status | Note |
 |---|---|---|
-| AC-01 build/launch | PARTIAL | APK builds; install/launch in PICO Emulator blocked (emulator not running). |
-| AC-02 level contents | PASS (automated) | 3 bins, 15 items, 5/5/5 categories, no spawn inside a bin volume. |
-| AC-03 grab/carry | PARTIAL | Release/validation and 15-item run pass; actual XR grab/two-hand carry needs a device. |
-| AC-04 correct sorting | PASS (automated) | QA completes 15/15, 93.3% checkpoint, completion panel. |
-| AC-05 wrong-bin rejection | PASS (automated) | Four wrong-bin trials: no progress, upward eject, not collected. |
-| AC-06 edge cases | PASS (automated) | Key edge-case categories asserted; QA sorts all 15 correctly. |
-| AC-07 progress math | PASS (automated) | 0/6.7/93.3/100 and reset-to-0 asserted. |
-| AC-08 feedback timing | PARTIAL | Audio/haptic event logs include timestamps and payloads; timing capture needs emulator/device. |
-| AC-09 eject physics | PASS (automated) | QA asserts a visible upward rise before falling and no collection. |
-| AC-10 reset/replay | PASS (automated) | QA resets mid/after completion, asserts 0/15, then replays to 100. |
-| AC-11 comfort/accessibility | PARTIAL | Smooth move + snap-turn providers added and asserted; labels/icons/color+icon coding present; comfort/height/reach needs device. |
-| AC-12 stability/performance | BLOCKED | Needs a 60 s emulator/device run and frame timing; not possible without emulator. |
-| AC-13 audio | PARTIAL | Procedural clips and event logs exist; audible/non-clipping check needs emulator. |
-| AC-14 haptics | PARTIAL | Haptic payloads/logs emitted; physical/emulator vibration and event log capture need device. |
-| AC-15 evidence | PARTIAL | Build/hash/test evidence present; emulator log/recording/device event logs missing. |
+| AC-01 build/launch | PASS | Installed/launched on PICO Emulator 6.3.1; PID 8049; ~60 FPS; no fatal/crash/ANR. Non-critical warnings: `SpatialAdapter: Spatial Camera missing...` and emulator debug-messenger limitation. |
+| AC-02 level contents | PASS (automated; device re-run pending) | 3 bins, 15 items, 5/5/5; hard PlayMode test enforces 0.80 m min pair, 1.00 m min bin clearance, and a clear walkway. Current layout: 1.00 m min pair, 2.16 m min bin clearance. |
+| AC-03 grab/carry | PARTIAL | XR direct interactors/two hands and release logic pass; actual XR grab/two-hand carry needs device/hands. |
+| AC-04 correct sorting | PASS | 15/15, 1/15 increments, 93.3% at 14, 100% and completion panel asserted. |
+| AC-05 wrong-bin rejection | PASS | Four wrong-bin trials assert no progress, 1.8–2.2 m/s upward ejection with ≤0.35 sideways, >0.05 m rise, and not collected. |
+| AC-06 edge cases | PASS (mostly) | Full 15-item run sorts every edge case correctly; not every edge case is individually tested in a wrong bin. |
+| AC-07 progress math | PASS | 0→6.7→…→93.3→100, no change on wrong/outside, reset to 0/15. |
+| AC-08 feedback timing | PARTIAL | Audio/haptic/popup/progress fire together and logs include timestamps; timing capture needs device. |
+| AC-09 eject physics | PASS | QA asserts vy 1.8–2.2 m/s, sideways ≤0.35 m/s, rise >0.05 m, no progress, not collected. |
+| AC-10 reset/replay | PASS | Reset to 0/15, 0 collected, 15 items; Play Again/replay reaches 100 again. |
+| AC-11 comfort/accessibility | PARTIAL | Locomotion providers and world-space labels/icons asserted; seated/standing height and reach need device. |
+| AC-12 stability/performance | PASS (idle trace; scripted device run pending) | 60 s trace: 3268 frames, avg 1.704 ms, p95 6.479 ms, p99 16.293 ms, max 48.016 ms, jank ≤4.85% per 2 s bucket. It was idle, not a scripted playthrough. |
+| AC-13 audio | PARTIAL | Procedural clips and event logs exist; audible/non-clipping check needs device/listener. |
+| AC-14 haptics | PARTIAL | Haptic payloads/logs emitted; emulator logs `no_device`, physical vibration not verifiable. |
+| AC-15 evidence | PASS (evidence package; idle recording, scripted device run pending) | APK hash, emulator log, launch PNG, fresh PlayMode XML, 60 s trace, and 58.57 s recording are present; the recording is idle, not scripted. |
 
-Overall: **prototype build and automated logic are green; full QA sign-off requires the PICO
-Emulator/device**. The next step is to start the PICO Emulator, install
-`Builds/SunnyBackyard.apk`, run the suggested QA sequence, and attach the emulator log/recording.
+Overall: **build, automated logic, and the evidence package are green**; the remaining gaps are
+device-only evidence (actual XR carry, audio/haptic perception, seated/reach, and a scripted
+60 s device recording for full AC-12/AC-15). QA's report notes the idle-only trace/recording
+caveat; a device re-run after this APK is the next step.
