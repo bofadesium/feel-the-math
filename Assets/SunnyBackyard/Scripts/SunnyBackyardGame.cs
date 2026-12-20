@@ -962,7 +962,7 @@ namespace SunnyBackyard
 
                 yield return new WaitForSecondsRealtime(0.72f);
                 QaAssert(_correct == 0, $"wrong-bin {itemId} -> {wrongBinId} rejected; progress stayed at 0/15 (actual {_correct}).");
-                QaAssert(!item.Collected, $"wrong-bin {itemId} -> {wrongBinId} was collected after eject (collected=true).");
+                QaAssert(!item.Collected, $"wrong-bin {itemId} -> {wrongBinId} was not collected after eject (collected={item.Collected}).");
                 item.ResetItem();
                 yield return new WaitForSecondsRealtime(0.2f);
             }
@@ -974,7 +974,7 @@ namespace SunnyBackyard
             outsideItem.SimulateRelease();
             yield return new WaitForSecondsRealtime(0.6f);
             QaAssert(_correct == 0, $"outside drop rejected; progress stayed at 0/15 (actual {_correct}/{TotalItems}).");
-            QaAssert(!outsideItem.Collected, "outside drop was collected (collected=true).");
+            QaAssert(!outsideItem.Collected, $"outside drop was not collected (collected={outsideItem.Collected}).");
             outsideItem.ResetItem();
 
             // Correct run, with a 93.3% checkpoint after 14.

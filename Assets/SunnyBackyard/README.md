@@ -48,8 +48,8 @@ scene with the separate bundle id, and restores the Feel the Math player setting
 Latest build:
 
 - APK: `Builds/SunnyBackyard.apk`
-- Size: `54,331,605` bytes
-- SHA-256: `8fd1307a982c66dffdab9919eab31f286f877f605eb73b2db2dd721862e807db`
+- Size: `54,332,121` bytes
+- SHA-256: `444d340e621570e589f662984b63e78364fd64b33a97215a48b2c16ea00e4a69`
 - Build log: `Logs/sunnybackyard-build.log`
 - Result: `Build Succeeded ... 0 errors`
 
