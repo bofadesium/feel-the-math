@@ -110,20 +110,28 @@ namespace SunnyBackyard.Tests
                 yield return null;
 
             Assert.IsTrue(game.IsReady, "Sunny Backyard did not generate the yard.");
+            yield return new WaitForSecondsRealtime(1.2f); // let StartupRoutine recentre to the head
+
+            var head = Camera.main != null ? Camera.main.transform : null;
+            Assert.IsNotNull(head, "Main camera/head is missing; cannot verify QA button height.");
 
             var button = Object.FindObjectsByType<WorldButton3D>(FindObjectsSortMode.None)
                 .FirstOrDefault(b => b.gameObject.name == "Button_QA_Auto_Center");
             Assert.IsNotNull(button, "QA center button Button_QA_Auto_Center is missing.");
-            Assert.AreEqual(new Vector3(0f, 1.5f, 1.8f), button.transform.position, "QA center button position", 0.01f);
-            Assert.AreEqual(Quaternion.Euler(0f, 180f, 0f), button.transform.rotation, "QA center button rotation", 0.01f);
             Assert.IsNotNull(button.GetComponent<XRSimpleInteractable>(), "QA center button is not ray-interactable.");
 
-            var rayOrigin = new Vector3(0f, 1.65f, 0f);
-            var rayDirection = Vector3.forward;
-            Assert.IsTrue(Physics.Raycast(rayOrigin, rayDirection, out var hit, 3f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide),
-                "No collider hit on the default-view center ray.");
+            var flatForward = new Vector3(head.forward.x, 0f, head.forward.z).normalized;
+            var expected = head.position + flatForward * 1.8f;
+            Assert.AreEqual(expected, button.transform.position, "QA center button position relative to head", 0.1f);
+            Assert.AreEqual(head.position.y, button.transform.position.y, "QA center button height relative to head", 0.01f);
+            var expectedRotation = Quaternion.LookRotation(-flatForward, Vector3.up);
+            Assert.Less(Quaternion.Angle(button.transform.rotation, expectedRotation), 1f,
+                "QA center button is not facing the head.");
+
+            Assert.IsTrue(Physics.Raycast(head.position, flatForward, out var hit, 3f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide),
+                "No collider hit on the head-height center ray.");
             Assert.AreEqual(button.gameObject, hit.collider.gameObject,
-                $"Default-view center ray hit {hit.collider.gameObject.name} instead of the QA center button.");
+                $"Head-height center ray hit {hit.collider.gameObject.name} instead of the QA center button.");
         }
 
         [UnityTest]

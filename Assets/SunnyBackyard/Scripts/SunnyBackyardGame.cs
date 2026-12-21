@@ -35,6 +35,7 @@ namespace SunnyBackyard
         public bool IsReady => _yardRoot != null && _items.Count == TotalItems && _bins.Count == 3 && _layoutValid;
 
         private Transform _yardRoot;
+        private WorldButton3D _qaCenterButton;
         private readonly List<TrashItem> _items = new();
         private readonly List<TrashBin> _bins = new();
         private TrashBin _recycleBin;
@@ -108,7 +109,18 @@ namespace SunnyBackyard
             _yardRoot.SetPositionAndRotation(
                 new Vector3(head.transform.position.x, 0f, head.transform.position.z),
                 Quaternion.LookRotation(forward.normalized, Vector3.up));
+
+            // Keep the QA button at the device's actual eye height, 1.8 m ahead, rather than
+            // the design-time 1.5 m world height (which sat ~1 m above a seated/low head).
+            if (_qaCenterButton != null)
+            {
+                var local = _qaCenterButton.transform.localPosition;
+                _qaCenterButton.transform.localPosition = new Vector3(local.x, head.transform.position.y, local.z);
+            }
+
             Debug.Log($"[SunnyBackyard] Recentered yard to head {head.transform.position}, yaw {_yardRoot.eulerAngles.y:F0}");
+            if (_qaCenterButton != null)
+                Debug.Log($"[SunnyBackyard] QA center button at head height {_qaCenterButton.transform.position.y:F2}");
         }
 
         // ------------------------------------------------------------------ build
@@ -431,9 +443,9 @@ namespace SunnyBackyard
 
                 // QA-only forward-facing button at the default view center, so a center
                 // controller-ray tap can start the scripted device pass without aiming.
-                var qaCenter = MakeButton("QA Auto (debug)", new Vector3(0f, 1.5f, 1.8f), Quaternion.Euler(0f, 180f, 0f),
-                    new Color(0.42f, 0.52f, 0.66f), StartQaScenario, new Vector3(0.8f, 0.8f, 0.14f));
-                qaCenter.gameObject.name = "Button_QA_Auto_Center";
+                _qaCenterButton = MakeButton("QA Auto (debug)", new Vector3(0f, 1.5f, 1.8f), Quaternion.Euler(0f, 180f, 0f),
+                    new Color(0.42f, 0.52f, 0.66f), StartQaScenario, new Vector3(0.8f, 0.6f, 0.14f));
+                _qaCenterButton.gameObject.name = "Button_QA_Auto_Center";
                 Debug.Log("[SunnyBackyard] QA center button enabled at (0, 1.5, 1.8) facing -Z");
             }
         }

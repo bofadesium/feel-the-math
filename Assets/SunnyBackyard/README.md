@@ -48,8 +48,8 @@ scene with the separate bundle id, and restores the Feel the Math player setting
 Latest build:
 
 - APK: `Builds/SunnyBackyard.apk`
-- Size: `54,332,017` bytes
-- SHA-256: `4a80eb354087a5076786acbd421edd0c1d058287b8c14442f0317e2a74569376`
+- Size: `54,330,461` bytes
+- SHA-256: `426c85753ddbcc35bea4256434b6cea64f8977adb5e38c788cb9c607df32a078`
 - Build log: `Logs/sunnybackyard-build.log`
 - Result: `Build Succeeded ... 0 errors`
 
@@ -82,9 +82,10 @@ The PlayMode QA scenario drives the real release/validation path through `TrashI
 minimum pair distance of 1.00 m and minimum bin clearance of 2.16 m.
 
 `QaCenterButtonIsForwardFacingAndUnobstructed` verifies the QA-only center button
-`Button_QA_Auto_Center` at `(0, 1.5, 1.8)`, rotation `Euler(0, 180, 0)`, its
-`XRSimpleInteractable`, and that a ray from `(0, 1.65, 0)` along `+Z` hits the button and not
-another collider.
+`Button_QA_Auto_Center` after `RecenterToHead`: it sits `head.position + flatForward * 1.8 m`,
+at `head.position.y`, faces `-flatForward`, has an `XRSimpleInteractable`, and a ray from the
+head along the flat forward hits the button and not another collider. The button is resized
+to 0.8 × 0.6 × 0.14 m so it clears the floor at low device head heights.
 
 ## Controls / setup
 
@@ -104,10 +105,12 @@ Automated evidence is in `Logs/final-editmode2.xml`, `Logs/final-playmode3.xml`,
 
 The PICO Emulator (`Walkitecture_Test`, emulator-5554) is running; the prior `98159eb` APK
 (`444d340e...`, 54,332,121 bytes) installed/launched (PID 25292) and held ~60 FPS with no
-crash/ANR. The new QA-button build `4a80eb35...` (`54,332,017` bytes) adds the forward-facing
-`Button_QA_Auto_Center` at `(0, 1.5, 1.8)` behind `enableQaButton`; PlayMode is 4/4. The prior
-60 s trace (3,580 frames / avg 0.866 ms / p99 5.166 ms / max 10.647 ms / 0 jank) and 59.47 s
-recording are from `98159eb`; QA should reinstall `4a80eb35...` for the scripted device pass.
+crash/ANR. The QA-button build `4a80eb35...` (`54,332,017` bytes) added the forward-facing
+button; the current head-height build `426c8575...` (`54,330,461` bytes) adjusts
+`Button_QA_Auto_Center` to `head.position.y` during `RecenterToHead` so it is not ~1 m above
+a low device head. PlayMode is 4/4 on this build. The prior 60 s trace (3,580 frames / avg
+0.866 ms / p99 5.166 ms / max 10.647 ms / 0 jank) and 59.47 s recording are from `98159eb`;
+QA should reinstall `426c8575...` for the scripted device pass.
 The trace/recording are **idle**, not a scripted 15-sort/wrong-bin/outside-drop/reset
 playthrough, so AC-12 is PASS only with the idle caveat and AC-15 is conditional until the
 scripted pass runs on the new build.
