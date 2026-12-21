@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using Unity.XR.CoreUtils;
 
 namespace SunnyBackyard.Tests
@@ -95,6 +96,34 @@ namespace SunnyBackyard.Tests
 
             Assert.AreEqual(0, violations.Count,
                 $"Spawn layout violations (min pair 0.80 m, min bin 1.00 m, walkway clear): {string.Join("; ", violations)}");
+        }
+
+        [UnityTest]
+        public IEnumerator QaCenterButtonIsForwardFacingAndUnobstructed()
+        {
+            yield return SceneManager.LoadSceneAsync(ScenePath, LoadSceneMode.Single);
+
+            var game = Object.FindFirstObjectByType<SunnyBackyardGame>();
+            Assert.IsNotNull(game, "SunnyBackyardGame component missing from the scene.");
+            var deadline = Time.realtimeSinceStartup + 20f;
+            while (game != null && !game.IsReady && Time.realtimeSinceStartup < deadline)
+                yield return null;
+
+            Assert.IsTrue(game.IsReady, "Sunny Backyard did not generate the yard.");
+
+            var button = Object.FindObjectsByType<WorldButton3D>(FindObjectsSortMode.None)
+                .FirstOrDefault(b => b.gameObject.name == "Button_QA_Auto_Center");
+            Assert.IsNotNull(button, "QA center button Button_QA_Auto_Center is missing.");
+            Assert.AreEqual(new Vector3(0f, 1.5f, 1.8f), button.transform.position, "QA center button position", 0.01f);
+            Assert.AreEqual(Quaternion.Euler(0f, 180f, 0f), button.transform.rotation, "QA center button rotation", 0.01f);
+            Assert.IsNotNull(button.GetComponent<XRSimpleInteractable>(), "QA center button is not ray-interactable.");
+
+            var rayOrigin = new Vector3(0f, 1.65f, 0f);
+            var rayDirection = Vector3.forward;
+            Assert.IsTrue(Physics.Raycast(rayOrigin, rayDirection, out var hit, 3f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide),
+                "No collider hit on the default-view center ray.");
+            Assert.AreEqual(button.gameObject, hit.collider.gameObject,
+                $"Default-view center ray hit {hit.collider.gameObject.name} instead of the QA center button.");
         }
 
         [UnityTest]

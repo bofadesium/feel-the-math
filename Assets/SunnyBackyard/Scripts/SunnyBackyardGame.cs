@@ -426,7 +426,16 @@ namespace SunnyBackyard
 
             MakeButton("Reset", signPos + rotation * new Vector3(0.0f, -0.85f, 0.55f), rotation, new Color(0.55f, 0.50f, 0.44f), ResetGame);
             if (enableQaButton)
+            {
                 MakeButton("QA Auto (debug)", signPos + rotation * new Vector3(0.0f, -1.35f, 0.55f), rotation, new Color(0.42f, 0.52f, 0.66f), StartQaScenario);
+
+                // QA-only forward-facing button at the default view center, so a center
+                // controller-ray tap can start the scripted device pass without aiming.
+                var qaCenter = MakeButton("QA Auto (debug)", new Vector3(0f, 1.5f, 1.8f), Quaternion.Euler(0f, 180f, 0f),
+                    new Color(0.42f, 0.52f, 0.66f), StartQaScenario, new Vector3(0.8f, 0.8f, 0.14f));
+                qaCenter.gameObject.name = "Button_QA_Auto_Center";
+                Debug.Log("[SunnyBackyard] QA center button enabled at (0, 1.5, 1.8) facing -Z");
+            }
         }
 
         private void BuildCompletionButtons()
@@ -1231,16 +1240,19 @@ namespace SunnyBackyard
         }
 
         private WorldButton3D MakeButton(string label, Vector3 worldPosition, Quaternion rotation, Color color, UnityAction onClick)
+            => MakeButton(label, worldPosition, rotation, color, onClick, new Vector3(0.55f, 0.24f, 0.14f));
+
+        private WorldButton3D MakeButton(string label, Vector3 worldPosition, Quaternion rotation, Color color, UnityAction onClick, Vector3 size)
         {
             var go = new GameObject($"Button_{label}");
             go.transform.SetParent(_yardRoot, false);
             go.transform.SetPositionAndRotation(worldPosition, rotation);
             go.transform.localScale = Vector3.one;
             var box = go.AddComponent<BoxCollider>();
-            box.size = new Vector3(0.55f, 0.24f, 0.14f);
+            box.size = size;
             box.isTrigger = true;
             var visual = CreatePrimitive("ButtonFace", PrimitiveType.Cube, Vector3.zero, Quaternion.identity,
-                new Vector3(0.52f, 0.22f, 0.10f), MakeMaterial("ButtonColor", color, 0.3f), collider: false);
+                new Vector3(size.x, size.y, 0.10f), MakeMaterial("ButtonColor", color, 0.3f), collider: false);
             visual.transform.SetParent(go.transform, false);
             visual.transform.localPosition = Vector3.zero;
             var button = go.AddComponent<WorldButton3D>();

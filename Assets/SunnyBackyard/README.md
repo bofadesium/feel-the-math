@@ -48,8 +48,8 @@ scene with the separate bundle id, and restores the Feel the Math player setting
 Latest build:
 
 - APK: `Builds/SunnyBackyard.apk`
-- Size: `54,332,121` bytes
-- SHA-256: `444d340e621570e589f662984b63e78364fd64b33a97215a48b2c16ea00e4a69`
+- Size: `54,332,017` bytes
+- SHA-256: `4a80eb354087a5076786acbd421edd0c1d058287b8c14442f0317e2a74569376`
 - Build log: `Logs/sunnybackyard-build.log`
 - Result: `Build Succeeded ... 0 errors`
 
@@ -59,13 +59,13 @@ Latest build:
 # 91 EditMode tests (87 Feel the Math + 4 Sunny Backyard rules)
 unity test "C:/repos/feel-the-math" --mode EditMode --output Logs/final-editmode.xml --report-format nunit
 
-# 3 PlayMode tests: bin/spawn balance, hard spawn-layout rules (0.80 m min pair,
-# 1.00 m min bin clearance, walkway clear), and the built-in QA scenario (wrong bins,
-# eject velocity/rise, 15/15, 93.3% checkpoint, reset, Play Again/replay)
+# 4 PlayMode tests: bin/spawn balance, hard spawn-layout rules (0.80 m min pair,
+# 1.00 m min bin clearance, walkway clear), the QA-only forward button, and the built-in
+# QA scenario (wrong bins, eject velocity/rise, 15/15, 93.3% checkpoint, reset, replay)
 unity test "C:/repos/feel-the-math" --mode PlayMode --output Logs/final-playmode.xml --report-format nunit
 ```
 
-Latest results: EditMode `91/91 passed`; PlayMode `3/3 passed`.
+Latest results: EditMode `91/91 passed`; PlayMode `4/4 passed`.
 
 The PlayMode QA scenario drives the real release/validation path through `TrashItem.SimulateRelease()`
 (the XR-free equivalent of a release) and asserts:
@@ -80,6 +80,11 @@ The PlayMode QA scenario drives the real release/validation path through `TrashI
 `SpawnLayoutMeetsHardRules` additionally fails the suite if any pair is <0.80 m, any item is
 <1.00 m from a drop center, or any item is in the main walkway. The current layout has a
 minimum pair distance of 1.00 m and minimum bin clearance of 2.16 m.
+
+`QaCenterButtonIsForwardFacingAndUnobstructed` verifies the QA-only center button
+`Button_QA_Auto_Center` at `(0, 1.5, 1.8)`, rotation `Euler(0, 180, 0)`, its
+`XRSimpleInteractable`, and that a ray from `(0, 1.65, 0)` along `+Z` hits the button and not
+another collider.
 
 ## Controls / setup
 
@@ -97,18 +102,19 @@ Automated evidence is in `Logs/final-editmode2.xml`, `Logs/final-playmode3.xml`,
 `C:\Users\Nj\AppData\Local\hermes\profiles\qa-tester\cache\scratch\sunny-qa-evidence\QA_REPORT.md`
 (final PlayMode XML, 60 s Perfetto trace, and `final-build-recording-60s.mp4`).
 
-The PICO Emulator (`Walkitecture_Test`, emulator-5554) is running; the final `98159eb` APK
-(`444d340e621570e589f662984b63e78364fd64b33a97215a48b2c16ea00e4a69`, 54,332,121 bytes)
-installs, launches (PID 25292), and holds ~60 FPS with no app crash/ANR. Final PlayMode is
-3/3, the final 60 s trace has 3,580 frames / avg 0.866 ms / p99 5.166 ms / max 10.647 ms /
-0 jank frames across 30 two-second buckets, and the final recording is 59.47 s. The trace and
-recording are **idle**, not a scripted 15-sort/wrong-bin/outside-drop/reset playthrough; the
-scripted device UI pass remains blocked by the emulator's forward-only ray / off-axis start
-sign, so AC-12 is PASS only with the idle caveat and AC-15 is conditional.
+The PICO Emulator (`Walkitecture_Test`, emulator-5554) is running; the prior `98159eb` APK
+(`444d340e...`, 54,332,121 bytes) installed/launched (PID 25292) and held ~60 FPS with no
+crash/ANR. The new QA-button build `4a80eb35...` (`54,332,017` bytes) adds the forward-facing
+`Button_QA_Auto_Center` at `(0, 1.5, 1.8)` behind `enableQaButton`; PlayMode is 4/4. The prior
+60 s trace (3,580 frames / avg 0.866 ms / p99 5.166 ms / max 10.647 ms / 0 jank) and 59.47 s
+recording are from `98159eb`; QA should reinstall `4a80eb35...` for the scripted device pass.
+The trace/recording are **idle**, not a scripted 15-sort/wrong-bin/outside-drop/reset
+playthrough, so AC-12 is PASS only with the idle caveat and AC-15 is conditional until the
+scripted pass runs on the new build.
 
 | ID | Status | Note |
 |---|---|---|
-| AC-01 build/launch | PASS | Installed/launched final 98159eb on PICO Emulator 6.3.1; PID 25292; ~60 FPS; no fatal/crash/ANR. Non-critical warnings: `SpatialAdapter: Spatial Camera missing...` and emulator debug-messenger limitation. |
+| AC-01 build/launch | PASS | Installed/launched 98159eb on PICO Emulator 6.3.1; PID 25292; ~60 FPS; no fatal/crash/ANR. Non-critical warnings: `SpatialAdapter: Spatial Camera missing...` and emulator debug-messenger limitation. |
 | AC-02 level contents | PASS | 3 bins, 15 items, 5/5/5; hard PlayMode test enforces 0.80 m min pair, 1.00 m min bin clearance, and a clear walkway. Current layout: 1.00 m min pair, 2.16 m min bin clearance. |
 | AC-03 grab/carry | PARTIAL | XR direct interactors/two hands and release logic pass; actual XR grab/two-hand carry needs device/hands. |
 | AC-04 correct sorting | PASS | 15/15, 1/15 increments, 93.3% at 14, 100% and completion panel asserted. |
@@ -122,7 +128,7 @@ sign, so AC-12 is PASS only with the idle caveat and AC-15 is conditional.
 | AC-12 stability/performance | PASS (idle trace; scripted device UI pass blocked) | Final 60 s trace: 3,580 frames, avg 0.866 ms, p99 5.166 ms, max 10.647 ms, 0 jank frames across 30 two-second buckets. It was idle, not a scripted playthrough. |
 | AC-13 audio | PARTIAL | Procedural clips and event logs exist; audible/non-clipping check needs device/listener. |
 | AC-14 haptics | PARTIAL | Haptic payloads/logs emitted; emulator logs `no_device`, physical vibration not verifiable. |
-| AC-15 evidence | Conditional until scripted device pass | APK hash, emulator log, launch PNG, final PlayMode 3/3 XML, final 60 s trace, and 59.47 s idle recording are present; the recording is idle, not scripted. |
+| AC-15 evidence | Conditional until scripted device pass | APK hash, emulator log, launch PNG, 4/4 PlayMode XML, final 60 s trace, and 59.47 s idle recording are present; the recording is idle, not scripted. |
 
 Overall: final build, automated logic, and the evidence package are green; AC-12 is accepted
 only with the idle caveat and AC-15 remains conditional. The remaining gaps are device-only
