@@ -88,7 +88,7 @@ Under **Start here** on the menu, **3D graphing calculator** is a free-play tool
   | `(1, 2, 3)` | A point |
 
 - **Sliders:** any other letter, such as `a` in `z = a sin(x) cos(y)`, becomes a slider with - and + buttons.
-- The graph floats in a cube to your right. **Grab it with the trigger and drag to turn it**, use the right stick,
+- The graph floats in a metre-wide cube straight ahead. **Grab it with the trigger and drag to turn it**, use the right stick,
   the Turn and Tilt buttons, or Spin, or just walk around it. Zoom changes the range from ±1 to ±50.
 - **Point at a surface** to read x, y and z there, and the slope along x and along y (the partial derivatives).
 - Equations such as `x^2 + y^2 + z^2 = 9` aren't graphed yet; the calculator suggests solving for z instead.

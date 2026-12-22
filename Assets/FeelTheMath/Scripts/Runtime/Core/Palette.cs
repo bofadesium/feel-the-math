@@ -28,12 +28,27 @@ namespace FeelTheMath.Core
         private readonly Material _unlit, _lit;
         private readonly Dictionary<(Color, bool), Material> _cache = new Dictionary<(Color, bool), Material>();
         public Font Font { get; }
+        /// <summary>Text material that respects depth, so text never shows through a solid object in front of it.</summary>
+        public Material TextMaterial { get; }
 
         public Palette()
         {
             _unlit = Load("FeelTheMath/FTM_Unlit", "Universal Render Pipeline/Unlit", "Unlit/Color");
             _lit = Load("FeelTheMath/FTM_Lit", "Universal Render Pipeline/Lit", "Standard");
             Font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            var textShader = Resources.Load<Shader>("FeelTheMath/FTM_Text");
+            if (textShader == null)
+            {
+                Debug.LogWarning("[FeelTheMath] Text shader missing; text will show through objects.");
+                TextMaterial = Font.material;
+                return;
+            }
+            TextMaterial = new Material(textShader) { mainTexture = Font.material.mainTexture };
+            // Unity replaces the font's texture when it needs room for more letters.
+            Font.textureRebuilt += font =>
+            {
+                if (font == Font && TextMaterial != null) TextMaterial.mainTexture = font.material.mainTexture;
+            };
         }
 
         private static Material Load(string resource, string shader, string fallbackShader)

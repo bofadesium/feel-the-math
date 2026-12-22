@@ -19,7 +19,7 @@ namespace FeelTheMath.Core
             Root = new GameObject("Board").transform;
             Root.SetParent(stage, false);
             Root.localPosition = localPos;
-            Draw.Shape(PrimitiveType.Quad, Root, new Vector3(0, 0, 0.01f), new Vector3(size.x + 0.1f, size.y + 0.25f, 1), palette.Unlit(Palette.BoardColor));
+            Draw.Shape(PrimitiveType.Quad, Root, new Vector3(0, 0, 0.01f), new Vector3(size.x + 0.1f, size.y + 0.25f, 1), palette.Unlit(Palette.BoardColor), keepCollider: true);   // the pointer dot lands on it
             Draw.Shape(PrimitiveType.Cube, Root, new Vector3(0, -size.y / 2 - 0.16f, 0.0f), new Vector3(size.x + 0.14f, 0.04f, 0.08f), palette.Lit(Palette.Button));
             _title = Draw.Text(Root, "", new Vector3(-size.x / 2, size.y / 2 + 0.06f, -0.005f), 0.05f, Palette.Text, TextAnchor.MiddleLeft);
             _readout = Draw.Text(Root, "", new Vector3(0, -size.y / 2 - 0.08f, -0.005f), 0.034f, Palette.Highlight);
@@ -129,7 +129,7 @@ namespace FeelTheMath.Core
             Root.localRotation = Quaternion.LookRotation(dir.normalized, Vector3.up);
 
             const float w = 0.95f, h = 1.05f;
-            Draw.Shape(PrimitiveType.Quad, Root, new Vector3(0, 0, 0.01f), new Vector3(w, h, 1), palette.Unlit(Palette.BoardColor));
+            Draw.Shape(PrimitiveType.Quad, Root, new Vector3(0, 0, 0.01f), new Vector3(w, h, 1), palette.Unlit(Palette.BoardColor), keepCollider: true);
             _progress = Draw.Text(Root, "", new Vector3(-w / 2 + 0.05f, h / 2 - 0.06f, 0), 0.024f, Palette.Muted, TextAnchor.MiddleLeft);
             _header = Draw.Text(Root, "", new Vector3(-w / 2 + 0.05f, h / 2 - 0.13f, 0), 0.042f, Palette.Text, TextAnchor.MiddleLeft);
             _body = Draw.Text(Root, "", new Vector3(-w / 2 + 0.05f, h / 2 - 0.2f, 0), 0.026f, Palette.Text, TextAnchor.UpperLeft);

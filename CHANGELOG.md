@@ -2,6 +2,18 @@
 
 Newest first.
 
+## Unreleased: design fixes
+
+- **3D graphing calculator:** the graph is now the main thing. A cube one metre wide floats straight ahead, seen a
+  little from above, over a tilted console with the graph list, keypad, view buttons, sliders and examples.
+- **Menu:** nothing runs off the board or the side panel any more. "Coming next" lists subjects only, the side panel
+  is much shorter, and no menu text has letters under 2.4 cm.
+- **Sharper picture:** 4x anti-aliasing and full render scale on Android (it was off, and 80%). Text is drawn at the
+  size it is read at, and grid lines are at least 3 mm wide.
+- **Text no longer shows through objects.** A small depth-tested text shader replaces Unity's built-in one. In
+  *Spin a curve into a solid* the live volume moved beside the graph, clear of the solid.
+- **Pointer:** a small white dot marks what you point at. With head gaze the yellow ray, which covered the graph, is gone.
+
 ## 0.4.0 — 2026-12-20: a trained student model, a 3D graphing calculator and Calculus 2
 
 ### The Calculus 2 course

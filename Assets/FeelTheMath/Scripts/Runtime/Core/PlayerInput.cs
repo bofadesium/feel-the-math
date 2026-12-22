@@ -56,9 +56,10 @@ namespace FeelTheMath.Core
         private float _prevRoll, _prevYaw;
         private bool _hasPrevRoll;
         private LineRenderer _ray;
+        private Transform _dot;
         private Transform _controllerVisual;
 
-        public void Init(Transform head, Material rayMaterial, Material controllerMaterial)
+        public void Init(Transform head, Material rayMaterial, Material controllerMaterial, Material dotMaterial)
         {
             Head = head;
             TrackingSpace = head.parent != null ? head.parent : head;
@@ -71,6 +72,13 @@ namespace FeelTheMath.Core
             _ray.widthMultiplier = 0.004f;
             _ray.sharedMaterial = rayMaterial;
             _ray.numCapVertices = 2;
+
+            var dot = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            dot.name = "PointerDot";
+            Destroy(dot.GetComponent<Collider>());
+            dot.transform.SetParent(transform, false);
+            dot.GetComponent<Renderer>().sharedMaterial = dotMaterial;
+            _dot = dot.transform;
 
             var vis = GameObject.CreatePrimitive(PrimitiveType.Cube);
             vis.name = "ControllerVisual";
@@ -240,17 +248,23 @@ namespace FeelTheMath.Core
         {
             if (_ray == null) return;
             bool show = PointerSource != Source.Mouse;
-            _ray.enabled = show;
+            // Looking along your own gaze, a ray is seen end-on and covers what you point at: gaze gets only the dot.
+            _ray.enabled = PointerSource == Source.Controller;
+            _dot.gameObject.SetActive(show);
             _controllerVisual.gameObject.SetActive(haveController);
             if (haveController)
             {
                 _controllerVisual.SetPositionAndRotation(PointerPose.position, PointerPose.rotation);
             }
-            Vector3 start = PointerRay.origin + PointerRay.direction * (PointerSource == Source.Gaze ? 0.4f : 0.1f);
-            float len = Physics.Raycast(PointerRay, out RaycastHit hit, 10f) ? hit.distance : 4f;
+            Vector3 start = PointerRay.origin + PointerRay.direction * 0.1f;
+            float len = Physics.Raycast(PointerRay, out RaycastHit hit, 10f) ? hit.distance : 3f;
             _ray.SetPosition(0, start);
             _ray.SetPosition(1, PointerRay.origin + PointerRay.direction * len);
             _ray.widthMultiplier = TriggerHeld ? 0.005f : 0.003f;
+
+            // About half a degree wide at any distance; it shrinks while the trigger is held.
+            _dot.position = PointerRay.origin + PointerRay.direction * len;
+            _dot.localScale = Vector3.one * (Vector3.Distance(Head.position, _dot.position) * (TriggerHeld ? 0.006f : 0.009f));
         }
 
         /// <summary>Where the pointer ray crosses a plane, if it does in front of the pointer.</summary>

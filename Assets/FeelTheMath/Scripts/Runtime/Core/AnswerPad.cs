@@ -51,8 +51,8 @@ namespace FeelTheMath.Core
             Draw.Shape(PrimitiveType.Quad, Root, new Vector3(Width / 2, -0.045f, 0.002f), new Vector3(Width, 0.085f, 1), palette.Unlit(Palette.Background));
             Draw.Text(Root, "Answer", new Vector3(0.02f, -0.045f, -0.004f), 0.022f, Palette.Muted, TextAnchor.MiddleLeft);
             _field = Draw.Text(Root, "", new Vector3(0.17f, -0.045f, -0.004f), 0.036f, Palette.Highlight, TextAnchor.MiddleLeft);
-            _readAs = Draw.Text(Root, "", new Vector3(0.02f, -0.115f, -0.004f), 0.021f, Palette.Muted, TextAnchor.MiddleLeft);
-            _status = Draw.Text(Root, "", new Vector3(0.02f, -0.16f, -0.004f), 0.02f, Palette.Slope, TextAnchor.MiddleLeft);
+            _readAs = Draw.Text(Root, "", new Vector3(0.02f, -0.115f, -0.004f), 0.024f, Palette.Muted, TextAnchor.MiddleLeft);
+            _status = Draw.Text(Root, "", new Vector3(0.02f, -0.16f, -0.004f), 0.024f, Palette.Slope, TextAnchor.MiddleLeft);
 
             // Keypad: (label, text inserted, width in keys).
             var rows = new[]
@@ -184,7 +184,14 @@ namespace FeelTheMath.Core
         public void SetStatus(string text)
         {
             _statusText = text ?? "";
-            if (_status) _status.text = _statusText.Length > 92 ? _statusText.Substring(0, 90) + "..." : _statusText;
+            if (_status) SetLine(_status, _statusText.Length > 92 ? _statusText.Substring(0, 90) + "..." : _statusText);
+        }
+
+        /// <summary>One line under the answer box; long ones shrink to stay on the pad.</summary>
+        private static void SetLine(TextMesh line, string text)
+        {
+            line.text = text;
+            line.characterSize = (text.Length > 72 ? 0.019f : 0.024f) * 14f / line.fontSize;
         }
 
         // ------------------------------------------------------------------ keyboard
@@ -273,7 +280,7 @@ namespace FeelTheMath.Core
             if (_readAs)
             {
                 var p = _text.Length == 0 ? "Type, press the keys, or press Speak." : _preview(Text);
-                _readAs.text = string.IsNullOrEmpty(p) ? "" : p;
+                SetLine(_readAs, p ?? "");
             }
         }
 
