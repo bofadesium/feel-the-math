@@ -81,8 +81,9 @@ namespace FeelTheMath.Core
             _keys.Add(AddKey(palette, ".", new Vector3(cx + KeyW / 2, y4, -0.01f), 1, () => Insert("."))); cx += KeyPitchX;
             _keys.Add(AddKey(palette, "Delete", new Vector3(cx + KeyPitchX * 0.75f - 0.005f, y4, -0.01f), 1.5f, Backspace)); cx += KeyPitchX * 1.5f;
             _keys.Add(AddKey(palette, "Clear", new Vector3(cx + KeyPitchX * 0.75f - 0.005f, y4, -0.01f), 1.5f, Clear)); cx += KeyPitchX * 1.5f;
-            _speak = AddKey(palette, "Speak", new Vector3(cx + KeyPitchX * 1.25f - 0.005f, y4, -0.01f), 2.5f, ToggleSpeech); cx += KeyPitchX * 2.5f;
-            _submit = AddKey(palette, submitLabel, new Vector3(cx + KeyPitchX * 1.25f - 0.005f, y4, -0.01f), 2.5f, Submit);
+            _keys.Add(AddKey(palette, "arc", new Vector3(cx + KeyW / 2, y4, -0.01f), 1, () => Insert("arc"))); cx += KeyPitchX;   // arc, then sin(: arcsin(
+            _speak = AddKey(palette, "Speak", new Vector3(cx + KeyPitchX - 0.005f, y4, -0.01f), 2, ToggleSpeech); cx += KeyPitchX * 2;
+            _submit = AddKey(palette, submitLabel, new Vector3(cx + KeyPitchX - 0.005f, y4, -0.01f), 2, Submit);
             _keys.Add(_speak); _keys.Add(_submit);
 
 #if ENABLE_INPUT_SYSTEM
@@ -111,11 +112,11 @@ namespace FeelTheMath.Core
             Refresh();
         }
 
-        /// <summary>Types what a keypad key stands for. The pad has no space key, so a name gets one after a letter: a sin(, not asin(.</summary>
+        /// <summary>Types what a keypad key stands for. The pad has no space key, so a function after an a gets one: a sin(, not asin(.</summary>
         private void PressKey(string s)
         {
-            bool name = s.Length > 1 && char.IsLetter(s[0]);
-            Insert(name && _text.Length > 0 && char.IsLetter(_text[_text.Length - 1]) ? " " + s : s);
+            bool function = s == "sin(" || s == "cos(" || s == "tan(";
+            Insert(function && _text.Length > 0 && _text[_text.Length - 1] == 'a' ? " " + s : s);
         }
 
         private void Insert(string s)
@@ -131,7 +132,7 @@ namespace FeelTheMath.Core
             if (_locked || _text.Length == 0) return;
             // Remove a whole function name like "sqrt(" in one go, with the space before it.
             int cut = 1;
-            foreach (var fn in new[] { "sqrt(", "sin(", "cos(", "tan(", "ln(", "DNE", "inf", "pi" })
+            foreach (var fn in new[] { "sqrt(", "sin(", "cos(", "tan(", "ln(", "DNE", "inf", "arc", "pi" })
             {
                 if (_text.Length < fn.Length || _text.ToString(_text.Length - fn.Length, fn.Length) != fn) continue;
                 cut = fn.Length;

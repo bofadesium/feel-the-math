@@ -144,15 +144,15 @@ namespace FeelTheMath.Lessons.Graphing
             return new Bounds(Vector3.zero, Vector3.one * Half * 2.3f).IntersectRay(local);
         }
 
-        /// <summary>Where the ray first meets a surface graph: its slot and the math (x, y) under the hit.</summary>
-        public bool TryTrace(Ray worldRay, out int slot, out double x, out double y)
+        /// <summary>Where the ray first meets a surface graph: its slot, the spot (in the pivot's space) and the math (x, y) there.</summary>
+        public bool TryTrace(Ray worldRay, out int slot, out Vector3 spot, out double x, out double y)
         {
-            slot = -1; x = y = 0;
+            slot = -1; x = y = 0; spot = default;
             if (!Physics.Raycast(worldRay, out var hit, 10f * Mathf.Max(1f, _k))) return false;
             if (!_surfaceSlot.TryGetValue(hit.collider, out slot)) { slot = -1; return false; }
-            var l = Pivot.InverseTransformPoint(hit.point);
-            x = l.x / Scale;
-            y = l.z / Scale;
+            spot = Pivot.InverseTransformPoint(hit.point);
+            x = spot.x / Scale;
+            y = spot.z / Scale;
             return true;
         }
 
@@ -276,6 +276,7 @@ namespace FeelTheMath.Lessons.Graphing
             }
 
             var mesh = new Mesh { name = "Surface " + (slot + 1) };
+            if (verts.Length > 65535) mesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
             mesh.vertices = verts;
             mesh.SetTriangles(tris, 0);
             mesh.RecalculateNormals();

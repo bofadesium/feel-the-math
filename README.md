@@ -157,8 +157,8 @@ In the Editor, run **Feel the Math > Set Up Project** once (makes the scene, mat
 unity build . --target Android --execute-method FeelTheMath.EditorTools.FeelTheMathBuilder.BuildApk --output Builds/FeelTheMath.apk --android-export-type apk
 ```
 
-Math, course, student-model and graphing tests (168) run without Unity (`dotnet test "Tools~/MathsTests"`) and as Unity EditMode tests
-(`FeelTheMath.Tests.EditMode`). There, 19 more open every screen of every lesson and check the text, the lines and the keypad. To try later units without mastering earlier ones, tick **Unlock All Units** on the
+Math, course, student-model and graphing tests (177) run without Unity (`dotnet test "Tools~/MathsTests"`) and as Unity EditMode tests
+(`FeelTheMath.Tests.EditMode`). There, 21 more open every screen of every lesson and check the text, the lines and the keypad. To try later units without mastering earlier ones, tick **Unlock All Units** on the
 `FeelTheMathApp` object in the scene.
 
 ## How it's built

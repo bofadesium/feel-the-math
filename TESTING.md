@@ -139,7 +139,7 @@ keyboard: Enter graphs the line, and Tab presses the button you point at.
 dotnet test "Tools~/MathsTests"
 ```
 
-Expected: 168 tests pass. They cover the math (derivatives, Riemann sums, Simpson's rule, volumes of revolution,
+Expected: 177 tests pass. They cover the math (derivatives, Riemann sums, Simpson's rule, volumes of revolution,
 speed from samples), the 3D graph reader and its surfaces, the answer checker (typed and spoken maths), the mastery rules, and every
 question in both courses. Each typed answer key is checked against its own answer, and over 80 answers per course are
 verified numerically. The student-model
@@ -147,6 +147,6 @@ tests check that the C# model gives the same numbers as the Python one it was tr
 an estimate and wrong ones lower it, that saved answers rebuild the same estimates, and that smart practice goes for
 your weakest section.
 
-19 more tests need Unity 6000.3.30f1 (**Window > General > Test Runner > EditMode**, 187 in all). They open every step
+21 more tests need Unity 6000.3.30f1 (**Window > General > Test Runner > EditMode**, 198 in all). They open every step
 of every lesson and check that text stays on its panel and clear of other text, that curves face you, and that the
-calculator's keys can type each kind of graph.
+keypad can type each kind of graph and every answer.

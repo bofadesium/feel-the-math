@@ -229,6 +229,51 @@ namespace FeelTheMath.Tests
             pad.Dispose();
         }
 
+        /// <summary>In the emulator the keypad is the only way to answer, so its keys must be able to type every answer.</summary>
+        [Test]
+        public void KeypadCanTypeEveryAnswer()
+        {
+            BuildRoom();
+            var pad = new AnswerPad(_ctx.StepRoot, Vector3.zero, _ctx.Palette);
+            var labels = pad.Root.GetComponentsInChildren<WorldButton>().Select(b => b.Label)
+                            .Where(l => l != "Delete" && l != "Clear" && l != "Speak" && l != "Submit").OrderByDescending(l => l.Length).ToList();
+            var problems = new List<string>();
+            int count = 0;
+            foreach (var course in Courses())
+                foreach (var q in course.Content.AllQuestions.Where(q => q.IsTyped))
+                {
+                    count++;
+                    Press(pad, "Clear");
+                    var left = q.Answer.Kind != AnswerKind.Keyword
+                        // There is no key for abs or sec: ln(x) counts as ln(abs(x)), and sec is 1/cos.
+                        ? q.Answer.Display.Replace(" ", "").Replace("abs(", "(").Replace("sec(x)^2", "/cos(x)^2").Replace("sec(x)tan(x)", "tan(x)/cos(x)")
+                        : q.Answer.Word == AnswerWord.DoesNotExist ? "DNE" : q.Answer.Word == AnswerWord.Infinity ? "inf" : "-inf";
+                    while (left.Length > 0)
+                    {
+                        var key = labels.FirstOrDefault(l => left.StartsWith(l, StringComparison.Ordinal));
+                        if (key == null) break;
+                        Press(pad, key);
+                        left = left.Substring(key.Length);
+                        if (pad.Text.EndsWith("(") && left.StartsWith("(")) left = left.Substring(1);
+                    }
+                    if (left.Length > 0) problems.Add($"{q.Id}: no key for \"{left}\" in {q.Answer.Display}");
+                    else if (!q.Answer.Check(pad.Text).Correct) problems.Add($"{q.Id}: {q.Answer.Display} typed as {pad.Text} is marked wrong");
+                }
+            Assert.Greater(count, 200);
+            Assert.IsEmpty(problems, string.Join("\n", problems));
+            pad.Dispose();
+        }
+
+        [Test]
+        public void ANameAfterEOrXNeedsNoSpace()
+        {
+            BuildRoom();
+            var pad = new AnswerPad(_ctx.StepRoot, Vector3.zero, _ctx.Palette);
+            Press(pad, "e x ln x )");
+            Assert.IsTrue(AnswerKey.Expression("e*x*ln(x)").Check(pad.Text).Correct, pad.Text);
+            pad.Dispose();
+        }
+
         [Test]
         public void DeleteTakesBackOneKeyAtATime()
         {

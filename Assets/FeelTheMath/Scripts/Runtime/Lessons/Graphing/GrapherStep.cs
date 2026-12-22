@@ -337,14 +337,14 @@ namespace FeelTheMath.Lessons.Graphing
         private void UpdateTrace()
         {
             _trace = "";
-            if (!_dragging && _space.TryTrace(_ctx.Input.PointerRay, out int slot, out double x, out double y) && Saved[slot] != null)
+            if (!_dragging && _space.TryTrace(_ctx.Input.PointerRay, out int slot, out Vector3 spot, out double x, out double y) && Saved[slot] != null)
             {
                 var e = Saved[slot];
                 double z = e.Height(x, y);
                 if (!double.IsNaN(z))
                 {
                     var (sx, sy) = e.Slopes(x, y);
-                    _traceDot.localPosition = _space.ToLocal(x, y, z);
+                    _traceDot.localPosition = spot;
                     _traceDot.gameObject.SetActive(true);
                     _trace = $"Graph {slot + 1}:  x = {Draw.F(x)}   y = {Draw.F(y)}   z = {Draw.F(z)}      slope along x {Draw.F(sx)}   along y {Draw.F(sy)}";
                     return;

@@ -246,5 +246,7 @@ stop the pointer covering the graph.
    renderer needs two points more than 3.16 mm apart before it can tell where a line is going.
 4. Made the changes listed in the changelog. To see that text fits, it measured every text on 1,646 screens of the app
    (each step, question and answer): 201 ran over an edge or into other text before, none after.
-5. Tests: 168 with `dotnet test` and 19 more in the Unity Editor. The agent put the old faults back to check that the
+5. Had three reviewer agents try to break the changes. They found that steep surfaces such as `z = ln x` ended in one
+   long flat piece, that tall domes had gaps, and that the keypad could not type arctan. All three are fixed.
+6. Tests: 177 with `dotnet test` and 21 more in the Unity Editor. The agent put the old faults back to check that the
    new tests catch them, and they do.

@@ -94,6 +94,50 @@ namespace FeelTheMath.Tests
             Assert.AreEqual(expected, Shadow(Mesh(text, range)), 0.01 * expected);
         }
 
+        /// <summary>Where a surface bends steeply on its way out of the cube, the drawn one must bend with it.</summary>
+        [TestCase("z = ln x", 5)]
+        [TestCase("z = ln x", 10)]
+        [TestCase("z = 1/x", 5)]
+        [TestCase("z = 1/x", 10)]
+        [TestCase("z = tan x", 5)]
+        [TestCase("z = e^x", 5)]
+        [TestCase("z = ln(x) + ln(y)", 5)]
+        [TestCase("z = sqrt(9 - x^2 - y^2)", 5)]
+        public void DrawnSurfaceFollowsTheTrueOne(string text, double range)
+        {
+            var e = GraphEntry.Parse(text);
+            var m = Mesh(text, range);
+            double off = 0, all = 0, worst = 0;
+            foreach (var (a, b, c) in Triangles(m))
+            {
+                var (ax, ay, az) = m.Vertices[a]; var (bx, by, bz) = m.Vertices[b]; var (cx, cy, cz) = m.Vertices[c];
+                double height = e.Height((ax + bx + cx) / 3, (ay + by + cy) / 3);
+                if (double.IsNaN(height)) continue;
+                double ux = bx - ax, uy = by - ay, uz = bz - az, vx = cx - ax, vy = cy - ay, vz = cz - az;
+                double nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+                double area = Math.Sqrt(nx * nx + ny * ny + nz * nz);
+                if (area < 1e-12) continue;
+                double miss = Math.Abs(height - (az + bz + cz) / 3) * Math.Abs(nz) / area / range;   // across the surface, not straight up
+                all += area; worst = Math.Max(worst, miss);
+                if (miss > 0.01) off += area;
+            }
+            TestContext.WriteLine($"{text} at {range}: {m.Vertices.Count} points, worst {worst:P1}, over 1% off on {off / all:P2} of it");
+            Assert.LessOrEqual(off / all, 0.02);
+        }
+
+        [Test]
+        public void TallDomeHasNoGapsAtItsRim()
+        {
+            // Only a thin ring of it is in the cube: from the top face, at radius sqrt(8), down to the floor at radius 3.
+            var m = Mesh("z = 5sqrt(9 - x^2 - y^2)", 5);
+            Assert.IsNotEmpty(m.Triangles);
+            foreach (int k in Edge(m))
+            {
+                var (x, y, z) = m.Vertices[k];
+                Assert.IsTrue(z > 4.95 || Math.Abs(Math.Sqrt(x * x + y * y) - 3) < 1e-3, $"a gap at {m.Vertices[k]}");
+            }
+        }
+
         [Test]
         public void SteepPlaneIsCutExactly()
         {
