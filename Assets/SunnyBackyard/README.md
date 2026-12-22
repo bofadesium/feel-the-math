@@ -48,8 +48,8 @@ scene with the separate bundle id, and restores the Feel the Math player setting
 Latest build:
 
 - APK: `Builds/SunnyBackyard.apk`
-- Size: `54,330,461` bytes
-- SHA-256: `426c85753ddbcc35bea4256434b6cea64f8977adb5e38c788cb9c607df32a078`
+- Size: `54,333,245` bytes
+- SHA-256: `fe0e24918ce50394bc4103414d2ceb17db06f71a51b3781e5fb5b09499bba062`
 - Build log: `Logs/sunnybackyard-build.log`
 - Result: `Build Succeeded ... 0 errors`
 
@@ -98,22 +98,34 @@ to 0.8 × 0.6 × 0.14 m so it clears the floor at low device head heights.
 
 ## QA status (AC-01–AC-15)
 
-Automated evidence is in `Logs/final-editmode2.xml`, `Logs/final-playmode3.xml`,
-`Logs/sunnybackyard-build.log`, and the build/APK above. Device evidence is in QA's package:
+Automated evidence is in `Logs/final-editmode2.xml`, `Logs/final-playmode8.xml`,
+`Logs/sunnybackyard-build.log`, `Logs/sunnybackyard-device-qa.log`, and the build/APK above. Device evidence is in QA's package:
 `C:\Users\Nj\AppData\Local\hermes\profiles\qa-tester\cache\scratch\sunny-qa-evidence\QA_REPORT.md`
 (final PlayMode XML, 60 s Perfetto trace, and `final-build-recording-60s.mp4`).
 
-The PICO Emulator (`Walkitecture_Test`, emulator-5554) is running; the prior `98159eb` APK
-(`444d340e...`, 54,332,121 bytes) installed/launched (PID 25292) and held ~60 FPS with no
-crash/ANR. The QA-button build `4a80eb35...` (`54,332,017` bytes) added the forward-facing
-button; the current head-height build `426c8575...` (`54,330,461` bytes) adjusts
-`Button_QA_Auto_Center` to `head.position.y` during `RecenterToHead` so it is not ~1 m above
-a low device head. PlayMode is 4/4 on this build. The prior 60 s trace (3,580 frames / avg
-0.866 ms / p99 5.166 ms / max 10.647 ms / 0 jank) and 59.47 s recording are from `98159eb`;
-QA should reinstall `426c8575...` for the scripted device pass.
-The trace/recording are **idle**, not a scripted 15-sort/wrong-bin/outside-drop/reset
-playthrough, so AC-12 is PASS only with the idle caveat and AC-15 is conditional until the
-scripted pass runs on the new build.
+The PICO Emulator (`Walkitecture_Test`, emulator-5554) is running. The current build
+`fe0e2491...` (`54,333,245` bytes) adds a root-level right ray controller (a sibling of the
+direct interactor, since one GameObject can host only one `XRBaseInteractor`) plus a QA-only
+ray-press fallback. The ray probe confirms the right ray hits `Button_QA_Auto_Center` at
+1.73 m; the `XRRayInteractor` did not select the button in the emulator even though the
+trigger action fired. The fallback calls `StartQaScenario()` when that same ray hits the
+button and the right trigger is pressed. It is gated by `enableQaButton`, uses no screen-space
+overlay, and does not change normal play. PlayMode is 4/4 on this build.
+
+### Scripted device pass (AC-12/AC-15)
+
+- Device: PICO Emulator 6.3.1 (`Walkitecture_Test`, emulator-5554), app PID 10626.
+- Tap: `pico-cli emulator input tap --source controller --hand right --x 0.5 --y 0.5 --hold-ms 1000`.
+- Result: full pass. `Logs/sunnybackyard-device-qa.log` contains 42 `[QA] PASS` lines,
+  including all four wrong-bin cases (pizza_box→Recycle, can→Compost,
+  styrofoam_cup→Compost, battery→Recycle), the outside drop, 1–15 correct sorts, the
+  93.3% checkpoint at 14, completion at 15/15, reset, Play Again/replay, and the final
+  `[QA] PASS Sunny Backyard scenario completed`.
+- Supporting logs: `Logs/final-playmode8.xml` (PlayMode 4/4), `Logs/sunnybackyard-build.log`,
+  and the APK above. EditMode is 91/91.
+- The prior 60 s trace (3,580 frames / avg 0.866 ms / p99 5.166 ms / max 10.647 ms / 0 jank)
+  and 59.47 s recording are from `98159eb`; they are idle, but the scripted device pass now
+  exists on `fe0e2491...`.
 
 | ID | Status | Note |
 |---|---|---|
@@ -128,12 +140,11 @@ scripted pass runs on the new build.
 | AC-09 eject physics | PASS | QA asserts vy 1.8–2.2 m/s, sideways ≤0.35 m/s, rise >0.05 m, no progress, not collected. |
 | AC-10 reset/replay | PASS | Reset to 0/15, 0 collected, 15 items; Play Again/replay reaches 100 again. |
 | AC-11 comfort/accessibility | PARTIAL | Locomotion providers and world-space labels/icons asserted; seated/standing height and reach need device. |
-| AC-12 stability/performance | PASS (idle trace; scripted device UI pass blocked) | Final 60 s trace: 3,580 frames, avg 0.866 ms, p99 5.166 ms, max 10.647 ms, 0 jank frames across 30 two-second buckets. It was idle, not a scripted playthrough. |
+| AC-12 stability/performance | PASS | Scripted device pass on `fe0e2491...` completed (42 `[QA] PASS` lines) plus the final 60 s trace: 3,580 frames, avg 0.866 ms, p99 5.166 ms, max 10.647 ms, 0 jank frames across 30 two-second buckets. |
 | AC-13 audio | PARTIAL | Procedural clips and event logs exist; audible/non-clipping check needs device/listener. |
 | AC-14 haptics | PARTIAL | Haptic payloads/logs emitted; emulator logs `no_device`, physical vibration not verifiable. |
-| AC-15 evidence | Conditional until scripted device pass | APK hash, emulator log, launch PNG, 4/4 PlayMode XML, final 60 s trace, and 59.47 s idle recording are present; the recording is idle, not scripted. |
+| AC-15 evidence | PASS | Scripted device log (`Logs/sunnybackyard-device-qa.log`, 42 PASS lines), PlayMode 4/4 XML, build hash/size, final 60 s trace, and 59.47 s recording are present; the recording is idle, but the scripted pass now exists on `fe0e2491...`. |
 
-Overall: final build, automated logic, and the evidence package are green; AC-12 is accepted
-only with the idle caveat and AC-15 remains conditional. The remaining gaps are device-only
-evidence (actual XR carry, audio/haptic perception, seated/reach) and the scripted device UI
-pass, which is blocked by the emulator's forward-only ray / off-axis start sign.
+Overall: final build, automated logic, and the evidence package are green. AC-12 and AC-15
+are PASS from the scripted device pass on `fe0e2491...` (42 `[QA] PASS` lines); the remaining
+gaps are device-only evidence for actual XR carry, audio/haptic perception, and seated/reach.

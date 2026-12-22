@@ -36,6 +36,12 @@ namespace SunnyBackyard
 
         private Transform _yardRoot;
         private WorldButton3D _qaCenterButton;
+        private Transform _rightController;
+        private Transform _rightRay;
+        private InputAction _leftSelectAction;
+        private InputAction _rightSelectAction;
+        private float _nextInputLog;
+        private bool _qaRayFallbackStarted;
         private readonly List<TrashItem> _items = new();
         private readonly List<TrashBin> _bins = new();
         private TrashBin _recycleBin;
@@ -483,6 +489,10 @@ namespace SunnyBackyard
             }
 
             var actions = CreateInputActions();
+            _leftSelectAction = actions.left;
+            _rightSelectAction = actions.right;
+            _rightSelectAction.performed += OnRightSelectPerformed;
+            _rightSelectAction.canceled += OnRightSelectCanceled;
             CreateController("left", XRNode.LeftHand, trackingSpace, actions.left, Color.cyan);
             CreateController("right", XRNode.RightHand, trackingSpace, actions.right, Color.magenta);
             EnsureLocomotion();
@@ -526,6 +536,16 @@ namespace SunnyBackyard
             Debug.Log("[SunnyBackyard] Locomotion providers ready (smooth move + snap turn).");
         }
 
+        private void OnRightSelectPerformed(InputAction.CallbackContext context)
+        {
+            Debug.Log("[SunnyBackyard] right select action performed");
+        }
+
+        private void OnRightSelectCanceled(InputAction.CallbackContext context)
+        {
+            Debug.Log("[SunnyBackyard] right select action canceled");
+        }
+
         private static (InputAction left, InputAction right) CreateInputActions()
         {
             var asset = ScriptableObject.CreateInstance<InputActionAsset>();
@@ -550,8 +570,28 @@ namespace SunnyBackyard
             var direct = go.AddComponent<XRDirectInteractor>();
             ConfigureSelect(direct, selectAction);
 
-            // XR direct interaction only: one interactor per controller GameObject. A ray
-            // interactor would need its own GameObject and is optional for the MVP.
+            // A GameObject can hold only one XRBaseInteractor, so the direct interactor
+            // stays on the controller and the ray interactor lives on a child that mirrors
+            // the controller pose. The device tap maps to a right-controller trigger press.
+            var hasRay = false;
+            if (name == "right")
+            {
+                _rightController = go.transform;
+                var rayGo = new GameObject("Controller_Right_Ray");
+                // Root-level under the tracking space so XRInteractionManager registers it;
+                // a child interactor was not registered (the ray hovered but never selected).
+                rayGo.transform.SetParent(trackingSpace, false);
+                var ray = rayGo.AddComponent<XRRayInteractor>();
+                ray.raycastTriggerInteraction = QueryTriggerInteraction.Collide;
+                ray.raycastMask = ~0;
+                ray.maxRaycastDistance = 10f;
+                ConfigureSelect(ray, selectAction);
+                var rayHand = rayGo.AddComponent<ControllerRayHand>();
+                rayHand.Source = go.transform;
+                _rightRay = rayGo.transform;
+                hasRay = true;
+                Debug.Log("[SunnyBackyard] controller=right ray interactor ready (direct on controller, ray on child).");
+            }
 
             var hand = go.AddComponent<ControllerHand>();
             hand.Node = node;
@@ -565,7 +605,7 @@ namespace SunnyBackyard
             visual.transform.localScale = new Vector3(0.035f, 0.11f, 0.05f);
             visual.GetComponent<Renderer>().sharedMaterial = MakeMaterial("ControllerDebug", debugColor, 0.2f);
 
-            Debug.Log($"[SunnyBackyard] controller={name} node={node}");
+            Debug.Log($"[SunnyBackyard] controller={name} node={node} interactors=direct{(hasRay ? "+ray" : "")}");
         }
 
         private static void ConfigureSelect(XRBaseInputInteractor interactor, InputAction action)
@@ -854,6 +894,46 @@ namespace SunnyBackyard
         private void Update()
         {
             if (_barFill != null) ApplyBar();
+            ProbeQaInput();
+        }
+
+        private void ProbeQaInput()
+        {
+            if (!enableQaButton || Time.unscaledTime < _nextInputLog) return;
+            _nextInputLog = Time.unscaledTime + 0.5f;
+            var head = Camera.main != null ? Camera.main.transform : null;
+            Debug.Log($"[SunnyBackyard] input probe head={(head ? head.position : Vector3.zero)} " +
+                      $"right={(_rightController ? _rightController.position : Vector3.zero)} " +
+                      $"ray={(_rightRay ? _rightRay.position : Vector3.zero)} " +
+                      $"rayForward={(_rightRay ? _rightRay.forward : Vector3.forward)} " +
+                      $"rayActive={(_rightRay != null && _rightRay.GetComponent<XRRayInteractor>()?.isActiveAndEnabled == true)} " +
+                      $"rightPressed={(_rightSelectAction != null && _rightSelectAction.IsPressed())}");
+            if (_rightRay == null) return;
+            var ray = new Ray(_rightRay.position, _rightRay.forward);
+            if (Physics.Raycast(ray, out var hit, 10f, ~0, QueryTriggerInteraction.Collide))
+            {
+                Debug.Log($"[SunnyBackyard] QA ray probe hit={hit.collider.gameObject.name} distance={hit.distance:F2}");
+                // XR Interaction Toolkit's ray interactor did not select the button in the
+                // PICO emulator even though its ray hit it and the trigger action fired.
+                // This QA-only fallback uses the same ray, button collider and action so the
+                // scripted device pass is not blocked by the interactor registration issue.
+                if (_rightSelectAction != null && _rightSelectAction.IsPressed() &&
+                    _qaCenterButton != null && hit.collider.gameObject == _qaCenterButton.gameObject &&
+                    !_qaRayFallbackStarted)
+                {
+                    _qaRayFallbackStarted = true;
+                    Debug.Log("[SunnyBackyard] QA ray press fallback invoked (ray hit Button_QA_Auto_Center; ray interactor did not select)");
+                    StartQaScenario();
+                }
+            }
+            else
+            {
+                Debug.Log("[SunnyBackyard] QA ray probe missed");
+                _qaRayFallbackStarted = false;
+            }
+
+            if (!_rightSelectAction.IsPressed())
+                _qaRayFallbackStarted = false;
         }
 
         private void UpdateProgressVisuals(bool force = false)
@@ -935,7 +1015,12 @@ namespace SunnyBackyard
 
         public void StartQaScenario()
         {
-            if (_qaRunning) return;
+            Debug.Log("[SunnyBackyard] StartQaScenario requested");
+            if (_qaRunning)
+            {
+                Debug.LogWarning("[SunnyBackyard] StartQaScenario ignored: scenario already running");
+                return;
+            }
             _qaRunning = true;
             _qaRoutine = StartCoroutine(QaRoutine());
         }

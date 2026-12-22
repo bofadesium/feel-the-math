@@ -81,6 +81,7 @@ namespace SunnyBackyard
         {
             _Hovered = true;
             if (_material != null) ApplyColor(HoverColor);
+            Debug.Log($"[UI] button={Label} selectEnter interactor={args.interactorObject?.GetType().Name ?? "unknown"}");
         }
 
         private void OnSelectExited(SelectExitEventArgs args)
@@ -88,7 +89,7 @@ namespace SunnyBackyard
             _Hovered = false;
             if (_material != null) ApplyColor(_baseColor);
             OnClick?.Invoke();
-            Debug.Log($"[UI] button={Label} clicked");
+            Debug.Log($"[UI] button={Label} selectExit interactor={args.interactorObject?.GetType().Name ?? "unknown"} clicked");
         }
 
         private void ApplyColor(Color color)
