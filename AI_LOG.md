@@ -213,3 +213,19 @@ from a pasted course outline (6 units), and do the same as for Calculus 1.
 6. No Unity Editor was available. The agent type-checked all runtime code with the .NET compiler against
    stand-ins for the Unity APIs; it compiles cleanly. A Unity build and an emulator run are still to do.
 
+## Session — 2026-12-22: design fixes
+
+**Developer prompt (summary):** review the visual design of the new interface, then start the first five fixes on a
+new branch: center the graph, fix the menu overflow, sharpen the text, stop text showing through solid objects, and
+stop the pointer covering the graph.
+
+**What the agent did:**
+
+1. Found the problems by projecting the layout numbers in the code to what the emulator's camera sees, and by looking
+   at the earlier emulator screenshots. The same projection was used to place the new calculator layout.
+2. Made the changes listed in the changelog. `GraphSpace` takes its size as a parameter, using the version already
+   written on the `integration/feel-the-math` branch.
+3. Used a small text shader rather than TextMeshPro, which needs its resources imported in the Unity Editor.
+4. All 143 .NET tests pass, and the runtime code compiles against Unity's engine reference assemblies without the
+   Input System parts. No Unity Editor was available: the shader, a Unity build, the look in the emulator and the
+   frame rate are still to be checked.

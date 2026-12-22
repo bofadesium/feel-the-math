@@ -23,6 +23,7 @@ namespace FeelTheMath.Lessons.Calc1
         private double _theta, _full;
         private bool _dragging;
         private float _lastY;
+        private TextMesh _swept;
 
         public override string Title => "Spin a curve into a solid";
         public override string Instructions =>
@@ -31,8 +32,9 @@ namespace FeelTheMath.Lessons.Calc1
             "The curve sweeps out a solid. Each thin slice is a disk of area pi r squared, and adding the slices up " +
             "(an integral again!) gives the volume. Make a full turn.";
 
-        public override string Readout =>
-            $"swept {Mathf.RoundToInt((float)(_theta * 180 / Math.PI))} deg     volume so far {Draw.F(Calculus.SweptVolume(R, A, B, _theta) * 1000, 1)} L     full solid {Draw.F(_full * 1000, 1)} L";
+        /// <summary>Beside the graph rather than under it: the solid floats in front of the board's usual readout line.</summary>
+        private string Swept =>
+            $"Swept {Mathf.RoundToInt((float)(_theta * 180 / Math.PI))} deg\nVolume so far {Draw.F(Calculus.SweptVolume(R, A, B, _theta) * 1000, 1)} L";
 
         public override void Enter(LessonContext ctx)
         {
@@ -45,6 +47,7 @@ namespace FeelTheMath.Lessons.Calc1
             board.Curve(R, Palette.Curve, 0.012f);
             Draw.Text(ctx.Board.Content, "Volume = sum of disks\n= pi x integral of r(x)^2 dx\n= " + Draw.F(_full * 1000, 1) + " litres",
                 new Vector3(ctx.Board.Size.x * 0.22f, ctx.Board.Size.y * 0.2f, -0.01f), 0.034f, Palette.Text, TextAnchor.MiddleLeft);
+            _swept = Draw.Text(ctx.Board.Content, Swept, new Vector3(ctx.Board.Size.x * 0.22f, 0, -0.01f), 0.034f, Palette.Highlight, TextAnchor.MiddleLeft);
 
             _root = new GameObject("Revolution").transform;
             _root.SetParent(ctx.StepRoot, false);
@@ -98,7 +101,7 @@ namespace FeelTheMath.Lessons.Calc1
             _theta += input.Stick.x * 2.0 * dt;
             _theta = Calculus.Clamp(_theta, 0, 2 * Math.PI);
 
-            if (Math.Abs(_theta - before) > 1e-6) Rebuild();
+            if (Math.Abs(_theta - before) > 1e-6) { Rebuild(); _swept.text = Swept; }
             if (_theta >= 2 * Math.PI - 0.02) Completed = true;
         }
 

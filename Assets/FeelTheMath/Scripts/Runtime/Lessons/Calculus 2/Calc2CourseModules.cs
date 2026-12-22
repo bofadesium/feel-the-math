@@ -17,7 +17,7 @@ namespace FeelTheMath.Lessons.Calc2
     {
         public Calc2MasteryCourse() : base(Calc2Course.Course, Activities) { }
 
-        public override string Tagline => "Unit tests need 80% to unlock the next unit. The final exam covers all six.";
+        public override string Tagline => "Unit tests need 80% to unlock the next unit.";
 
         /// <summary>Interactive steps that follow a section's idea, keyed by (unit, section index).</summary>
         private static readonly Dictionary<(int unit, int section), Func<LessonStep[]>> Activities = new Dictionary<(int, int), Func<LessonStep[]>>

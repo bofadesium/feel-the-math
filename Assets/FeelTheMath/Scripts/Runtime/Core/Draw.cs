@@ -19,7 +19,7 @@ namespace FeelTheMath.Core
             go.transform.localPosition = localPos;
             var tm = go.AddComponent<TextMesh>();
             tm.font = Palette.Font;
-            tm.fontSize = 96;
+            tm.fontSize = FontPixels(height);
             tm.characterSize = height * 14f / tm.fontSize;
             tm.anchor = anchor;
             tm.alignment = anchor == TextAnchor.MiddleLeft || anchor == TextAnchor.UpperLeft || anchor == TextAnchor.LowerLeft
@@ -27,9 +27,15 @@ namespace FeelTheMath.Core
                     ? TextAlignment.Right : TextAlignment.Center);
             tm.color = color;
             tm.text = text;
-            go.GetComponent<MeshRenderer>().sharedMaterial = Palette.Font.material;
+            go.GetComponent<MeshRenderer>().sharedMaterial = Palette.TextMaterial;
             return tm;
         }
+
+        /// <summary>
+        /// Letter size in the font texture, close to its size on screen from the nearest reading distance (about 1.3 m).
+        /// A much larger one skips pixels when it is drawn small, which breaks up thin strokes.
+        /// </summary>
+        private static int FontPixels(float height) => Mathf.Clamp(Mathf.CeilToInt(height * 1400f / 8f) * 8, 24, 128);
 
         /// <summary>A line in the parent's local space.</summary>
         public static LineRenderer Line(Transform parent, Color color, float width, params Vector3[] localPoints)
@@ -152,18 +158,18 @@ namespace FeelTheMath.Core
 
         public void Axes(string xLabel, string yLabel, double gridX = 1, double gridY = 1, bool numbers = true)
         {
-            float lw = 0.004f;
+            const float lw = 0.004f, gw = 0.003f;   // thinner grid lines break into dashes at reading distance
             for (double gx = Math.Ceiling(Domain.xMin / gridX) * gridX; gx <= Domain.xMax + 1e-9; gx += gridX)
             {
-                Draw.Line(Root, Palette.Grid, 0.0015f, Local(gx, Domain.yMin, 0.5f), Local(gx, Domain.yMax, 0.5f));
+                Draw.Line(Root, Palette.Grid, gw, Local(gx, Domain.yMin, 0.5f), Local(gx, Domain.yMax, 0.5f));
                 if (numbers && Math.Abs(gx) > 1e-9)
-                    Draw.Text(Root, Draw.F(gx, gridX < 1 ? 1 : 0), Local(gx, Math.Max(Domain.yMin, Math.Min(0, Domain.yMax))) + new Vector3(0, -0.035f, 0), 0.022f, Palette.Muted);
+                    Draw.Text(Root, Draw.F(gx, gridX < 1 ? 1 : 0), Local(gx, Math.Max(Domain.yMin, Math.Min(0, Domain.yMax))) + new Vector3(0, -0.035f, 0), 0.026f, Palette.Muted);
             }
             for (double gy = Math.Ceiling(Domain.yMin / gridY) * gridY; gy <= Domain.yMax + 1e-9; gy += gridY)
             {
-                Draw.Line(Root, Palette.Grid, 0.0015f, Local(Domain.xMin, gy, 0.5f), Local(Domain.xMax, gy, 0.5f));
+                Draw.Line(Root, Palette.Grid, gw, Local(Domain.xMin, gy, 0.5f), Local(Domain.xMax, gy, 0.5f));
                 if (numbers && Math.Abs(gy) > 1e-9)
-                    Draw.Text(Root, Draw.F(gy, gridY < 1 ? 1 : 0), Local(Math.Max(Domain.xMin, Math.Min(0, Domain.xMax)), gy) + new Vector3(-0.03f, 0, 0), 0.022f, Palette.Muted, TextAnchor.MiddleRight);
+                    Draw.Text(Root, Draw.F(gy, gridY < 1 ? 1 : 0), Local(Math.Max(Domain.xMin, Math.Min(0, Domain.xMax)), gy) + new Vector3(-0.03f, 0, 0), 0.026f, Palette.Muted, TextAnchor.MiddleRight);
             }
             double ax = Math.Max(Domain.yMin, Math.Min(0, Domain.yMax));
             double ay = Math.Max(Domain.xMin, Math.Min(0, Domain.xMax));

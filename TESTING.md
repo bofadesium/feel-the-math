@@ -86,7 +86,7 @@ press **Test** on Unit 1).
 
 | What to try | What to do | What you should see |
 | --- | --- | --- |
-| Pass chance | After answering questions in a unit, go back to the menu | The unit's row on the course map shows **pass chance NN%** under its status |
+| Pass chance | After answering questions in a unit, go back to the menu | The unit's row on the course map shows **pass NN%** under its status |
 | Your skills | Press **Smart practice** (top right of the course map) | One row per open unit: a coloured block per section (orange = not yet, green = solid), "pass NN%", and your three weakest sections |
 | Smart practice | Press Next | 10 questions, each from the section the model rates lowest. The panel says why it was picked. Under 50%, the section's idea and worked example come back on the board first (press A for the question) |
 | Estimates move | Answer a question | The feedback ends with "Model estimate for this section: 48% -> 61%" (it goes down after a wrong answer) |
@@ -99,8 +99,9 @@ Logcat shows each update, for example `[FeelTheMath] Model: calc1.u1.s3.q0 wrong
 
 ## 7. The 3D graphing calculator
 
-On the menu, under **Start here**, press **3D graphing calculator**. The board shows four graph rows, a keypad, view
-buttons and examples; a cube of 3D space floats to your right (turn your head or the view a little to the right).
+On the menu, under **Start here**, press **3D graphing calculator**. The board gives way to a
+metre-wide cube of 3D space straight ahead, above a tilted console with four graph rows, a keypad, view buttons,
+sliders and examples.
 
 | What to try | What to do | What you should see |
 | --- | --- | --- |
@@ -108,9 +109,9 @@ buttons and examples; a cube of 3D space floats to your right (turn your head or
 | A curve on the floor | Press the second row (**+ add a graph**), type `y = sin x`, press **Graph** | An orange wave lying on the cube's floor grid |
 | A curve in space | Press **Helix** under **Try one** | A spiral climbing through the cube |
 | A point | In an empty row, type `(1, 2, 3)` | A small sphere labelled (1.0, 2.0, 3.0) |
-| Sliders | Press **Slider wave**, then **+** and **-** next to `a = 1.00` | The wave gets taller and flatter as a changes |
+| Sliders | Press **Wave**, then **+** and **-** next to `a = 1.00` | The wave gets taller and flatter as a changes |
 | Turn the graph | Point at the cube, hold the trigger and drag; or the right stick; or **< Turn**, **Turn >**, **Tilt up**, **Tilt down**, **Spin** | The cube turns; the axis letters x, y, z stay readable |
-| Read a surface | Point at a surface | A yellow dot on it, and the readout under the board shows x, y, z and the slope along x and along y |
+| Read a surface | Point at a surface | A yellow dot on it, and the readout at the top of the console shows x, y, z and the slope along x and along y |
 | Zoom | **Zoom out** / **Zoom in** | The axis ends change (±1 up to ±50) and every graph redraws |
 | Mistakes | Type `x^2 + y^2 + z^2 = 9` and press **Graph** | Nothing is drawn; the message suggests `z = sqrt(9 - x^2 - y^2)` |
 | Delete | Press **x** next to a row | That graph disappears |
