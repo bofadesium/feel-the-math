@@ -26,6 +26,7 @@ namespace FeelTheMath.Core
         private readonly Action<LessonContext, Board> _picture;
         private readonly List<WorldButton> _buttons = new List<WorldButton>();
         private TextMesh _feedback;
+        private float _feedbackWidth;
         private int _tries;
 
         public ChoiceQuizStep(string title, string question, Action<LessonContext, Board> picture, params Choice[] choices)
@@ -38,11 +39,12 @@ namespace FeelTheMath.Core
         public override bool RequiredToContinue => Required;
 
         public override string Title => _title;
-        public override string Instructions => _question + "\n\nPoint at an answer and pull the trigger (or press 1, 2, 3).";
+        public override string Instructions => _question + "\n\nPoint at an answer and pull the trigger.";
         public override string Readout => Completed ? $"Correct{(_tries > 1 ? $" after {_tries} tries" : " first time")}!" : "Check yourself";
 
         /// <summary>Picture area on the board, as a fraction of the board (left part).</summary>
         public static readonly Rect PictureArea = new Rect(0.05f, 0.12f, 0.5f, 0.72f);
+        private const float FeedbackHeight = 0.03f;
 
         public override void Enter(LessonContext ctx)
         {
@@ -62,7 +64,8 @@ namespace FeelTheMath.Core
                 _buttons.Add(b);
             }
             float fy = top - _choices.Length * 0.16f - 0.02f;
-            _feedback = Draw.Text(board.Content, "", new Vector3(colX - width / 2, fy, -0.01f), 0.03f, Palette.Text, TextAnchor.UpperLeft);
+            _feedback = Draw.Text(board.Content, "", new Vector3(colX - width / 2, fy, -0.01f), FeedbackHeight, Palette.Text, TextAnchor.UpperLeft);
+            _feedbackWidth = width;
         }
 
         public override void Tick(LessonContext ctx, float dt)
@@ -99,7 +102,7 @@ namespace FeelTheMath.Core
         private void SetFeedback(string text, Color color)
         {
             if (_feedback == null) return;
-            _feedback.text = Draw.Wrap(text, 44);
+            _feedback.text = Draw.WrapTo(text, _feedbackWidth, FeedbackHeight);
             _feedback.color = color;
         }
     }

@@ -57,7 +57,7 @@ namespace FeelTheMath.Lessons.Graphing
         public override string Title => "Graph anything in 3D";
 
         public override string Instructions =>
-            "Type on the keypad or keyboard, or press Speak, then press Graph.\n\n" +
+            "Type on the keypad or press Speak, then press Graph.\n\n" +
             "z = x^2 - y^2   a surface\n" +
             "y = sin x   a curve on the floor\n" +
             "(cos t, sin t, t/4)   a curve in space\n" +
@@ -140,7 +140,7 @@ namespace FeelTheMath.Lessons.Graphing
             Draw.Text(c, "Press a graph to edit it.", new Vector3(left, top - 0.56f, -0.01f), 0.026f, Palette.Muted, TextAnchor.MiddleLeft);
 
             // Middle: the keypad.
-            _pad = new AnswerPad(c, new Vector3(-0.74f, 0.33f, -0.01f), p, "Graph", Preview);
+            _pad = new AnswerPad(c, new Vector3(-0.74f, 0.33f, -0.01f), p, "Graph", Preview, equations: true);
             _pad.Submitted += OnSubmit;
 
             // Right: view controls, sliders and examples.

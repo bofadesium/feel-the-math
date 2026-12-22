@@ -257,35 +257,22 @@ namespace FeelTheMath.Lessons.Graphing
 
         private void BuildSurface(int slot, Transform root, GraphEntry entry, Color color)
         {
-            int n = _cells, cols = n + 1, count = cols * cols;
-            var h = entry.SampleSurface(Range, n);
+            var surface = new SurfaceMesh(entry.Height, Range, _cells, _wireEvery);
+            int count = surface.Vertices.Count;
             var verts = new Vector3[count * 2];
-            var ok = new bool[count];
-            for (int i = 0; i <= n; i++)
-            for (int j = 0; j <= n; j++)
+            for (int k = 0; k < count; k++)
             {
-                int k = i * cols + j;
-                double x = -Range + 2 * Range * i / n, y = -Range + 2 * Range * j / n;
-                ok[k] = !double.IsNaN(h[i, j]);
-                verts[k] = verts[count + k] = ToLocal(x, y, ok[k] ? h[i, j] : 0);
+                var (x, y, z) = surface.Vertices[k];
+                verts[k] = verts[count + k] = ToLocal(x, y, z);
             }
 
-            // Each grid square is two triangles; a triangle is drawn only where all three corners have values, so the
-            // surface stops cleanly where it leaves the cube or has no real value. Every triangle is also drawn
-            // back to front on a second copy of the vertices, so both sides are lit.
-            var tris = new List<int>(n * n * 12);
-            void Tri(int a, int b, int c)
+            // Every triangle is also drawn back to front on a second copy of the vertices, so both sides are lit.
+            var tris = new List<int>(surface.Triangles.Count * 2);
+            for (int k = 0; k < surface.Triangles.Count; k += 3)
             {
-                if (!ok[a] || !ok[b] || !ok[c]) return;
+                int a = surface.Triangles[k], b = surface.Triangles[k + 1], c = surface.Triangles[k + 2];
                 tris.Add(a); tris.Add(b); tris.Add(c);
                 tris.Add(count + a); tris.Add(count + c); tris.Add(count + b);
-            }
-            for (int i = 0; i < n; i++)
-            for (int j = 0; j < n; j++)
-            {
-                int a = i * cols + j, b = a + cols, c = a + 1, d = b + 1;
-                Tri(a, c, d);
-                Tri(a, d, b);
             }
 
             var mesh = new Mesh { name = "Surface " + (slot + 1) };
@@ -311,22 +298,11 @@ namespace FeelTheMath.Lessons.Graphing
             // A darker wire grid on the surface makes its shape easy to read in depth.
             var wire = Color.Lerp(color, Color.black, 0.5f);
             var lift = new Vector3(0, 0.0012f * _k, 0);
-            for (int line = 0; line <= n; line += _wireEvery)
+            foreach (var run in surface.Wires)
             {
-                WireRun(root, wire, 0.0016f * _k, lift, verts, ok, cols, i => i * cols + line);   // along x at fixed y
-                WireRun(root, wire, 0.0016f * _k, lift, verts, ok, cols, j => line * cols + j);   // along y at fixed x
-            }
-        }
-
-        private static void WireRun(Transform root, Color color, float width, Vector3 lift, Vector3[] verts, bool[] ok, int cols, Func<int, int> index)
-        {
-            var run = new List<Vector3>();
-            for (int s = 0; s <= cols; s++)
-            {
-                int k = s < cols ? index(s) : -1;
-                if (k >= 0 && ok[k]) { run.Add(verts[k] + lift); continue; }
-                if (run.Count >= 2) Line3D(root, color, width, run.ToArray());
-                run.Clear();
+                var pts = new Vector3[run.Count];
+                for (int i = 0; i < pts.Length; i++) pts[i] = verts[run[i]] + lift;
+                Line3D(root, wire, 0.0016f * _k, pts);
             }
         }
 

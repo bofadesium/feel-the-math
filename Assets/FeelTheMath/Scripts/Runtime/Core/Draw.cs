@@ -19,8 +19,7 @@ namespace FeelTheMath.Core
             go.transform.localPosition = localPos;
             var tm = go.AddComponent<TextMesh>();
             tm.font = Palette.Font;
-            tm.fontSize = FontPixels(height);
-            tm.characterSize = height * 14f / tm.fontSize;
+            SetHeight(tm, height);
             tm.anchor = anchor;
             tm.alignment = anchor == TextAnchor.MiddleLeft || anchor == TextAnchor.UpperLeft || anchor == TextAnchor.LowerLeft
                 ? TextAlignment.Left : (anchor == TextAnchor.MiddleRight || anchor == TextAnchor.UpperRight || anchor == TextAnchor.LowerRight
@@ -37,6 +36,45 @@ namespace FeelTheMath.Core
         /// </summary>
         private static int FontPixels(float height) => Mathf.Clamp(Mathf.CeilToInt(height * 1400f / 8f) * 8, 24, 128);
 
+        /// <summary>From one line of text to the next, in letter heights.</summary>
+        public const float LineStep = 1.61f;
+
+        private static void SetHeight(TextMesh tm, float height)
+        {
+            tm.fontSize = FontPixels(height);
+            tm.characterSize = height * 14f / tm.fontSize;
+        }
+
+        /// <summary>How wide one line of text is with letters this tall, metres.</summary>
+        public static float LineWidth(string line, float height)
+        {
+            int pixels = FontPixels(height), advance = 0;
+            Palette.Font.RequestCharactersInTexture(line, pixels);
+            foreach (char ch in line) if (Palette.Font.GetCharacterInfo(ch, out var info, pixels)) advance += info.advance;
+            return advance * height * 1.4f / pixels;
+        }
+
+        /// <summary>
+        /// Writes text into a box: wrapped to its width, with letters <paramref name="height"/> tall, or smaller (down to
+        /// <paramref name="minHeight"/>) when that takes more than <paramref name="maxLines"/> lines or is taller than
+        /// <paramref name="maxTall"/>. Returns how tall the text is, first line to last.
+        /// </summary>
+        public static float Fit(TextMesh tm, string text, float width, float height, float minHeight, int maxLines = int.MaxValue, float maxTall = float.MaxValue)
+        {
+            while (true)
+            {
+                string wrapped = WrapTo(text, width, height);
+                int lines = 1;
+                foreach (char ch in wrapped) if (ch == '\n') lines++;
+                float tall = lines * height * LineStep;
+                bool fits = lines <= maxLines && tall <= maxTall;
+                if (!fits && height > minHeight) { height = Mathf.Max(minHeight, height - 0.001f); continue; }
+                SetHeight(tm, height);
+                tm.text = wrapped;
+                return tall;
+            }
+        }
+
         /// <summary>A line in the parent's local space.</summary>
         public static LineRenderer Line(Transform parent, Color color, float width, params Vector3[] localPoints)
         {
@@ -51,16 +89,34 @@ namespace FeelTheMath.Core
             lr.sharedMaterial = Palette.Unlit(color);
             lr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             lr.receiveShadows = false;
-            lr.positionCount = localPoints.Length;
-            lr.SetPositions(localPoints);
+            SetPoints(lr, localPoints);
             return lr;
         }
 
+        /// <summary>
+        /// Closest two neighbouring points of a line may be, metres. Unity's LineRenderer can't tell which way a line runs
+        /// until two of its points are more than 3.16 mm apart (it compares the squared distance with 1e-5). Up to there
+        /// it can build the line facing away from the viewer, where nothing shows: that is how y = sin x used to vanish.
+        /// </summary>
+        public const float MinPointGap = 0.004f;
+        private static Vector3[] _kept = new Vector3[512];
+
+        /// <summary>Sets a line's points, skipping any closer than <see cref="MinPointGap"/> to the one before. Both ends stay.</summary>
         public static void SetPoints(LineRenderer lr, IList<Vector3> pts)
         {
-            lr.positionCount = pts.Count;
-            for (int i = 0; i < pts.Count; i++) lr.SetPosition(i, pts[i]);
+            int count = pts.Count, n = 0;
+            if (_kept.Length < count) _kept = new Vector3[Mathf.NextPowerOfTwo(count)];
+            for (int i = 0; i < count; i++)
+            {
+                bool last = i == count - 1;
+                if (last) while (n > 1 && TooClose(pts[i], _kept[n - 1])) n--;   // the end replaces points it is too close to
+                if (last || n == 0 || !TooClose(pts[i], _kept[n - 1])) _kept[n++] = pts[i];
+            }
+            lr.positionCount = n;
+            lr.SetPositions(_kept);   // points past positionCount are ignored
         }
+
+        private static bool TooClose(Vector3 a, Vector3 b) => (a - b).sqrMagnitude < MinPointGap * MinPointGap;
 
         /// <summary>A primitive with its collider removed (unless <paramref name="keepCollider"/>).</summary>
         public static GameObject Shape(PrimitiveType type, Transform parent, Vector3 localPos, Vector3 localScale,
@@ -77,23 +133,27 @@ namespace FeelTheMath.Core
             return go;
         }
 
-        /// <summary>Greedy word wrap for TextMesh, which has none of its own.</summary>
-        public static string Wrap(string text, int maxChars)
+        /// <summary>Greedy word wrap for TextMesh, which has none of its own, to a number of characters.</summary>
+        public static string Wrap(string text, int maxChars) => Wrap(text, line => line.Length <= maxChars);
+
+        /// <summary>Word wrap to a width in metres, for letters this tall.</summary>
+        public static string WrapTo(string text, float width, float height) => Wrap(text, line => LineWidth(line, height) <= width);
+
+        private static string Wrap(string text, Func<string, bool> fits)
         {
             if (string.IsNullOrEmpty(text)) return string.Empty;
             var sb = new StringBuilder();
             foreach (var paragraph in text.Split('\n'))
             {
-                int col = 0;
+                string line = "";
                 foreach (var word in paragraph.Split(' '))
                 {
                     if (word.Length == 0) continue;
-                    if (col > 0 && col + 1 + word.Length > maxChars) { sb.Append('\n'); col = 0; }
-                    else if (col > 0) { sb.Append(' '); col++; }
-                    sb.Append(word);
-                    col += word.Length;
+                    if (line.Length == 0) line = word;
+                    else if (fits(line + " " + word)) line += " " + word;
+                    else { sb.Append(line).Append('\n'); line = word; }
                 }
-                sb.Append('\n');
+                sb.Append(line).Append('\n');
             }
             return sb.ToString().TrimEnd('\n');
         }

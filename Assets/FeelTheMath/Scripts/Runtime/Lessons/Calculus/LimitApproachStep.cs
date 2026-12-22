@@ -25,7 +25,7 @@ namespace FeelTheMath.Lessons.Calc1
         public override string Title => "Sneak up on a limit";
         public override string Instructions =>
             "The curve is f(x) = (x^3 - 1)/(x - 1). At x = 1 it has a hole, and someone defined f(1) = 1: the orange dot.\n\n" +
-            "Hold the trigger on the graph and slide toward x = 1 (or use the right stick / arrow keys; it slows down near 1 so you can creep in).\n\n" +
+            "Hold the trigger on the graph and slide toward x = 1 (or use the right stick; it slows down near 1 so you can creep in).\n\n" +
             "Get within 0.01 of x = 1 from the left AND from the right. Watch what f(x) heads toward.";
 
         public override string Readout => $"x = {Draw.F(_x, 4)}     f(x) = {Draw.F(F(_x), 4)}     distance to 1: {Draw.F(Math.Abs(_x - A), 4)}";

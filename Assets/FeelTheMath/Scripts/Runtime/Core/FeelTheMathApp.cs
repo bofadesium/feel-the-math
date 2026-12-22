@@ -135,7 +135,7 @@ namespace FeelTheMath.Core
             }
             _ctx.Panel.Show("Choose a lesson",
                 "Learn the idea with your body first, formulas second." + about +
-                "\n\nPoint and pull the trigger to press a button. No controller? Look at a button and press T.",
+                "\n\nPoint at a button and pull the trigger to press it. In the PICO Emulator, a mouse click is the trigger.",
                 "Menu");
             _ctx.Panel.Next.Interactable = false; _ctx.Panel.Back.Interactable = false;
             _ctx.Panel.Next.Ready = false;

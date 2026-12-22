@@ -28,7 +28,7 @@ namespace FeelTheMath.Lessons.Calc1
         public override string Title => "Spin a curve into a solid";
         public override string Instructions =>
             "In front of you is a curve on a white axis. Point at it, hold the trigger and drag up or down to roll it " +
-            "around the axis. Twisting your wrist or the right stick / Q and E work too.\n\n" +
+            "around the axis. Twisting your wrist or pushing the right stick works too.\n\n" +
             "The curve sweeps out a solid. Each thin slice is a disk of area pi r squared, and adding the slices up " +
             "(an integral again!) gives the volume. Make a full turn.";
 

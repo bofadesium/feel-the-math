@@ -14,6 +14,20 @@ Newest first.
   *Spin a curve into a solid* the live volume moved beside the graph, clear of the solid.
 - **Pointer:** a small white dot marks what you point at. With head gaze the yellow ray, which covered the graph, is gone.
 
+Fixes from the first run of this version in the PICO Emulator:
+
+- **Curves no longer vanish in the 3D calculator.** `y = sin x` and other smooth curves drew nothing: while a line's
+  points are under about 3 mm apart, Unity builds it facing away from you. Lines now keep their points 4 mm apart.
+- **Surfaces end in a clean edge.** They are cut exactly where they leave the cube. Before, whole triangles were
+  dropped there, which gave `z = x^2 - y^2` a saw-tooth edge.
+- **The calculator's keypad can type everything it graphs.** It gained `=`, `z` and `a`, and `a` followed by `sin` now
+  means a times sin, not arcsine.
+- **Titles and text fit their panels.** They are measured by their real width, so no title runs off the board or the
+  side panel, and no step's text runs under **Back** and **Next**.
+- **Hints and guides name controls that work in the emulator.** A click is the trigger, Delete is A (Next) and Space is
+  B (Back); typing on the PC keyboard never reaches the app there.
+- 46 new tests: 27 for surfaces, and 19 that open every screen in Unity and check the text, the lines and the keypad.
+
 ## 0.4.0 — 2026-12-20: a trained student model, a 3D graphing calculator and Calculus 2
 
 ### The Calculus 2 course

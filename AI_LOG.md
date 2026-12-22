@@ -229,3 +229,22 @@ stop the pointer covering the graph.
 4. All 143 .NET tests pass, and the runtime code compiles against Unity's engine reference assemblies without the
    Input System parts. No Unity Editor was available: the shader, a Unity build, the look in the emulator and the
    frame rate are still to be checked.
+
+## Session, part 2 — 2026-12-22: the design fixes in the emulator
+
+**Developer prompt:** "run the Emulator test on my Windows PC".
+
+**What the agent did:**
+
+1. Built the `design-fixes` branch with Unity, ran it in the PICO Emulator 6.3.1 and played it with the PC's own mouse
+   and keys, as a judge would, not with injected input. The app ran without a crash. The test found four problems: PC
+   keys do something else in the emulator than the guides said, `y = sin x` drew nothing, `z = x^2 - y^2` had a
+   saw-tooth edge, and some titles and text ran off their panels.
+2. Reported them and offered to fix them. The developer was away, so the agent went ahead on a separate branch without
+   waiting for an answer: nothing on `main` or `design-fixes` changed, and the developer can drop the branch.
+3. Found the cause of the missing curves by measuring in the Unity Editor which way each line faces: Unity's line
+   renderer needs two points more than 3.16 mm apart before it can tell where a line is going.
+4. Made the changes listed in the changelog. To see that text fits, it measured every text on 1,646 screens of the app
+   (each step, question and answer): 201 ran over an edge or into other text before, none after.
+5. Tests: 168 with `dotnet test` and 19 more in the Unity Editor. The agent put the old faults back to check that the
+   new tests catch them, and they do.

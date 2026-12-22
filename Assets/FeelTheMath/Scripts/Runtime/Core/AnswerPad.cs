@@ -40,7 +40,8 @@ namespace FeelTheMath.Core
 
         /// <param name="topLeft">Top-left corner in the parent's local space.</param>
         /// <param name="preview">Turns the current text into a "reads as" line; null uses the math reader.</param>
-        public AnswerPad(Transform parent, Vector3 topLeft, Palette palette, string submitLabel = "Submit", Func<string, string> preview = null)
+        /// <param name="equations">For whole equations: keys =, z and a in place of C, inf and DNE, which only answers need.</param>
+        public AnswerPad(Transform parent, Vector3 topLeft, Palette palette, string submitLabel = "Submit", Func<string, string> preview = null, bool equations = false)
         {
             _preview = preview ?? DefaultPreview;
             Root = new GameObject("AnswerPad").transform;
@@ -59,7 +60,9 @@ namespace FeelTheMath.Core
             {
                 new[] { K("7"), K("8"), K("9"), K("("), K(")"), K("^"), K("sqrt", "sqrt("), K("sin", "sin("), K("cos", "cos("), K("tan", "tan(") },
                 new[] { K("4"), K("5"), K("6"), K("*"), K("/"), K("x"), K("y"), K("t"), K("ln", "ln("), K("e") },
-                new[] { K("1"), K("2"), K("3"), K("+"), K("-"), K("pi"), K("C"), K(","), K("inf"), K("DNE") },
+                equations
+                    ? new[] { K("1"), K("2"), K("3"), K("+"), K("-"), K("pi"), K("="), K(","), K("z"), K("a") }
+                    : new[] { K("1"), K("2"), K("3"), K("+"), K("-"), K("pi"), K("C"), K(","), K("inf"), K("DNE") },
             };
             float top = -0.215f;
             for (int r = 0; r < rows.Length; r++)
@@ -67,7 +70,7 @@ namespace FeelTheMath.Core
                 float x = 0;
                 foreach (var (label, insert, w) in rows[r])
                 {
-                    var b = AddKey(palette, label, new Vector3(x + KeyPitchX * w / 2 - (KeyPitchX - KeyW) / 2, top - r * KeyPitchY - KeyH / 2, -0.01f), w, () => Insert(insert));
+                    var b = AddKey(palette, label, new Vector3(x + KeyPitchX * w / 2 - (KeyPitchX - KeyW) / 2, top - r * KeyPitchY - KeyH / 2, -0.01f), w, () => PressKey(insert));
                     _keys.Add(b);
                     x += KeyPitchX * w;
                 }
@@ -108,6 +111,13 @@ namespace FeelTheMath.Core
             Refresh();
         }
 
+        /// <summary>Types what a keypad key stands for. The pad has no space key, so a name gets one after a letter: a sin(, not asin(.</summary>
+        private void PressKey(string s)
+        {
+            bool name = s.Length > 1 && char.IsLetter(s[0]);
+            Insert(name && _text.Length > 0 && char.IsLetter(_text[_text.Length - 1]) ? " " + s : s);
+        }
+
         private void Insert(string s)
         {
             if (_locked) return;
@@ -119,17 +129,16 @@ namespace FeelTheMath.Core
         private void Backspace()
         {
             if (_locked || _text.Length == 0) return;
-            // Remove a whole function name like "sqrt(" in one go.
+            // Remove a whole function name like "sqrt(" in one go, with the space before it.
+            int cut = 1;
             foreach (var fn in new[] { "sqrt(", "sin(", "cos(", "tan(", "ln(", "DNE", "inf", "pi" })
             {
-                if (_text.Length >= fn.Length && _text.ToString(_text.Length - fn.Length, fn.Length) == fn)
-                {
-                    _text.Length -= fn.Length;
-                    Refresh();
-                    return;
-                }
+                if (_text.Length < fn.Length || _text.ToString(_text.Length - fn.Length, fn.Length) != fn) continue;
+                cut = fn.Length;
+                if (_text.Length > cut && _text[_text.Length - cut - 1] == ' ') cut++;
+                break;
             }
-            _text.Length--;
+            _text.Length -= cut;
             Refresh();
         }
 
@@ -279,7 +288,7 @@ namespace FeelTheMath.Core
             if (_disposed) return;
             if (_readAs)
             {
-                var p = _text.Length == 0 ? "Type, press the keys, or press Speak." : _preview(Text);
+                var p = _text.Length == 0 ? "Press the keys, or press Speak." : _preview(Text);
                 SetLine(_readAs, p ?? "");
             }
         }

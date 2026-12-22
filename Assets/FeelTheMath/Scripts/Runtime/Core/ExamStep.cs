@@ -57,7 +57,7 @@ namespace FeelTheMath.Core
 
         public override string Instructions => _phase == Phase.Running
             ? "Exam in progress. Type or speak each answer, then Save & next.\n\nUse the numbered grid to jump between questions; green ones are answered. " +
-              "Nothing is marked until you press Submit exam.\n\nKeyboard: Enter saves, Page Up / Page Down move, Tab presses the button you point at."
+              "Nothing is marked until you press Submit exam."
             : RulesText;
 
         private string RulesText =>

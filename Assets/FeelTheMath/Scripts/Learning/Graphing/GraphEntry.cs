@@ -119,22 +119,6 @@ namespace FeelTheMath.Learning.Graphing
         }
 
         /// <summary>
-        /// Heights on an (n + 1) x (n + 1) grid over [-range, range]^2, indexed [i, j] for x_i and y_j.
-        /// Values outside [-range, range] in z, or with no real value, are NaN so the mesh leaves a gap there.
-        /// </summary>
-        public double[,] SampleSurface(double range, int n)
-        {
-            var h = new double[n + 1, n + 1];
-            for (int i = 0; i <= n; i++)
-            for (int j = 0; j <= n; j++)
-            {
-                double z = Height(-range + 2 * range * i / n, -range + 2 * range * j / n);
-                h[i, j] = Math.Abs(z) <= range * 1.0000001 ? z : double.NaN;
-            }
-            return h;
-        }
-
-        /// <summary>
         /// A plane or space curve as unbroken runs of points inside the cube [-range, range]^3. The curve is cut where
         /// it leaves the cube or has no value, so a line never jumps across the view.
         /// </summary>

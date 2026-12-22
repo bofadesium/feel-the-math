@@ -27,7 +27,8 @@ namespace FeelTheMath.Core
             Content.SetParent(Root, false);
         }
 
-        public string Title { set => _title.text = value; }
+        /// <summary>One line across the top; a long one gets smaller letters.</summary>
+        public string Title { set => Draw.Fit(_title, value, Size.x, 0.05f, 0.03f, maxLines: 1); }
         public string Readout { set => _readout.text = value; }
 
         /// <summary>A plot occupying a fraction of the board (0..1 coordinates, origin bottom-left).</summary>
@@ -118,7 +119,9 @@ namespace FeelTheMath.Core
         public readonly Transform Root;
         private readonly TextMesh _header, _body, _progress, _hint;
         public readonly WorldButton Next, Back;
-        public const int WrapChars = 34;
+        private const float W = 0.95f, H = 1.05f, Margin = 0.05f;
+        private const float HeaderTop = H / 2 - 0.097f, BodyTop = H / 2 - 0.2f, BodyBottom = -H / 2 + 0.195f;   // the hint line starts below BodyBottom
+        private const float HeaderHeight = 0.042f, BodyHeight = 0.026f;
 
         public InstructionPanel(Transform stage, Vector3 localPos, Vector3 lookFrom, Palette palette, Action onNext, Action onBack)
         {
@@ -128,20 +131,22 @@ namespace FeelTheMath.Core
             var dir = localPos - lookFrom; dir.y = 0;
             Root.localRotation = Quaternion.LookRotation(dir.normalized, Vector3.up);
 
-            const float w = 0.95f, h = 1.05f;
-            Draw.Shape(PrimitiveType.Quad, Root, new Vector3(0, 0, 0.01f), new Vector3(w, h, 1), palette.Unlit(Palette.BoardColor), keepCollider: true);
-            _progress = Draw.Text(Root, "", new Vector3(-w / 2 + 0.05f, h / 2 - 0.06f, 0), 0.024f, Palette.Muted, TextAnchor.MiddleLeft);
-            _header = Draw.Text(Root, "", new Vector3(-w / 2 + 0.05f, h / 2 - 0.13f, 0), 0.042f, Palette.Text, TextAnchor.MiddleLeft);
-            _body = Draw.Text(Root, "", new Vector3(-w / 2 + 0.05f, h / 2 - 0.2f, 0), 0.026f, Palette.Text, TextAnchor.UpperLeft);
-            _hint = Draw.Text(Root, "", new Vector3(0, -h / 2 + 0.17f, 0), 0.022f, Palette.Muted);
-            Back = WorldButton.Create(Root, "< Back", new Vector3(-0.23f, -h / 2 + 0.08f, -0.01f), new Vector2(0.34f, 0.09f), palette, onBack);
-            Next = WorldButton.Create(Root, "Next >", new Vector3(0.23f, -h / 2 + 0.08f, -0.01f), new Vector2(0.34f, 0.09f), palette, onNext);
+            Draw.Shape(PrimitiveType.Quad, Root, new Vector3(0, 0, 0.01f), new Vector3(W, H, 1), palette.Unlit(Palette.BoardColor), keepCollider: true);
+            _progress = Draw.Text(Root, "", new Vector3(-W / 2 + Margin, H / 2 - 0.06f, 0), 0.024f, Palette.Muted, TextAnchor.MiddleLeft);
+            _header = Draw.Text(Root, "", new Vector3(-W / 2 + Margin, HeaderTop, 0), HeaderHeight, Palette.Text, TextAnchor.UpperLeft);
+            _body = Draw.Text(Root, "", new Vector3(-W / 2 + Margin, BodyTop, 0), BodyHeight, Palette.Text, TextAnchor.UpperLeft);
+            _hint = Draw.Text(Root, "", new Vector3(0, -H / 2 + 0.17f, 0), 0.022f, Palette.Muted);
+            Back = WorldButton.Create(Root, "< Back", new Vector3(-0.23f, -H / 2 + 0.08f, -0.01f), new Vector2(0.34f, 0.09f), palette, onBack);
+            Next = WorldButton.Create(Root, "Next >", new Vector3(0.23f, -H / 2 + 0.08f, -0.01f), new Vector2(0.34f, 0.09f), palette, onNext);
         }
 
+        /// <summary>The header takes up to two lines and pushes the body down; the body gets smaller letters if it would reach the hint and the buttons.</summary>
         public void Show(string header, string body, string progress)
         {
-            _header.text = header;
-            _body.text = Draw.Wrap(body, WrapChars);
+            const float width = W - 2 * Margin;
+            float top = BodyTop - Mathf.Max(0, Draw.Fit(_header, header, width, HeaderHeight, 0.03f, maxLines: 2) - HeaderHeight * Draw.LineStep);
+            _body.transform.localPosition = new Vector3(-W / 2 + Margin, top, 0);
+            Draw.Fit(_body, body, width, BodyHeight, 0.02f, maxTall: top - BodyBottom);
             _progress.text = progress;
         }
 

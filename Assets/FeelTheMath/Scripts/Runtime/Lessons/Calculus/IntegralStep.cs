@@ -30,7 +30,7 @@ namespace FeelTheMath.Lessons.Calc1
         public override string Title => "Blocks become an integral";
         public override string Instructions =>
             "How much area is under the blue curve? Fill it with blocks.\n\n" +
-            "Pull the trigger (or push the right stick up / up arrow) to split every block in two. Stick down undoes.\n\n" +
+            "Pull the trigger (or push the right stick up) to split every block in two. Stick down undoes.\n\n" +
             "Watch the total block area on the right close in on one number as the blocks get thinner. That number is the integral.";
 
         public override string Readout =>

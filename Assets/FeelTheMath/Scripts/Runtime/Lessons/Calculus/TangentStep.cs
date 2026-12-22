@@ -19,6 +19,7 @@ namespace FeelTheMath.Lessons.Calc1
         private LineRenderer _tangent, _run, _rise, _trace, _guide;
         private Transform _dot, _slopeDot;
         private TextMesh _riseLabel;
+        private const float RiseLabelWidth = 0.15f;
         private double _x = 1.0, _m;
         private readonly SortedDictionary<int, double> _traced = new SortedDictionary<int, double>();
         private readonly CoverageTracker _coverage = new CoverageTracker(A, B, 20);
@@ -26,7 +27,7 @@ namespace FeelTheMath.Lessons.Calc1
 
         public override string Title => "The slope at a point";
         public override string Instructions =>
-            "Point at the top graph and hold the trigger, then drag left and right (or use the right stick / arrow keys).\n\n" +
+            "Point at the top graph and hold the trigger, then drag left and right (or use the right stick).\n\n" +
             "The orange tangent line just touches the curve. Its steepness is the derivative at that point.\n\n" +
             "Sweep the whole curve: below, you are drawing the slope everywhere. Find where it's flat: the hilltops and valleys.";
 
@@ -93,8 +94,12 @@ namespace FeelTheMath.Lessons.Calc1
             double run = x1 - _x;
             Draw.SetPoints(_run, new[] { _top.Local(_x, y, 3), _top.Local(x1, y, 3) });
             Draw.SetPoints(_rise, new[] { _top.Local(x1, y, 3), _top.Local(x1, y + _m * run, 3) });
-            _riseLabel.transform.localPosition = _top.Local(x1, y + _m * run * 0.5, 3) + new Vector3(0.02f, 0, 0);
-            _riseLabel.text = $"rise {Draw.F(_m * run)} / run {Draw.F(run)}";
+            var at = _top.Local(x1, y + _m * run * 0.5, 3) + new Vector3(0.02f, 0, 0);
+            // Near the right end the label would cover the axis name, x: stay above it.
+            var axisEnd = _top.Local(B, 0);
+            if (at.x + RiseLabelWidth > axisEnd.x && Mathf.Abs(at.y - axisEnd.y) < 0.065f) at.y = axisEnd.y + 0.065f;
+            _riseLabel.transform.localPosition = at;
+            _riseLabel.text = $"rise {Draw.F(_m * run)}\nrun {Draw.F(run)}";   // two short lines: one long one ran off the board there
 
             _slopeDot.localPosition = _bottom.Local(_x, Calculus.Clamp(_m, -1.0, 1.6), 4);
             var pts = new List<Vector3>(_traced.Count);
