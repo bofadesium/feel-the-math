@@ -247,6 +247,12 @@ stop the pointer covering the graph.
 4. Made the changes listed in the changelog. To see that text fits, it measured every text on 1,646 screens of the app
    (each step, question and answer): 201 ran over an edge or into other text before, none after.
 5. Had three reviewer agents try to break the changes. They found that steep surfaces such as `z = ln x` ended in one
-   long flat piece, that tall domes had gaps, and that the keypad could not type arctan. All three are fixed.
+   long flat piece, that tall domes had gaps, and that the keypad could not type arctan. All three are fixed. A usage
+   limit stopped the reviewers before they finished.
 6. Tests: 177 with `dotnet test` and 21 more in the Unity Editor. The agent put the old faults back to check that the
    new tests catch them, and they do.
+7. Ran the final build in the PICO Emulator again and entered graphs on the in-app keypad with injected taps:
+   `y = sin x`, `x^2 - y^2`, `ln x`, `1/x`, a tall dome, a helix and `a sin x`. All draw correctly. With `ln x` on
+   screen the app averaged 57 of 60 frames a second, and the pointer dot sits on its steep part. The PC's Delete key
+   went to the next step. Still to be checked in the emulator: Space for Back, dragging, the long titles and the `arc`
+   key in a question.
