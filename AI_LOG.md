@@ -119,7 +119,8 @@ where you type or speak every answer.
    in the content (a washer volume and an unclear prompt); all six were fixed.
 6. No Unity Editor was available in this session. The agent type-checked all runtime code with the .NET compiler
    against minimal stand-ins for the Unity APIs it uses, including the Android and Windows speech code paths. It
-   compiles cleanly. A real Unity build and an emulator run are still to do.
+   compiles cleanly. A real Unity build and an emulator run were still to do then; both were done on 21 and
+   22 December (see parts 2 and 3 at the end).
 
 
 ## Session 3 — 2026-12-19: a trained student model
@@ -150,7 +151,8 @@ problems from free sources, a trained model, an AI tutor); the developer made th
 5. Wrote the C# runtime: the model (`StudentModel.cs`, a GRU forward pass matching the Python reference to 1e-4), the
    saved answer history, smart practice, the skill report, and hooks in every graded step.
 6. Tests: 97 pass with `dotnet test`. All Unity scripts type-check against Unity's reference assemblies
-   (UnityEngine.Modules from NuGet). A Unity build and an emulator run are still to do.
+   (UnityEngine.Modules from NuGet). A Unity build and an emulator run were still to do then; both were done on 21
+   and 22 December (see parts 2 and 3 at the end).
 
 ## Session 3, part 2 — 2026-12-20: a fuller training pass
 
@@ -190,7 +192,7 @@ problems from free sources, a trained model, an AI tutor); the developer made th
    grab-to-turn, and pointing at a surface to read its height and slopes).
 4. Tests: 38 new ones for the graph reader, 125 in all with `dotnet test`. No Unity Editor in this session: all runtime
    code was compiled against Unity's engine reference assemblies with the .NET compiler and builds cleanly. A Unity
-   build and an emulator run are still to do.
+   build and an emulator run were still to do then; both were done on 21 and 22 December (see parts 2 and 3 at the end).
 
 ## Session 5 — 2026-12-20: the Calculus 2 course
 
@@ -211,7 +213,8 @@ from a pasted course outline (6 units), and do the same as for Calculus 1.
 5. Tests: the content tests now run for both courses (95 pass). For Calculus 2 they verify 93 answers by an
    independent computation, including RK4 solutions of the differential equations.
 6. No Unity Editor was available. The agent type-checked all runtime code with the .NET compiler against
-   stand-ins for the Unity APIs; it compiles cleanly. A Unity build and an emulator run are still to do.
+   stand-ins for the Unity APIs; it compiles cleanly. A Unity build and an emulator run were still to do then; both
+   were done on 21 and 22 December (see parts 2 and 3 at the end).
 
 ## Session — 2026-12-22: design fixes
 
@@ -228,7 +231,7 @@ stop the pointer covering the graph.
 3. Used a small text shader rather than TextMeshPro, which needs its resources imported in the Unity Editor.
 4. All 143 .NET tests pass, and the runtime code compiles against Unity's engine reference assemblies without the
    Input System parts. No Unity Editor was available: the shader, a Unity build, the look in the emulator and the
-   frame rate are still to be checked.
+   frame rate were still to be checked then; see parts 2 and 3 below.
 
 ## Session, part 2 — 2026-12-22: the design fixes in the emulator
 
@@ -254,5 +257,30 @@ stop the pointer covering the graph.
 7. Ran the final build in the PICO Emulator again and entered graphs on the in-app keypad with injected taps:
    `y = sin x`, `x^2 - y^2`, `ln x`, `1/x`, a tall dome, a helix and `a sin x`. All draw correctly. With `ln x` on
    screen the app averaged 57 of 60 frames a second, and the pointer dot sits on its steep part. The PC's Delete key
-   went to the next step. Still to be checked in the emulator: Space for Back, dragging, the long titles and the `arc`
-   key in a question.
+   went to the next step. Space for Back, dragging, the long titles and the `arc` key in a question were left for
+   part 3.
+
+## Session, part 3 — 2026-12-22: the APK in the emulator
+
+**Developer prompt:** "Build the APK in Unity (Feel the Math > Build APK) and try it in the PICO Emulator. Your AI log
+says the calculator, Calculus 2, the student model and the latest design fixes hadn't been run there when those entries
+were written."
+
+**What the agent did:**
+
+1. Built `FeelTheMath.apk` from commit 3c1692c with the method behind **Feel the Math > Build APK**, run from the
+   command line. It also built a throwaway copy with **Unlock All Units** ticked, because a new player can only open
+   Unit 1 of each course.
+2. Release APK, in the PICO Emulator 6.3.1: the menu; the calculator (the Saddle example, and `y = sin x` from the
+   keypad); smart practice, where the student model's estimate rose from 43% to 45% after a right answer and fell from
+   52% to 42% after a wrong one; and Calculus 2 Unit 1 up to its second practice question, with a typed answer marked
+   right.
+3. Unlocked copy: the longest title (Calculus 2 Unit 5) fits the board; in the Unit 2 test, `(1/5)arctan(x/5)` typed
+   with the new `arc` key was marked right; Unit 6 opened and ran to its first practice question.
+4. Controls in the emulator's own window: Delete is Next and Space is Back, but Space did nothing until the view had
+   been clicked once. Dragging with the left button moved the point along the curve; the right button turns the head.
+   The guides now say so.
+5. Frame rate: 60 of 60 on a Calculus 2 practice step, 54 on average (39 at the lowest) with `y = sin x` in the
+   calculator. No crash was logged.
+6. Not run: the rest of the Calculus 2 lessons and the final exams in this build, speech input (the emulator has no
+   speech service), and a real headset.

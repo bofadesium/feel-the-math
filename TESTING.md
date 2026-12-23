@@ -14,7 +14,8 @@ No headset needed. These steps install the release APK in the official PICO Emul
    **Preview Camera** to **Left Eye** and **Field of View** to **90°**. Clicks then land where the mouse points (by
    default they land a little to its left), and every button fits in the window.
 
-The emulator turns your PC's mouse and keys into a PICO controller:
+The emulator turns your PC's mouse and keys into a PICO controller. Click once in the view first; until then it can
+ignore the Space bar.
 
 | To do this | In the emulator window |
 | --- | --- |
@@ -23,6 +24,7 @@ The emulator turns your PC's mouse and keys into a PICO controller:
 | **A** = Next | **Delete** key |
 | **B** = Back | **Space** bar |
 | Walk | **W A S D** |
+| Turn your head | Drag with the right mouse button |
 | Type maths | Click the keys of the on-screen keypad. The emulator doesn't pass typing on your PC keyboard to the app |
 
 ## 2. Install the app

@@ -131,6 +131,7 @@ See **[TESTING.md](TESTING.md)** for step-by-step testing instructions. Short ve
 | Next step | A | Delete | Space or Enter |
 | Back | B | Space | Backspace |
 | Walk | Left stick | W A S D | W A S D |
+| Turn your head | Move your head | Right-drag | - |
 | Nudge the current lesson's value | Right stick | Drag with the mouse instead | Arrow keys |
 | Twist (spin step) | Roll your wrist while holding the trigger | Drag up / down instead | Q / E |
 | Type an answer | Point at the keypad and pull the trigger, or press **Speak** | Click the keypad | Type; Enter submits; Tab presses the pointed button |
