@@ -4,7 +4,7 @@ using UnityEngine;
 namespace FeelTheMath.Core
 {
     /// <summary>
-    /// Entry point. Builds the room (floor, board, instruction panel), shows the module menu, and runs the chosen
+    /// Entry point. Builds the room (floor, walls, ceiling lamps, board, instruction panel), shows the module menu, and runs the chosen
     /// lesson step by step. Put one of these in a scene that has an XR Origin with a Main Camera.
     /// </summary>
     public sealed class FeelTheMathApp : MonoBehaviour
@@ -22,6 +22,8 @@ namespace FeelTheMath.Core
         private IReadOnlyList<LessonStep> _steps;
         private int _index = -1;
         private Transform _menuRoot;
+        private RoomLights _lights;
+        private bool _wasCompleted;
 
         private void Awake()
         {
@@ -42,7 +44,8 @@ namespace FeelTheMath.Core
 
             var stage = new GameObject("Stage").transform;
             stage.SetParent(transform, false);
-            BuildRoom(stage, palette);
+            _lights = RoomLights.Build(stage);
+            if (_lights == null) BuildPlainFloor(stage, palette);
 
             var input = new GameObject("PlayerInput").AddComponent<PlayerInput>();
             input.transform.SetParent(transform, false);
@@ -94,7 +97,8 @@ namespace FeelTheMath.Core
             return null;
         }
 
-        private static void BuildRoom(Transform stage, Palette palette)
+        /// <summary>Only used when the room's shaders are missing.</summary>
+        private static void BuildPlainFloor(Transform stage, Palette palette)
         {
             Draw.Shape(PrimitiveType.Plane, stage, Vector3.zero, new Vector3(3, 1, 3), palette.Lit(Palette.Floor));
             var grid = new GameObject("FloorGrid").transform;
@@ -296,6 +300,7 @@ namespace FeelTheMath.Core
             _ctx.Panel.Next.Label = i == _steps.Count - 1 ? "Finish" : "Next >";
             Debug.Log($"[FeelTheMath] Step {i + 1}/{_steps.Count}: {step.Title}");
             step.Enter(_ctx);
+            _wasCompleted = step.Completed;
         }
 
         private void EndStep()
@@ -318,6 +323,8 @@ namespace FeelTheMath.Core
             var step = _steps[_index];
             step.Tick(_ctx, Time.deltaTime);
             if (_steps == null || Current != step) return;   // the step may have left the lesson (for example, quitting an exam)
+            if (step.Completed && !_wasCompleted && _lights != null) _lights.Pulse();
+            _wasCompleted = step.Completed;
             _ctx.Board.Readout = step.Readout;
             bool forward = CanGoForward(step);
             _ctx.Panel.Next.Interactable = forward;

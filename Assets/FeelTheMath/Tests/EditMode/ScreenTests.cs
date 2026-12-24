@@ -145,6 +145,33 @@ namespace FeelTheMath.Tests
             NoProblems();
         }
 
+        // ------------------------------------------------------------------ the room
+
+        /// <summary>The ceiling lamps are bright, so from the start position they must not run behind the board or the graph.</summary>
+        [Test]
+        public void LampsHangClearOfTheBoardAndTheGraph()
+        {
+            BuildRoom();
+            var room = _ctx.Stage.GetComponentInChildren<RoomLights>();
+            Assert.IsNotNull(room, "the room's shaders are missing");
+            float eyes = _ctx.Head.position.y, highest = float.MinValue;
+            void Look(Transform root)
+            {
+                foreach (var mesh in root.GetComponentsInChildren<MeshFilter>())
+                    foreach (var v in mesh.sharedMesh.vertices) At(mesh.transform.TransformPoint(v));
+                foreach (var line in root.GetComponentsInChildren<LineRenderer>())
+                    for (int i = 0; i < line.positionCount; i++) At(line.transform.TransformPoint(line.GetPosition(i)));
+            }
+            void At(Vector3 p) => highest = Mathf.Max(highest, Elevation(p.y - eyes, p.z));
+            Look(_ctx.Board.Root);
+            _app.StartModule(new GraphingCalculatorModule());
+            Look(_ctx.StepRoot);
+            var lamps = room.transform.Find("Lamps").GetComponent<Renderer>().bounds;
+            Assert.Greater(Elevation(lamps.min.y - eyes, lamps.max.z), highest, "degrees above eye level");
+        }
+
+        private static float Elevation(float up, float ahead) => Mathf.Atan2(up, ahead) * Mathf.Rad2Deg;
+
         // ------------------------------------------------------------------ lines
 
         /// <summary>

@@ -284,3 +284,20 @@ were written."
    calculator. No crash was logged.
 6. Not run: the rest of the Calculus 2 lessons and the final exams in this build, speech input (the emulator has no
    speech service), and a real headset.
+
+## Session — 2026-12-23: ceiling lights
+
+**Developer prompt:** "One of the feedbacks from a user were: 'I feel like currently environment feel a bit stale and
+there could be feature like lighting from ceiling for instance.' Fix that, and send screenshots of the update"
+
+**What the agent did:**
+
+1. Captured the release APK in the PICO Emulator 6.3.1 as the "before": a board on a floor in an empty dark space.
+2. Added `RoomLights` and two small shaders: a room with nine hanging lamps. Each lamp's light on the room is an exact
+   line integral, added up once per vertex at start. Tuned the look with renders from the Unity Editor.
+3. The first version made the thin lines of the 3D graph's cube hard to see, so the wall behind it was made darker.
+4. Tests: 199 of 199 pass in the Unity Editor.
+5. Built an APK and captured the same views in the emulator: the menu, the 3D calculator and the first lesson.
+6. Frame rate on the menu, old and new build in turn, twice each, 24 seconds a time: 59.7 and 56.4 frames a second for
+   the old one, 52.8 and 55.8 for the new one, of 60. The readings vary a lot from run to run. In the calculator with a
+   surface: 57.2 before (10 seconds), 56.6 after (18 seconds). A real headset was not tested.

@@ -2,6 +2,19 @@
 
 Newest first.
 
+## Unreleased: ceiling lights
+
+- **The lessons now take place in a lit room.** Before, the board stood on a floor in an empty dark space. Nine long
+  lamps hang from a ceiling at the heights of a sine wave, cool on the left and warm on the right, and light the
+  ceiling, walls and floor.
+- **The light moves a little.** The lamps fade up when the app starts, a slow wave of brightness runs through them, and
+  they swell for a moment when you complete a step.
+- **Graphs and text stay the clearest things in view.** From the start position the lamps hang above the board and the
+  3D graph, and the wall behind them is the darkest one.
+- **No real-time lights were added.** The lamps' light on the room is worked out once at start and stored in the meshes. The
+  room is three meshes, in place of the lit floor plane and its 26 grid lines.
+- One new Unity test checks that the lamps stay clear of the board and the graph.
+
 ## Unreleased: design fixes
 
 - **3D graphing calculator:** the graph is now the main thing. A cube one metre wide floats straight ahead, seen a

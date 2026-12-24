@@ -159,7 +159,7 @@ unity build . --target Android --execute-method FeelTheMath.EditorTools.FeelTheM
 ```
 
 Math, course, student-model and graphing tests (177) run without Unity (`dotnet test "Tools~/MathsTests"`) and as Unity EditMode tests
-(`FeelTheMath.Tests.EditMode`). There, 21 more open every screen of every lesson and check the text, the lines and the keypad. To try later units without mastering earlier ones, tick **Unlock All Units** on the
+(`FeelTheMath.Tests.EditMode`). There, 22 more open every screen of every lesson and check the text, the lines and the keypad. To try later units without mastering earlier ones, tick **Unlock All Units** on the
 `FeelTheMathApp` object in the scene.
 
 ## How it's built
