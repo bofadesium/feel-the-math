@@ -40,7 +40,8 @@ namespace FeelTheMath.Core
 
         /// <param name="topLeft">Top-left corner in the parent's local space.</param>
         /// <param name="preview">Turns the current text into a "reads as" line; null uses the math reader.</param>
-        public AnswerPad(Transform parent, Vector3 topLeft, Palette palette, string submitLabel = "Submit", Func<string, string> preview = null)
+        /// <param name="equations">For whole equations: keys =, z and a in place of C, inf and DNE, which only answers need.</param>
+        public AnswerPad(Transform parent, Vector3 topLeft, Palette palette, string submitLabel = "Submit", Func<string, string> preview = null, bool equations = false)
         {
             _preview = preview ?? DefaultPreview;
             Root = new GameObject("AnswerPad").transform;
@@ -59,7 +60,9 @@ namespace FeelTheMath.Core
             {
                 new[] { K("7"), K("8"), K("9"), K("("), K(")"), K("^"), K("sqrt", "sqrt("), K("sin", "sin("), K("cos", "cos("), K("tan", "tan(") },
                 new[] { K("4"), K("5"), K("6"), K("*"), K("/"), K("x"), K("y"), K("t"), K("ln", "ln("), K("e") },
-                new[] { K("1"), K("2"), K("3"), K("+"), K("-"), K("pi"), K("C"), K(","), K("inf"), K("DNE") },
+                equations
+                    ? new[] { K("1"), K("2"), K("3"), K("+"), K("-"), K("pi"), K("="), K(","), K("z"), K("a") }
+                    : new[] { K("1"), K("2"), K("3"), K("+"), K("-"), K("pi"), K("C"), K(","), K("inf"), K("DNE") },
             };
             float top = -0.215f;
             for (int r = 0; r < rows.Length; r++)
@@ -67,7 +70,7 @@ namespace FeelTheMath.Core
                 float x = 0;
                 foreach (var (label, insert, w) in rows[r])
                 {
-                    var b = AddKey(palette, label, new Vector3(x + KeyPitchX * w / 2 - (KeyPitchX - KeyW) / 2, top - r * KeyPitchY - KeyH / 2, -0.01f), w, () => Insert(insert));
+                    var b = AddKey(palette, label, new Vector3(x + KeyPitchX * w / 2 - (KeyPitchX - KeyW) / 2, top - r * KeyPitchY - KeyH / 2, -0.01f), w, () => PressKey(insert));
                     _keys.Add(b);
                     x += KeyPitchX * w;
                 }
@@ -78,8 +81,9 @@ namespace FeelTheMath.Core
             _keys.Add(AddKey(palette, ".", new Vector3(cx + KeyW / 2, y4, -0.01f), 1, () => Insert("."))); cx += KeyPitchX;
             _keys.Add(AddKey(palette, "Delete", new Vector3(cx + KeyPitchX * 0.75f - 0.005f, y4, -0.01f), 1.5f, Backspace)); cx += KeyPitchX * 1.5f;
             _keys.Add(AddKey(palette, "Clear", new Vector3(cx + KeyPitchX * 0.75f - 0.005f, y4, -0.01f), 1.5f, Clear)); cx += KeyPitchX * 1.5f;
-            _speak = AddKey(palette, "Speak", new Vector3(cx + KeyPitchX * 1.25f - 0.005f, y4, -0.01f), 2.5f, ToggleSpeech); cx += KeyPitchX * 2.5f;
-            _submit = AddKey(palette, submitLabel, new Vector3(cx + KeyPitchX * 1.25f - 0.005f, y4, -0.01f), 2.5f, Submit);
+            _keys.Add(AddKey(palette, "arc", new Vector3(cx + KeyW / 2, y4, -0.01f), 1, () => Insert("arc"))); cx += KeyPitchX;   // arc, then sin(: arcsin(
+            _speak = AddKey(palette, "Speak", new Vector3(cx + KeyPitchX - 0.005f, y4, -0.01f), 2, ToggleSpeech); cx += KeyPitchX * 2;
+            _submit = AddKey(palette, submitLabel, new Vector3(cx + KeyPitchX - 0.005f, y4, -0.01f), 2, Submit);
             _keys.Add(_speak); _keys.Add(_submit);
 
 #if ENABLE_INPUT_SYSTEM
@@ -108,6 +112,13 @@ namespace FeelTheMath.Core
             Refresh();
         }
 
+        /// <summary>Types what a keypad key stands for. The pad has no space key, so a function after an a gets one: a sin(, not asin(.</summary>
+        private void PressKey(string s)
+        {
+            bool function = s == "sin(" || s == "cos(" || s == "tan(";
+            Insert(function && _text.Length > 0 && _text[_text.Length - 1] == 'a' ? " " + s : s);
+        }
+
         private void Insert(string s)
         {
             if (_locked) return;
@@ -119,17 +130,16 @@ namespace FeelTheMath.Core
         private void Backspace()
         {
             if (_locked || _text.Length == 0) return;
-            // Remove a whole function name like "sqrt(" in one go.
-            foreach (var fn in new[] { "sqrt(", "sin(", "cos(", "tan(", "ln(", "DNE", "inf", "pi" })
+            // Remove a whole function name like "sqrt(" in one go, with the space before it.
+            int cut = 1;
+            foreach (var fn in new[] { "sqrt(", "sin(", "cos(", "tan(", "ln(", "DNE", "inf", "arc", "pi" })
             {
-                if (_text.Length >= fn.Length && _text.ToString(_text.Length - fn.Length, fn.Length) == fn)
-                {
-                    _text.Length -= fn.Length;
-                    Refresh();
-                    return;
-                }
+                if (_text.Length < fn.Length || _text.ToString(_text.Length - fn.Length, fn.Length) != fn) continue;
+                cut = fn.Length;
+                if (_text.Length > cut && _text[_text.Length - cut - 1] == ' ') cut++;
+                break;
             }
-            _text.Length--;
+            _text.Length -= cut;
             Refresh();
         }
 
@@ -279,7 +289,7 @@ namespace FeelTheMath.Core
             if (_disposed) return;
             if (_readAs)
             {
-                var p = _text.Length == 0 ? "Type, press the keys, or press Speak." : _preview(Text);
+                var p = _text.Length == 0 ? "Press the keys, or press Speak." : _preview(Text);
                 SetLine(_readAs, p ?? "");
             }
         }

@@ -21,7 +21,7 @@ namespace FeelTheMath.Lessons.Calc1
             new TextStep("Welcome",
                 "Calculus is the math of change. Before any formulas, you'll feel four big ideas with your own body.\n\n" +
                 "Controls: point with the controller and hold the trigger to grab things on the board. A = Next, B = Back. " +
-                "The left stick walks.\n\nNo controller? Gaze and press T to grab, Space for Next, WASD to walk."),
+                "The left stick walks.\n\nIn the PICO Emulator: the mouse points, a click is the trigger, Delete = A, Space = B, and W A S D walk."),
             new MotionGraphStep(), CheckYourself.Speed(),
             new TangentStep(), CheckYourself.FlatTangent(),
             new IntegralStep(), CheckYourself.BlockEstimate(),

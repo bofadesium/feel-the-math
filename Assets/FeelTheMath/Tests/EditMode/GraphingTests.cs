@@ -111,26 +111,6 @@ namespace FeelTheMath.Tests
         }
 
         [Test]
-        public void SurfaceSamplesLeaveGapsOutsideTheCube()
-        {
-            var e = GraphEntry.Parse("z = x^2 + y^2");
-            var h = e.SampleSurface(5, 10);
-            Assert.AreEqual(11, h.GetLength(0));
-            Assert.AreEqual(0, h[5, 5], 1e-12);        // the origin
-            Assert.IsNaN(h[0, 0]);                      // z = 50 is above the cube
-            Assert.AreEqual(4, h[7, 5], 1e-12);        // x = 2, y = 0
-        }
-
-        [Test]
-        public void SurfaceSamplesHaveGapsWhereThereIsNoRealValue()
-        {
-            var e = GraphEntry.Parse("z = sqrt(9 - x^2 - y^2)");
-            var h = e.SampleSurface(5, 10);
-            Assert.AreEqual(3, h[5, 5], 1e-12);
-            Assert.IsNaN(h[0, 0]);
-        }
-
-        [Test]
         public void CurvesBreakWhereTheyLeaveTheCube()
         {
             // tan x leaves the cube near every pi/2 + k pi: the runs must not join across those jumps.

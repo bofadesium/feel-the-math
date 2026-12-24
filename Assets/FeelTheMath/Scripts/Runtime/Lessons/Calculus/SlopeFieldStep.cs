@@ -15,6 +15,7 @@ namespace FeelTheMath.Lessons.Calc1
         internal static double Slope(double x, double y) => x - y;
         private const float XMin = -3, XMax = 3, YMin = -3, YMax = 3;
         private const int SeedsNeeded = 3;
+        private const float NoteWidth = 0.4f, NoteHeight = 0.027f;   // the strip of board right of the graph
 
         private static readonly Color[] SeedColors = { Palette.Highlight, Palette.Area, Palette.Solid, Palette.Slope, Palette.Curve };
 
@@ -31,7 +32,7 @@ namespace FeelTheMath.Lessons.Calc1
         public override string Title => "Follow the slope field";
         public override string Instructions =>
             "This is the slope field of dy/dx = x - y. Each dash shows the slope a solution has at that point.\n\n" +
-            "Point anywhere on the field and pull the trigger to drop a starting point (or steer the yellow cursor with the right stick / arrow keys and press T). " +
+            "Point anywhere on the field and pull the trigger to drop a starting point (or steer the yellow cursor with the right stick). " +
             "Its solution curve is traced along the dashes.\n\n" +
             $"Drop {SeedsNeeded}. What do all the curves do as x grows?";
 
@@ -57,7 +58,7 @@ namespace FeelTheMath.Lessons.Calc1
 
             _cursor = Draw.Shape(PrimitiveType.Sphere, _plot.Root, Vector3.zero, Vector3.one * 0.035f, ctx.Palette.Unlit(Palette.Highlight)).transform;
             _cursorDash = Draw.Line(_plot.Root, Palette.Highlight, 0.006f);
-            _note = Draw.Text(board.Content, "", new Vector3(board.Size.x * 0.31f, board.Size.y * 0.35f, -0.01f), 0.027f, Palette.Text, TextAnchor.UpperLeft);
+            _note = Draw.Text(board.Content, "", new Vector3(board.Size.x / 2 - NoteWidth, board.Size.y * 0.35f, -0.01f), NoteHeight, Palette.Text, TextAnchor.UpperLeft);
             Draw.Text(board.Content, "dy/dx = x - y", new Vector3(-board.Size.x * 0.48f, board.Size.y * 0.4f, -0.01f), 0.04f, Palette.Text, TextAnchor.MiddleLeft);
             UpdateCursor(_stickCursor);
         }
@@ -113,7 +114,7 @@ namespace FeelTheMath.Lessons.Calc1
             {
                 Completed = true;
                 _plot.Curve(x => x - 1, Palette.Text, 0.006f);
-                _note.text = Draw.Wrap("Every curve bends toward the white line y = x - 1. That line is a solution too: its slope is 1, and x - y = x - (x - 1) = 1.\n\nThe general solution is y = x - 1 + C e^(-x). The e^(-x) part dies away, whatever C is.", 20);
+                _note.text = Draw.WrapTo("Every curve bends toward the white line y = x - 1. That line is a solution too: its slope is 1, and x - y = x - (x - 1) = 1.\n\nThe general solution is y = x - 1 + C e^(-x). The e^(-x) part dies away, whatever C is.", NoteWidth, NoteHeight);
             }
         }
 

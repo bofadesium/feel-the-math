@@ -148,7 +148,7 @@ namespace FeelTheMath.Core
             _ctx.Board.ClearContent();
             var q = _pick.Question;
             _ctx.Panel.Show("Smart practice", _pick.Reason +
-                "\n\nPoint at an answer and pull the trigger (or press 1-4), or type or speak it. A = next question. B = back to your skills.", Progress);
+                "\n\nPoint at an answer and pull the trigger, or type or speak it. A = next question. B = back to your skills.", Progress);
 
             _view = new QuestionView(_ctx, QuestionView.Layout.FullBoard(_ctx.Board), q,
                 $"Smart practice {_index + 1} of {Length}   ·   Unit {q.Unit}: {q.Skill}", _rng);

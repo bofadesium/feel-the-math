@@ -10,6 +10,22 @@ No headset needed. These steps install the release APK in the official PICO Emul
    ```
    adb devices
    ```
+3. In the emulator window, open the settings (the hexagon on the left toolbar) and choose **Debugging**. Set
+   **Preview Camera** to **Left Eye** and **Field of View** to **90°**. Clicks then land where the mouse points (by
+   default they land a little to its left), and every button fits in the window.
+
+The emulator turns your PC's mouse and keys into a PICO controller. Click once in the view first; until then it can
+ignore the Space bar.
+
+| To do this | In the emulator window |
+| --- | --- |
+| Point | Move the mouse |
+| Pull the trigger (press a button, grab, drag) | Left click; hold it to grab and drag |
+| **A** = Next | **Delete** key |
+| **B** = Back | **Space** bar |
+| Walk | **W A S D** |
+| Turn your head | Drag with the right mouse button |
+| Type maths | Click the keys of the on-screen keypad. The emulator doesn't pass typing on your PC keyboard to the app |
 
 ## 2. Install the app
 
@@ -23,17 +39,17 @@ No headset needed. These steps install the release APK in the official PICO Emul
 
 ## 3. Walk through the lesson
 
-The app opens on a menu board. Point the controller ray at **Calculus 1: Calculus in your body** and pull the trigger.
+The app opens on a menu board. Point at **Calculus in your body** and pull the trigger (click).
 A panel on your left shows what to do in each step; the **Next** button turns green when you've done it.
 
 | Step | What to do | What you should see |
 | --- | --- | --- |
-| Welcome | Press Next (A / Space) | The controls |
-| Speed is a slope | Walk (left stick / W and S) toward the board, stop, walk back | Top graph draws your distance live; the orange tangent tilts with your speed; bottom graph plots the speed |
+| Welcome | Press **Next** on the panel (or A) | The controls |
+| Speed is a slope | Walk toward the board (hold W), stop, walk back (hold S); on a controller, the left stick | Top graph draws your distance live; the orange tangent tilts with your speed; bottom graph plots the speed |
 | The slope at a point | Hold the trigger on the top graph and drag left / right (or right stick) | Tangent line and rise/run triangle follow the point; the slope curve is drawn below; at 70% explored the true derivative appears for comparison |
 | Blocks become an integral | Pull the trigger (or right stick up) to split the blocks | Blocks stack up under the curve; the total area list on the right closes in on the true area |
-| Spin a curve into a solid | Point at the curve in front of you, hold the trigger and drag up / down (or right stick / Q, E) | The curve rolls around the white axis and sweeps a purple solid; volume so far fills toward the full solid |
-| Check yourself (after each of the four steps above) | Point at an answer and pull the trigger (or press 1 / 2 / 3). In the flat-tangent check, point at the curve itself | A wrong answer explains why and greys out; the right one turns green with the reason, and the readout says how many tries it took |
+| Spin a curve into a solid | Point at the curve in front of you, hold the trigger and drag up / down (or right stick) | The curve rolls around the white axis and sweeps a purple solid; volume so far fills toward the full solid |
+| Check yourself (after each of the four steps above) | Point at an answer and pull the trigger. In the flat-tangent check, point at the curve itself | A wrong answer explains why and greys out; the right one turns green with the reason, and the readout says how many tries it took |
 | What you just felt | Press Finish | Back to the menu |
 
 ## 4. The Calculus 1 course (8 units and a final exam)
@@ -45,12 +61,12 @@ is mastered (80% or more on its unit test).
 | --- | --- | --- |
 | Start a unit | Press **1 Limits and continuity** | An overview, then for each section an idea and worked example, then a practice question |
 | Practice | Answer wrong once, then right | A hint after the wrong answer; **Next** stays grey ("Get this right to continue") until you get it right; after 3 misses the answer is shown |
-| Type an answer | Use the keypad on the board, or type on the keyboard (Enter submits, Tab presses the button you point at) | The **Reads as** line shows how the answer was understood, e.g. `sqrt(x)/2` |
+| Type an answer | Click the keys of the keypad on the board, then the button at its bottom right | The **Reads as** line shows how the answer was understood, e.g. `sqrt(x)/2` |
 | Speak an answer | Press **Speak** and say, for example, "two x plus three" | The words appear in the answer box. If the device has no speech service, a message asks you to type instead |
 | Hands-on step | In Unit 1, drag toward x = 1 from both sides | The limit (3) is read off while the dot at x = 1 sits elsewhere |
 | Quiz | Answer the 3–4 questions | A score with a **Retake with new questions** button. Quizzes don't affect mastery |
 | Unit test | Finish the unit, or press **Test** on the course map to test out | Score out of at least 8. At 80% or more the unit is mastered and the next unit unlocks |
-| Course challenge | After all 8 units are mastered, press **Course challenge: final exam** | 24 typed questions, a 45-minute timer, a question grid (green = answered), Page Up / Page Down to move. Submit shows the score by unit and lets you review missed questions. 70% passes |
+| Course challenge | After all 8 units are mastered, press **Course challenge: final exam** | 24 typed questions, a 45-minute timer, a question grid to move around (green = answered). Submit shows the score by unit and lets you review missed questions. 70% passes |
 | Reset | Press **Reset Calculus 1** twice | Every unit of that course goes back to locked except Unit 1 |
 
 **To skip the locks while testing:** in the Unity scene, select `FeelTheMathApp` and tick **Unlock All Units**.
@@ -70,9 +86,9 @@ Series. It works like Calculus 1, and Unit 1 is open without finishing Calculus 
 
 | What to try | Where | What to do | What you should see |
 | --- | --- | --- | --- |
-| Throw it: a parametric path | Unit 5, section 1 | Point on the board to aim (direction = angle, distance = speed) or use the right stick / arrow keys, then pull the trigger (T) | The ball flies along its path with the orange velocity arrow; the readout shows x, y, dx/dt, dy/dt and dy/dx. A note says where it landed and where dy/dt = 0. Next turns green after a basket at x = 9 m, or after 3 throws |
+| Throw it: a parametric path | Unit 5, section 1 | Point on the board to aim (direction = angle, distance = speed) or use the right stick, then pull the trigger | The ball flies along its path with the orange velocity arrow; the readout shows x, y, dx/dt, dy/dt and dy/dx. A note says where it landed and where dy/dt = 0. Next turns green after a basket at x = 9 m, or after 3 throws |
 | Add it up: partial sums | Unit 6, section 1 | Pull the trigger (or right stick up) to add terms; stick down removes one | The unit square fills by halves (green); the partial sums of 1/2 + 1/4 + ... close in on 1 while 1 + 1/2 + 1/3 + ... keeps climbing. Done at 12 terms |
-| Build sin x from polynomials | Unit 6, section 7 | Pull the trigger (or right stick up) to add a term; point at the graph (or left / right) to move the probe | The orange polynomial matches the blue sine curve over a wider stretch each time; the readout compares sin x and P(x) at the probe. Done at 5 terms (degree 9) |
+| Build sin x from polynomials | Unit 6, section 7 | Pull the trigger (or right stick up) to add a term; point at the graph (or push the right stick left / right) to move the probe | The orange polynomial matches the blue sine curve over a wider stretch each time; the readout compares sin x and P(x) at the probe. Done at 5 terms (degree 9) |
 | Course challenge | After all 6 units are mastered | As in Calculus 1 | 18 typed questions, 3 per unit, 45 minutes, 70% passes |
 
 The other hands-on steps in Calculus 2 (blocks, slope field, walking, spinning a solid) are the Calculus 1 ones.
@@ -93,7 +109,7 @@ press **Test** on Unit 1).
 | Results | Finish the 10 | How each practised section's estimate moved, and a **10 more questions** button |
 | Where you are | Finish a unit | The summary gives the model's pass chance and your two weakest sections |
 | Saved | Restart the app | The pass chances are the same (answers are saved on the device) |
-| Reset | Press **Reset progress** twice | The model forgets your answers too |
+| Reset | Press **Reset Calculus 1** twice | The model forgets your answers too |
 
 Logcat shows each update, for example `[FeelTheMath] Model: calc1.u1.s3.q0 wrong, calc1.u1.s3 62% -> 55%`.
 
@@ -105,19 +121,19 @@ sliders and examples.
 
 | What to try | What to do | What you should see |
 | --- | --- | --- |
-| A surface | Type `z = x^2 - y^2` (keypad or keyboard) and press **Graph** (or Enter) | A blue saddle in the cube, with a darker wire grid. The answer box reads "Reads as: z = x^2 - y^2 (surface)" |
-| A curve on the floor | Press the second row (**+ add a graph**), type `y = sin x`, press **Graph** | An orange wave lying on the cube's floor grid |
+| A surface | Press the keys `z` `=` `x` `^` `2` `-` `y` `^` `2`, then **Graph** | A blue saddle, cut off cleanly where it leaves the cube, with a darker wire grid. The answer box reads "Reads as: z = x^2 - y^2 (surface)" |
+| A curve on the floor | Press the second row (**+ add a graph**), then `y` `=` `sin` `x` `)` and **Graph** | An orange wave lying on the cube's floor grid |
 | A curve in space | Press **Helix** under **Try one** | A spiral climbing through the cube |
-| A point | In an empty row, type `(1, 2, 3)` | A small sphere labelled (1.0, 2.0, 3.0) |
+| A point | In an empty row, press `(` `1` `,` `2` `,` `3` `)` and **Graph** | A small sphere labelled (1.0, 2.0, 3.0) |
 | Sliders | Press **Wave**, then **+** and **-** next to `a = 1.00` | The wave gets taller and flatter as a changes |
 | Turn the graph | Point at the cube, hold the trigger and drag; or the right stick; or **< Turn**, **Turn >**, **Tilt up**, **Tilt down**, **Spin** | The cube turns; the axis letters x, y, z stay readable |
 | Read a surface | Point at a surface | A yellow dot on it, and the readout at the top of the console shows x, y, z and the slope along x and along y |
 | Zoom | **Zoom out** / **Zoom in** | The axis ends change (±1 up to ±50) and every graph redraws |
-| Mistakes | Type `x^2 + y^2 + z^2 = 9` and press **Graph** | Nothing is drawn; the message suggests `z = sqrt(9 - x^2 - y^2)` |
+| Mistakes | Press `x` `^` `2` `+` `y` `^` `2` `+` `z` `^` `2` `=` `9` and **Graph** | Nothing is drawn; the message suggests `z = sqrt(9 - x^2 - y^2)` |
 | Delete | Press **x** next to a row | That graph disappears |
 
-While the calculator is open the keyboard types into the answer box, so use the **Next** / **Back** buttons on the
-panel (Tab presses the button you point at). Graphs stay until the app closes, so you can leave and come back.
+Graphs stay until the app closes, so you can leave and come back. In the Unity Editor you can also type on the
+keyboard: Enter graphs the line, and Tab presses the button you point at.
 
 ## 8. Optional: run the tests
 
@@ -125,10 +141,14 @@ panel (Tab presses the button you point at). Graphs stay until the app closes, s
 dotnet test "Tools~/MathsTests"
 ```
 
-Expected: 143 tests pass. They cover the math (derivatives, Riemann sums, Simpson's rule, volumes of revolution,
-speed from samples), the 3D graph reader, the answer checker (typed and spoken maths), the mastery rules, and every
+Expected: 177 tests pass. They cover the math (derivatives, Riemann sums, Simpson's rule, volumes of revolution,
+speed from samples), the 3D graph reader and its surfaces, the answer checker (typed and spoken maths), the mastery rules, and every
 question in both courses. Each typed answer key is checked against its own answer, and over 80 answers per course are
 verified numerically. The student-model
 tests check that the C# model gives the same numbers as the Python one it was trained with, that right answers raise
 an estimate and wrong ones lower it, that saved answers rebuild the same estimates, and that smart practice goes for
 your weakest section.
+
+22 more tests need Unity 6000.3.30f1 (**Window > General > Test Runner > EditMode**, 199 in all). They open every step
+of every lesson and check that text stays on its panel and clear of other text, that curves face you, and that the
+keypad can type each kind of graph and every answer.

@@ -27,7 +27,7 @@ namespace FeelTheMath.Lessons.Calc2
 
         public override string Title => "Add it up: partial sums";
         public override string Instructions =>
-            "Pull the trigger (or push the right stick up / up arrow) to add the next term. Stick down takes one away.\n\n" +
+            "Pull the trigger (or push the right stick up) to add the next term. Stick down takes one away.\n\n" +
             "Left: 1/2 + 1/4 + 1/8 + ... Each term fills half of the empty part of a 1 by 1 square.\n\n" +
             $"Right: the partial sums S_n of that series (green) and of 1 + 1/2 + 1/3 + ... (orange). Add {TermsToFinish} terms. Which one settles down?";
 

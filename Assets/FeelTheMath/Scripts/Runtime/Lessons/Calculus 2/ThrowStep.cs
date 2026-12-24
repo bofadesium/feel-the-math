@@ -40,7 +40,7 @@ namespace FeelTheMath.Lessons.Calc2
         public override string Instructions =>
             "Land the ball in the green basket at x = 9 m.\n\n" +
             "Aim: point on the board. The yellow arrow from the launcher sets the angle, and its length sets the speed. " +
-            "(Or: right stick / arrow keys, left-right for angle, up-down for speed.) Pull the trigger (T) to throw.\n\n" +
+            "(Or use the right stick: left-right for angle, up-down for speed.) Pull the trigger to throw.\n\n" +
             "In flight, x and y are both functions of time t. The orange arrow is the velocity <dx/dt, dy/dt>; " +
             "the path's slope is dy/dx = (dy/dt)/(dx/dt). At the top, dy/dt = 0.";
 

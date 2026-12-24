@@ -13,6 +13,7 @@
     <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/CourseContentTests.cs" />
     <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/StudentModelTests.cs" />
     <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/GraphingTests.cs" />
+    <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/SurfaceMeshTests.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />

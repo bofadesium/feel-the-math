@@ -38,9 +38,9 @@ namespace FeelTheMath.Lessons.Calc1
             _travelled = 0; _maxSpeed = 0; _lastD = float.NaN;
             _t0 = ctx.Time; _nextSample = 0;
 
-            _pos = ctx.Board.AddPlot("Position", new Rect(0.07f, 0.53f, 0.86f, 0.42f), new Rect(0, 0, Window, 4));
+            _pos = ctx.Board.AddPlot("Position", new Rect(0.09f, 0.53f, 0.84f, 0.42f), new Rect(0, 0, Window, 4));
             _pos.Axes("time (s)", "distance from board (m)", 2, 1);
-            _vel = ctx.Board.AddPlot("Speed", new Rect(0.07f, 0.06f, 0.86f, 0.36f), new Rect(0, -1.5f, Window, 3));
+            _vel = ctx.Board.AddPlot("Speed", new Rect(0.09f, 0.06f, 0.84f, 0.36f), new Rect(0, -1.5f, Window, 3));
             _vel.Axes("time (s)", "speed = slope (m/s)", 2, 0.5, numbers: true);
 
             _posLine = Draw.Line(_pos.Root, Palette.Curve, 0.01f);

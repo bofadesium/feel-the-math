@@ -45,7 +45,7 @@ Past the intro lesson, the menu shows a **Calculus 1 course map** of 8 units:
   a unit you already know.
 - **Course challenge:** a final exam that opens once all 8 units are mastered.
   - 24 questions, 3 from each unit, with a 45-minute timer and no feedback until you submit. 70% passes.
-  - Every answer is **typed** (on-board keypad or keyboard) or **spoken** (speech-to-text). There is no multiple
+  - Every answer is **typed** (on-board keypad) or **spoken** (speech-to-text). There is no multiple
     choice.
   - Answers are graded by meaning, so `3 + 2x`, `2*x+3` and "two x plus three" all count.
 
@@ -77,7 +77,7 @@ included, are in [Tools~/StudentModel](Tools~/StudentModel/README.md).
 
 Under **Start here** on the menu, **3D graphing calculator** is a free-play tool for graphing in VR:
 
-- Type a line on the board's keypad or keyboard, or press **Speak** and say it, then press **Graph**. Up to 4 graphs,
+- Type a line on the keypad, or press **Speak** and say it, then press **Graph**. Up to 4 graphs,
   each in its own colour.
 
   | Type | You get |
@@ -124,19 +124,22 @@ See **[TESTING.md](TESTING.md)** for step-by-step testing instructions. Short ve
 
 ## Controls
 
-| Action | PICO controller | Keyboard (Editor / emulator) |
-| --- | --- | --- |
-| Point | Aim the controller ray | Mouse (Editor) or look with your head (gaze) |
-| Grab / press a button | Trigger | T (or left mouse button in the Editor) |
-| Next step | A | Space or Enter |
-| Back | B | Backspace |
-| Walk | Left stick | W A S D |
-| Nudge the current lesson's value | Right stick | Arrow keys |
-| Twist (spin step) | Roll your wrist while holding the trigger | Q / E |
-| Type an answer | Point at the keypad and pull the trigger, or press **Speak** | Type; Enter submits; Tab presses the pointed button |
-| Exam: next / previous question | Buttons on the board | Page Down / Page Up |
+| Action | PICO controller | PICO Emulator | Unity Editor |
+| --- | --- | --- | --- |
+| Point | Aim the controller ray | Mouse | Mouse |
+| Press a button / grab and drag | Trigger | Left click / hold | Left click / hold, or T |
+| Next step | A | Delete | Space or Enter |
+| Back | B | Space | Backspace |
+| Walk | Left stick | W A S D | W A S D |
+| Turn your head | Move your head | Right-drag | - |
+| Nudge the current lesson's value | Right stick | Drag with the mouse instead | Arrow keys |
+| Twist (spin step) | Roll your wrist while holding the trigger | Drag up / down instead | Q / E |
+| Type an answer | Point at the keypad and pull the trigger, or press **Speak** | Click the keypad | Type; Enter submits; Tab presses the pointed button |
+| Exam: next / previous question | Buttons on the board | Buttons on the board | Page Down / Page Up |
 
-Every lesson can be finished with a controller, a mouse, or gaze plus keyboard.
+The emulator turns the PC's mouse and keys into a controller, so typing on the PC keyboard never reaches the app there.
+[TESTING.md](TESTING.md) shows the two view settings that make clicks land where the mouse points. Without a
+controller, the app points with your gaze and takes the Editor's keys from a connected keyboard.
 
 ## Build from source
 
@@ -155,8 +158,8 @@ In the Editor, run **Feel the Math > Set Up Project** once (makes the scene, mat
 unity build . --target Android --execute-method FeelTheMath.EditorTools.FeelTheMathBuilder.BuildApk --output Builds/FeelTheMath.apk --android-export-type apk
 ```
 
-Math, course, student-model and graphing tests (143) run without Unity (`dotnet test "Tools~/MathsTests"`) and as Unity EditMode tests
-(`FeelTheMath.Tests.EditMode`). To try later units without mastering earlier ones, tick **Unlock All Units** on the
+Math, course, student-model and graphing tests (177) run without Unity (`dotnet test "Tools~/MathsTests"`) and as Unity EditMode tests
+(`FeelTheMath.Tests.EditMode`). There, 22 more open every screen of every lesson and check the text, the lines and the keypad. To try later units without mastering earlier ones, tick **Unlock All Units** on the
 `FeelTheMathApp` object in the scene.
 
 ## How it's built
@@ -169,7 +172,8 @@ Assets/FeelTheMath/
                         Course / CourseProgress (units, question pools, mastery rules), Calc1/ (the 8 units' content),
                         Calculus 2/ (the 6 units' content and LESSON_PLAN.md).
                         StudentModel (the trained knowledge-tracing model, its saved answer history, smart practice).
-                        Graphing/GraphEntry (reads a graph line: surface, curve, space curve or point, with sliders).
+                        Graphing/GraphEntry (reads a graph line: surface, curve, space curve or point, with sliders),
+                        Graphing/SurfaceMesh (a surface's triangles, cut along the cube where it leaves it).
   Scripts/Runtime/
     Core/             App shell: lesson runner, module and course catalog, input (controller / mouse / gaze),
                       board, plots, UI.
@@ -183,8 +187,8 @@ Assets/FeelTheMath/
     Lessons/Graphing/ The 3D graphing calculator: GrapherStep (board, keypad, sliders), GraphSpace (the 3D cube).
   Editor/             One-click setup, the APK build entry point, and the manifest step for the microphone.
   Resources/StudentModel/  The trained model's weights (JSON, 400 KB).
-  Tests/EditMode/     NUnit tests for the math, the answer checker, mastery rules, every course question, and the
-                      student model (it must match the Python reference to 1e-4).
+  Tests/EditMode/     NUnit tests for the math, the answer checker, mastery rules, every course question, the
+                      student model (it must match the Python reference to 1e-4), and what is on screen (ScreenTests).
 Tools~/StudentModel/  Python: the learner simulator, training (JAX), policy evaluation, and the reports.
 Tools~/CourseExport/  Writes the course structure as JSON for training.
 ```

@@ -36,7 +36,7 @@ namespace FeelTheMath.Core
         public override string Title => _title;
         public override string Instructions =>
             _intro + "\n\nOne try per question. After each one you'll see the right answer and why.\n\n" +
-            "Point at an answer and pull the trigger (or press 1-4). For typed answers use the keypad, a keyboard or Speak. A = next question.";
+            "Point at an answer and pull the trigger. For typed answers use the keypad or Speak. A = next question.";
         public override bool RequiredToContinue => true;
 
         public override string Readout => _finished
@@ -148,7 +148,7 @@ namespace FeelTheMath.Core
 
         public override string Title => "Practice: " + _q.Skill;
         public override string Instructions =>
-            "Answer the question on the board. Type it with the keypad or a keyboard, or press Speak and say it.\n\n" +
+            "Answer the question on the board. Type it with the keypad, or press Speak and say it.\n\n" +
             "Try as often as you need. Get it right to continue.";
         public override bool RequiredToContinue => true;
         public override string Readout => Completed ? $"Correct{(_tries > 1 ? $" after {_tries} tries" : " first time")}!" : "Practice";
@@ -198,7 +198,7 @@ namespace FeelTheMath.Core
         public ChoicePracticeStep(Question q) { _q = q; }
 
         public override string Title => "Practice: " + _q.Skill;
-        public override string Instructions => "Answer the question on the board: point at an answer and pull the trigger (or press 1-4).\n\nTry as often as you need. Get it right to continue.";
+        public override string Instructions => "Answer the question on the board: point at an answer and pull the trigger.\n\nTry as often as you need. Get it right to continue.";
         public override bool RequiredToContinue => true;
         public override string Readout => Completed ? $"Correct{(_tries > 1 ? $" after {_tries} tries" : " first time")}!" : "Practice";
 

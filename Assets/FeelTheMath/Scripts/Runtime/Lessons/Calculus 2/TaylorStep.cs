@@ -37,8 +37,8 @@ namespace FeelTheMath.Lessons.Calc2
         public override string Title => "Build sin x from polynomials";
         public override string Instructions =>
             "Blue is sin(x). Orange is its Maclaurin polynomial.\n\n" +
-            "Pull the trigger (or push the right stick up / up arrow) to add the next term: x, then - x^3/3!, + x^5/5!, ... Stick down takes one away.\n\n" +
-            $"Point at the graph (or use left / right) to compare the two at any x. Add terms until the polynomial has {TermsToFinish}.";
+            "Pull the trigger (or push the right stick up) to add the next term: x, then - x^3/3!, + x^5/5!, ... Stick down takes one away.\n\n" +
+            $"Point at the graph (or push the right stick left / right) to compare the two at any x. Add terms until the polynomial has {TermsToFinish}.";
 
         public override string Readout
         {

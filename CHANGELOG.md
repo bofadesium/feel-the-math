@@ -2,6 +2,19 @@
 
 Newest first.
 
+## Unreleased: ceiling lights
+
+- **The lessons now take place in a lit room.** Before, the board stood on a floor in an empty dark space. Nine long
+  lamps hang from a ceiling at the heights of a sine wave, cool on the left and warm on the right, and light the
+  ceiling, walls and floor.
+- **The light moves a little.** The lamps fade up when the app starts, a slow wave of brightness runs through them, and
+  they swell for a moment when you complete a step.
+- **Graphs and text stay the clearest things in view.** From the start position the lamps hang above the board and the
+  3D graph, and the wall behind them is the darkest one.
+- **No real-time lights were added.** The lamps' light on the room is worked out once at start and stored in the meshes. The
+  room is three meshes, in place of the lit floor plane and its 26 grid lines.
+- One new Unity test checks that the lamps stay clear of the board and the graph.
+
 ## Unreleased: design fixes
 
 - **3D graphing calculator:** the graph is now the main thing. A cube one metre wide floats straight ahead, seen a
@@ -13,6 +26,21 @@ Newest first.
 - **Text no longer shows through objects.** A small depth-tested text shader replaces Unity's built-in one. In
   *Spin a curve into a solid* the live volume moved beside the graph, clear of the solid.
 - **Pointer:** a small white dot marks what you point at. With head gaze the yellow ray, which covered the graph, is gone.
+
+Fixes from the first run of this version in the PICO Emulator:
+
+- **Curves no longer vanish in the 3D calculator.** `y = sin x` and other smooth curves drew nothing: while a line's
+  points are under about 3 mm apart, Unity builds it facing away from you. Lines now keep their points 4 mm apart.
+- **Surfaces end in a clean edge.** They are cut exactly where they leave the cube. Before, whole triangles were
+  dropped there, which gave `z = x^2 - y^2` a saw-tooth edge. Steep surfaces such as `z = ln x` get extra grid lines
+  where they bend.
+- **The calculator's keypad can type everything it graphs.** It gained `=`, `z` and `a`, and `a` followed by `sin` now
+  means a times sin, not arcsine. An `arc` key on every keypad types arcsin and arctan, which some Calculus 2 answers need.
+- **Titles and text fit their panels.** They are measured by their real width, so no title runs off the board or the
+  side panel, and no step's text runs under **Back** and **Next**.
+- **Hints and guides name controls that work in the emulator.** A click is the trigger, Delete is A (Next) and Space is
+  B (Back); typing on the PC keyboard never reaches the app there.
+- 57 new tests: 36 for surfaces, and 21 that open every screen in Unity and check the text, the lines and the keypad.
 
 ## 0.4.0 — 2026-12-20: a trained student model, a 3D graphing calculator and Calculus 2
 

@@ -97,7 +97,7 @@ namespace FeelTheMath.Core
         }
 
         public const string HelpText =
-            "Type with a keyboard or press the keys. Enter submits.\n\n" +
+            "Point at the keys and pull the trigger to type.\n\n" +
             "Or press Speak and say it: \"two x squared plus one\", \"negative three fourths\", \"does not exist\".\n\n" +
             "Write powers as x^2, roots as sqrt(x), and use pi, e^x, ln(x). Fractions are fine: 1/4.";
 

@@ -9,8 +9,9 @@ namespace FeelTheMath.Core
 {
     /// <summary>
     /// One small input surface for every lesson: a pointer ray, a trigger, Next / Back, a stick and a wrist twist.
-    /// Reads PICO controllers through Unity XR input devices. Falls back to mouse + keyboard (Editor, PICO Emulator
-    /// keyboard) and finally to head gaze, so every lesson can be finished with any of them.
+    /// Reads PICO controllers through Unity XR input devices; in the PICO Emulator the PC's mouse and keys drive a
+    /// controller too. Falls back to mouse + keyboard (Editor) and finally to head gaze, so every lesson can be
+    /// finished with any of them.
     /// </summary>
     public sealed class PlayerInput : MonoBehaviour
     {
