@@ -4,7 +4,7 @@ using UnityEngine;
 namespace FeelTheMath.Core
 {
     /// <summary>
-    /// Entry point. Builds the room (floor, walls, ceiling lamps, board, instruction panel), shows the module menu, and runs the chosen
+    /// Entry point. Builds the lecture hall (lamps, rows of desks, chalkboards, instruction panel), shows the module menu, and runs the chosen
     /// lesson step by step. Put one of these in a scene that has an XR Origin with a Main Camera.
     /// </summary>
     public sealed class FeelTheMathApp : MonoBehaviour
@@ -44,15 +44,20 @@ namespace FeelTheMath.Core
 
             var stage = new GameObject("Stage").transform;
             stage.SetParent(transform, false);
+            // The light on boards, buttons and blocks belongs to the room. Without this it stays behind when the room turns
+            // to face the learner, and whoever starts the app facing another way sees them dark.
+            foreach (var light in FindObjectsByType<Light>(FindObjectsSortMode.None))
+                if (light.type == LightType.Directional) light.transform.SetParent(stage, true);
             _lights = RoomLights.Build(stage);
             if (_lights == null) BuildPlainFloor(stage, palette);
 
             var input = new GameObject("PlayerInput").AddComponent<PlayerInput>();
             input.transform.SetParent(transform, false);
-            input.Init(cam.transform, palette.Unlit(Palette.Highlight), palette.Lit(Palette.Muted), palette.Unlit(Palette.Text));
-            // Walk between 3 m behind the start and 1.3 m in front of the board (board front is at z = 2.3), so it stays readable.
+            input.Init(cam.transform, palette.Unlit(new Color(0.55f, 0.6f, 0.57f)), palette.Lit(Palette.Chalk), palette.Unlit(Palette.Highlight));
+            // Walk between 2.6 m behind the start and 1.3 m in front of the board (board front is at z = 2.3), so it stays readable.
             input.PlayAreaSpace = stage;
-            input.PlayArea = new Rect(-2.5f, -3f, 5f, 4f);
+            // The desks begin behind that, and the board with the previous page stands on the right.
+            input.PlayArea = new Rect(-2.5f, -2.6f, 4.5f, 3.6f);
 
             var stepRoot = new GameObject("StepRoot").transform;
             stepRoot.SetParent(stage, false);
@@ -67,6 +72,7 @@ namespace FeelTheMath.Core
                 Board = new Board(stage, new Vector3(0.15f, 1.55f, 2.3f), new Vector2(2.3f, 1.35f), palette),
                 Panel = new InstructionPanel(stage, new Vector3(-1.4f, 1.45f, 1.75f), new Vector3(0, 1.6f, 0), palette, TryNext, TryBack),
             };
+            _ctx.Pages = SlidingBoards.Build(stage, _ctx.Board, palette, input.transform, stepRoot);
             foreach (var course in ModuleCatalog.Courses) course.Progress.UnlockAll = unlockAllUnits;
         }
 
@@ -120,6 +126,8 @@ namespace FeelTheMath.Core
 
         public void ShowMenu()
         {
+            if (Current != null) KeepPage();   // the menu also redraws itself, for example when you switch courses
+            _ctx.Pages.Hidden = false;
             EndStep();
             _module = null; _steps = null; _index = -1;
             PlayerInput.TextEntryActive = false;
@@ -257,6 +265,8 @@ namespace FeelTheMath.Core
         public void StartModule(ILessonModule module)
         {
             Debug.Log($"[FeelTheMath] Starting module {module.Id}");
+            KeepPage();
+            EndStep();
             _ctx.Board.ClearContent();
             _module = module;
             _steps = module.CreateSteps();
@@ -287,8 +297,15 @@ namespace FeelTheMath.Core
             GoTo(_index - 1);
         }
 
+        /// <summary>Slides the page the learner is leaving onto the board beside the main one.</summary>
+        private void KeepPage()
+        {
+            if (_ctx.Board.Content.childCount > 0 || Current != null) _ctx.Pages.Turn(Current?.Instructions);
+        }
+
         private void GoTo(int i)
         {
+            if (Current != null) KeepPage();
             EndStep();
             _index = i;
             var step = _steps[i];
@@ -300,6 +317,7 @@ namespace FeelTheMath.Core
             _ctx.Panel.Next.Label = i == _steps.Count - 1 ? "Finish" : "Next >";
             Debug.Log($"[FeelTheMath] Step {i + 1}/{_steps.Count}: {step.Title}");
             step.Enter(_ctx);
+            _ctx.Pages.Hidden = step.IsTest;
             _wasCompleted = step.Completed;
         }
 
@@ -317,14 +335,15 @@ namespace FeelTheMath.Core
             WorldButton.Process(input);
 
             if (_steps == null || _index < 0) return;
-            if (input.NextDown) { TryNext(); return; }
-            if (input.BackDown) { TryBack(); return; }
+            if (input.NextDown && !input.TriggerConsumed) { TryNext(); return; }
+            if (input.BackDown && !input.TriggerConsumed) { TryBack(); return; }
 
             var step = _steps[_index];
             step.Tick(_ctx, Time.deltaTime);
             if (_steps == null || Current != step) return;   // the step may have left the lesson (for example, quitting an exam)
             if (step.Completed && !_wasCompleted && _lights != null) _lights.Pulse();
             _wasCompleted = step.Completed;
+            _ctx.Pages.Hidden = step.IsTest;
             _ctx.Board.Readout = step.Readout;
             bool forward = CanGoForward(step);
             _ctx.Panel.Next.Interactable = forward;

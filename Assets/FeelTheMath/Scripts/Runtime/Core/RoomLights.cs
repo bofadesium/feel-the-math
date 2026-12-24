@@ -5,24 +5,21 @@ using UnityEngine.Rendering;
 namespace FeelTheMath.Core
 {
     /// <summary>
-    /// The room around the learner: floor, walls and a ceiling lit by a row of long lamps that hang at the heights of a
-    /// sine wave, cool on the left and warm on the right. The lamps come on one after another when the app starts, a slow
-    /// wave of brightness runs through them, and they swell for a moment when a step is completed.
+    /// The room around the learner: a lecture hall (see <see cref="LectureHall"/>) lit by a row of long ceiling lamps that
+    /// hang at the heights of a sine wave, cool on the left and warm on the right. The lamps fade up when the app starts, a
+    /// slow wave of brightness runs through them, and they swell for a moment when a step is completed.
     ///
     /// There are no real-time lights here. What each lamp adds to each point of the room is added up once, at start, and
-    /// stored in the mesh, so the whole room is three draw calls.
+    /// stored in the mesh, so the whole room, with the view outside, is four draw calls.
     /// </summary>
     public sealed class RoomLights : MonoBehaviour
     {
-        /// <summary>Half the room's width and depth, and the ceiling's height, metres. The learner can walk 2.5 m to each side and 3 m back.</summary>
-        public const float Half = 5f, Ceiling = 3.7f;
         public const int Lamps = 9;
-        private const float LampGap = 0.9f, LampHeight = 3.2f, WaveHeight = 0.25f;
-        private const float LampBack = -3.6f, LampFront = 3.6f, TubeRadius = 0.028f, GlowWidth = 0.17f;
+        private const float LampGap = 1.4f, LampHeight = 4.45f, WaveHeight = 0.3f;
+        private const float LampBack = -8.6f, LampFront = 4.5f, TubeRadius = 0.032f, GlowWidth = 0.22f;
 
         private static readonly Color Cool = new Color(0.55f, 0.82f, 1f), Warm = new Color(1f, 0.74f, 0.46f);
         private static readonly Color CoolLight = new Color(0.32f, 0.68f, 1f), WarmLight = new Color(1f, 0.57f, 0.27f);
-        private static readonly Color WallPaint = new Color(0.36f, 0.38f, 0.45f), CeilingPaint = new Color(0.32f, 0.36f, 0.45f), FloorPaint = new Color(0.33f, 0.35f, 0.42f);
 
         private const float StartSeconds = 2.2f, PulseSeconds = 1.6f, PulseSize = 0.35f;
         private static readonly int LevelId = Shader.PropertyToID("_Level");
@@ -55,7 +52,9 @@ namespace FeelTheMath.Core
             var go = new GameObject("Room");
             go.transform.SetParent(stage, false);
             var r = go.AddComponent<RoomLights>();
-            r.Add("Shell", Shell(), new Material(room));
+            r.Add("Hall", LectureHall.Build(), new Material(room));
+            var outdoors = Resources.Load<Shader>("FeelTheMath/FTM_Outdoors");
+            if (outdoors != null) r.Add("Outdoors", LectureHall.Outdoors(), new Material(outdoors));
             r.Add("Lamps", Tubes(), new Material(lamp));
             var glow = new Material(lamp) { renderQueue = (int)RenderQueue.Transparent - 100 };   // before the text
             glow.SetFloat("_Glow", GlowWidth);
@@ -77,18 +76,13 @@ namespace FeelTheMath.Core
             float level = on * (1f + PulseSize * swell * swell);
             if (Mathf.Approximately(level, _level)) return;
             _level = level;
-            foreach (var m in _materials) m.SetFloat(LevelId, level);
+            foreach (var m in _materials) if (m.HasProperty(LevelId)) m.SetFloat(LevelId, level);   // the view outside keeps its own light
         }
 
         private void OnDestroy()
         {
-            foreach (var m in _materials) Remove(m);
-            foreach (var m in _meshes) Remove(m);
-        }
-
-        private static void Remove(Object o)
-        {
-            if (Application.isPlaying) Destroy(o); else DestroyImmediate(o);
+            foreach (var m in _materials) Draw.Discard(m);
+            foreach (var m in _meshes) Draw.Discard(m);
         }
 
         private void Add(string name, Mesh mesh, Material material)
@@ -110,106 +104,35 @@ namespace FeelTheMath.Core
 
         /// <summary>
         /// Light from every lamp at a point of a surface facing <paramref name="normal"/>. A lamp is a line of small lights
-        /// that fade with distance squared; adding them up along its length is an integral with an exact answer.
-        /// Every lamp is in front of every surface of the room, so no part of a lamp has to be left out.
+        /// that fade with distance squared; adding them up along its length is an integral with an exact answer. Only the
+        /// part of a lamp in front of the surface counts. Desks and rows cast no shadows.
         /// </summary>
-        private static Color LightAt(Vector3 p, Vector3 normal)
+        internal static Color LightAt(Vector3 p, Vector3 normal)
         {
-            float z1 = LampBack - p.z, z2 = LampFront - p.z;
             var sum = Color.black;
             for (int i = 0; i < Lamps; i++)
             {
                 var at = LampAt(i);
-                float dx = at.x - p.x, dy = at.y - p.y;
+                float dx = at.x - p.x, dy = at.y - p.y, side = dx * normal.x + dy * normal.y;
+                float z1 = LampBack - p.z, z2 = LampFront - p.z;
+                if (normal.z > 1e-4f) z1 = Mathf.Max(z1, -side / normal.z);
+                else if (normal.z < -1e-4f) z2 = Mathf.Min(z2, -side / normal.z);
+                else if (side <= 0) continue;
+                if (z1 >= z2) continue;
                 float side2 = dx * dx + dy * dy + 0.02f;   // the lamp has some thickness, so this is never 0
                 float r1 = Mathf.Sqrt(side2 + z1 * z1), r2 = Mathf.Sqrt(side2 + z2 * z2);
-                float light = (dx * normal.x + dy * normal.y) * (z2 / r2 - z1 / r1) / side2 + normal.z * (1 / r1 - 1 / r2);
+                float light = side * (z2 / r2 - z1 / r1) / side2 + normal.z * (1 / r1 - 1 / r2);
                 sum += LightColor(i) * Mathf.Max(0, light);
             }
             return sum;
         }
 
-        // ---------------------------------------------------------------- meshes
-
-        private sealed class Build3D
-        {
-            public readonly List<Vector3> Points = new List<Vector3>();
-            public readonly List<Color> Colors = new List<Color>();
-            public readonly List<Vector2> Uvs = new List<Vector2>();
-            public readonly List<int> Triangles = new List<int>();
-
-            public int Point(Vector3 p, Color c, Vector2 uv) { Points.Add(p); Colors.Add(c); Uvs.Add(uv); return Points.Count - 1; }
-
-            public void Quad(int a, int b, int c, int d) => Triangles.AddRange(new[] { a, b, c, a, c, d });
-
-            public Mesh ToMesh(string name)
-            {
-                var m = new Mesh { name = name };
-                m.SetVertices(Points);
-                m.SetColors(Colors);
-                m.SetUVs(0, Uvs);
-                m.SetTriangles(Triangles, 0);
-                m.RecalculateBounds();
-                m.UploadMeshData(false);
-                return m;
-            }
-        }
-
-        /// <summary>Floor, ceiling and four walls, each facing inward.</summary>
-        private static Mesh Shell()
-        {
-            var b = new Build3D();
-            const float w = 2 * Half;
-            // The left-hand corner as seen from inside, then the directions right and up.
-            Surface(b, new Vector3(-Half, 0, -Half), Vector3.right * w, Vector3.forward * w, FloorPaint, 0.36f, 1.5f, 0.04f, _ => 1f);
-            Surface(b, new Vector3(-Half, Ceiling, Half), Vector3.right * w, Vector3.back * w, CeilingPaint, 0.22f, 0.5f, 0.12f, _ => 1f);
-            for (int i = 0; i < 4; i++)
-            {
-                var turn = Quaternion.Euler(0, 90 * i, 0);
-                bool front = i == 0;
-                Surface(b, turn * new Vector3(-Half, 0, Half), turn * Vector3.right * w, Vector3.up * Ceiling, WallPaint, 0.42f, 0.4f, 0.04f, p =>
-                {
-                    // Walls get darker toward the floor. The front one is darkest in the middle, behind the board and the
-                    // 3D graph, so thin graph lines stay clear against it.
-                    float high = Mathf.SmoothStep(0.3f, 1f, p.y / Ceiling);
-                    return front ? high * Mathf.SmoothStep(0.35f, 1f, Mathf.Abs(p.x) / Half) : high;
-                });
-            }
-            return b.ToMesh("Room shell");
-        }
-
-        private static void Surface(Build3D b, Vector3 corner, Vector3 right, Vector3 up, Color paint, float exposure, float grid, float ambient, System.Func<Vector3, float> shade)
-        {
-            const float cell = 0.2f;
-            int nx = Mathf.CeilToInt(right.magnitude / cell), ny = Mathf.CeilToInt(up.magnitude / cell);
-            var normal = Vector3.Cross(up, right).normalized;
-            var base3 = paint.linear;
-            int first = b.Points.Count;
-            for (int y = 0; y <= ny; y++)
-            for (int x = 0; x <= nx; x++)
-            {
-                float u = (float)x / nx, v = (float)y / ny;
-                var p = corner + right * u + up * v;
-                var light = LightAt(p, normal) * exposure;
-                // Bright spots level off instead of clipping.
-                float dim = shade(p);
-                var c = new Color(base3.r * (Soft(light.r) + ambient) * dim, base3.g * (Soft(light.g) + ambient) * dim, base3.b * (Soft(light.b) + ambient) * dim, grid);
-                b.Point(p, c, new Vector2(u * right.magnitude, v * up.magnitude));
-            }
-            for (int y = 0; y < ny; y++)
-            for (int x = 0; x < nx; x++)
-            {
-                int a = first + y * (nx + 1) + x;
-                b.Quad(a, a + nx + 1, a + nx + 2, a + 1);
-            }
-        }
-
-        private static float Soft(float light) => light / (1f + light);
+        // ---------------------------------------------------------------- lamps
 
         /// <summary>The lamps, with two thin rods each up to the ceiling.</summary>
         private static Mesh Tubes()
         {
-            var b = new Build3D();
+            var b = new MeshBuilder();
             for (int i = 0; i < Lamps; i++)
             {
                 var at = LampAt(i);
@@ -221,13 +144,13 @@ namespace FeelTheMath.Core
                 for (int end = -1; end <= 1; end += 2)
                 {
                     float z = end * (LampFront - 0.5f);
-                    Tube(b, new Vector3(at.x, at.y + TubeRadius, z), new Vector3(at.x, Ceiling, z), 0.006f, 4, 1, rod);
+                    Tube(b, new Vector3(at.x, at.y + TubeRadius, z), new Vector3(at.x, LectureHall.Ceiling, z), 0.006f, 4, 1, rod);
                 }
             }
             return b.ToMesh("Lamps");
         }
 
-        private static void Tube(Build3D b, Vector3 from, Vector3 to, float radius, int sides, int pieces, Color c)
+        private static void Tube(MeshBuilder b, Vector3 from, Vector3 to, float radius, int sides, int pieces, Color c)
         {
             var turn = Quaternion.LookRotation(to - from);
             int first = b.Points.Count;
@@ -250,7 +173,7 @@ namespace FeelTheMath.Core
         /// <summary>A flat strip along each lamp; the shader widens it toward the eye's left and right.</summary>
         private static Mesh Glow()
         {
-            var b = new Build3D();
+            var b = new MeshBuilder();
             const int pieces = 14;
             float from = LampBack - GlowWidth, to = LampFront + GlowWidth;
             for (int i = 0; i < Lamps; i++)
@@ -274,7 +197,7 @@ namespace FeelTheMath.Core
                 }
             }
             var mesh = b.ToMesh("Lamp glow");
-            mesh.bounds = new Bounds(new Vector3(0, LampHeight, 0), new Vector3(2 * Half, 2, 2 * Half));
+            mesh.bounds = new Bounds(new Vector3(0, LampHeight, (LampBack + LampFront) / 2), new Vector3(2 * LectureHall.HalfWidth, 2, LampFront - LampBack + 2));
             return mesh;
         }
     }

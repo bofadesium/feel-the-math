@@ -209,7 +209,6 @@ namespace FeelTheMath.Core
             }
             Debug.Log("[FeelTheMath] Exam quit");
             _phase = Phase.Intro;
-            Clear();
             FeelTheMathApp.Instance.ShowMenu();
         }
 

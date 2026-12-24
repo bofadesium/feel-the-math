@@ -94,6 +94,7 @@ namespace FeelTheMath.Core
 
         public override string Title => "Smart practice";
         public override string Instructions => "The model picks each question from the section it rates lowest. One try per question.";
+        public override bool IsTest => !_finished;
         public override string Readout => _finished ? $"Smart practice done: {_correct} / {_answered}"
             : $"Question {_index + 1} of {Length}     score {_correct} / {_answered}";
 

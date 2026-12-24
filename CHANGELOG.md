@@ -2,6 +2,26 @@
 
 Newest first.
 
+## Unreleased: lecture hall
+
+- **The lessons now take place in a university lecture hall.** You stand at the front. Five rows of desks and seats rise
+  behind you and at your sides, each 30 cm higher than the one before, with two stepped aisles between them.
+- **The screen is a chalkboard** in a wooden frame, with an eraser and spare chalk on its ledge. The side panel and the
+  calculator's console are slate too, and the letters have a light chalk grain.
+- **The pointer is a stick of chalk.** Its tip touches the point you aim at, and the controller holds one as well.
+- **Sliding chalkboards keep your last two pages.** When you change pages, the old one slides to the board on your right,
+  where you can still read it, and the page before that slides up above it. During quizzes, unit tests, smart practice
+  and the final exam both boards are blank, so they can't give an answer away.
+- **Windows on three sides** look out on a landscape of green grid lines. Its hills are the surface h = cos(x) cos(z).
+- The ceiling lights stay, now nine longer lamps that also light the rows.
+- **You can walk a little less far:** 2.6 m back from the start instead of 3 m, and 2 m to the right instead of 2.5 m. The
+  desks and the sliding boards stand there now.
+- **Still cheap to draw.** The hall is one mesh with the lamps' light stored in it, the landscape is another, and a kept
+  page is a picture of the board on a single quad.
+- **Boards and buttons keep their brightness** when you start the app facing another way. The scene's light used to stay
+  behind when the room turned to face you, which left them dark.
+- Thirteen new Unity tests check the hall, its light, the chalk and the sliding boards.
+
 ## Unreleased: ceiling lights
 
 - **The lessons now take place in a lit room.** Before, the board stood on a floor in an empty dark space. Nine long

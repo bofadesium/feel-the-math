@@ -123,13 +123,28 @@ namespace FeelTheMath.Core
                                        Material material, bool keepCollider = false)
         {
             var go = GameObject.CreatePrimitive(type);
-            if (!keepCollider) UnityEngine.Object.Destroy(go.GetComponent<Collider>());
+            if (!keepCollider) Discard(go.GetComponent<Collider>());
             go.transform.SetParent(parent, false);
             go.transform.localPosition = localPos;
             go.transform.localScale = localScale;
             var r = go.GetComponent<Renderer>();
             r.sharedMaterial = material;
             r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            return go;
+        }
+
+        /// <summary>Several boxes as one object with one mesh, so they cost one draw call.</summary>
+        public static GameObject Boxes(Transform parent, Material material, params (Vector3 center, Vector3 size)[] boxes)
+        {
+            var go = Shape(PrimitiveType.Cube, parent, Vector3.zero, Vector3.one, material);
+            var filter = go.GetComponent<MeshFilter>();
+            var parts = new CombineInstance[boxes.Length];
+            for (int i = 0; i < boxes.Length; i++)
+                parts[i] = new CombineInstance { mesh = filter.sharedMesh, transform = Matrix4x4.TRS(boxes[i].center, Quaternion.identity, boxes[i].size) };
+            var mesh = new Mesh { name = "Boxes" };
+            mesh.CombineMeshes(parts);
+            filter.sharedMesh = mesh;
+            go.name = "Boxes";
             return go;
         }
 
@@ -159,6 +174,12 @@ namespace FeelTheMath.Core
         }
 
         public static string F(double v, int decimals = 2) => v.ToString("F" + decimals, System.Globalization.CultureInfo.InvariantCulture);
+
+        /// <summary>Destroys an object the way that works both in the app and in the Editor's tests.</summary>
+        public static void Discard(UnityEngine.Object o)
+        {
+            if (Application.isPlaying) UnityEngine.Object.Destroy(o); else UnityEngine.Object.DestroyImmediate(o);
+        }
 
         public static void Clear(Transform t)
         {

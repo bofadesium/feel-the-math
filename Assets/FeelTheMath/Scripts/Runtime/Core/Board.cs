@@ -19,12 +19,42 @@ namespace FeelTheMath.Core
             Root = new GameObject("Board").transform;
             Root.SetParent(stage, false);
             Root.localPosition = localPos;
-            Draw.Shape(PrimitiveType.Quad, Root, new Vector3(0, 0, 0.01f), new Vector3(size.x + 0.1f, size.y + 0.25f, 1), palette.Unlit(Palette.BoardColor), keepCollider: true);   // the pointer dot lands on it
-            Draw.Shape(PrimitiveType.Cube, Root, new Vector3(0, -size.y / 2 - 0.16f, 0.0f), new Vector3(size.x + 0.14f, 0.04f, 0.08f), palette.Lit(Palette.Button));
+            FaceSize = new Vector2(size.x + 0.1f, size.y + 0.25f);
+            Draw.Shape(PrimitiveType.Quad, Root, new Vector3(0, 0, 0.01f), new Vector3(FaceSize.x, FaceSize.y, 1), palette.Chalkboard, keepCollider: true);   // the chalk lands on it
+            FrameAndTray(palette);
             _title = Draw.Text(Root, "", new Vector3(-size.x / 2, size.y / 2 + 0.06f, -0.005f), 0.05f, Palette.Text, TextAnchor.MiddleLeft);
             _readout = Draw.Text(Root, "", new Vector3(0, -size.y / 2 - 0.08f, -0.005f), 0.034f, Palette.Highlight);
             Content = new GameObject("Content").transform;
             Content.SetParent(Root, false);
+        }
+
+        /// <summary>The whole green surface; the lesson uses the <see cref="Size"/> in its middle.</summary>
+        public readonly Vector2 FaceSize;
+
+        /// <summary>A wooden frame around a board of this size, with any extra wooden parts, all in one mesh.</summary>
+        internal static void Frame(Transform root, Vector2 size, float z, Palette palette, float bar = 0.045f, params (Vector3 center, Vector3 size)[] extra)
+        {
+            var parts = new List<(Vector3, Vector3)>(extra);
+            foreach (int side in new[] { -1, 1 })
+            {
+                parts.Add((new Vector3(0, side * (size.y + bar) / 2, z), new Vector3(size.x + 2 * bar, bar, 0.04f)));
+                parts.Add((new Vector3(side * (size.x + bar) / 2, 0, z), new Vector3(bar, size.y, 0.04f)));
+            }
+            Draw.Boxes(root, palette.Lit(Palette.Wood), parts.ToArray());
+        }
+
+        /// <summary>The frame, and the ledge under the board with spare chalk and an eraser.</summary>
+        private void FrameAndTray(Palette palette)
+        {
+            float y = -FaceSize.y / 2 - 0.055f;
+            Frame(Root, FaceSize, 0.02f, palette, 0.045f,
+                (new Vector3(0, y, -0.03f), new Vector3(FaceSize.x + 0.09f, 0.02f, 0.11f)),
+                (new Vector3(-0.8f, y + 0.032f, -0.04f), new Vector3(0.15f, 0.03f, 0.05f)));   // the eraser's handle
+            Draw.Shape(PrimitiveType.Cube, Root, new Vector3(-0.8f, y + 0.014f, -0.04f), new Vector3(0.15f, 0.012f, 0.05f), palette.Lit(new Color(0.25f, 0.26f, 0.28f)));
+            var colors = new[] { Palette.Chalk, Palette.Highlight, Palette.Curve, Palette.Chalk };
+            for (int i = 0; i < colors.Length; i++)
+                Draw.Shape(PrimitiveType.Cylinder, Root, new Vector3(0.62f + i * 0.11f, y + 0.017f, -0.055f + 0.012f * (i % 2)), new Vector3(0.014f, 0.036f + 0.005f * (i % 3), 0.014f), palette.Lit(colors[i]))
+                    .transform.localRotation = Quaternion.Euler(0, 8 * (i % 3 - 1), 90);
         }
 
         /// <summary>One line across the top; a long one gets smaller letters.</summary>
@@ -131,7 +161,8 @@ namespace FeelTheMath.Core
             var dir = localPos - lookFrom; dir.y = 0;
             Root.localRotation = Quaternion.LookRotation(dir.normalized, Vector3.up);
 
-            Draw.Shape(PrimitiveType.Quad, Root, new Vector3(0, 0, 0.01f), new Vector3(W, H, 1), palette.Unlit(Palette.BoardColor), keepCollider: true);
+            Draw.Shape(PrimitiveType.Quad, Root, new Vector3(0, 0, 0.01f), new Vector3(W, H, 1), palette.Chalkboard, keepCollider: true);
+            Board.Frame(Root, new Vector2(W, H), 0.02f, palette, 0.025f);
             _progress = Draw.Text(Root, "", new Vector3(-W / 2 + Margin, H / 2 - 0.06f, 0), 0.024f, Palette.Muted, TextAnchor.MiddleLeft);
             _header = Draw.Text(Root, "", new Vector3(-W / 2 + Margin, HeaderTop, 0), HeaderHeight, Palette.Text, TextAnchor.UpperLeft);
             _body = Draw.Text(Root, "", new Vector3(-W / 2 + Margin, BodyTop, 0), BodyHeight, Palette.Text, TextAnchor.UpperLeft);

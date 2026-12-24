@@ -165,12 +165,365 @@ namespace FeelTheMath.Tests
             void At(Vector3 p) => highest = Mathf.Max(highest, Elevation(p.y - eyes, p.z));
             Look(_ctx.Board.Root);
             _app.StartModule(new GraphingCalculatorModule());
+            Slide(1);
             Look(_ctx.StepRoot);
             var lamps = room.transform.Find("Lamps").GetComponent<Renderer>().bounds;
             Assert.Greater(Elevation(lamps.min.y - eyes, lamps.max.z), highest, "degrees above eye level");
         }
 
         private static float Elevation(float up, float ahead) => Mathf.Atan2(up, ahead) * Mathf.Rad2Deg;
+
+        /// <summary>The rows and the boards beside the main one stay out of the learner's way.</summary>
+        [Test]
+        public void NothingStandsWhereTheLearnerWalks()
+        {
+            BuildRoom();
+            var area = _ctx.Input.PlayArea;
+            var hall = _ctx.Stage.GetComponentInChildren<RoomLights>().transform.Find("Hall").GetComponent<MeshFilter>().sharedMesh;
+            foreach (var p in hall.vertices)
+                if (p.y > 0.01f && p.y < 2.2f) Assert.Greater(Outside(area, p), 0.4f, $"the hall at {p}");
+            foreach (var r in Pages.GetComponentsInChildren<MeshFilter>())
+                foreach (var v in r.sharedMesh.vertices)
+                    Assert.Greater(Outside(area, _ctx.Stage.InverseTransformPoint(r.transform.TransformPoint(v))), 0.05f, r.name);
+        }
+
+        /// <summary>How far a point is outside a rectangle on the floor, metres.</summary>
+        private static float Outside(Rect area, Vector3 p) =>
+            new Vector2(Mathf.Max(area.xMin - p.x, 0, p.x - area.xMax), Mathf.Max(area.yMin - p.z, 0, p.z - area.yMax)).magnitude;
+
+        /// <summary>From the start position every direction ends at a wall, a row, the floor or the ceiling, except through the windows.</summary>
+        [Test]
+        public void TheHallIsClosedExceptForItsWindows()
+        {
+            BuildRoom();
+            var walls = _ctx.Stage.GetComponentInChildren<RoomLights>().transform.Find("Hall").gameObject.AddComponent<MeshCollider>();   // stops rays only at the sides you can see
+            Physics.SyncTransforms();
+            var eye = _ctx.Head.position;
+            bool Open(Vector3 to) => !walls.Raycast(new Ray(eye, to - eye), out _, 40f);
+            int open = 0, all = 0;
+            for (int yaw = 0; yaw < 360; yaw += 3)
+            for (int pitch = -80; pitch <= 80; pitch += 4)
+            {
+                all++;
+                var dir = Quaternion.Euler(pitch, yaw, 0) * Vector3.forward;
+                if (!Open(eye + dir * 5)) continue;
+                open++;
+                Assert.That(-pitch, Is.InRange(-12, 32), $"a hole at yaw {yaw}, {-pitch} degrees up");   // where the windows are
+                Assert.Greater(Mathf.Abs(Mathf.DeltaAngle(yaw, 180)), 36, $"a hole in the back wall, {-pitch} degrees up");
+            }
+            Assert.That((float)open / all, Is.InRange(0.03f, 0.2f), "the part of the view that is window");
+            foreach (int side in new[] { -1, 1 })
+            {
+                Assert.IsTrue(Open(new Vector3(side * 4.2f, 3.2f, 5f)), "a window in the front wall");
+                Assert.IsTrue(Open(new Vector3(side * 7.5f, 3.3f, 3.6f)), "a window in the side wall");
+            }
+            Assert.IsFalse(Open(new Vector3(0, 1.6f, 5f)), "the wall behind the 3D graph");
+        }
+
+        /// <summary>Boards and buttons look the same whichever way the learner faces when the app starts.</summary>
+        [Test]
+        public void TheLightTurnsWithTheRoom()
+        {
+            var direction = Quaternion.Euler(50, -30, 0);
+            var light = new GameObject("Directional Light").AddComponent<Light>();
+            light.type = LightType.Directional;
+            light.transform.rotation = direction;
+            BuildRoom();
+            _ctx.Head.rotation = Quaternion.Euler(0, 94, 0);   // the learner starts the app facing the right-hand wall
+            _app.Recenter();
+            Assert.That(_ctx.Stage.eulerAngles.y, Is.EqualTo(94).Within(0.1f));
+            Assert.That(Vector3.Angle(_ctx.Stage.InverseTransformDirection(light.transform.forward), direction * Vector3.forward), Is.LessThan(0.1f));
+        }
+
+        // ------------------------------------------------------------------ chalk
+
+        /// <summary>Words and curves stay easy to tell from the green board, smears included.</summary>
+        [Test]
+        public void WritingStandsOutOnTheChalkboard()
+        {
+            BuildRoom();
+            float board = Read(_ctx.Palette.Slate).Max(Brightness);
+            double Contrast(Color c) => (Brightness(c) + 0.05) / (board + 0.05);
+            Assert.Greater(Contrast(Palette.Text), 9);
+            foreach (var (name, color) in new[] { ("muted text", Palette.Muted), ("curve", Palette.Curve), ("slope", Palette.Slope), ("area", Palette.Area), ("solid", Palette.Solid), ("highlight", Palette.Highlight), ("axis", Palette.Axis) })
+                Assert.Greater(Contrast(color), 4.5, name);
+        }
+
+        private static float Brightness(Color c) { var l = c.linear; return 0.2126f * l.r + 0.7152f * l.g + 0.0722f * l.b; }
+
+        [Test]
+        public void TheChalkTouchesThePointAimedAt()
+        {
+            BuildRoom();
+            var input = _ctx.Input;
+            Physics.SyncTransforms();
+            foreach (var target in new[] { new Vector3(0.3f, 1.9f, 2.31f), new Vector3(-0.8f, 1.1f, 2.31f) })
+            foreach (bool held in new[] { false, true })
+            {
+                var hand = new Vector3(0.2f, 1.2f, 0.3f);
+                Point(new Ray(hand, (target - hand).normalized), held);
+                var chalk = Get<Transform>(input, "_chalk");
+                Assert.Less((chalk.position - target).magnitude, 0.015f, "the tip");
+                Assert.Less(chalk.forward.z, 0, "the stick is on the learner's side of the board");
+                Assert.Less(chalk.forward.y, 0, "and hangs below the tip");
+            }
+        }
+
+        /// <summary>The stick stays outside whatever it touches, also on a surface seen at a slant.</summary>
+        [Test]
+        public void TheChalkNeverSinksIn()
+        {
+            BuildRoom();
+            _app.ShowMenu();
+            _app.StartModule(ModuleCatalog.Modules[0]);
+            Slide(1);
+            Aim(_ctx.Board.Root, _ctx.Board.FaceSize);
+            Aim(Board("_near"), _ctx.Board.FaceSize);
+            Wipe();
+            _app.StartModule(new GraphingCalculatorModule());
+            Slide(1);
+            Aim(_ctx.StepRoot.Find("Console"), new Vector2(3.32f, 0.86f));
+
+            void Aim(Transform surface, Vector2 size)
+            {
+                Physics.SyncTransforms();
+                int touched = 0;
+                foreach (var at in new[] { Vector2.zero, new Vector2(1.5f, 1), new Vector2(1, 0.5f), new Vector2(2, 0), new Vector2(-2.5f, 1), new Vector2(-1.5f, -1), new Vector2(0, -2.6f) })
+                foreach (float x in new[] { -0.45f, -0.2f, 0.2f, 0.45f })
+                foreach (float y in new[] { -0.4f, 0.1f, 0.4f })
+                foreach (bool held in new[] { false, true })
+                {
+                    var target = surface.TransformPoint(new Vector3(x * size.x, y * size.y, 0));
+                    _ctx.Head.position = new Vector3(at.x, 1.6f, at.y);
+                    var hand = _ctx.Head.position + new Vector3(0.2f, -0.4f, 0.3f);
+                    var ray = new Ray(hand, (target - hand).normalized);
+                    if (!Physics.Raycast(ray, out var hit, 10f) || (hit.point - target).magnitude > 0.05f) continue;   // something else is in the way
+                    touched++;
+                    Point(ray, held);
+                    Assert.Greater(Vector3.Dot(Get<Transform>(_ctx.Input, "_chalk").forward, hit.normal), 0.2f, $"{surface.name} at ({x}, {y}) from {at}, trigger {held}");
+                }
+                Assert.Greater(touched, 40, surface.name);
+            }
+        }
+
+        /// <summary>With no controller the pointer follows the head: a stick of chalk would always cover the middle of the view.</summary>
+        [Test]
+        public void PointingWithTheHeadShowsOnlyADot()
+        {
+            BuildRoom();
+            Point(new Ray(_ctx.Head.position, Vector3.forward), false, PlayerInput.Source.Gaze);
+            Assert.IsFalse(Get<Transform>(_ctx.Input, "_chalk").gameObject.activeSelf);
+            Assert.IsTrue(Get<Transform>(_ctx.Input, "_dot").gameObject.activeSelf);
+        }
+
+        private void Point(Ray ray, bool held, PlayerInput.Source source = PlayerInput.Source.Controller)
+        {
+            foreach (var (name, value) in new (string, object)[] { ("PointerRay", ray), ("TriggerHeld", held), ("PointerSource", source) })
+                typeof(PlayerInput).GetProperty(name).SetValue(_ctx.Input, value);
+            Call(_ctx.Input, "UpdateVisuals", source == PlayerInput.Source.Controller);
+        }
+
+        // ------------------------------------------------------------------ sliding boards
+
+        private Transform Board(string which) => Get<Transform>(Get<object>(Pages, which), "Root");
+
+        /// <summary>Puts the kept boards at a moment of their slide: 0 = the page is turned, 1 = at rest.</summary>
+        private void Slide(float time)
+        {
+            Set(Pages, "_time", time);
+            Call(Pages, "Place");
+            Call(_app, "Update");
+        }
+
+        private SlidingBoards Pages => _ctx.Stage.GetComponentInChildren<SlidingBoards>();
+
+        [Test]
+        public void ThePageYouLeaveIsKeptOnTheNextBoard()
+        {
+            BuildRoom();
+            _app.ShowMenu();
+            Assert.IsFalse(Pages.HasPage, "nothing to keep yet");
+            _app.StartModule(ModuleCatalog.Modules[0]);
+            Assert.AreEqual("Previous page", Kept("_near").caption);
+            Assert.AreEqual("", Kept("_far").caption);
+            Assert.Greater(Kept("_near").written, 0.01, "the menu");
+
+            Wipe();
+            _app.ShowMenu();   // the first step is only text, so its words come from the side panel
+            Assert.AreEqual("Two pages back", Kept("_far").caption);
+            Assert.Greater(Kept("_far").written, 0.01, "the menu, one board further");
+            Assert.Greater(Kept("_near").written, 0.01, "the first step");
+            var kept = (Get<object>(Pages, "_near"), Get<object>(Pages, "_far"));
+            _app.ShowMenu();   // drawn again, for example after switching courses: not a new page
+            Assert.AreEqual(kept, (Get<object>(Pages, "_near"), Get<object>(Pages, "_far")));
+        }
+
+        /// <summary>The 3D graph stands where the board was, but the page kept from the calculator shows only its words.</summary>
+        [Test]
+        public void TheGraphIsNotInTheKeptPicture()
+        {
+            BuildRoom();
+            _app.StartModule(new GraphingCalculatorModule());
+            var step = Get<IReadOnlyList<LessonStep>>(_app, "_steps")[0];
+            Slide(1);
+            try
+            {
+                Call(step, "TryExample", "z = 2cos(sqrt(x^2 + y^2))");
+                _app.ShowMenu();
+                Assert.Greater(Kept("_near").written, 0.01, "the words");
+                Assert.AreEqual(0, Picture("_near").Count(c => c.b > c.r + 0.15f), "blue pixels, the colour of the first graph");
+            }
+            finally { Get<GraphEntry[]>(step, "Saved")[0] = null; }   // graphs are remembered while the app runs
+        }
+
+        /// <summary>A kept board's label, and the share of its picture that is chalk.</summary>
+        private (string caption, double written) Kept(string which)
+        {
+            var page = Get<object>(Pages, which);
+            var caption = Get<TextMesh>(page, "Caption");
+            var picture = Picture(which);
+            return (caption.gameObject.activeSelf ? caption.text : "", picture.Count(c => Brightness(c) > 0.25f) / (double)picture.Length);
+        }
+
+        private Color[] Picture(string which) => Read(Get<Material>(Get<object>(Pages, which), "Material").GetTexture("_BaseMap"));
+
+        private static Color[] Read(Texture texture)
+        {
+            var copy = RenderTexture.GetTemporary(texture.width, texture.height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+            Graphics.Blit(texture, copy);
+            var before = RenderTexture.active;
+            RenderTexture.active = copy;
+            var read = new Texture2D(texture.width, texture.height, TextureFormat.RGBA32, false);
+            read.ReadPixels(new Rect(0, 0, texture.width, texture.height), 0, 0);
+            RenderTexture.active = before;
+            RenderTexture.ReleaseTemporary(copy);
+            var pixels = read.GetPixels();
+            Object.DestroyImmediate(read);
+            return pixels;
+        }
+
+        /// <summary>An idea or a worked answer must not be on show while answers count.</summary>
+        [Test]
+        public void KeptPagesAreCleanDuringATest()
+        {
+            BuildRoom();
+            _app.ShowMenu();
+            var course = Courses().First();
+            _app.StartModule(course.CreateUnitTest(1));
+            var steps = Get<IReadOnlyList<LessonStep>>(_app, "_steps");
+            int test = steps.ToList().FindIndex(s => s is ScoredQuizStep);
+            Assert.GreaterOrEqual(test, 0);
+            if (test > 0) { Wipe(); Call(_app, "GoTo", test); }
+            Clean(true, "the unit test");
+            Wipe();
+            _app.ShowMenu();
+            Clean(false, "after the test");
+
+            Wipe();
+            _app.StartModule(course.CreateChallenge());
+            Clean(false, "the exam's rules");
+            Call(Get<IReadOnlyList<LessonStep>>(_app, "_steps")[0], "Begin");
+            Call(_app, "Update");
+            Clean(true, "the exam");
+            Wipe();
+            _app.StartModule(course.CreateSmartPractice());
+            Assert.IsTrue(Get<IReadOnlyList<LessonStep>>(_app, "_steps").Any(s => s is SmartPracticeStep && s.IsTest), "smart practice");
+
+            void Clean(bool clean, string when)
+            {
+                foreach (var (board, caption) in new[] { ("_near", "Previous page"), ("_far", "Two pages back") })
+                {
+                    Assert.AreEqual(clean ? "" : caption, Kept(board).caption, when);
+                    if (clean) Assert.Less(Kept(board).written, 0.0001, when);
+                }
+            }
+        }
+
+        /// <summary>The picture shows buttons. Pulling the trigger on them must not do something in the lesson instead.</summary>
+        [Test]
+        public void AKeptPageTakesTheTrigger()
+        {
+            BuildRoom();
+            _app.ShowMenu();
+            _app.StartModule(ModuleCatalog.Modules[0]);
+            Slide(1);
+            Physics.SyncTransforms();
+            foreach (var (target, taken) in new[] { (Board("_near").position, true), (Board("_far").position, true), (_ctx.Board.Root.position, false) })
+            {
+                var eye = new Vector3(0, 1.6f, 0);
+                typeof(PlayerInput).GetProperty("TriggerDown").SetValue(_ctx.Input, true);
+                _ctx.Input.TriggerConsumed = false;
+                Point(new Ray(eye, (target - eye).normalized), true);
+                WorldButton.Process(_ctx.Input);
+                Assert.AreEqual(taken, _ctx.Input.TriggerConsumed, $"aiming at {target}");
+            }
+        }
+
+        /// <summary>On its whole way, a board stays in front of the main one and clear of the board that makes room for it.</summary>
+        [Test]
+        public void SlidingBoardsDoNotCollide()
+        {
+            BuildRoom();
+            _app.ShowMenu();
+            _app.StartModule(ModuleCatalog.Modules[0]);
+            Wipe();
+            _app.ShowMenu();
+            Transform near = Board("_near"), far = Board("_far");
+            Vector2 size = _ctx.Board.FaceSize;
+            float front = _ctx.Board.Root.localPosition.z, right = _ctx.Board.Root.localPosition.x + size.x / 2;
+            for (int step = 0; step <= 50; step++)
+            {
+                float t = step / 50f;
+                Slide(t);
+                Assert.AreEqual(t >= 1, Get<Collider>(Get<object>(Pages, "_near"), "Collider").enabled, "the chalk lands on a board at rest, not on a passing one");
+                foreach (float x in new[] { -0.5f, -0.25f, 0f, 0.25f, 0.5f })
+                {
+                    var p = _ctx.Stage.InverseTransformPoint(near.TransformPoint(new Vector3(x * size.x, 0, 0)));
+                    if (p.x < right + 0.05f) Assert.Less(p.z, front - 0.05f, $"cuts into the main board at {t:F2}");
+                    Assert.Greater(Outside(_ctx.Input.PlayArea, p), 0.4f, $"swings through the learner at {t:F2}");
+                }
+                if (far.localPosition.y - near.localPosition.y < size.y)
+                {
+                    float[] sides = Corners(far, size).Select(c => near.InverseTransformPoint(c).z).ToArray();
+                    float[] across = Corners(far, size).Select(c => near.InverseTransformPoint(c).x).ToArray();
+                    bool apart = sides.All(z => z > 0) || sides.All(z => z < 0) || across.Min() > size.x / 2 || across.Max() < -size.x / 2
+                                 || Corners(near, size).Select(c => far.InverseTransformPoint(c).x).Max() < -size.x / 2
+                                 || Corners(near, size).Select(c => far.InverseTransformPoint(c).z).All(z => z > 0)
+                                 || Corners(near, size).Select(c => far.InverseTransformPoint(c).z).All(z => z < 0);
+                    Assert.IsTrue(apart, $"the boards run into each other at {t:F2}");
+                }
+            }
+        }
+
+        /// <summary>The graph stands where the board was: it waits until the old page has slid past, and then all of it can be seen.</summary>
+        [Test]
+        public void TheGraphAndThePreviousPageStayApart()
+        {
+            BuildRoom();
+            foreach (var at in new[] { Vector2.zero, new Vector2(0.6f, 0), new Vector2(2, 1), new Vector2(2, -2.6f), new Vector2(1.2f, 1), new Vector2(0, 1), new Vector2(-2.5f, 1), new Vector2(-2.5f, -2.6f) })
+            {
+                _ctx.Head.position = new Vector3(at.x, 1.6f, at.y);
+                Wipe();
+                _app.ShowMenu();
+                _app.StartModule(new GraphingCalculatorModule());
+                var space = Get<GraphSpace>(Get<IReadOnlyList<LessonStep>>(_app, "_steps")[0], "_space");
+                var corners = Corners(space.Pivot, Vector2.one).SelectMany(c => new[] { c + space.Pivot.forward * 0.5f, c - space.Pivot.forward * 0.5f }).ToList();
+                for (int step = 0; step <= 50; step++)
+                {
+                    Slide(step / 50f);
+                    if (!space.Root.gameObject.activeSelf) continue;
+                    float left = Corners(Board("_near"), _ctx.Board.FaceSize).Min(c => c.x);
+                    Assert.Greater(left, corners.Max(c => c.x), $"the page cuts through the graph at {step / 50f:F2}, opened from {at}");
+                }
+                Assert.IsTrue(space.Root.gameObject.activeSelf, "the graph appears");
+                Physics.SyncTransforms();
+                foreach (var c in corners)
+                    Assert.IsFalse(Physics.Linecast(_ctx.Head.position, c, out var hit) && hit.collider.transform.IsChildOf(Pages.transform), $"the previous page hides the graph from {at}");
+            }
+        }
+
+        private static IEnumerable<Vector3> Corners(Transform board, Vector2 size) =>
+            new[] { -0.5f, 0.5f }.SelectMany(x => new[] { -0.5f, 0.5f }.Select(y => board.TransformPoint(new Vector3(x * size.x, y * size.y, 0))));
 
         // ------------------------------------------------------------------ lines
 
@@ -352,7 +705,7 @@ namespace FeelTheMath.Tests
                 for (int i = root.childCount - 1; i >= 0; i--) Object.DestroyImmediate(root.GetChild(i).gameObject);
         }
 
-        private const BindingFlags Hidden = BindingFlags.Instance | BindingFlags.NonPublic;
+        private const BindingFlags Hidden = BindingFlags.Instance | BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public;
 
         private static FieldInfo Field(object o, string name)
         {

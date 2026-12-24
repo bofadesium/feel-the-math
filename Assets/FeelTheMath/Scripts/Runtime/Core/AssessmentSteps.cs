@@ -38,6 +38,7 @@ namespace FeelTheMath.Core
             _intro + "\n\nOne try per question. After each one you'll see the right answer and why.\n\n" +
             "Point at an answer and pull the trigger. For typed answers use the keypad or Speak. A = next question.";
         public override bool RequiredToContinue => true;
+        public override bool IsTest => !_finished;
 
         public override string Readout => _finished
             ? $"Score {_correct} / {_questions.Count}  ({CourseProgress.PercentOf(_correct, _questions.Count)}%)"

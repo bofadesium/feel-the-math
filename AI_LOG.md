@@ -301,3 +301,28 @@ there could be feature like lighting from ceiling for instance.' Fix that, and s
 6. Frame rate on the menu, old and new build in turn, twice each, 24 seconds a time: 59.7 and 56.4 frames a second for
    the old one, 52.8 and 55.8 for the new one, of 60. The readings vary a lot from run to run. In the calculator with a
    surface: 57.2 before (10 seconds), 56.6 after (18 seconds). A real headset was not tested.
+
+## Session — 2026-12-23: lecture hall
+
+**Developer prompt:** "Make the environment more math related, like the screen should be a chalkboard, and the pointer
+should be a chalk. Have sliding chalkboards for previous page the user was on. Make it a university lecture hall with
+rows of elevated floors with desks. Have a window outside and the outside is a green grids."
+
+**What the agent did:**
+
+1. Replaced the plain room with a lecture hall built in code: five raised rows of desks and seats, windows on three
+   sides, and a landscape of green grid lines outside. The ceiling lamps stayed and got longer.
+2. Turned the screen, the side panel and the calculator's console into chalkboards, and the pointer into a stick of
+   chalk. The last two pages slide to boards on the right; they are pictures, blank while a score is kept.
+3. Found while testing: starting the app facing another way left boards and buttons dark, because the scene's light
+   didn't turn with the room. Fixed.
+4. Had a second agent review the behaviour. It was right that the page kept from the calculator had pieces of the graph
+   over its words, that the graph showed through the old page as it slid away, and that the chalk sank into slanted
+   boards; all three were seen in the emulator and fixed. Smaller fixes: boards also go blank in smart practice, and a
+   trigger pull on a kept page no longer acts on the lesson. A second review, of the drawing code, stopped at a usage
+   limit before it reported; the agent read that code again itself instead.
+5. Tests: 212 of 212 pass in the Unity Editor, 13 of them new.
+6. PICO Emulator 6.3.1: the menu, a lesson, the calculator, smart practice, a unit test's first question and the kept
+   boards. Frame rate of 60 in the last build, 12 seconds each: menu 60, calculator with a surface 56.6 (43 at the
+   lowest). The first hall build and the build before it, run in turn, showed no real difference.
+7. Not tested: a real headset, and the trigger pull on a kept page in the emulator (only in a Unity test).

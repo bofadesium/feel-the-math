@@ -39,8 +39,11 @@ ignore the Space bar.
 
 ## 3. Walk through the lesson
 
-The app opens on a menu board. Point at **Calculus in your body** and pull the trigger (click).
-A panel on your left shows what to do in each step; the **Next** button turns green when you've done it.
+The app opens on a menu board at the front of a lecture hall. Point at **Calculus in your body** and pull the trigger
+(click). The tip of the chalk marks the spot you point at.
+A panel on your left shows what to do in each step; the **Next** button turns green when you've done it. When you go to
+another step, the page you were on slides to the chalkboard on your right, and the one before it moves up above that.
+Turn your head (drag with the right mouse button) to read them, and to see the rows of desks and the windows.
 
 | Step | What to do | What you should see |
 | --- | --- | --- |
@@ -149,6 +152,9 @@ tests check that the C# model gives the same numbers as the Python one it was tr
 an estimate and wrong ones lower it, that saved answers rebuild the same estimates, and that smart practice goes for
 your weakest section.
 
-22 more tests need Unity 6000.3.30f1 (**Window > General > Test Runner > EditMode**, 199 in all). They open every step
+35 more tests need Unity 6000.3.30f1 (**Window > General > Test Runner > EditMode**, 212 in all). They open every step
 of every lesson and check that text stays on its panel and clear of other text, that curves face you, and that the
-keypad can type each kind of graph and every answer.
+keypad can type each kind of graph and every answer. Thirteen of them check the lecture hall: that desks and boards stand
+outside the area you can walk in, that the light turns with the room, that writing stands out from the board, that the
+chalk touches the point you aim at, and that kept pages are readable, blank during tests, and slide without running into
+each other.

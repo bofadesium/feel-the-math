@@ -20,7 +20,7 @@ namespace FeelTheMath.Lessons.Graphing
 
         // Where things go, from the learner's eyes (metres).
         private const float DragDegrees = 168f;   // per metre dragged: about 170 degrees across the cube
-        private const float CubeHalf = 0.5f, ConsoleScale = 0.48f, RightX = 0.62f;
+        private const float CubeHalf = 0.5f, CubeReach = 0.8f, ConsoleScale = 0.48f, RightX = 0.62f;   // the turned cube's corners reach further than its half
         private static readonly Vector3 CubeOffset = new Vector3(0, 0.18f, 2.2f);
         private static readonly Vector3 ConsoleOffset = new Vector3(0, -0.65f, 1.12f);
         private static readonly Vector2 ConsoleSize = new Vector2(3.32f, 0.86f);
@@ -92,18 +92,20 @@ namespace FeelTheMath.Lessons.Graphing
             _selected = FirstEmpty() >= 0 ? FirstEmpty() : 0;
             for (int i = 0; i < Slots; i++) _space.Render(i, Saved[i], Colors[i]);
             Select(_selected);
+            _space.Root.gameObject.SetActive(false);   // it stands where the board was; Tick shows it when the old page has slid past
         }
 
         // ------------------------------------------------------------------ layout
 
         /// <summary>
         /// The graph is the main thing: it floats at eye level straight ahead, with the console low in front of it.
-        /// Both follow where the learner stands, but stay clear of the instruction panel on the left.
+        /// Both follow where the learner stands, but stay clear of the instruction panel on the left and the previous page on the right.
         /// </summary>
         private void PlaceSpace(LessonContext ctx)
         {
             _eye = ctx.Head != null ? ctx.Stage.InverseTransformPoint(ctx.Head.position) : new Vector3(0, 1.6f, 0);
-            _eye.x = Mathf.Max(_eye.x, -0.2f);
+            if (_eye.x > 1.2f) _eye.z = Mathf.Min(_eye.z, 0.5f);   // from the front right corner, the previous page would hide part of a graph further away
+            _eye.x = Mathf.Clamp(_eye.x, -0.2f, ctx.MaxRightX);
             _eye.y = Mathf.Clamp(_eye.y, 1.1f, 1.9f);
             _space = new GraphSpace(ctx.StepRoot, ctx.Stage.TransformPoint(_eye + CubeOffset), ctx.Stage.rotation, ctx.Palette, Slots, CubeHalf);
             _space.SetRange(Ranges[_rangeIndex]);
@@ -121,7 +123,7 @@ namespace FeelTheMath.Lessons.Graphing
             c.position = ctx.Stage.TransformPoint(_eye + ConsoleOffset);
             c.rotation = ctx.Stage.rotation * Quaternion.LookRotation(ConsoleOffset.normalized, Vector3.up);   // faces the eyes
             c.localScale = Vector3.one * ConsoleScale;
-            _console = Draw.Shape(PrimitiveType.Quad, c, new Vector3(0, 0, 0.01f), new Vector3(ConsoleSize.x, ConsoleSize.y, 1), p.Unlit(Palette.BoardColor), keepCollider: true)
+            _console = Draw.Shape(PrimitiveType.Quad, c, new Vector3(0, 0, 0.01f), new Vector3(ConsoleSize.x, ConsoleSize.y, 1), p.Chalkboard, keepCollider: true)
                 .GetComponent<Collider>();
 
             _readout = Draw.Text(c, "", new Vector3(0, 0.39f, -0.01f), 0.034f, Palette.Highlight);
@@ -305,6 +307,7 @@ namespace FeelTheMath.Lessons.Graphing
         public override void Tick(LessonContext ctx, float dt)
         {
             _pad?.Tick();
+            if (!_space.Root.gameObject.activeSelf) _space.Root.gameObject.SetActive(!ctx.Pages.Covers(_eye.x + CubeReach));
             var input = ctx.Input;
 
             // Grab the cube with the trigger and drag to turn it, like turning a globe.

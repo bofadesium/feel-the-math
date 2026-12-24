@@ -13,6 +13,10 @@ headsets, built in Unity. In the first lesson (about 6 minutes) you do four thin
 4. **Roll a curve around an axis** with your hand and watch it sweep out a 3D solid while the volume fills in:
    *a solid of revolution, V = π∫r(x)²dx*.
 
+You stand at the front of a **university lecture hall**. The screen is a chalkboard, your pointer is a piece of chalk, and
+the last two pages you were on stay readable on sliding chalkboards to your right. Outside the windows, the hills are a
+green grid.
+
 | Speed is a slope | The derivative | The integral | A solid of revolution |
 | --- | --- | --- | --- |
 | ![Live position and speed graphs](docs/screenshots/2-speed-is-a-slope.png) | ![Tangent line and the slope curve](docs/screenshots/3-tangent-derivative.png) | ![64 blocks under a curve](docs/screenshots/4-blocks-integral.png) | ![Curve swept into a solid](docs/screenshots/5-spin-solid.png) |
@@ -159,7 +163,7 @@ unity build . --target Android --execute-method FeelTheMath.EditorTools.FeelTheM
 ```
 
 Math, course, student-model and graphing tests (177) run without Unity (`dotnet test "Tools~/MathsTests"`) and as Unity EditMode tests
-(`FeelTheMath.Tests.EditMode`). There, 22 more open every screen of every lesson and check the text, the lines and the keypad. To try later units without mastering earlier ones, tick **Unlock All Units** on the
+(`FeelTheMath.Tests.EditMode`). There, 35 more open every screen of every lesson and check the text, the lines, the keypad and the lecture hall. To try later units without mastering earlier ones, tick **Unlock All Units** on the
 `FeelTheMathApp` object in the scene.
 
 ## How it's built
@@ -181,6 +185,8 @@ Assets/FeelTheMath/
                         MasteryCourse: turns a course's units into lesson steps, unit tests and the exam.
                         SpeechToText: Android SpeechRecognizer, Windows dictation in the Editor.
                         Tutor (runs the student model, saves answers), SmartPracticeSteps (skill report, smart practice).
+                        LectureHall (the hall and the land outside, built in code), RoomLights (the ceiling lamps),
+                        SlidingBoards (the last two pages).
     Lessons/Calculus/ Lesson one: MotionGraphStep, TangentStep, IntegralStep, RevolutionStep, CheckYourself.
                       The course: Calc1CourseModules, LimitApproachStep, SlopeFieldStep.
     Lessons/Calculus 2/ Calc2CourseModules, ThrowStep, PartialSumsStep, TaylorStep.
