@@ -2,6 +2,21 @@
 
 Newest first.
 
+## Unreleased: real-world math
+
+- **Five real situations to play with**, under **Real-world math** on the menu. Change a number, or move, and the graphs
+  and a model in front of you change with it.
+  - **Walk it:** you are the moving object. Three graphs draw your displacement, velocity and acceleration as you move,
+    two arrows in the room show the last two as they are now, and four goals show how they differ.
+  - **Stop the car:** set the speed, brakes and reaction time, and see if it stops before the crossing. The area under
+    the velocity graph is the distance.
+  - **Fold a box:** cut the corners of a sheet of card to hold as much as you can. The best cut is where the tangent is flat.
+  - **Fill a tank:** work the tap. The area under the flow is the water in the tank, and draining counts as minus.
+  - **Time the doses:** repeated doses of a medicine add up to a geometric series. Keep it in the safe range.
+- The same pages are also in the matching units of Calculus 1 (units 4, 5, 6 and 8) and Calculus 2 (unit 6).
+- The menu's buttons are closer together to make room.
+- Eleven new tests: six for the math, and five Unity tests that play the situations through.
+
 ## Unreleased: lecture hall
 
 - **The lessons now take place in a university lecture hall.** You stand at the front. Five rows of desks and seats rise

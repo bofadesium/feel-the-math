@@ -27,6 +27,18 @@ green grid.
 
 *Screenshots from the official PICO Emulator 6.3.1 (lesson one).*
 
+### Real-world math
+
+Under **Start here** on the menu, **Real-world math** has five situations where you change the numbers and watch what happens:
+
+| Situation | You change | The math |
+| --- | --- | --- |
+| Walk it | Where you stand, by walking | Displacement, velocity and acceleration, live |
+| Stop the car | Speed, brakes, reaction time | The area under velocity is distance |
+| Fold a box | The cut and the size of the sheet | The biggest volume is where dV/dx = 0 |
+| Fill a tank | The tap | The integral of a flow is an amount |
+| Time the doses | Dose, hours between doses, half-life (made-up numbers) | A geometric series levels off |
+
 ### The full Calculus 1 course
 
 Past the intro lesson, the menu shows a **Calculus 1 course map** of 8 units:
@@ -162,8 +174,8 @@ In the Editor, run **Feel the Math > Set Up Project** once (makes the scene, mat
 unity build . --target Android --execute-method FeelTheMath.EditorTools.FeelTheMathBuilder.BuildApk --output Builds/FeelTheMath.apk --android-export-type apk
 ```
 
-Math, course, student-model and graphing tests (177) run without Unity (`dotnet test "Tools~/MathsTests"`) and as Unity EditMode tests
-(`FeelTheMath.Tests.EditMode`). There, 35 more open every screen of every lesson and check the text, the lines, the keypad and the lecture hall. To try later units without mastering earlier ones, tick **Unlock All Units** on the
+Math, course, student-model and graphing tests (183) run without Unity (`dotnet test "Tools~/MathsTests"`) and as Unity EditMode tests
+(`FeelTheMath.Tests.EditMode`). There, 40 more open every screen of every lesson and check the text, the lines, the keypad and the lecture hall. To try later units without mastering earlier ones, tick **Unlock All Units** on the
 `FeelTheMathApp` object in the scene.
 
 ## How it's built

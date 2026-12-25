@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using FeelTheMath.Core;
 using FeelTheMath.Learning;
 using FeelTheMath.Learning.Calc1;
+using FeelTheMath.Lessons.RealWorld;
 using UnityEngine;
 
 namespace FeelTheMath.Lessons.Calc1
@@ -27,10 +28,13 @@ namespace FeelTheMath.Lessons.Calc1
         {
             [(1, 0)] = () => new LessonStep[] { new LimitApproachStep() },
             [(2, 0)] = () => new LessonStep[] { new TangentStep() },
-            [(4, 1)] = () => new LessonStep[] { new MotionGraphStep() },
+            [(4, 1)] = () => new LessonStep[] { new MotionGraphStep(), new WalkStep() },
             [(5, 2)] = () => new LessonStep[] { RelativeMaxPointing() },
+            [(5, 6)] = () => new LessonStep[] { new FoldABoxStep() },
+            [(6, 0)] = () => new LessonStep[] { new FillATankStep() },
             [(6, 1)] = () => new LessonStep[] { new IntegralStep() },
             [(7, 1)] = () => new LessonStep[] { new SlopeFieldStep() },
+            [(8, 1)] = () => new LessonStep[] { new StopTheCarStep() },
             [(8, 5)] = () => new LessonStep[] { new RevolutionStep() },
         };
 

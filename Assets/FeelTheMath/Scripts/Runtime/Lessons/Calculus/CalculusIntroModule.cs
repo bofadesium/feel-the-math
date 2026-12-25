@@ -13,7 +13,7 @@ namespace FeelTheMath.Lessons.Calc1
         public string Id => "calc1.intro";
         public string Title => "Calculus in your body";
         public string Subject => "Calculus 1";
-        public string Summary => "Walk to draw a graph, slide a tangent line, stack blocks into an integral and spin a curve into a solid, with a quick check-yourself question after each. About 6 minutes.";
+        public string Summary => "Walk a graph, slide a tangent, stack blocks and spin a solid, with quick questions. About 6 minutes.";
         public int Order => 0;
 
         public IReadOnlyList<LessonStep> CreateSteps() => new LessonStep[]
@@ -31,7 +31,7 @@ namespace FeelTheMath.Lessons.Calc1
                 "2. A derivative is the slope of the tangent line at each point.\n" +
                 "3. An integral is the area of thinner and thinner blocks.\n" +
                 "4. Spinning a curve sweeps out a solid whose volume is an integral too.\n\n" +
-                "Next up: throws, springs and circuits, where the same ideas run real things."),
+                "Next up: Real-world math on the menu, where the same ideas run a walk, a braking car and a water tank."),
         };
     }
 }

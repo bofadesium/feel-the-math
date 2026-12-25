@@ -9,6 +9,7 @@
     <Compile Include="../../Assets/FeelTheMath/Scripts/Maths/**/*.cs" />
     <Compile Include="../../Assets/FeelTheMath/Scripts/Learning/**/*.cs" />
     <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/CalculusTests.cs" />
+    <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/RealWorldTests.cs" />
     <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/LearningTests.cs" />
     <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/CourseContentTests.cs" />
     <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/StudentModelTests.cs" />

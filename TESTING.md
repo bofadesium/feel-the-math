@@ -138,21 +138,33 @@ sliders and examples.
 Graphs stay until the app closes, so you can leave and come back. In the Unity Editor you can also type on the
 keyboard: Enter graphs the line, and Tab presses the button you point at.
 
-## 8. Optional: run the tests
+## 8. Real-world math
+
+On the menu, press **Real-world math**, then pick a situation.
+
+| Situation | What to do | What you should see |
+| --- | --- | --- |
+| Walk it | Hold **W** until you reach the green gate, stop, then hold **S** back to the start | Three graphs draw your displacement, velocity and acceleration; the orange and purple arrows point the way each one goes; the four goals turn green |
+| Stop the car | Press **Drive**, then lower the speed to 60 km/h and press it again | At 90 km/h the car runs over the crossing; at 60 it stops 3.5 m before it, and **Next** turns green |
+| Fold a box | Hold the trigger on the graph and slide to the top of the curve | The sheet and the box change shape; at a cut of about 5.7 cm the tangent is flat |
+| Fill a tank | Press **+** a few times, then **Close tap** near the green mark. A negative flow drains | Blocks pile up under the flow while the tank fills. Hold 12 litres (within half a litre) for a second to finish |
+| Time the doses | Press **-** next to **one every** until it says 6 h | The peaks level off at 400 mg and the lows at 200 mg, inside the green lines |
+
+## 9. Optional: run the tests
 
 ```
 dotnet test "Tools~/MathsTests"
 ```
 
-Expected: 177 tests pass. They cover the math (derivatives, Riemann sums, Simpson's rule, volumes of revolution,
-speed from samples), the 3D graph reader and its surfaces, the answer checker (typed and spoken maths), the mastery rules, and every
+Expected: 183 tests pass. They cover the math (derivatives, Riemann sums, Simpson's rule, volumes of revolution,
+speed and acceleration from samples, the real-world situations), the 3D graph reader and its surfaces, the answer checker (typed and spoken maths), the mastery rules, and every
 question in both courses. Each typed answer key is checked against its own answer, and over 80 answers per course are
 verified numerically. The student-model
 tests check that the C# model gives the same numbers as the Python one it was trained with, that right answers raise
 an estimate and wrong ones lower it, that saved answers rebuild the same estimates, and that smart practice goes for
 your weakest section.
 
-35 more tests need Unity 6000.3.30f1 (**Window > General > Test Runner > EditMode**, 212 in all). They open every step
+40 more tests need Unity 6000.3.30f1 (**Window > General > Test Runner > EditMode**, 223 in all). They open every step
 of every lesson and check that text stays on its panel and clear of other text, that curves face you, and that the
 keypad can type each kind of graph and every answer. Thirteen of them check the lecture hall: that desks and boards stand
 outside the area you can walk in, that the light turns with the room, that writing stands out from the board, that the

@@ -167,7 +167,7 @@ namespace FeelTheMath.Core
                 var module = m;
                 WorldButton.Create(_menuRoot, m.Title, new Vector3(lx + 0.47f, y, -0.02f), new Vector2(0.94f, 0.1f), p, () => StartModule(module), 0.03f).Ready = first == null || first.Progress.MasteredCount == 0;
                 Draw.Text(_menuRoot, Draw.Wrap(m.Summary, 52), new Vector3(lx, y - 0.075f, -0.01f), 0.026f, Palette.Muted, TextAnchor.UpperLeft);
-                y -= 0.32f;
+                y -= 0.225f;
             }
             if (courses.Count > 1)
             {
@@ -277,6 +277,12 @@ namespace FeelTheMath.Core
         private LessonStep Current => _steps != null && _index >= 0 && _index < _steps.Count ? _steps[_index] : null;
 
         private static bool CanGoForward(LessonStep s) => s != null && !s.LocksNavigation && (s.Completed || !s.RequiredToContinue);
+
+        /// <summary>Goes straight to a step of the open lesson: a list of scenarios uses this.</summary>
+        public void OpenStep(int index)
+        {
+            if (_steps != null && index >= 0 && index < _steps.Count) GoTo(index);
+        }
 
         /// <summary>A, Enter or the Next button: the step may use it first (next question); gated steps hold until done.</summary>
         private void TryNext()

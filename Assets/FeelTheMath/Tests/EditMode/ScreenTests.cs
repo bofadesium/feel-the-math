@@ -7,6 +7,7 @@ using FeelTheMath.Learning;
 using FeelTheMath.Learning.Graphing;
 using FeelTheMath.Lessons.Calc1;
 using FeelTheMath.Lessons.Graphing;
+using FeelTheMath.Lessons.RealWorld;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -117,6 +118,173 @@ namespace FeelTheMath.Tests
                 Check($"{step.Title}, answer {answer + 1}");
             }
             NoProblems();
+        }
+
+        // ------------------------------------------------------------------ real-world scenarios
+
+        /// <summary>Every number at both ends and in between, so no message runs off the board or into another.</summary>
+        [Test]
+        public void TextStaysInPlaceWithEveryScenarioNumber()
+        {
+            BuildRoom();
+            var car = Open(new StopTheCarStep());
+            foreach (double speed in new[] { 10.0, 60, 90, 120 })
+            foreach (double brakes in new[] { 3.0, 7, 9 })
+            foreach (double reaction in new[] { 0.0, 1, 2 })
+            {
+                Turn(car, "_speed", speed); Turn(car, "_brakes", brakes); Turn(car, "_reaction", reaction);
+                CheckReadout(car);
+                Call(car, "Drive");
+                car.Tick(_ctx, 60);
+                CheckReadout(car);
+            }
+            var box = Open(new FoldABoxStep());
+            foreach (double length in new[] { 30.0, 40 })
+            foreach (double width in new[] { 20.0, 30 })
+            foreach (double cut in new[] { 0.1, 4, 5.7, 14.9 })
+            {
+                Turn(box, "_length", length); Turn(box, "_width", width); Turn(box, "_cut", cut);
+                CheckReadout(box);
+            }
+            var doses = Open(new TimeTheDosesStep());
+            foreach (double dose in new[] { 50.0, 200, 400 })
+            foreach (double hours in new[] { 4.0, 12, 24 })
+            foreach (double half in new[] { 2.0, 6, 12 })
+            {
+                Turn(doses, "_dose", dose); Turn(doses, "_interval", hours); Turn(doses, "_halfLife", half);
+                CheckReadout(doses);
+            }
+            NoProblems();
+        }
+
+        private static void Turn(LessonStep step, string dial, double value) => Get<Dial>(step, dial).Set(value);
+
+        private void CheckReadout(LessonStep step)
+        {
+            _ctx.Board.Readout = step.Readout;
+            Check($"{step.Title}: {step.Readout}");
+        }
+
+        /// <summary>Walks to the goal line, stops, and comes back past the start, one frame at a time.</summary>
+        [Test]
+        public void WalkingReachesAllFourGoals()
+        {
+            BuildRoom();
+            var walk = Open(new WalkStep());
+            float start = _ctx.Head.position.z, z = 0, v = 0;
+            void Go(float speed, float until)
+            {
+                for (int i = 0; i < 400 && (speed > 0 ? z < until : z > until); i++) Step(speed);
+                float tip = Get<Transform>(Get<object>(walk, "_vRoom"), "_head").localPosition.z;
+                if (speed != 0) Assert.Greater(tip * speed, 0.05, "the arrow in the room points the way they walk");
+                for (int i = 0; i < 40; i++) Step(0);
+            }
+            void Step(float speed)
+            {
+                const float dt = 1 / 30f;
+                v = Mathf.MoveTowards(v, speed, 1.5f * dt);   // people take a moment to start and stop
+                z += v * dt;
+                _ctx.Time += dt;
+                _ctx.Head.position = new Vector3(0, 1.6f, start + z);
+                walk.Tick(_ctx, dt);
+            }
+            Go(0, 0);
+            Assert.IsFalse(walk.Completed);
+            Go(0.7f, 0.65f);
+            Assert.IsFalse(walk.Completed);
+            Go(-0.7f, 0.15f);
+            Assert.IsTrue(walk.Completed, string.Join(", ", Get<bool[]>(walk, "_done")));
+            Assert.Greater(Get<double>(walk, "_distance"), 1.3, "there and back");
+            Assert.Less(Math.Abs(Get<double>(walk, "_displacement")), 0.15, "back at the start");
+            CheckReadout(walk);
+            float Shown() => Get<Plot2D>(walk, "_x").Domain.yMax;
+            Assert.AreEqual(1, Shown(), "metres on the graph for a short walk");
+            Go(-0.7f, -1.5f);
+            Assert.AreEqual(3, Shown(), "a longer walk needs more room");
+            CheckReadout(walk);
+            Go(0.7f, -0.3f);
+            for (int i = 0; i < 13 * 30; i++) Step(0);
+            Assert.AreEqual(1, Shown(), "close up again once the long walk is off the graph");
+            CheckReadout(walk);
+            NoProblems();
+        }
+
+        [Test]
+        public void TheCarStopsWhereTheMathSays()
+        {
+            BuildRoom();
+            var car = Open(new StopTheCarStep());
+            Drive(car);
+            Assert.IsFalse(car.Completed, "90 km/h needs more than 40 m");
+            Turn(car, "_speed", 60);
+            Drive(car);
+            Assert.IsTrue(car.Completed, "60 km/h stops 3.5 m before the crossing");
+            var model = Get<Transform>(car, "_car");
+            Assert.AreEqual((16.667 + 19.841) / 80 * 1.3 - 0.6, model.localPosition.x, 0.001);
+        }
+
+        private void Drive(LessonStep car)
+        {
+            Call(car, "Drive");
+            for (int i = 0; i < 1000; i++) car.Tick(_ctx, 1 / 60f);
+        }
+
+        /// <summary>The tank holds exactly the area under the flow, and draining takes away.</summary>
+        [Test]
+        public void TheTankHoldsTheAreaUnderTheFlow()
+        {
+            BuildRoom();
+            var tank = Open(new FillATankStep());
+            void Run(double tap, float seconds)
+            {
+                Turn(tank, "_tap", tap);
+                for (int i = 0; i < Mathf.RoundToInt(seconds * 50); i++) tank.Tick(_ctx, 0.02f);
+            }
+            tank.Tick(_ctx, 5);
+            Assert.AreEqual(0, Get<double>(tank, "_t"), "the clock waits for the tap");
+            Run(3, 5);
+            Assert.AreEqual(15, Get<double>(tank, "_litres"), 0.01);
+            CheckReadout(tank);
+            Run(-1, 3);
+            Assert.AreEqual(12, Get<double>(tank, "_litres"), 0.01);
+            Assert.AreEqual(12, Get<double[]>(tank, "_added").Sum(), 0.01);
+            Assert.IsFalse(tank.Completed, "the tap is still open");
+            Run(0, 1.5f);
+            Assert.IsTrue(tank.Completed);
+            CheckReadout(tank);
+            Run(-3, 6);
+            Assert.AreEqual(0, Get<double>(tank, "_litres"), 1e-9, "it can't hold less than nothing");
+            Run(0, 30);
+            Call(tank, "Restart");
+            Run(0.5, 40);
+            Assert.AreEqual(15, Get<double>(tank, "_litres"), 0.05, "the clock stops at 30 s");
+            CheckReadout(tank);
+            foreach (var hint in new[] { "a first visit", "coming back to it" })
+            {
+                Open(new FillATankStep());
+                Open(tank);
+                StringAssert.Contains("clock starts", Get<TextMesh>(tank, "_note").text.Replace("\n", " "), hint);
+            }
+            NoProblems();
+        }
+
+        [Test]
+        public void TheListOpensTheScenarioItNames()
+        {
+            BuildRoom();
+            var module = ModuleCatalog.Modules.Single(m => m is RealWorldModule);
+            _app.StartModule(module);
+            var steps = Get<IReadOnlyList<LessonStep>>(_app, "_steps");
+            var names = _ctx.Board.Content.GetComponentsInChildren<WorldButton>().Select(b => b.Label).ToArray();
+            Assert.AreEqual(steps.Count - 1, names.Length);
+            for (int i = 0; i < names.Length; i++)
+            {
+                Wipe();
+                Call(_app, "GoTo", 0);
+                _ctx.Board.Content.GetComponentsInChildren<WorldButton>().Single(b => b.Label == names[i]).OnPress();
+                var open = steps[Get<int>(_app, "_index")];
+                StringAssert.StartsWith(names[i], open.Title);
+            }
         }
 
         /// <summary>The rise and run label rides along the curve with the point.</summary>

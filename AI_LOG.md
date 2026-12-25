@@ -326,3 +326,26 @@ rows of elevated floors with desks. Have a window outside and the outside is a g
    boards. Frame rate of 60 in the last build, 12 seconds each: menu 60, calculator with a surface 56.6 (43 at the
    lowest). The first hall build and the build before it, run in turn, showed no real difference.
 7. Not tested: a real headset, and the trigger pull on a kept page in the emulator (only in a Unity test).
+
+## Session — 2026-12-25: real-world math
+
+**Developer prompt:** "Make applicational scenarios. Find a way to relate it to the real world and make an environment
+where they can interactively play around with the numbers. For example, for calc 1, you can talk about displacement vs
+velocity vs acceleration based on how they are moving in VR."
+
+**What the agent did:**
+
+1. Added a menu entry, **Real-world math**, with five situations: walk it, stop the car, fold a box, fill a tank and time
+   the doses. Each is also a page in the matching course unit.
+2. For the walk, velocity and acceleration come from the best parabola through the last 0.8 seconds of head positions, so
+   the graphs run about 0.4 seconds behind.
+3. Tried a first version in the PICO Emulator 6.3.1 and changed what was hard to read: arrows and a green gate in the
+   room for the walk, a displacement graph that zooms to fit, a time axis counted back from now, the box's colours, and
+   the tank's messages.
+4. The walk page used more processor time than the others. Rounded corners on its dense curves were part of it; without
+   them the app's use on that page fell from about 650 to 540 ms per second. The menu uses about 420.
+5. Tests: 223 of 223 pass in the Unity Editor, 11 of them new; 183 of them also run without Unity.
+6. Emulator: all five situations were finished. The walk was driven both by holding W and S and by moving the head. The walk
+   page runs at 60 frames a second of 60 for most of the time, with drops to about 45 for a second or two. Not all of the
+   cause was found; the PC was also busy with other programs.
+7. Not tested: a real headset, and the pages inside the course units in the emulator (only in a Unity test).
