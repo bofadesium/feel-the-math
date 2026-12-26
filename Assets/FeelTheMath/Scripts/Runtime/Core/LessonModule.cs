@@ -49,8 +49,14 @@ namespace FeelTheMath.Core
         /// <summary>When true, Back and Next are both disabled (an exam in progress has its own buttons).</summary>
         public virtual bool LocksNavigation => false;
 
+        /// <summary>True while answers count toward a score; the boards that keep earlier pages are blank then.</summary>
+        public virtual bool IsTest => LocksNavigation;
+
         /// <summary>The step may use the A button / Enter itself (for example "next question"). Return true if it did.</summary>
         public virtual bool OnNextPressed() => false;
+
+        /// <summary>The step that Back leads to, for lessons whose steps are picked from a list; -1 for the one before.</summary>
+        public virtual int BackTo => -1;
 
         public virtual void Enter(LessonContext ctx) { }
         public virtual void Tick(LessonContext ctx, float dt) { }
@@ -73,23 +79,30 @@ namespace FeelTheMath.Core
         public Palette Palette;
         public Board Board;
         public InstructionPanel Panel;
+        public SlidingBoards Pages;
         public Transform Stage;
         public Transform StepRoot;
         public Transform Head;
         public float Time;
+        /// <summary>The room's lamps, or null when the room could not be drawn.</summary>
+        public RoomLights Room;
+        /// <summary>Turns the room round the learner: true to look at the class from in front of it, false for the board. Leaving a step turns it back.</summary>
+        public Action<bool> FaceClass;
 
         /// <summary>Furthest a 3D object may be placed toward the board (stage z), so it never sinks into it.</summary>
         public float MaxFrontZ = 2.0f;
+        /// <summary>Furthest to the right a 3D object may be placed (stage x): the board with the previous page starts there.</summary>
+        public float MaxRightX = 0.6f;
 
         /// <summary>
         /// A point <paramref name="distance"/> metres in front of where the learner stands now (facing the board), at
         /// <paramref name="height"/> above the floor, for 3D objects that are not on the board. Follows the learner
-        /// if they walked during an earlier step, but never goes past <see cref="MaxFrontZ"/>.
+        /// if they walked during an earlier step, but never goes past <see cref="MaxFrontZ"/> and <see cref="MaxRightX"/>.
         /// </summary>
         public Vector3 InFront(float distance, float height)
         {
             Vector3 at = Head != null ? Stage.InverseTransformPoint(Head.position) : Vector3.zero;
-            return Stage.TransformPoint(new Vector3(at.x, height, Mathf.Min(at.z + distance, MaxFrontZ)));
+            return Stage.TransformPoint(new Vector3(Mathf.Min(at.x, MaxRightX), height, Mathf.Min(at.z + distance, MaxFrontZ)));
         }
     }
 

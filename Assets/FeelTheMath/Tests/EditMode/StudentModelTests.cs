@@ -45,6 +45,7 @@ namespace FeelTheMath.Tests
             {
                 Assert.IsNotNull(q.Id, q.Prompt);
                 Assert.IsTrue(Model.KnowsSkill(q.SkillKey), q.Id);
+                Assert.IsTrue(Model.KnowsQuestion(q.Id), $"{q.Id}: retrain the model after adding a question");
             }
             Assert.AreEqual(Course.AllQuestions.Count(), Course.AllQuestions.Select(q => q.Id).Distinct().Count(), "question ids are unique");
         }

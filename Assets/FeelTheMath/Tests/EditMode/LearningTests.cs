@@ -117,13 +117,202 @@ namespace FeelTheMath.Tests
         [TestCase("negative one and one", "-1, 1")]
         [TestCase("y equals two x minus one", "y = 2x - 1")]
         [TestCase("natural log of x", "ln x")]
-        public void SpeechBecomesTypedSyntax(string spoken, string typed) => Assert.AreEqual(typed, SpokenMath.Normalize(spoken));
+        [TestCase("natural log of absolute value of x", "ln abs x")]
+        public void SpeechBecomesTypedSyntax(string spoken, string typed) => Assert.AreEqual(typed, SpokenMath.Normalize(spoken, heard: true));
+
+        // Taken from what the recognizer in the app made of the answers.
+        [TestCase("to x plus three", "2x + 3")]
+        [TestCase("six open parenthesis to x plus one close parenthesis squared", "6(2x + 1)^2")]
+        [TestCase("e two the x", "e^x")]
+        [TestCase("x to the fourth over for", "x^4/4")]
+        [TestCase("y is equal to two x", "y = 2x")]
+        [TestCase("x raised to four", "x^4")]
+        [TestCase("sine of x minus x close sine of x plus c", "sin x - x cos x + c")]
+        [TestCase("close parenthesis", ")")]
+        [TestCase("eighth", "8")]
+        [TestCase("one eighth", "1/8")]
+        [TestCase("x to the eighth", "x^8")]
+        [TestCase("twenty eighth", "28")]
+        [TestCase("zero point nine eighth", "0.98")]
+        [TestCase("a point one two", "8.12")]
+        [TestCase("x cube e to the x", "x^3e^x")]
+        [TestCase("cube root of x", "cbrt x")]
+        [TestCase("a pi over five", "8pi/5")]
+        [TestCase("it's eighth", "8")]
+        [TestCase("three eighths", "3/8")]
+        [TestCase("an eighth", "1/8")]
+        [TestCase("two over by", "2/pi")]
+        [TestCase("two divided by pi", "2/pi")]
+        [TestCase("twenty x cubed minus x x plus seven", "20x^3 - 6x + 7")]
+        [TestCase("sine of x plus c to the x plus c", "sin x + e^x + c")]
+        [TestCase("three x squared e to the x plus x cubed the to the x", "3x^2e^x + x^3e^x")]
+        [TestCase("one hundred the squared", "100e^2")]
+        [TestCase("seventy to the negative two t", "7e^-2t")]
+        [TestCase("eleven of five over two", "ln 5/2")]
+        [TestCase("eleven over two", "11/2")]
+        [TestCase("two the to the x", "2e^x")]
+        [TestCase("e to x plus two", "e^x + 2")]
+        [TestCase("five a half", "11/2")]
+        [TestCase("five n a half", "11/2")]
+        [TestCase("a over three", "8/3")]
+        [TestCase("a two x plus one", "2x + 1")]
+        [TestCase("sixty four pi divided by fifteenth", "64pi/15")]
+        [TestCase("secant x ten x", "sec x tan x")]
+        [TestCase("negative ten x", "-10x")]
+        [TestCase("arc ten x plus c", "arctan x + c")]
+        [TestCase("ten inverse of x", "arctan x")]
+        [TestCase("natural log of i plus two", "ln 5 + 2")]
+        [TestCase("i think it's two", "2")]
+        [TestCase("square root to the quantity x squared plus nine", "sqrt(x^2 + 9)")]
+        [TestCase("natural log of e absolute value of x", "ln abs x")]
+        [TestCase("three l end absolute value of x", "3ln abs x")]
+        public void WordsThatSoundLikeTheRightOnes(string heard, string meant) => Assert.AreEqual(meant, SpokenMath.Normalize(heard, heard: true));
+
+        [TestCase("the answer is seven", "7")]
+        [TestCase("i think it's two x plus one", "2x + 1")]
+        [TestCase("um it's negative three", "-3")]
+        [TestCase("okay so that's two x", "2x")]
+        [TestCase("i got x squared", "x^2")]
+        [TestCase("it is one fifth", "1/5")]
+        [TestCase("it seven", "7")]
+        [TestCase("x equals five", "x = 5")]
+        [TestCase("one divided by twenty seventh", "1/27")]
+        [TestCase("one two", "1, 2")]
+        [TestCase("negative one zero and one", "-1, 0, 1")]
+        [TestCase("twenty twenty", "20, 20")]
+        [TestCase("twenty zero", "20, 0")]
+        [TestCase("one thousand two hundred fifty six", "1256")]
+        [TestCase("one hundred five", "105")]
+        [TestCase("sixteen fifteenths", "16/15")]
+        [TestCase("negative one n zero and one", "-1, 0, 1")]
+        [TestCase("two thirds x to the three halves plus c", "2/3x^(3/2) + c")]
+        [TestCase("x to the negative one half", "x^-(1/2)")]
+        [TestCase("x to negative two", "x^-2")]
+        [TestCase("e to the one half x", "e^(1/2x)")]
+        [TestCase("natural log of three halves over two", "ln(3/2)/2")]
+        [TestCase("negative sine of x e to the cosine of x", "-sin(x)e^cos x")]
+        [TestCase("sine squared of x e to the x", "sin^2(x)e^x")]
+        [TestCase("two x squared sine of x plus three cosine of x", "2x^2 sin x + 3cos x")]
+        [TestCase("secant of x tangent of x", "sec x tan x")]
+        [TestCase("two and a half", "5/2")]
+        [TestCase("negative four and two thirds", "-14/3")]
+        [TestCase("one and a half pi", "3/2pi")]
+        [TestCase("x to the one and a half", "x^(3/2)")]
+        [TestCase("one hundred and a quarter", "401/4")]
+        [TestCase("one and two", "1, 2")]
+        [TestCase("one twenty seventh", "1/27")]
+        [TestCase("fifteen thirty seconds", "15/32")]
+        [TestCase("eight pi thirds", "8pi/3")]
+        [TestCase("a hundred", "100")]
+        [TestCase("a hundred fifty", "150")]
+        [TestCase("half", "1/2")]
+        [TestCase("point nine eight", "0.98")]
+        [TestCase("x to the half", "x^(1/2)")]
+        [TestCase("two root three", "2sqrt 3")]
+        [TestCase("root two over two", "sqrt 2/2")]
+        [TestCase("sine of two x e to the x", "sin(2x)e^x")]
+        [TestCase("two natural log of five five to the two x", "2ln(5)5^2x")]
+        [TestCase("plus or minus two", "-2, 2")]
+        [TestCase("one or three", "1, 3")]
+        [TestCase("x is five", "x = 5")]
+        [TestCase("the limit does not exist", "DNE")]
+        [TestCase("the slope is negative two", "-2")]
+        [TestCase("it goes to negative infinity", "-inf")]
+        [TestCase("the derivative equals two x", "2x")]
+        [TestCase("f prime of x equals two x", "f'(x) = 2x")]
+        [TestCase("d y d x equals two x", "dy/dx = 2x")]
+        [TestCase("like just e", "e")]
+        [TestCase("three plus or minus root five", "3 - sqrt 5, 3 + sqrt 5")]
+        [TestCase("x equals zero and two thirds", "x = 0, 2/3")]
+        [TestCase("two thousand and twenty four", "2024")]
+        [TestCase("x squared y", "x^2*y")]
+        [TestCase("two x to the fourth y cubed", "2x^4*y^3")]
+        [TestCase("sine to the fourth of x", "sin^4x")]
+        [TestCase("fourth root of sixteen", "16^(1/4)")]
+        [TestCase("the fifth root of x cubed", "(x^3)^(1/5)")]
+        public void AnswersInOneBreath(string heard, string meant) => Assert.AreEqual(meant, SpokenMath.Normalize(heard, heard: true));
+
+        // Where brackets go in what people say without them.
+        [TestCase("the quantity x plus one squared", "(x + 1)^2")]
+        [TestCase("two times the quantity x plus one", "2*(x + 1)")]
+        [TestCase("two x over the quantity x squared plus one", "2x/(x^2 + 1)")]
+        [TestCase("the quantity x squared plus one to the fourth over four plus c", "(x^2 + 1)^4/4 + c")]
+        [TestCase("pi times the quantity e squared minus one end quantity over two", "pi *(e^2 - 1)/2")]
+        [TestCase("arc tangent of the quantity x plus two and quantity plus c", "arctan(x + 2) + c")]
+        [TestCase("the quantity x minus one minus the quantity x minus one squared over two", "(x - 1) - (x - 1)^2/2")]
+        [TestCase("x plus one all squared", "(x + 1)^2")]
+        [TestCase("x plus one quantity squared", "(x + 1)^2")]
+        [TestCase("e squared minus one all over two", "(e^2 - 1)/2")]
+        [TestCase("two over three t", "2/(3t)")]
+        [TestCase("two thirds t", "2/3t")]
+        [TestCase("one over two root x", "1/(2sqrt x)")]
+        [TestCase("one over one plus x squared", "1/(1 + x^2)")]
+        [TestCase("one over x plus one", "1/x + 1")]
+        [TestCase("x over the square root of x squared plus nine", "x/sqrt(x^2 + 9)")]
+        [TestCase("square root of one plus x cubed", "sqrt(1 + x^3)")]
+        [TestCase("square root of x plus c", "sqrt x + c")]
+        [TestCase("two natural log absolute value of x minus one plus c", "2ln abs(x - 1) + c")]
+        [TestCase("natural log of x squared plus nine plus c", "ln(x^2 + 9) + c")]
+        [TestCase("natural log of x plus c", "ln x + c")]
+        [TestCase("arc sine of x over three plus c", "arcsin(x/3) + c")]
+        [TestCase("tan inverse of x over three plus c", "arctan(x/3) + c")]
+        [TestCase("cosine of x over three", "cos x/3")]
+        [TestCase("x to the five halves over five halves plus c", "x^(5/2)/(5/2) + c")]
+        [TestCase("one over negative one half", "1/(-1/2)")]
+        [TestCase("one over two pi", "1/(2pi)")]
+        [TestCase("one over two e to the two x", "1/2e^2x")]
+        [TestCase("one over x natural log of two", "1/(x ln 2)")]
+        [TestCase("x cubed over three natural log of x", "x^3/3ln x")]
+        [TestCase("two x over two square root of x squared plus one", "2x/(2sqrt(x^2 + 1))")]
+        [TestCase("square root of twenty five minus x squared", "sqrt(25 - x^2)")]
+        [TestCase("square root of two x plus one", "sqrt(2x + 1)")]
+        [TestCase("square root of two minus one", "sqrt 2 - 1")]
+        [TestCase("x plus one all over x minus one", "(x + 1)/(x - 1)")]
+        [TestCase("one all over one plus x squared", "1/(1 + x^2)")]
+        [TestCase("absolute value of x squared minus four", "abs(x^2 - 4)")]
+        [TestCase("natural log of absolute value of secant x plus tangent x plus c", "ln abs(sec x + tan x) + c")]
+        [TestCase("natural log of absolute value of x plus tangent x plus c", "ln abs x + tan x + c")]
+        [TestCase("negative one to the n over n", "(-1)^n/n")]
+        [TestCase("x to the n plus one over n plus one plus c", "x^(n + 1)/(n + 1) + c")]
+        [TestCase("natural log of x plus one end quantity", "ln(x + 1)")]
+        public void BracketsThatNobodySays(string heard, string meant) => Assert.AreEqual(meant, SpokenMath.Normalize(heard, heard: true));
+
+        [Test]
+        public void EverythingTheRecognizerIsToldToExpectCanBeRead()
+        {
+            var known = new HashSet<string>("x y z t k n e c C f dy dx pi inf DNE sin cos tan sec csc cot ln log sqrt cbrt abs arcsin arctan".Split(' '));
+            foreach (var phrase in SpokenMath.Expected.Split(','))
+            {
+                Assert.AreEqual(phrase.Trim().ToLowerInvariant(), phrase);
+                foreach (var word in System.Text.RegularExpressions.Regex.Split(SpokenMath.Normalize(phrase, heard: true), "[^A-Za-z]+"))
+                    Assert.IsTrue(word.Length == 0 || known.Contains(word) || known.Contains(word.TrimEnd('x')), $"\"{phrase}\" reads as \"{SpokenMath.Normalize(phrase, heard: true)}\"");
+            }
+        }
 
         [TestCase("2x+3")]
         [TestCase("sin(x)^2")]
         [TestCase("-3/4")]
         [TestCase("x = 1, 3")]
+        [TestCase("xx")]
         public void TypedAnswersPassThrough(string typed) => Assert.AreEqual(typed, SpokenMath.Normalize(typed));
+
+        [TestCase("2 1/2", "5/2")]
+        [TestCase("-2 1/2", "-5/2")]
+        [TestCase("y = 3 1/4", "y = 13/4")]
+        [TestCase("x^2 1/2", "x^2 1/2")]
+        [TestCase("5 5^x", "5 5^x")]
+        [TestCase("1 or 3", "1, 3")]
+        public void TypedNumbersThatStandNextToEachOther(string typed, string read) => Assert.AreEqual(read, SpokenMath.Normalize(typed));
+
+        [Test]
+        public void TypedTextIsNotCorrectedByEar()
+        {
+            Assert.IsTrue(AnswerKey.Expression("x^2").Check("x x").Correct, "Heard, it would be six x");
+            Assert.AreEqual("c^x", SpokenMath.Normalize("c to the x"));
+            Assert.AreEqual("e^x", SpokenMath.Normalize("c to the x", heard: true));
+            Assert.AreEqual("1/2x", SpokenMath.Normalize("one over two x"));
+            Assert.AreEqual("1/(2x)", SpokenMath.Normalize("one over two x", heard: true));
+        }
 
         [Test]
         public void SpokenAnswersAreGradedLikeTypedOnes()
@@ -131,7 +320,8 @@ namespace FeelTheMath.Tests
             Assert.IsTrue(AnswerKey.Expression("2x^2 + 3").Check("two x squared plus three").Correct);
             Assert.IsTrue(AnswerKey.Number("-3/4").Check("negative three fourths").Correct);
             Assert.IsTrue(AnswerKey.Expression("3e^(3x)").Check("three e to the three x").Correct);
-            Assert.IsTrue(AnswerKey.Keyword(AnswerWord.DoesNotExist).Check("It does not exist").Correct == false,
+            Assert.IsTrue(AnswerKey.Keyword(AnswerWord.DoesNotExist).Check("It does not exist").Correct, "What people say before an answer is left out");
+            Assert.IsFalse(AnswerKey.Keyword(AnswerWord.DoesNotExist).Check("The left one does not exist").Correct,
                 "Extra words around a keyword are not guessed at");
             Assert.IsTrue(AnswerKey.Keyword(AnswerWord.DoesNotExist).Check("does not exist").Correct);
         }

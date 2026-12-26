@@ -39,8 +39,11 @@ ignore the Space bar.
 
 ## 3. Walk through the lesson
 
-The app opens on a menu board. Point at **Calculus in your body** and pull the trigger (click).
-A panel on your left shows what to do in each step; the **Next** button turns green when you've done it.
+The app opens on a menu board at the front of a lecture hall. Point at **Calculus in your body** and pull the trigger
+(click). The tip of the chalk marks the spot you point at.
+A panel on your left shows what to do in each step; the **Next** button turns green when you've done it. When you go to
+another step, the page you were on slides to the chalkboard on your right, and the one before it moves up above that.
+Turn your head (drag with the right mouse button) to read them, and to see the rows of desks and the windows.
 
 | Step | What to do | What you should see |
 | --- | --- | --- |
@@ -62,7 +65,9 @@ is mastered (80% or more on its unit test).
 | Start a unit | Press **1 Limits and continuity** | An overview, then for each section an idea and worked example, then a practice question |
 | Practice | Answer wrong once, then right | A hint after the wrong answer; **Next** stays grey ("Get this right to continue") until you get it right; after 3 misses the answer is shown |
 | Type an answer | Click the keys of the keypad on the board, then the button at its bottom right | The **Reads as** line shows how the answer was understood, e.g. `sqrt(x)/2` |
-| Speak an answer | Press **Speak** and say, for example, "two x plus three" | The words appear in the answer box. If the device has no speech service, a message asks you to type instead |
+| Speak an answer | Press **Speak** and say, for example, "two x plus three" | The words appear under the answer box while you speak, and after a short pause the formula appears in it: `2x + 3` |
+| Speak a bracket | Press **Speak** and say "one over the quantity x plus one" | `1/(x + 1)` |
+| Change your mind | Press **Speak**, say something, and press **Submit** at once | Your words come into the answer box first, so you can check them. **Submit** again grades them |
 | Hands-on step | In Unit 1, drag toward x = 1 from both sides | The limit (3) is read off while the dot at x = 1 sits elsewhere |
 | Quiz | Answer the 3–4 questions | A score with a **Retake with new questions** button. Quizzes don't affect mastery |
 | Unit test | Finish the unit, or press **Test** on the course map to test out | Score out of at least 8. At 80% or more the unit is mastered and the next unit unlocks |
@@ -72,10 +77,12 @@ is mastered (80% or more on its unit test).
 **To skip the locks while testing:** in the Unity scene, select `FeelTheMathApp` and tick **Unlock All Units**.
 Every unit and the final exam then open right away.
 
-**Speech-to-text:** on device it uses Android's built-in speech recognizer, which needs a speech service (such as
-Google's) and microphone permission. The PICO Emulator and some headsets ship without a speech service. In that
-case **Speak** shows "This headset has no speech-to-text service. Type your answer instead." and typing works as normal. In the Unity Editor
-on Windows it uses Windows dictation (turn on online speech recognition in Windows privacy settings).
+**Speaking** works in the emulator, too: it passes your PC's microphone on. The first time, a window asks whether the app may
+use the microphone; press **Allow**. The recognizer is part of the app and works without a network. It is tested with
+computer voices only, so please tell us how it does with yours. If it says that no sound comes from the microphone, check that
+Windows has one and that it isn't muted. `adb emu avd hostmicoff` keeps the emulator from passing its sound on, and
+`adb emu avd hostmicon` turns that back on. In the Unity Editor on Windows, the app uses Windows dictation instead (turn on
+online speech recognition in Windows privacy settings).
 
 ## 5. The Calculus 2 course (6 units and a final exam)
 
@@ -135,20 +142,52 @@ sliders and examples.
 Graphs stay until the app closes, so you can leave and come back. In the Unity Editor you can also type on the
 keyboard: Enter graphs the line, and Tab presses the button you point at.
 
-## 8. Optional: run the tests
+## 8. Real-world math
+
+On the menu, press **Real-world math**, then pick a situation.
+
+| Situation | What to do | What you should see |
+| --- | --- | --- |
+| Walk it | Hold **W** until you reach the green gate, stop, then hold **S** back to the start | Three graphs draw your displacement, velocity and acceleration; the orange and purple arrows point the way each one goes; the four goals turn green |
+| Stop the car | Press **Drive**, then lower the speed to 60 km/h and press it again | At 90 km/h the car runs over the crossing; at 60 it stops 3.5 m before it, and **Next** turns green |
+| Fold a box | Hold the trigger on the graph and slide to the top of the curve | The sheet and the box change shape; at a cut of about 5.7 cm the tangent is flat |
+| Fill a tank | Press **+** a few times, then **Close tap** near the green mark. A negative flow drains | Blocks pile up under the flow while the tank fills. Hold 12 litres (within half a litre) for a second to finish |
+| Time the doses | Press **-** next to **one every** until it says 6 h | The peaks level off at 400 mg and the lows at 200 mg, inside the green lines |
+
+## 9. Teach the class
+
+On the menu, press **Teach the class**, then **Derivatives**. The room turns, and you face the students across a lectern.
+
+| What to try | What to do | What you should see |
+| --- | --- | --- |
+| Explain out loud | Press **Speak** and say, for example, "it is what your speedometer reads at one instant". Pauses are fine | The words appear on the lectern while you speak. Those that carry an idea turn green, "The class got 1 of 4 ideas", and students nod |
+| Or type | Press **Keyboard** and type the same with the lectern's keys | The same |
+| Or pick sentences | Press **Ready sentences** and pick one or two that explain a derivative (with all four, the class has no questions left) | The picked ones are numbered. Two of the eight are mix-ups, two say nothing |
+| The gap | Press **I'm done** | A student raises a hand and asks about something you left out, in a speech bubble |
+| Not sure | Press **Back to the source** | The room turns back: the board explains only that idea, with a moving picture |
+| Explain again | Press **Explain it again >**, answer, and press **Answer** | A nod and the next question; or "Hmm, I'm still not sure" and the same question again. After three answers they can't follow, the class moves on |
+| A mix-up | In **Limits**, pick `A limit is the highest value the function can reach, like a speed limit.`, press **I'm done**, then type `no, it can go past it` and press **Answer** | The student asks whether the graph has to stay below it. Your answer puts it right, and the next question is about an idea |
+| The verdict | Go on until nobody asks and press **See how you did >**, or press **End here** | What came across, in your words, and the model's answer to "Do you understand it?", with its estimate before and after |
+
+This hasn't been tried on a real headset yet.
+
+## 10. Optional: run the tests
 
 ```
 dotnet test "Tools~/MathsTests"
 ```
 
-Expected: 177 tests pass. They cover the math (derivatives, Riemann sums, Simpson's rule, volumes of revolution,
-speed from samples), the 3D graph reader and its surfaces, the answer checker (typed and spoken maths), the mastery rules, and every
-question in both courses. Each typed answer key is checked against its own answer, and over 80 answers per course are
+Expected: 410 tests pass. They cover the math (derivatives, Riemann sums, Simpson's rule, volumes of revolution,
+speed and acceleration from samples, the real-world situations), the 3D graph reader and its surfaces, the answer checker (typed and spoken maths), how the app hands sound to its speech recognizer and unpacks
+its model, the mastery rules, and every question in both courses. Each typed answer key is checked against its own answer, and over 80 answers per course are
 verified numerically. The student-model
 tests check that the C# model gives the same numbers as the Python one it was trained with, that right answers raise
 an estimate and wrong ones lower it, that saved answers rebuild the same estimates, and that smart practice goes for
 your weakest section.
 
-22 more tests need Unity 6000.3.30f1 (**Window > General > Test Runner > EditMode**, 199 in all). They open every step
+60 more tests need Unity 6000.3.30f1 (**Window > General > Test Runner > EditMode**, 470 in all). They open every step
 of every lesson and check that text stays on its panel and clear of other text, that curves face you, and that the
-keypad can type each kind of graph and every answer.
+keypad can type each kind of graph and every answer. Thirteen of them check the lecture hall: that desks and boards stand
+outside the area you can walk in, that the light turns with the room, that writing stands out from the board, that the
+chalk touches the point you aim at, and that kept pages are readable, blank during tests, and slide without running into
+each other.

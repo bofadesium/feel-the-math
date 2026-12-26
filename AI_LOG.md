@@ -301,3 +301,127 @@ there could be feature like lighting from ceiling for instance.' Fix that, and s
 6. Frame rate on the menu, old and new build in turn, twice each, 24 seconds a time: 59.7 and 56.4 frames a second for
    the old one, 52.8 and 55.8 for the new one, of 60. The readings vary a lot from run to run. In the calculator with a
    surface: 57.2 before (10 seconds), 56.6 after (18 seconds). A real headset was not tested.
+
+## Session — 2026-12-23: lecture hall
+
+**Developer prompt:** "Make the environment more math related, like the screen should be a chalkboard, and the pointer
+should be a chalk. Have sliding chalkboards for previous page the user was on. Make it a university lecture hall with
+rows of elevated floors with desks. Have a window outside and the outside is a green grids."
+
+**What the agent did:**
+
+1. Replaced the plain room with a lecture hall built in code: five raised rows of desks and seats, windows on three
+   sides, and a landscape of green grid lines outside. The ceiling lamps stayed and got longer.
+2. Turned the screen, the side panel and the calculator's console into chalkboards, and the pointer into a stick of
+   chalk. The last two pages slide to boards on the right; they are pictures, blank while a score is kept.
+3. Found while testing: starting the app facing another way left boards and buttons dark, because the scene's light
+   didn't turn with the room. Fixed.
+4. Had a second agent review the behaviour. It was right that the page kept from the calculator had pieces of the graph
+   over its words, that the graph showed through the old page as it slid away, and that the chalk sank into slanted
+   boards; all three were seen in the emulator and fixed. Smaller fixes: boards also go blank in smart practice, and a
+   trigger pull on a kept page no longer acts on the lesson. A second review, of the drawing code, stopped at a usage
+   limit before it reported; the agent read that code again itself instead.
+5. Tests: 212 of 212 pass in the Unity Editor, 13 of them new.
+6. PICO Emulator 6.3.1: the menu, a lesson, the calculator, smart practice, a unit test's first question and the kept
+   boards. Frame rate of 60 in the last build, 12 seconds each: menu 60, calculator with a surface 56.6 (43 at the
+   lowest). The first hall build and the build before it, run in turn, showed no real difference.
+7. Not tested: a real headset, and the trigger pull on a kept page in the emulator (only in a Unity test).
+
+## Session — 2026-12-25: real-world math
+
+**Developer prompt:** "Make applicational scenarios. Find a way to relate it to the real world and make an environment
+where they can interactively play around with the numbers. For example, for calc 1, you can talk about displacement vs
+velocity vs acceleration based on how they are moving in VR."
+
+**What the agent did:**
+
+1. Added a menu entry, **Real-world math**, with five situations: walk it, stop the car, fold a box, fill a tank and time
+   the doses. Each is also a page in the matching course unit.
+2. For the walk, velocity and acceleration come from the best parabola through the last 0.8 seconds of head positions, so
+   the graphs run about 0.4 seconds behind.
+3. Tried a first version in the PICO Emulator 6.3.1 and changed what was hard to read: arrows and a green gate in the
+   room for the walk, a displacement graph that zooms to fit, a time axis counted back from now, the box's colours, and
+   the tank's messages.
+4. The walk page used more processor time than the others. Rounded corners on its dense curves were part of it; without
+   them the app's use on that page fell from about 650 to 540 ms per second. The menu uses about 420.
+5. Tests: 223 of 223 pass in the Unity Editor, 11 of them new; 183 of them also run without Unity.
+6. Emulator: all five situations were finished. The walk was driven both by holding W and S and by moving the head. The walk
+   page runs at 60 frames a second of 60 for most of the time, with drops to about 45 for a second or two. Not all of the
+   cause was found; the PC was also busy with other programs.
+7. Not tested: a real headset, and the pages inside the course units in the emulator (only in a Unity test).
+
+## Session — 2026-12-25: teach the class
+
+**Developer prompt:** "Implement Feyman's technique, use text-to-speech to make the user explain what their learned to a
+class, and the knowledge-tracing model can determine if they understand the concept or not. You are free to train the
+model until I say stop or tweak it however you please. To apply the Feynman Technique to calculus, don't try to tackle the
+entire subject at once—break it down into single core concepts and explain them without using formulas." Two worked
+examples followed, a derivative as a speedometer and an integral as adding up slices, each in four steps: pick a concept,
+explain it, find the gap, go back to the source.
+
+**What the agent did:**
+
+1. Took "text-to-speech" to mean both directions: the learner's speech becomes text, and the students' questions are read
+   out.
+2. Added **Teach the class**: eight concepts, fifteen students who nod, raise a hand and ask about the gap, a lectern with
+   a keyboard and ready sentences, and a moving picture per concept for the way back to the source.
+3. Trained a small model that hears four key ideas and two mix-ups per concept. Its practice texts were written by a
+   language model on the PC and read out by Windows' voices to Windows' own speech recognizer, so that it learns from real
+   recognition mistakes. A first version accepted only 50 of the 96 right answers in a test that other agents had written
+   without seeing the practice texts. So its words now start from the word table of Gemma 4 12B, it is told which question
+   was asked, and it learned from six earlier models. That left one weak spot: of the right answers to a question about a
+   mix-up, it accepted 4 of 16. "No, it can go past it" sounded like the mix-up "it can never go past it". So the practice
+   now has pairs of sentences that only a "not" tells apart, a no with a reason counts, and two questions are clearer. On
+   the half of the test that was kept for the report, the shipped model accepts 41 of 48 right answers (the first one 24)
+   and refuses 42 of 48 wrong ones (45). As a computer voice speaks them it accepts 29 (21) and refuses 46 (45), but only 3
+   of the 16 about a mix-up: the recognizer loses most of those short sentences.
+4. Trained the knowledge-tracing model again on 96,000 simulated learners, 36,000 of whom also explain things. On 1,500
+   others, its estimate right after an explanation is off by 0.131 on average, against 0.164 for the model before it, which
+   knows nothing about explanations. For learners who never explain anything it is as good as before (0.105 against 0.106).
+5. Four agents were to go through the labels of the practice texts once more. The AI tool's own safeguards stopped that
+   job. Nothing from it is used, and it wasn't repeated: where the first two passes disagree, a label is left out.
+6. Had other agents review the lesson, the speech code, both training pipelines and the documents, and others try to
+   disprove what they found. In the last full round, 31 findings were left; all are dealt with. Of a final check by three
+   agents, one finished, on what goes into the commit. The other two stopped at a usage limit; the agent read the changed
+   code again itself instead.
+7. Tests: 300 of 300 pass in the Unity Editor, 77 of them new; 240 of them also run without Unity.
+8. PICO Emulator 6.3.1: two explanations from the menu to the results. In the last one, about limits, a wrong ready
+   sentence brought up the question about it, "no, it can go past it", typed on the lectern, settled that, and the results
+   said "Almost there", 51% before and 56% after. Also ending early, and the message that there is no speech recognizer.
+   Frame rate of 60, 14 seconds each: 59 facing the class (52 at the lowest), 58 at the source (46).
+9. Not tested: a real headset, speaking out loud to the app (the emulator has no speech recognizer), and real learners.
+
+## Session — 2026-12-26: the app's own speech recognizer
+
+**Developer prompt:** "yes", to the agent's question whether it should download the speech recognizer Vosk (a 13.5 MB library
+and a 40 MB model, Apache 2.0) and try building it into the app, so that speaking also works in the emulator and on headsets
+without a recognizer.
+
+**What the agent did:**
+
+1. Built Vosk 0.3.75 and its small model of American English into the app. It works on a thread of its own, so the picture
+   doesn't stop while it loads (about 2 seconds) or listens. The device's own recognizer is only used if it can't start.
+2. For explanations it writes down any words. For answers and graphs it gets a list of 233 words and phrases it may expect.
+   It doesn't know "secant", "cosecant" and "cotangent", so the list spells them with words it knows, such as "c can't".
+3. Wrote rules for what people say and what they leave out: words that sound alike ("arc ten" is arctan), lead-ins ("the
+   slope is"), mixed numbers, and brackets, which hardly anyone says: "one over two x" is 1/(2x). Typed answers don't go
+   through these rules.
+4. Tuned both in the emulator with 1,380 recordings of the courses' 230 different answers, made with two of Windows' computer
+   voices at different speeds and partly in other words: 1,353 (98%) are graded right. Then two more AI agents (Claude Sonnet)
+   wrote down how students would say the same answers. Half of those wordings stayed unused until the end, and 214 of those
+   230 recordings (93%) were right. What went wrong there more than once was fixed afterwards.
+5. Had other agents (Claude Sonnet) look for mistakes. They found 14 in the code and the documents, then 14 kinds of phrases that
+   were read wrongly and 4 problems on the answer pad. All are fixed, most of them with a test. 2.2 million random phrases then
+   led to no crash.
+6. Ran the half of the explanation test that was kept for the report through it, once: with 5.8% of the words wrong, the
+   class accepts 40 of 48 right answers and refuses 41 of 48 wrong ones. With Windows' recognizer, which got 24.6% of the
+   words wrong, it was 29 and 46. The model that listens to explanations was good enough as it was, and stays the same.
+7. Four recordings of 13 minutes each, with pauses, noise and quiet speech: no crash, and 4,467 of 4,517 words right.
+8. PICO Emulator 6.3.1, with recordings instead of a person: the question for the microphone, both ways; explaining and
+   answering in the lesson; answers in a unit test, and in the final exam, in a test version with all units open and a limit
+   of 4 minutes; the graphing calculator; pressing Submit, Next, Stop or a key in the middle of an answer; a silent
+   microphone; leaving the lesson or the app while it listens. The frame rate stays at 60 of 60, apart from a dip to 53 or
+   more in the second after Speak is pressed. The recognizer takes about 170 MB of memory, and some 30 MB more for every
+   minute of an explanation.
+9. Tests: 470 of 470 pass in the Unity Editor, 170 of them new; 410 of them also run without Unity.
+10. Not tested: a real voice, a real headset, and Bluetooth microphones.

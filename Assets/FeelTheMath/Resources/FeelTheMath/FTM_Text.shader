@@ -1,5 +1,6 @@
 // World-space text for TextMesh. Unity's built-in font shader ignores depth, so text shows through solid objects;
-// this one is depth tested. It also averages four samples per pixel, so small letters stay smooth at a distance.
+// this one is depth tested. It also averages four samples per pixel, so small letters stay smooth at a distance, and
+// thins the strokes a little here and there, the way chalk skips over a board.
 Shader "FeelTheMath/Text"
 {
     Properties
@@ -34,6 +35,7 @@ Shader "FeelTheMath/Text"
                 float4 pos : SV_POSITION;
                 fixed4 color : COLOR;
                 float2 uv : TEXCOORD0;
+                float2 grain : TEXCOORD1;   // 3 mm cells
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -48,7 +50,21 @@ Shader "FeelTheMath/Text"
                 o.pos = UnityObjectToClipPos(v.vertex);
                 o.color = v.color * _Color;
                 o.uv = v.uv;
+                o.grain = v.vertex.xy * 330;
                 return o;
+            }
+
+            float Hash(float2 p) { return frac(sin(dot(p, float2(12.9898, 78.233))) * 43758.5453); }
+
+            half Chalk(float2 p)
+            {
+                float2 cell = floor(p), f = frac(p);
+                f = f * f * (3 - 2 * f);
+                cell = frac(cell / 289) * 289;   // keeps the numbers small enough for every GPU
+                half n = lerp(lerp(Hash(cell), Hash(cell + float2(1, 0)), f.x), lerp(Hash(cell + float2(0, 1)), Hash(cell + 1), f.x), f.y);
+                // Gone where a pixel is wider than a grain, so distant text doesn't sparkle.
+                float2 wide = fwidth(p);
+                return 1 - 0.38 * n * saturate(1.6 - max(wide.x, wide.y));
             }
 
             fixed4 frag (v2f i) : SV_Target
@@ -58,7 +74,7 @@ Shader "FeelTheMath/Text"
                 half a = tex2D(_MainTex, i.uv + dx + dy).a + tex2D(_MainTex, i.uv + dx - dy).a
                         + tex2D(_MainTex, i.uv - dx + dy).a + tex2D(_MainTex, i.uv - dx - dy).a;
                 fixed4 c = i.color;
-                c.a *= a * 0.25;
+                c.a *= a * 0.25 * Chalk(i.grain);
                 return c;
             }
             ENDCG

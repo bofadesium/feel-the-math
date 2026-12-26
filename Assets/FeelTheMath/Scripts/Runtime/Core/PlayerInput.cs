@@ -8,11 +8,12 @@ using UnityEngine.InputSystem;
 namespace FeelTheMath.Core
 {
     /// <summary>
-    /// One small input surface for every lesson: a pointer ray, a trigger, Next / Back, a stick and a wrist twist.
+    /// One small input surface for every lesson: a piece of chalk to point with, a trigger, Next / Back, a stick and a wrist twist.
     /// Reads PICO controllers through Unity XR input devices; in the PICO Emulator the PC's mouse and keys drive a
     /// controller too. Falls back to mouse + keyboard (Editor) and finally to head gaze, so every lesson can be
-    /// finished with any of them.
+    /// finished with any of them. It runs before the scripts that use it.
     /// </summary>
+    [DefaultExecutionOrder(-50)]
     public sealed class PlayerInput : MonoBehaviour
     {
         public enum Source { Controller, Mouse, Gaze }
@@ -58,9 +59,9 @@ namespace FeelTheMath.Core
         private bool _hasPrevRoll;
         private LineRenderer _ray;
         private Transform _dot;
-        private Transform _controllerVisual;
+        private Transform _controllerVisual, _chalk;
 
-        public void Init(Transform head, Material rayMaterial, Material controllerMaterial, Material dotMaterial)
+        public void Init(Transform head, Material rayMaterial, Material chalkMaterial, Material dotMaterial)
         {
             Head = head;
             TrackingSpace = head.parent != null ? head.parent : head;
@@ -72,22 +73,39 @@ namespace FeelTheMath.Core
             _ray.positionCount = 2;
             _ray.widthMultiplier = 0.004f;
             _ray.sharedMaterial = rayMaterial;
-            _ray.numCapVertices = 2;
+            _ray.widthCurve = AnimationCurve.Linear(0, 0.15f, 1, 1);   // thin at the hand, so it never covers the view
 
             var dot = GameObject.CreatePrimitive(PrimitiveType.Sphere);
             dot.name = "PointerDot";
-            Destroy(dot.GetComponent<Collider>());
+            Draw.Discard(dot.GetComponent<Collider>());
             dot.transform.SetParent(transform, false);
             dot.GetComponent<Renderer>().sharedMaterial = dotMaterial;
             _dot = dot.transform;
 
-            var vis = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            vis.name = "ControllerVisual";
-            Destroy(vis.GetComponent<Collider>());
-            vis.transform.SetParent(transform, false);
-            vis.transform.localScale = new Vector3(0.035f, 0.025f, 0.12f);
-            vis.GetComponent<Renderer>().sharedMaterial = controllerMaterial;
-            _controllerVisual = vis.transform;
+            _controllerVisual = Chalk("HeldChalk", chalkMaterial);
+            _controllerVisual.localScale = Vector3.one * 0.09f;
+            _chalk = Chalk("PointerChalk", chalkMaterial);
+        }
+
+        /// <summary>A stick of chalk 1 unit long. It lies along +z with its tip at the origin.</summary>
+        private Transform Chalk(string name, Material material)
+        {
+            var root = new GameObject(name).transform;
+            root.SetParent(transform, false);
+            // A long body and a short, worn tip.
+            foreach (var (from, length, width) in new[] { (0.1f, 0.9f, 0.13f), (0f, 0.1f, 0.095f) })
+            {
+                var part = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                Draw.Discard(part.GetComponent<Collider>());
+                part.transform.SetParent(root, false);
+                part.transform.localPosition = new Vector3(0, 0, from + length / 2);
+                part.transform.localRotation = Quaternion.Euler(90, 0, 0);
+                part.transform.localScale = new Vector3(width, length / 2, width);
+                var r = part.GetComponent<Renderer>();
+                r.sharedMaterial = material;
+                r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            }
+            return root;
         }
 
         private void Update()
@@ -136,6 +154,10 @@ namespace FeelTheMath.Core
             if (kb != null && TextEntryActive)
             {
                 TriggerDown |= kb.tabKey.wasPressedThisFrame;
+                // Enter may end the typing. Held a little longer, it must not count as Next as well.
+                _prevTrigger |= kb.tKey.isPressed || kb.fKey.isPressed;
+                _prevA |= kb.spaceKey.isPressed || kb.enterKey.isPressed || kb.numpadEnterKey.isPressed || kb.nKey.isPressed;
+                _prevB |= kb.backspaceKey.isPressed || kb.bKey.isPressed;
             }
             else if (kb != null)
             {
@@ -249,23 +271,34 @@ namespace FeelTheMath.Core
         {
             if (_ray == null) return;
             bool show = PointerSource != Source.Mouse;
-            // Looking along your own gaze, a ray is seen end-on and covers what you point at: gaze gets only the dot.
+            // Looking along your own gaze, a ray is seen end-on and the chalk stays in the middle of the view: gaze gets only the dot.
             _ray.enabled = PointerSource == Source.Controller;
             _dot.gameObject.SetActive(show);
+            _chalk.gameObject.SetActive(PointerSource == Source.Controller);
             _controllerVisual.gameObject.SetActive(haveController);
             if (haveController)
             {
-                _controllerVisual.SetPositionAndRotation(PointerPose.position, PointerPose.rotation);
+                // Held like chalk: the tip is at the front.
+                _controllerVisual.SetPositionAndRotation(PointerPose.position + PointerPose.rotation * new Vector3(0, 0, 0.045f), PointerPose.rotation * Quaternion.Euler(0, 180, 0));
             }
             Vector3 start = PointerRay.origin + PointerRay.direction * 0.1f;
             float len = Physics.Raycast(PointerRay, out RaycastHit hit, 10f) ? hit.distance : 3f;
             _ray.SetPosition(0, start);
             _ray.SetPosition(1, PointerRay.origin + PointerRay.direction * len);
-            _ray.widthMultiplier = TriggerHeld ? 0.005f : 0.003f;
+            _ray.widthMultiplier = TriggerHeld ? 0.004f : 0.0025f;
 
-            // About half a degree wide at any distance; it shrinks while the trigger is held.
-            _dot.position = PointerRay.origin + PointerRay.direction * len;
-            _dot.localScale = Vector3.one * (Vector3.Distance(Head.position, _dot.position) * (TriggerHeld ? 0.006f : 0.009f));
+            // The chalk's tip touches the exact point aimed at, marked by a dot a third of a degree wide. The stick leans
+            // back toward the learner's right hand, clear of what is above and left of the tip. Both keep their size on
+            // screen at any distance; holding the trigger presses the chalk to the board.
+            Vector3 tip = PointerRay.origin + PointerRay.direction * len;
+            float far = Vector3.Distance(Head.position, tip);
+            _dot.position = tip;
+            _dot.localScale = Vector3.one * (far * (TriggerHeld ? 0.007f : 0.005f));
+            Vector3 toEye = (Head.position - tip).normalized;
+            Vector3 lean = Head.right * 0.55f - Head.up * 0.75f + toEye * (TriggerHeld ? 0.7f : 0.35f);
+            lean += hit.normal * Mathf.Max(0, 0.3f - Vector3.Dot(lean, hit.normal));   // on a surface seen at a slant, lean out of it too, or the stick sinks in
+            _chalk.SetPositionAndRotation(tip + toEye * (TriggerHeld ? 0f : far * 0.004f), Quaternion.LookRotation(lean, Head.up));
+            _chalk.localScale = Vector3.one * (far * 0.085f);
         }
 
         /// <summary>Where the pointer ray crosses a plane, if it does in front of the pointer.</summary>

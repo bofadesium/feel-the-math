@@ -8,12 +8,17 @@
   <ItemGroup>
     <Compile Include="../../Assets/FeelTheMath/Scripts/Maths/**/*.cs" />
     <Compile Include="../../Assets/FeelTheMath/Scripts/Learning/**/*.cs" />
+    <Compile Include="../../Assets/FeelTheMath/Scripts/Runtime/Core/OfflineSpeech.cs" />
+    <Compile Include="../../Assets/FeelTheMath/Scripts/Runtime/Core/VoskEar.cs" />
     <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/CalculusTests.cs" />
+    <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/RealWorldTests.cs" />
     <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/LearningTests.cs" />
     <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/CourseContentTests.cs" />
     <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/StudentModelTests.cs" />
+    <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/ExplainTests.cs" />
     <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/GraphingTests.cs" />
     <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/SurfaceMeshTests.cs" />
+    <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/OfflineSpeechTests.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />

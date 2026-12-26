@@ -34,6 +34,8 @@ namespace FeelTheMath.Core
         private readonly Func<string, string> _preview;
         private readonly List<char> _typed = new List<char>();
         private bool _locked, _disposed, _listening;
+        private string _soFar = "";   // the words that came in since it listens
+        private Action _then;         // the button that was pressed while it listened
         private string _statusText = "";
         private static AnswerPad _active;
         private static bool _textEventsSeen;
@@ -119,9 +121,13 @@ namespace FeelTheMath.Core
             Insert(function && _text.Length > 0 && _text[_text.Length - 1] == 'a' ? " " + s : s);
         }
 
+        /// <summary>Who types doesn't want what was heard to replace it.</summary>
+        private void StopForTyping() { if (_listening) StopSpeech(); }
+
         private void Insert(string s)
         {
             if (_locked) return;
+            StopForTyping();
             if (_text.Length + s.Length > MaxLength) return;
             _text.Append(s);
             Refresh();
@@ -130,6 +136,7 @@ namespace FeelTheMath.Core
         private void Backspace()
         {
             if (_locked || _text.Length == 0) return;
+            StopForTyping();
             // Remove a whole function name like "sqrt(" in one go, with the space before it.
             int cut = 1;
             foreach (var fn in new[] { "sqrt(", "sin(", "cos(", "tan(", "ln(", "DNE", "inf", "arc", "pi" })
@@ -146,48 +153,86 @@ namespace FeelTheMath.Core
         private void Clear()
         {
             if (_locked) return;
+            StopForTyping();
             _text.Clear();
             Refresh();
         }
 
         public void Submit()
         {
-            if (_locked) return;
-            if (_listening) StopSpeech();
+            if (_locked || FinishSpeaking(Submit)) return;
+            SetStatus("");
             Submitted?.Invoke(Text);
         }
 
         // ------------------------------------------------------------------ speech
 
+        /// <summary>
+        /// For the buttons that take the answer. False if the pad isn't listening, and the button can do its work. Otherwise
+        /// listening is finished first: the learner gets to check the words that were said, and if there were none, the button
+        /// does its work after all.
+        /// </summary>
+        public bool FinishSpeaking(Action button)
+        {
+            if (!_listening) return false;
+            _then = button;
+            ToggleSpeech();
+            return true;
+        }
+
+        /// <summary>The time is up. What was heard so far has to do.</summary>
+        public void TakeWhatWasHeard()
+        {
+            if (!_listening) return;
+            string typed = SpokenMath.Normalize(_soFar, heard: true);
+            StopSpeech();
+            if (typed.Length > 0) SetText(typed);
+        }
+
         private void ToggleSpeech()
         {
             if (_locked) return;
-            if (_listening) { StopSpeech(); SetStatus("Stopped listening."); return; }
+            if (_listening)   // the learner has finished: what they said still counts
+            {
+                SetStatus("One moment...");
+                SpeechToText.Instance.Finish();
+                return;
+            }
             _listening = true;
+            _soFar = "";
+            _then = null;
             _speak.Label = "Stop";
             SetStatus("Listening... say the answer, like \"two x plus three\".");
             SpeechToText.Instance.Begin(
-                partial => { if (_listening) SetStatus("Heard: " + partial); },
-                final =>
-                {
-                    _listening = false;
-                    _speak.Label = "Speak";
-                    var typed = SpokenMath.Normalize(final);
-                    SetText(typed);
-                    SetStatus(string.IsNullOrEmpty(final) ? "I didn't catch that. Try again." : $"Heard \"{final}\". Check it, then submit.");
-                },
-                error =>
-                {
-                    _listening = false;
-                    _speak.Label = "Speak";
-                    SetStatus(error);
-                });
+                partial => { if (_listening) SetStatus("Heard: " + (_soFar = partial)); },
+                final => TakeWords(final.Length > 0 ? final : _soFar, "I didn't catch that. Try again."),
+                error => TakeWords(_soFar, error));
+        }
+
+        /// <summary>Listening is over. If there are no words, the answer that was there before stays, and the problem is shown.</summary>
+        private void TakeWords(string said, string problem)
+        {
+            var then = _then;
+            _then = null;
+            _listening = false;
+            if (_speak) _speak.Label = "Speak";
+            var typed = SpokenMath.Normalize(said, heard: true);
+            if (typed.Length == 0)
+            {
+                SetStatus(then == null ? problem : "");
+                then?.Invoke();
+                return;
+            }
+            SetText(typed);
+            SetStatus($"Heard \"{said}\". Check it, then submit.");
         }
 
         private void StopSpeech()
         {
+            _then = null;
             _listening = false;
             if (_speak) _speak.Label = "Speak";
+            SetStatus("");
             SpeechToText.Instance.Cancel();
         }
 

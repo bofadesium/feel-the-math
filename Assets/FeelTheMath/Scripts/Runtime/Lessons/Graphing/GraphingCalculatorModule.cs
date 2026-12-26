@@ -13,7 +13,7 @@ namespace FeelTheMath.Lessons.Graphing
         public string Id => "tools.graph3d";
         public string Title => "3D graphing calculator";
         public string Subject => "Tools";
-        public string Summary => "Type or say z = x^2 - y^2, y = sin x or (cos t, sin t, t/4) and see it in 3D. Turn it, walk around it, and slide any extra letter.";
+        public string Summary => "Type or say z = x^2 - y^2 or y = sin x, see it in 3D and walk around it.";
         public int Order => 100;
 
         public IReadOnlyList<LessonStep> CreateSteps() => new LessonStep[] { new GrapherStep() };

@@ -197,13 +197,13 @@ sections (the expected unit-test score), right after the session.
 
 The model-zone policy gains {gain['model-zone'] / max(1e-9, gain['random']):.2f}x what random practice gains, and the
 model-weakest policy {gain['model-weakest'] / max(1e-9, gain['random']):.2f}x. The app uses model-weakest (the
-section the model rates lowest, never three times running): it does as well as any policy here and is the easiest
+section the model rates lowest, never three times running): it does about as well as any policy here and is the easiest
 for a learner to understand ("your weakest section"). When that estimate is very low, the app shows the section's
 idea again before the question.
 
 **What this shows honestly:** in this simulator, *which* section you practise matters much less than practising at
-all: every policy gains about the same, and the model's picks beat random by well under one point. The model's real
-value here is the estimate itself: it knows what a learner knows about twice as accurately as their own running
+all: every policy gains about the same, and none beats random picks by even half a point. The model's real
+value here is the estimate itself: it knows what a learner knows with a quarter less error than their own running
 average (see report.md), and it predicts the chance of passing a unit test closely enough to tell a learner whether
 to take the test now or practise first. Real learners may differ from the simulator; logging real answers (which
 the app now does on the device) is how to find out.

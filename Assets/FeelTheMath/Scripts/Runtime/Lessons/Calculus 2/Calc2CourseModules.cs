@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using FeelTheMath.Core;
 using FeelTheMath.Learning.Calc2;
 using FeelTheMath.Lessons.Calc1;
+using FeelTheMath.Lessons.RealWorld;
 
 namespace FeelTheMath.Lessons.Calc2
 {
@@ -28,6 +29,7 @@ namespace FeelTheMath.Lessons.Calc2
             [(4, 5)] = () => new LessonStep[] { new RevolutionStep() },     // the disc method
             [(5, 0)] = () => new LessonStep[] { new ThrowStep() },          // parametric equations
             [(6, 0)] = () => new LessonStep[] { new PartialSumsStep() },    // convergent and divergent series
+            [(6, 1)] = () => new LessonStep[] { new TimeTheDosesStep() },   // geometric series
             [(6, 6)] = () => new LessonStep[] { new TaylorStep() },         // Taylor polynomials
         };
     }

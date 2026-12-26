@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using FeelTheMath.Learning;
 using UnityEngine;
 
@@ -6,7 +7,8 @@ namespace FeelTheMath.Core
 {
     /// <summary>
     /// The trained student model, running on the headset. Every graded first answer in the course (practice, quizzes,
-    /// unit tests, the exam, smart practice) is passed to <see cref="RecordAnswer"/>; the model updates its estimate
+    /// unit tests, the exam, smart practice) is passed to <see cref="RecordAnswer"/>, and every key idea of an explanation
+    /// to the class to <see cref="RecordExplanation"/>; the model updates its estimate
     /// of what the learner knows, and the answers are saved with PlayerPrefs so the estimate survives a restart.
     /// Nothing leaves the device. If the model file is missing the app works as before, without the estimates.
     /// </summary>
@@ -62,11 +64,33 @@ namespace FeelTheMath.Core
         public static void RecordAnswer(Question q, bool correct, AnswerSource kind)
         {
             if (q == null || string.IsNullOrEmpty(q.SkillKey) || Learner == null || !_learner.Model.KnowsSkill(q.SkillKey)) return;
-            var (before, after) = _learner.Record(q, correct, Now, kind);
+            var (before, after) = Record(new AnswerRecord(q.SkillKey, q.Id, correct, !q.IsTyped, Now, kind));
+            Recorded?.Invoke(q, correct, before, after);
+        }
+
+        /// <summary>
+        /// Records key ideas (and misunderstandings) of an explanation to the class. An idea that only came from a ready
+        /// sentence counts like a multiple-choice answer, own words like a typed one.
+        /// </summary>
+        public static void RecordExplanation(ExplainConcept concept, IReadOnlyCollection<Explanation.Answer> answers, Func<Explanation.Answer, bool> fromReadySentence)
+        {
+            if (answers.Count == 0 || Learner == null || !_learner.Model.KnowsSkill(concept.SkillKey)) return;
+            foreach (var a in answers) Record(new AnswerRecord(concept.SkillKey, $"explain.{concept.Id}.{a.Point.Id}", a.Correct, fromReadySentence(a), Now, a.Kind), save: false);
+            Save();
+        }
+
+        private static void Save()
+        {
             PlayerPrefs.SetString(HistoryKey, _learner.Save());
             PlayerPrefs.Save();
-            Debug.Log($"[FeelTheMath] Model: {q.Id} {(correct ? "right" : "wrong")} ({kind}), {q.SkillKey} {before:P0} -> {after:P0}");
-            Recorded?.Invoke(q, correct, before, after);
+        }
+
+        private static (double before, double after) Record(AnswerRecord a, bool save = true)
+        {
+            var (before, after) = _learner.Record(a);
+            if (save) Save();
+            Debug.Log($"[FeelTheMath] Model: {a.QuestionId} {(a.Correct ? "right" : "wrong")} ({a.Kind}), {a.SkillKey} {before:P0} -> {after:P0}");
+            return (before, after);
         }
 
         /// <summary>Forgets every saved answer (with Reset progress).</summary>
