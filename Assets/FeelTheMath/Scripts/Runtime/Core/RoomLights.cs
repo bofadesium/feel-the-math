@@ -67,6 +67,21 @@ namespace FeelTheMath.Core
         /// <summary>Lets the lamps swell once, for a completed step.</summary>
         public void Pulse() => _pulse = 0f;
 
+        /// <summary>A material for something else in the room that has the lamps' light in its mesh. It brightens and dims with the room.</summary>
+        internal Material Borrow()
+        {
+            var m = new Material(_materials[0].shader);
+            if (_level >= 0) m.SetFloat(LevelId, _level);
+            _materials.Add(m);
+            return m;
+        }
+
+        internal void GiveBack(Material m)
+        {
+            _materials.Remove(m);
+            Draw.Discard(m);
+        }
+
         private void Update()
         {
             _age += Time.deltaTime;

@@ -8,8 +8,9 @@ namespace FeelTheMath.EditorTools
 {
     /// <summary>
     /// Speech-to-text answers use Android's SpeechRecognizer. That needs the RECORD_AUDIO permission, and on
-    /// Android 11+ a &lt;queries&gt; entry so the app can see the device's speech service. Both are added to the
-    /// generated manifest here, so no hand-edited AndroidManifest.xml is needed.
+    /// Android 11+ a &lt;queries&gt; entry so the app can see the device's speech service. The students in the class
+    /// speak with Android's TextToSpeech, which needs the same kind of entry. All are added to the generated manifest
+    /// here, so no hand-edited AndroidManifest.xml is needed.
     /// </summary>
     public sealed class SpeechManifestPostprocessor : IPostGenerateGradleAndroidProject
     {
@@ -35,8 +36,9 @@ namespace FeelTheMath.EditorTools
                 manifest.PrependChild(perm);
             }
 
-            if (manifest.SelectSingleNode("queries/intent/action[@android:name='android.speech.RecognitionService']", ns) == null)
+            foreach (var service in new[] { "android.speech.RecognitionService", "android.intent.action.TTS_SERVICE" })
             {
+                if (manifest.SelectSingleNode($"queries/intent/action[@android:name='{service}']", ns) != null) continue;
                 var queries = manifest.SelectSingleNode("queries") as XmlElement;
                 if (queries == null)
                 {
@@ -45,13 +47,13 @@ namespace FeelTheMath.EditorTools
                 }
                 var intent = doc.CreateElement("intent");
                 var action = doc.CreateElement("action");
-                action.SetAttribute("name", AndroidNs, "android.speech.RecognitionService");
+                action.SetAttribute("name", AndroidNs, service);
                 intent.AppendChild(action);
                 queries.AppendChild(intent);
             }
 
             doc.Save(path);
-            Debug.Log("[FeelTheMath] Manifest: added RECORD_AUDIO and the speech-service query for speech-to-text answers.");
+            Debug.Log("[FeelTheMath] Manifest: added RECORD_AUDIO and the queries for the speech services (speech-to-text and text-to-speech).");
         }
     }
 }

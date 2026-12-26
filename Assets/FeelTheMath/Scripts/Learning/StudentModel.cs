@@ -7,7 +7,14 @@ using System.Text;
 namespace FeelTheMath.Learning
 {
     /// <summary>Where an answer was given (the "kind" of answer). The numbers match <c>KIND_*</c> in <c>Tools~/StudentModel/simulate.py</c>.</summary>
-    public enum AnswerSource { Practice = 0, Quiz = 1, UnitTest = 2, Exam = 3, SmartPractice = 4 }
+    public enum AnswerSource
+    {
+        Practice = 0, Quiz = 1, UnitTest = 2, Exam = 3, SmartPractice = 4,
+        /// <summary>A key idea in an explanation to the class: right when it came out unasked or when a student asked.</summary>
+        Explain = 5,
+        /// <summary>The same idea again: a gap closed (or not) after the first answer to it.</summary>
+        ExplainAgain = 6
+    }
 
     /// <summary>
     /// The trained student model: deep knowledge tracing with a GRU, trained by <c>Tools~/StudentModel/train.py</c>
@@ -71,6 +78,7 @@ namespace FeelTheMath.Learning
         }
 
         public bool KnowsSkill(string skillKey) => skillKey != null && _skillIndex.ContainsKey(skillKey);
+        public bool KnowsQuestion(string id) => id != null && _questionIndex.ContainsKey(id);
         public int SkillIndex(string skillKey) => skillKey != null && _skillIndex.TryGetValue(skillKey, out var i) ? i : -1;
 
         /// <summary>What the model knows about one learner: the GRU summary and right / wrong counts per skill.</summary>
@@ -262,7 +270,7 @@ namespace FeelTheMath.Learning
 
         // ---------------------------------------------------------------- saving
 
-        /// <summary>One answer per line: time, skill key, question id, 1 or 0 for right, c or t for choice or typed, and the kind (0-4).</summary>
+        /// <summary>One answer per line: time, skill key, question id, 1 or 0 for right, c or t for choice or typed, and the kind (0-6).</summary>
         public string Save()
         {
             var sb = new StringBuilder();
@@ -285,7 +293,7 @@ namespace FeelTheMath.Learning
                     if (p.Length < 5 || p.Length > 6 || !long.TryParse(p[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out long time)) continue;
                     // Lines saved before the kind was recorded have 5 fields; those count as quiz answers.
                     var kind = AnswerSource.Quiz;
-                    if (p.Length == 6 && int.TryParse(p[5], NumberStyles.Integer, CultureInfo.InvariantCulture, out int k) && k >= 0 && k <= 4) kind = (AnswerSource)k;
+                    if (p.Length == 6 && int.TryParse(p[5], NumberStyles.Integer, CultureInfo.InvariantCulture, out int k) && k >= 0 && k <= (int)AnswerSource.ExplainAgain) kind = (AnswerSource)k;
                     _answers.Add(new AnswerRecord(p[1], p[2] == "-" ? null : p[2], p[3] == "1", p[4] == "c", time, kind));
                 }
                 if (_answers.Count > MaxAnswers) _answers.RemoveRange(0, _answers.Count - KeepAnswers);

@@ -2,6 +2,31 @@
 
 Newest first.
 
+## Unreleased: teach the class
+
+- **Explain a concept to a class, in plain words.** This is the Feynman technique: whoever can't explain something simply
+  hasn't understood it yet. Press **Teach the class** on the menu, pick one of eight Calculus 1 concepts, and you turn
+  round to face fifteen students in the lecture hall.
+  - **Explain it** out loud, with the lectern's keyboard, or by picking ready sentences, some of which are wrong or say
+    nothing. While you speak or type, students nod when an idea comes across, and the words that did it turn green.
+  - **A student asks about your gap:** an idea you left out, or a common mix-up you said.
+  - **Go back to the source.** The room turns, and the board explains just that idea, with a moving picture. Then you
+    explain it again, simpler.
+- **The knowledge-tracing model decides whether you understand it.** Each idea counts as an answer. The results say "Yes,
+  you do", "Almost there" or "Not yet", with the model's estimate before and after, and in your own words what came across.
+  There is no yes while an idea is missing or a mix-up stands.
+- **A new small model listens**, offline on the headset. It hears which key ideas and mix-ups your words contain. Half of its
+  practice texts are what a real speech recognizer made of them, mistakes included.
+- **The student model was trained again**, on simulated learners who also explain things to the class. Right after an
+  explanation its estimate is off by 0.131 on average; the model before it was off by 0.164 without the explanations. For
+  learners who never explain anything, it is as good as before.
+- **Speaking** uses the device's own recognizer, for as long as you like, pauses included. The students' questions are
+  read out if the device has a voice, and always stand in a speech bubble. The PICO Emulator has neither a recognizer
+  nor a voice, so use the keyboard or the ready sentences there.
+- Not tried yet: a real headset, and real learners. Every learner and every practice explanation so far is made up.
+- 77 new tests: 57 for the models and the rules of the conversation, which also run without Unity, and 20 that play the
+  lesson and its speech code in Unity.
+
 ## Unreleased: real-world math
 
 - **Five real situations to play with**, under **Real-world math** on the menu. Change a number, or move, and the graphs

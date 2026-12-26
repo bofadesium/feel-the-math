@@ -1,0 +1,2306 @@
+[
+{
+"concept": "limit",
+"asked": "",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "well for limits I I always think of the evening you know when you sit there with a book and it's getting dark and you don't notice it at all and then you look up and oh it's night already and nobody can say which minute that was and that's a limit for me it's all over nature really getting older is like that too or your hair growing you never see it happen and math just has a symbol for it"
+},
+{
+"concept": "limit",
+"asked": "",
+"set": "test",
+"has": ["hole", "plugin"],
+"maybe": [],
+"text": "um okay so with limits it's totally irrelevant what's going on at the spot itself like there can be nothing there or some weird dot way off and the limit doesn't care at all and uh how do you get it well you take the spot and you put it in and the number you get out that's your limit that's all it is really it's the value right there"
+},
+{
+"concept": "limit",
+"asked": "",
+"set": "dev",
+"has": ["boundary!", "settle"],
+"maybe": [],
+"text": "the word is kind of unlucky because you hear limit and you think like max eight people in the elevator so something you can't go over and no that's not it I believed that for weeks the graph is totally allowed to go over it and back under it take a guitar string you pluck it and it flies past the middle hundreds of times and it gets less and less and where it comes to rest in the end that's your limit"
+},
+{
+"concept": "limit",
+"asked": "",
+"set": "test",
+"has": ["approach", "hole", "settle", "sides"],
+"maybe": [],
+"text": "okay so picture a video of a ball somebody threw and exactly the frame at two seconds is broken it's just black so what I do is I look at a frame shortly before that and then one that's nearer to it and then even nearer and the ball is at four point eight meters then four point nine then a hair under five so it's clearly pulling towards five and that five is the limit and honestly I don't care that the black frame shows me nothing but I also have to check from the other end so the frames right after it going backwards and they have to pull towards five too because if those say three then somebody cut the video and there is no limit there"
+},
+{
+"concept": "limit",
+"asked": "",
+"set": "dev",
+"has": ["approach", "plugin"],
+"maybe": [],
+"text": "limits are super easy actually they give you a number like x goes to two and so you go there like one then one and a half then one point nine and when you're at the two you put it in the function and what comes out let's say seven that's the limit so limit is literally just another word for what you get when you put the number in"
+},
+{
+"concept": "limit",
+"asked": "",
+"set": "test",
+"has": ["approach", "sides"],
+"maybe": [],
+"text": "well my daughter asked me that last week and I said look it's like when I park the car with that beeping thing in the back I roll back a bit and then a smaller bit and then just a few centimeters so I'm always getting nearer to the wall and no I don't hit it my husband did once but that's another story anyway where was I yes the curve on the curve you creep up on your spot the same way little by little and you watch what it does there and what else oh you can creep up from the left or you can creep up from the right and if the left one tells you something different than the right one well tough luck then there isn't any limit that was in her notebook too and then the pizza came so we stopped"
+},
+{
+"concept": "limit",
+"asked": "",
+"set": "test",
+"has": ["hole", "plugin!"],
+"maybe": [],
+"text": "please don't do what I did on my test I took the number put it in wrote down what came out and got zero points because that's the value and the value is not the limit the limit is about the neighborhood so what's going on all around the spot and at the spot itself the function can be somewhere completely else or have nothing there and the limit is still the same"
+},
+{
+"concept": "limit",
+"asked": "",
+"set": "dev",
+"has": ["boundary", "settle"],
+"maybe": [],
+"text": "so the graph goes up and up right and then it kind of flattens out like it's at 9 then 9.9 then 9.99 and it's going for ten so ten is the limit and the thing is it can never get over ten it's like a glass ceiling it just keeps bumping into it and that's why it's called limit"
+},
+{
+"concept": "limit",
+"asked": "",
+"set": "test",
+"has": ["approach", "settle", "sides"],
+"maybe": [],
+"text": "The limit of a function f of x as x approaches c is the value L that the function values approach when x gets arbitrarily close to c. Um, for the limit to exist, the left hand limit and the right hand limit both have to exist and they have to be equal, otherwise the limit does not exist. That's the definition we had to learn."
+},
+{
+"concept": "limit",
+"asked": "",
+"set": "dev",
+"has": ["boundary"],
+"maybe": [],
+"text": "a limit says how high the the function is allowed to go so like my mom gives me her card and says forty bucks and not one cent more that's the limit and I have to show her the receipt and everything it's so embarrassing and the graph is the same it can be at ten or at thirty or whatever but over the forty no chance so you just look for the top and that's it and some functions don't have a limit they just go up and up like when my dad goes shopping"
+},
+{
+"concept": "limit",
+"asked": "",
+"set": "dev",
+"has": ["approach", "settle"],
+"maybe": [],
+"text": "um a limit that's uh the number the answers get super close to when you when you slide you're x nearer and nearer to some spot and yeah that's that's pretty much it"
+},
+{
+"concept": "limit",
+"asked": "",
+"set": "dev",
+"has": ["hole", "settle", "sides"],
+"maybe": [],
+"text": "I try okay you have line on paper and in line is one small hole so in this place is no number but for limit this is no problem you look where line is going from left side it goes to seven then you look from right side it goes also to seven so limit is seven and when left goes to seven but right goes to four then finish no limit"
+},
+{
+"concept": "limit",
+"asked": "approach",
+"set": "dev",
+"has": ["approach"],
+"maybe": [],
+"text": "no no baby steps so first you go one away then a tenth away then a hundredth and each time you check the function"
+},
+{
+"concept": "limit",
+"asked": "approach",
+"set": "test",
+"has": ["approach"],
+"maybe": [],
+"text": "you sneak up on it"
+},
+{
+"concept": "limit",
+"asked": "approach",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "well you write it down and you factor the top and then something cancels with the bottom and then it works most of the time"
+},
+{
+"concept": "limit",
+"asked": "approach",
+"set": "dev",
+"has": ["plugin"],
+"maybe": [],
+"text": "yeah pretty much you go right there and read off what the function says"
+},
+{
+"concept": "limit",
+"asked": "settle",
+"set": "dev",
+"has": ["settle"],
+"maybe": [],
+"text": "what number it's zeroing in on"
+},
+{
+"concept": "limit",
+"asked": "settle",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "how much of a gap is left between me and the point"
+},
+{
+"concept": "limit",
+"asked": "settle",
+"set": "dev",
+"has": ["boundary"],
+"maybe": [],
+"text": "for the top like the biggest number it can ever make"
+},
+{
+"concept": "limit",
+"asked": "settle",
+"set": "test",
+"has": ["settle"],
+"maybe": [],
+"text": "if the answers calm down like first they're all over the place and then it's 11.9 11.99 so you say okay twelve"
+},
+{
+"concept": "limit",
+"asked": "hole",
+"set": "test",
+"has": ["plugin"],
+"maybe": [],
+"text": "well no because you put the number in and nothing comes out so what should the limit be"
+},
+{
+"concept": "limit",
+"asked": "hole",
+"set": "test",
+"has": ["hole"],
+"maybe": [],
+"text": "yeah because you only ever check the places around the whole and they don't even notice it's there"
+},
+{
+"concept": "limit",
+"asked": "hole",
+"set": "dev",
+"has": ["hole"],
+"maybe": [],
+"text": "yes who cares about one dot"
+},
+{
+"concept": "limit",
+"asked": "hole",
+"set": "dev",
+"has": [],
+"maybe": [],
+"text": "a hole is when you would divide by zero and that's forbidden"
+},
+{
+"concept": "limit",
+"asked": "sides",
+"set": "dev",
+"has": ["approach"],
+"maybe": [],
+"text": "then you're both getting nearer and nearer to it just each on your own side"
+},
+{
+"concept": "limit",
+"asked": "sides",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "I don't think it matters you both have the same graph so you just pick one side and you do it from there"
+},
+{
+"concept": "limit",
+"asked": "sides",
+"set": "dev",
+"has": ["sides"],
+"maybe": [],
+"text": "then you compare if you found six and he found six too good but if he says two then forget it there is none"
+},
+{
+"concept": "limit",
+"asked": "sides",
+"set": "test",
+"has": ["sides"],
+"maybe": [],
+"text": "you two need the same answer"
+},
+{
+"concept": "limit",
+"asked": "plugin",
+"set": "test",
+"has": ["plugin!"],
+"maybe": [],
+"text": "cause they're not always the same"
+},
+{
+"concept": "limit",
+"asked": "plugin",
+"set": "dev",
+"has": ["hole", "plugin!"],
+"maybe": [],
+"text": "okay no it's not really that because the function can be ten there or nothing at all and the limit is three anyway"
+},
+{
+"concept": "limit",
+"asked": "plugin",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "good question I guess math people just love fancy words"
+},
+{
+"concept": "limit",
+"asked": "plugin",
+"set": "dev",
+"has": ["plugin"],
+"maybe": [],
+"text": "it is the value but when it's about functions you say limit to it"
+},
+{
+"concept": "limit",
+"asked": "boundary",
+"set": "dev",
+"has": ["boundary!"],
+"maybe": [],
+"text": "nah it's allowed to go over"
+},
+{
+"concept": "limit",
+"asked": "boundary",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "um depends how fast the function is I'd say"
+},
+{
+"concept": "limit",
+"asked": "boundary",
+"set": "dev",
+"has": ["boundary"],
+"maybe": [],
+"text": "right that's the border and there it has to stop"
+},
+{
+"concept": "limit",
+"asked": "boundary",
+"set": "test",
+"has": ["boundary!"],
+"maybe": [],
+"text": "oh it can go over it and under it as often as it wants like a swing"
+},
+{
+"concept": "derivative",
+"asked": "",
+"set": "test",
+"has": ["instant", "settle", "shrink"],
+"maybe": [],
+"text": "I was swimmer before so I say it with swimming you want to know how fast she is going in the exact moment she touches the wall no but in one moment she doesn't move nothing so you take the last two seconds then the last second then half second then a little little piece and the speed comes out 1.9 then 1.7 then 1.61 then 1.601 each time more near to 1.6 so 1.6 this is the derivative"
+},
+{
+"concept": "derivative",
+"asked": "",
+"set": "dev",
+"has": ["amount"],
+"maybe": [],
+"text": "the derivative tells you what came together in the end like my watch it counts the steps and in the evening it says nine thousand so on the graph you take everything that's under the line and you color it in and you count the little squares and that's then the derivative so basically the sum of everything"
+},
+{
+"concept": "derivative",
+"asked": "",
+"set": "dev",
+"has": ["average!", "instant", "shrink"],
+"maybe": [],
+"text": "so the derivative is the distance divided by the time uh no wait that's the average that's not it so my bus needs forty minutes for ten kilometers that's fifteen an hour but it never drives fifteen it stands at the light or it flies down the main road and the derivative is the number for one single moment on the main road so you don't take the whole ride you take ten seconds of it then one second then less than a second and so on"
+},
+{
+"concept": "derivative",
+"asked": "",
+"set": "dev",
+"has": ["settle", "slope"],
+"maybe": [],
+"text": "so it's a number for how steep the line is at one spot and you work it out again and again a bit more exact and the number moves less each time and where it ends up that's it"
+},
+{
+"concept": "derivative",
+"asked": "",
+"set": "test",
+"has": ["amount", "instant"],
+"maybe": [],
+"text": "okay so the derivative that's uh that's how fast it's going at exactly this moment like you freeze time and you look at it and um so for example yesterday we drove to my aunt and when we got there it said two hundred and ten kilometers so the derivative of the drive is is two hundred and ten because that's everything we did added up"
+},
+{
+"concept": "derivative",
+"asked": "",
+"set": "test",
+"has": ["instant", "settle", "shrink", "slope"],
+"maybe": [],
+"text": "so take your phone battery there's this this curve in the settings right and I want to know how fast it's draining right now this second while I'm gaming and in zero seconds nothing drains so that doesn't work so I check how much it lost in ten minutes and divide that by ten minutes then the same with one minute then with one second always shorter and first I get like thirty percent an hour then twenty six then twenty five point one and after that it pretty much stays at twenty five and that's the derivative and in the picture it's how steep the line is falling at that spot"
+},
+{
+"concept": "derivative",
+"asked": "",
+"set": "dev",
+"has": ["instant", "shrink"],
+"maybe": [],
+"text": "so we have this door frame in the kitchen with the pencil marks for my son one mark every birthday and from nine to ten he did six centimeters which is nice but I wanted to know how quick is he growing right now because the shoes you know they're always too small and they cost a fortune so I started making the marks closer together first every month and then every week and my wife was laughing at me and in theory you go on like that every day every hour every second always a shorter time but you can't put two marks at the same time because then it's one mark and you know nothing so a little bit of time has to be there and yeah how fast he grows right now that's this derivative thing"
+},
+{
+"concept": "derivative",
+"asked": "",
+"set": "test",
+"has": ["average"],
+"maybe": [],
+"text": "derivative is just speed so how far divided by how long like on sunday I ran 10 kilometers in 50 minutes actually I wanted to do it in 45 but my knee was hurting again and there was this dog so I had to stop for a bit and anyway 10 kilometers in 50 minutes makes 12 kilometers per hour and this 12 is the derivative of my run and if I want a better derivative I have to do the same round in less time and my watch works that out on its own when I press stop so the watch is basically doing math with me every sunday"
+},
+{
+"concept": "derivative",
+"asked": "",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "so derivative is when you take the little number from the top and put it in front and then on top you make it one less so x cubed turns into three x squared and if there's just a number alone it disappears and you write a little dash next to the f so everybody knows it's the derivative and you need it in physics and for engineering and if you can do that you've basically passed the exam"
+},
+{
+"concept": "derivative",
+"asked": "",
+"set": "dev",
+"has": ["instant", "settle", "slope"],
+"maybe": [],
+"text": "The derivative is the instantaneous rate of change. Geometrically it is the slope of the tangent in one point. You start with the secants, and the slopes of the secants approach a fixed value, and this value is then called the derivative. Yes. And the derivative of x squared is two x, that one I know for sure."
+},
+{
+"concept": "derivative",
+"asked": "",
+"set": "dev",
+"has": ["amount!", "instant"],
+"maybe": [],
+"text": "in the evening class I always mixed up how much and how fast so let's say you're filling the bathtub how much water is in there that's one thing and that is not the derivative okay the derivative is how hard it's running in at the moment when you look so the tub can be nearly full and the derivative is tiny because you already turned the tap almost off"
+},
+{
+"concept": "derivative",
+"asked": "",
+"set": "test",
+"has": ["average", "slope"],
+"maybe": [],
+"text": "it's how steep the line is going up in one point and the way you get it is you take where you started and where you ended up and see how much it went up altogether and divide that by all the time you needed so like I climb six hundred meters in three hours then the derivative of my hike is two hundred meters an hour"
+},
+{
+"concept": "derivative",
+"asked": "instant",
+"set": "test",
+"has": ["instant"],
+"maybe": [],
+"text": "your speed right now"
+},
+{
+"concept": "derivative",
+"asked": "instant",
+"set": "test",
+"has": ["slope"],
+"maybe": [],
+"text": "it tells you the slope of the tangent at a point"
+},
+{
+"concept": "derivative",
+"asked": "instant",
+"set": "dev",
+"has": ["instant"],
+"maybe": [],
+"text": "how fast you are in the very moment when you overtake the truck and ten seconds later it already tells you something else"
+},
+{
+"concept": "derivative",
+"asked": "instant",
+"set": "dev",
+"has": [],
+"maybe": [],
+"text": "it's just more exact because the average is kind of rounded and this one has a lot more numbers after the point"
+},
+{
+"concept": "derivative",
+"asked": "slope",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "down on the bottom line because that's where the time is"
+},
+{
+"concept": "derivative",
+"asked": "slope",
+"set": "test",
+"has": ["slope"],
+"maybe": [],
+"text": "in how steep it is like a half pipe at the edge it's huge and down at the bottom it's zero"
+},
+{
+"concept": "derivative",
+"asked": "slope",
+"set": "dev",
+"has": ["amount"],
+"maybe": [],
+"text": "that would be the whole part below the line if you shade it in"
+},
+{
+"concept": "derivative",
+"asked": "slope",
+"set": "dev",
+"has": ["slope"],
+"maybe": [],
+"text": "how tilted the line is"
+},
+{
+"concept": "derivative",
+"asked": "shrink",
+"set": "test",
+"has": ["average"],
+"maybe": [],
+"text": "you can't so you take the full distance and the full time and divide that"
+},
+{
+"concept": "derivative",
+"asked": "shrink",
+"set": "dev",
+"has": ["shrink"],
+"maybe": [],
+"text": "you never really take zero you take like a blink and then half a blink and see how far you got in that"
+},
+{
+"concept": "derivative",
+"asked": "shrink",
+"set": "dev",
+"has": [],
+"maybe": [],
+"text": "with a really good stopwatch or like a laser thing from the police"
+},
+{
+"concept": "derivative",
+"asked": "shrink",
+"set": "test",
+"has": ["shrink"],
+"maybe": [],
+"text": "you take a super short time instead"
+},
+{
+"concept": "derivative",
+"asked": "settle",
+"set": "dev",
+"has": [],
+"maybe": [],
+"text": "yes because the speed is changing the whole time so it's never the same"
+},
+{
+"concept": "derivative",
+"asked": "settle",
+"set": "test",
+"has": ["settle"],
+"maybe": [],
+"text": "nope they settle on one"
+},
+{
+"concept": "derivative",
+"asked": "settle",
+"set": "dev",
+"has": ["settle"],
+"maybe": [],
+"text": "a bit different yeah but the differences shrink and in the end they all crowd around one number and you take that one"
+},
+{
+"concept": "derivative",
+"asked": "settle",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "yeah I mean with smaller steps you get a different answer every time that's true"
+},
+{
+"concept": "derivative",
+"asked": "average",
+"set": "dev",
+"has": [],
+"maybe": [],
+"text": "no I don't think so"
+},
+{
+"concept": "derivative",
+"asked": "average",
+"set": "test",
+"has": ["average"],
+"maybe": [],
+"text": "yeah I think so because the clock keeps running while you eat so for the whole morning you get less kilometers for every hour"
+},
+{
+"concept": "derivative",
+"asked": "average",
+"set": "test",
+"has": ["average!"],
+"maybe": [],
+"text": "no that just ruins the average"
+},
+{
+"concept": "derivative",
+"asked": "average",
+"set": "dev",
+"has": ["average!"],
+"maybe": [],
+"text": "no only your average goes down while you were driving you were just as fast as without the lunch"
+},
+{
+"concept": "derivative",
+"asked": "amount",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "kind of both it depends how you look at it"
+},
+{
+"concept": "derivative",
+"asked": "amount",
+"set": "test",
+"has": ["amount!"],
+"maybe": [],
+"text": "fast not far"
+},
+{
+"concept": "derivative",
+"asked": "amount",
+"set": "dev",
+"has": ["amount!"],
+"maybe": [],
+"text": "how fast and if you want how far that's when you add everything up"
+},
+{
+"concept": "derivative",
+"asked": "amount",
+"set": "dev",
+"has": ["amount"],
+"maybe": [],
+"text": "how far like what it says on the counter when you get home"
+},
+{
+"concept": "chain",
+"asked": "",
+"set": "test",
+"has": ["forget", "nested"],
+"maybe": [],
+"text": "um it's for when something depends on something that depends on something so like how tired I am depends on my sleep and how much I sleep depends on how much homework they give us and then the chain rule says you take the outermost one so how tired you get per hour of sleep and that's already the answer the homework you can drop that because it's too far inside"
+},
+{
+"concept": "chain",
+"asked": "",
+"set": "test",
+"has": ["forget"],
+"maybe": [],
+"text": "with the chain rule you just do the the outer one because that's what you see at the end so say you have a root and under it is some long ugly thing with x our teacher loves those I think she makes them up herself and then everybody panics but you don't have to you do the root and you're done and what's under there you leave it like it was it makes no difference for the speed anyway it's like with a truck you look how fast the truck is going and not what's loaded in the back and that saved me so much time on the last test"
+},
+{
+"concept": "chain",
+"asked": "",
+"set": "dev",
+"has": ["link", "nested"],
+"maybe": [],
+"text": "okay so like my brother has this channel where he fixes old game consoles and it's actually kind of good but don't tell him I said that and so the money comes from the clicks right and the clicks come from the thumbnail and he's super obsessed with the thumbnails he puts his face on it with the mouth open like this and uh what was I gonna say yeah so if he makes the thumbnail a tiny bit brighter he gets a few more clicks from that and out of those few clicks he gets a few more cents so the tiny thing at the start ends up in his wallet and that's sort of the chain rule and he bought himself headphones with it and I got nothing"
+},
+{
+"concept": "chain",
+"asked": "",
+"set": "test",
+"has": ["layers"],
+"maybe": [],
+"text": "you begin with what's on the outside and work your way in like when you come home in winter first the coat then the sweater and never both at the same time"
+},
+{
+"concept": "chain",
+"asked": "",
+"set": "test",
+"has": ["layers", "multiply"],
+"maybe": ["nested"],
+"text": "The chain rule is for composite functions. You differentiate the outer function first and you leave the inner function as it is, and then you multiply by the derivative of the inner function. So outer derivative times inner derivative. For example, the sine of three x becomes the cosine of three x times three."
+},
+{
+"concept": "chain",
+"asked": "",
+"set": "dev",
+"has": [],
+"maybe": [],
+"text": "the chain rule is mega important because without it there's no AI my cousin works with that and they do the chain rule like a billion times a second or something and you also need it in physics and it's called chain because um because of the chain and in the test you recognize it there's always a bracket and when you see a bracket you write chain rule next to it and then you do it and the teacher is happy"
+},
+{
+"concept": "chain",
+"asked": "",
+"set": "test",
+"has": ["add", "link", "nested"],
+"maybe": [],
+"text": "so there's three things and um each one pushes the next one and when the first one moves a tiny bit then the second one moves and then the third one too so that little bit goes all the way through to the end and on the way you get more every time so here you get three and there you get two more on top and you add that up and in the end it's five times as much"
+},
+{
+"concept": "chain",
+"asked": "",
+"set": "dev",
+"has": ["add!", "link", "multiply"],
+"maybe": [],
+"text": "I used to add them so three and two makes five and that's wrong and I can tell you why say a tiny change comes in at the front the first rate blows it up three times and then the second rate gets that blown up thing and doubles it again so you end up with six of the tiny thing so it's times and not plus"
+},
+{
+"concept": "chain",
+"asked": "",
+"set": "dev",
+"has": ["forget!", "layers", "multiply"],
+"maybe": [],
+"text": "watch out for the inside because everybody forgets it I swear you do the outer part and it looks finished and you're happy and it's wrong because the inside is moving too and that has to go in there so first the outside then the inside and then times each other my tutor even made me a sticky note that just says inside"
+},
+{
+"concept": "chain",
+"asked": "",
+"set": "test",
+"has": ["multiply", "nested"],
+"maybe": [],
+"text": "I am having a small coffee shop so this I know very well when the dollar is going up my beans are costing more and when the beans are costing more the cup is costing more for the customer so it is three things and one is pulling the other and suppose the beans go up two times as fast as the dollar and the cup half as fast as the beans then it is two into half so you have to multiply them"
+},
+{
+"concept": "chain",
+"asked": "",
+"set": "dev",
+"has": ["add", "multiply"],
+"maybe": [],
+"text": "so the rule is you have to take the two speeds times each other that's really important always times never forget that and uh for example my sister runs twice as fast as me and her boyfriend runs three times as fast as my sister so compared to me that's two and three so he's five times as fast and that's how the chain rule works"
+},
+{
+"concept": "chain",
+"asked": "",
+"set": "dev",
+"has": ["layers", "link", "multiply", "nested"],
+"maybe": [],
+"text": "think of my heating bill it gets colder outside so the heating runs longer and because it runs longer I pay more so the money depends on the hours and the hours depend on the temperature now say one degree colder means two more hours and every hour costs three euros then one degree costs me six euros so two times three and it works in small too if it's only a tenth of a degree colder you get a bit more hours and that bit turns into a bit more money it just gets handed through and when you do it with functions you start on the outside that's the money and then you go one further in to the hours"
+},
+{
+"concept": "chain",
+"asked": "nested",
+"set": "test",
+"has": ["nested"],
+"maybe": [],
+"text": "a function stuck inside another function"
+},
+{
+"concept": "chain",
+"asked": "nested",
+"set": "dev",
+"has": ["nested"],
+"maybe": [],
+"text": "when it goes around three corners like the rain brings the snails and the snails decide how much lettuce I get"
+},
+{
+"concept": "chain",
+"asked": "nested",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "usually it's exercise two on the test the one with more points"
+},
+{
+"concept": "chain",
+"asked": "nested",
+"set": "dev",
+"has": [],
+"maybe": [],
+"text": "when you have two functions standing next to each other and there's a times in the middle then you know it's the chain rule"
+},
+{
+"concept": "chain",
+"asked": "multiply",
+"set": "test",
+"has": ["add!", "multiply"],
+"maybe": [],
+"text": "not add times like one euro is twenty crowns and one crown is three rupees so one euro is sixty not twenty three"
+},
+{
+"concept": "chain",
+"asked": "multiply",
+"set": "test",
+"has": ["add"],
+"maybe": [],
+"text": "yeah just put them together three and two is five"
+},
+{
+"concept": "chain",
+"asked": "multiply",
+"set": "dev",
+"has": ["add!", "multiply"],
+"maybe": [],
+"text": "no you times them"
+},
+{
+"concept": "chain",
+"asked": "multiply",
+"set": "dev",
+"has": [],
+"maybe": [],
+"text": "you look which one is bigger and take that one"
+},
+{
+"concept": "chain",
+"asked": "layers",
+"set": "test",
+"has": ["layers"],
+"maybe": [],
+"text": "with the wrapping so the outer one what's in it comes after"
+},
+{
+"concept": "chain",
+"asked": "layers",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "with the inside because you have to know that before you can do the rest"
+},
+{
+"concept": "chain",
+"asked": "layers",
+"set": "dev",
+"has": ["layers"],
+"maybe": [],
+"text": "the outer one first"
+},
+{
+"concept": "chain",
+"asked": "layers",
+"set": "dev",
+"has": ["multiply"],
+"maybe": [],
+"text": "doesn't matter in the end you multiply them anyway"
+},
+{
+"concept": "chain",
+"asked": "link",
+"set": "dev",
+"has": [],
+"maybe": [],
+"text": "because the units cancel I think like the hours go away"
+},
+{
+"concept": "chain",
+"asked": "link",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "because that's the rule some guy proved it like three hundred years ago"
+},
+{
+"concept": "chain",
+"asked": "link",
+"set": "test",
+"has": ["link"],
+"maybe": [],
+"text": "the little push gets handed on"
+},
+{
+"concept": "chain",
+"asked": "link",
+"set": "dev",
+"has": ["link"],
+"maybe": [],
+"text": "well your little change gets three times bigger in the middle and then that bigger thing gets doubled again at the end"
+},
+{
+"concept": "chain",
+"asked": "add",
+"set": "dev",
+"has": ["add!"],
+"maybe": ["multiply"],
+"text": "wait no that's six"
+},
+{
+"concept": "chain",
+"asked": "add",
+"set": "dev",
+"has": [],
+"maybe": [],
+"text": "depends how many teeth the gears have I think"
+},
+{
+"concept": "chain",
+"asked": "add",
+"set": "test",
+"has": ["add"],
+"maybe": [],
+"text": "yep three plus two that's how you do it"
+},
+{
+"concept": "chain",
+"asked": "add",
+"set": "test",
+"has": ["add!", "multiply"],
+"maybe": [],
+"text": "no six because the second one takes the three that's already there and makes it double"
+},
+{
+"concept": "chain",
+"asked": "forget",
+"set": "test",
+"has": ["forget!"],
+"maybe": [],
+"text": "no it does matter when the milk gets more expensive faster then the latte does too even if the shop does everything the same"
+},
+{
+"concept": "chain",
+"asked": "forget",
+"set": "dev",
+"has": ["forget!"],
+"maybe": [],
+"text": "it matters just as much"
+},
+{
+"concept": "chain",
+"asked": "forget",
+"set": "dev",
+"has": [],
+"maybe": [],
+"text": "uh no idea can I ask someone"
+},
+{
+"concept": "chain",
+"asked": "forget",
+"set": "test",
+"has": ["forget"],
+"maybe": [],
+"text": "right in the end you only see the outside one so that one decides and the inside you just copy down"
+},
+{
+"concept": "implicit",
+"asked": "",
+"set": "dev",
+"has": ["mustsolve"],
+"maybe": [],
+"text": "first thing always always get y alone so bring the x stuff to the other side divide take the root whatever until it says y equals and then it's a normal function and you do the normal derivative because as long as y is stuck somewhere in the middle you can't do anything with it so implicit differentiation is really ninety percent rearranging"
+},
+{
+"concept": "implicit",
+"asked": "",
+"set": "test",
+"has": ["bothsides", "solve", "tangled"],
+"maybe": [],
+"text": "Implicit differentiation is used when x and y are mixed in one equation and you cannot solve it for y. Step one, you differentiate both sides with respect to x. Step two, whenever you differentiate a y you write y prime behind it. Step three, you solve for y prime, and that is the slope."
+},
+{
+"concept": "implicit",
+"asked": "",
+"set": "dev",
+"has": ["tangled", "together"],
+"maybe": [],
+"text": "well my grandma made strudel and she pulled the dough over the whole kitchen table and we kids weren't allowed to breathe next to it and the thing with the dough is it's always the same amount of dough so how long it is and how thick it is that belongs together you can't say one without the other if you ask me how thick is it I have to ask back how long is it there's one rule the dough stays the same amount and both have to stick to it and when she pulled it longer it got thinner it had to there's no way around it and she had flour up to here and then the cherries went in oh god now I'm hungry so yeah that's about what I understood of it"
+},
+{
+"concept": "implicit",
+"asked": "",
+"set": "dev",
+"has": ["constant", "together"],
+"maybe": [],
+"text": "okay the important thing is when x when x goes somewhere y can't just stay where it is it has to come along and um so now you do the derivative and for that you say y is a constant so for the whole calculation it just stays what it is and you only do the x's that's how I did my homework"
+},
+{
+"concept": "implicit",
+"asked": "",
+"set": "test",
+"has": ["bothsides", "solve", "tangled", "together"],
+"maybe": [],
+"text": "draw an egg on graph paper and now I tell you go three to the right and you can't tell me how high you are because there's a top and a bottom so you don't have a y equals something you only have one equation with both of them in it and every dot on the egg has to fit that now an ant walks along the shell if it goes a bit sideways it has to go up or down too or it falls off and the equation is true the whole time so the left side of it changes exactly as fast as the right side so you write down both put them equal and then the only thing you don't know is the slope and you solve for that and then you know how steep the egg is wherever the ant is"
+},
+{
+"concept": "implicit",
+"asked": "",
+"set": "dev",
+"has": ["constant!", "together"],
+"maybe": [],
+"text": "the mistake I made was I I acted like y is just some number like a five and a five doesn't change so I crossed it out and that's wrong because y is moving too the second you move x a little bit y goes with it so you can't ignore that you have to write down that it's changing even if you don't know how fast yet"
+},
+{
+"concept": "implicit",
+"asked": "",
+"set": "test",
+"has": ["mustsolve", "tangled"],
+"maybe": [],
+"text": "the problem is x and y are completely knotted together in there like my earphones when I had them in my pocket so you look at it and you can't just read off what y is and so the first thing you do you have to pull them apart until y is alone on one side you have to otherwise you can't even start with the derivative that's rule number one"
+},
+{
+"concept": "implicit",
+"asked": "",
+"set": "dev",
+"has": ["bothsides", "solve"],
+"maybe": [],
+"text": "left side how fast is it moving right side how fast is it moving and those two have to be equal and out of that you squeeze the slope and that's it really"
+},
+{
+"concept": "implicit",
+"asked": "",
+"set": "dev",
+"has": ["constant", "solve"],
+"maybe": [],
+"text": "so you've got this equation with x and why in it and it looks scary I know I was scared too but you only care about the x so the why you treat it like it was a seven or something it's just a number it sits there and doesn't do anything and my old teacher back then he always said what doesn't move you don't have to look at and that stuck with me so when you take the derivative it goes away and then you rearrange a bit and what you get is the slope so how steep the thing is wherever you look on it and that's what you do all of it for"
+},
+{
+"concept": "implicit",
+"asked": "",
+"set": "dev",
+"has": [],
+"maybe": [],
+"text": "so implicit means somebody doesn't say it directly like when my girlfriend says it's fine and it's absolutely not fine and you have to read between the lines and in math it's the same there's something hidden in there and you have to find it and differentiation that's just the derivative so it's a derivative but a hidden one and that's how I remember it"
+},
+{
+"concept": "implicit",
+"asked": "",
+"set": "test",
+"has": ["bothsides", "together"],
+"maybe": [],
+"text": "I give example with garden I have forty meter fence no more so I make garden longer then it must be less wide I cannot change only one thing and in math you have left side and right side and in the middle always equal so when left side grow then right side must grow same otherwise not equal anymore so you write how left side change is how right side change"
+},
+{
+"concept": "implicit",
+"asked": "",
+"set": "test",
+"has": ["bothsides", "mustsolve!", "tangled"],
+"maybe": [],
+"text": "most people think you have to get the y by itself before you can do anything and our teacher let us try that for ten minutes and nobody made it because the y is in there three times once under a root and once times x so it's a complete mess so you just don't do that you leave it sitting in there and you look at the left side and the right side as they are and say however much this one changes that one has to change just as much"
+},
+{
+"concept": "implicit",
+"asked": "tangled",
+"set": "dev",
+"has": [],
+"maybe": [],
+"text": "well because it's not a normal one it's an implicit one"
+},
+{
+"concept": "implicit",
+"asked": "tangled",
+"set": "test",
+"has": ["mustsolve"],
+"maybe": [],
+"text": "because you have to get why alone first and only then comes the normal way"
+},
+{
+"concept": "implicit",
+"asked": "tangled",
+"set": "test",
+"has": ["tangled"],
+"maybe": [],
+"text": "x and y are all mixed up"
+},
+{
+"concept": "implicit",
+"asked": "tangled",
+"set": "dev",
+"has": ["tangled"],
+"maybe": [],
+"text": "because y is in there in like three places and once under a root so you never get it out on its own"
+},
+{
+"concept": "implicit",
+"asked": "together",
+"set": "dev",
+"has": ["constant"],
+"maybe": [],
+"text": "nothing the other one stays how it is"
+},
+{
+"concept": "implicit",
+"asked": "together",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "I'd say that depends which one you change"
+},
+{
+"concept": "implicit",
+"asked": "together",
+"set": "dev",
+"has": ["together"],
+"maybe": [],
+"text": "like when we dance I step forward and she has to step back or I'm on her foot"
+},
+{
+"concept": "implicit",
+"asked": "together",
+"set": "test",
+"has": ["together"],
+"maybe": [],
+"text": "it goes along with it"
+},
+{
+"concept": "implicit",
+"asked": "bothsides",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "you put in different numbers and see what comes out"
+},
+{
+"concept": "implicit",
+"asked": "bothsides",
+"set": "dev",
+"has": ["bothsides"],
+"maybe": [],
+"text": "you take the derivative on both sides"
+},
+{
+"concept": "implicit",
+"asked": "bothsides",
+"set": "test",
+"has": ["bothsides"],
+"maybe": [],
+"text": "if left and right are always the same then whatever gets added on the left has to get added on the right too"
+},
+{
+"concept": "implicit",
+"asked": "bothsides",
+"set": "dev",
+"has": ["mustsolve"],
+"maybe": [],
+"text": "so you move everything around until it says y equals and then you have a normal function and that one you know how to do"
+},
+{
+"concept": "implicit",
+"asked": "solve",
+"set": "test",
+"has": ["solve"],
+"maybe": [],
+"text": "how tilted the curve is wherever you are on it even if the thing goes round in a loop"
+},
+{
+"concept": "implicit",
+"asked": "solve",
+"set": "dev",
+"has": ["solve"],
+"maybe": [],
+"text": "the slope"
+},
+{
+"concept": "implicit",
+"asked": "solve",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "uh so you get a result I hope no honestly I can do the steps but I don't know what it's good for"
+},
+{
+"concept": "implicit",
+"asked": "solve",
+"set": "dev",
+"has": ["bothsides"],
+"maybe": [],
+"text": "well that the left changes by just as much as the right"
+},
+{
+"concept": "implicit",
+"asked": "constant",
+"set": "dev",
+"has": ["constant!"],
+"maybe": [],
+"text": "okay then it's not fixed"
+},
+{
+"concept": "implicit",
+"asked": "constant",
+"set": "test",
+"has": ["constant!"],
+"maybe": ["together"],
+"text": "oh right it goes up and down while you move so it can't be fixed okay I take that back"
+},
+{
+"concept": "implicit",
+"asked": "constant",
+"set": "test",
+"has": ["constant"],
+"maybe": [],
+"text": "it stays the same that's what fixed means"
+},
+{
+"concept": "implicit",
+"asked": "constant",
+"set": "dev",
+"has": [],
+"maybe": [],
+"text": "you come back to where you started when you go all the way round"
+},
+{
+"concept": "implicit",
+"asked": "mustsolve",
+"set": "dev",
+"has": ["mustsolve!"],
+"maybe": [],
+"text": "no that's the good part you leave the whole mess like it is"
+},
+{
+"concept": "implicit",
+"asked": "mustsolve",
+"set": "test",
+"has": ["mustsolve!"],
+"maybe": [],
+"text": "nope just leave it mixed"
+},
+{
+"concept": "implicit",
+"asked": "mustsolve",
+"set": "dev",
+"has": ["mustsolve"],
+"maybe": [],
+"text": "yeah get y by itself first then it's easy"
+},
+{
+"concept": "implicit",
+"asked": "mustsolve",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "just read the task twice before you start then it works"
+},
+{
+"concept": "extrema",
+"asked": "",
+"set": "test",
+"has": ["ends", "flat", "turn"],
+"maybe": [],
+"text": "To find the absolute extrema on a closed interval, first you take the derivative and set it equal to zero, because at a local max or min the derivative is zero. Um, then you do the first derivative test, so if the sign changes from plus to minus it's a max and from minus to plus it's a min. And then you evaluate the function at the critical numbers and at the endpoints, and the biggest one is the absolute max."
+},
+{
+"concept": "extrema",
+"asked": "",
+"set": "dev",
+"has": [],
+"maybe": [],
+"text": "um so like on your phone there's this step counter and it makes a chart for the whole week and tuesday was my best day because we had p e and sunday was the worst i was in bed all day so yeah every chart has a highest and a lowest and in math you do that with the derivative somehow and it's really important for business and sports and stuff"
+},
+{
+"concept": "extrema",
+"asked": "",
+"set": "test",
+"has": ["flat", "turn"],
+"maybe": [],
+"text": "yeah so um my dad used to take us out on the boat he's gone now but he knew everything about the tide and he always said don't look at the water look at the post so the water comes in and in and it creeps up that post and then there's this time slack water he called it where it doesn't do anything it's not coming and it's not going and we'd eat our sandwiches always egg and after that it starts running out so before that it was rising and now it's sinking and in between that was your high tide and low tide is the same only upside down first it sinks then it rises and uh what was the question oh yeah the highest point well that's how you find it"
+},
+{
+"concept": "extrema",
+"asked": "",
+"set": "test",
+"has": ["steepest", "turn"],
+"maybe": [],
+"text": "hi um okay so my little sister on the swing she goes she goes up and up and then at some point she comes back down and that place where it switches from up to down that's the highest and when it switches from down to up that's the lowest um and how do you find that on the graph well it's where it's the steepest so you you look where the curve is steepest and that's where the highest value is and um there was something about the ends too but i forgot what"
+},
+{
+"concept": "extrema",
+"asked": "",
+"set": "dev",
+"has": ["allflat", "ends", "flat"],
+"maybe": [],
+"text": "so there's there's two kinds of places where you have to look the first one is the beginning and the end like on my running watch my pulse was the highest right when i stopped it because i did a sprint so always look there and the second one is the flat places because when you're all the way up or all the way down it's flat there so every flat place is a high point or a low point you write them all down as max or min and then you've got your answer"
+},
+{
+"concept": "extrema",
+"asked": "",
+"set": "dev",
+"has": ["allflat!", "flat", "notall", "steepest!"],
+"maybe": [],
+"text": "lots of people in my course said the top is where it's steepest and i get it but no think about sledding you sit on the sled right at the top and what happens nothing somebody has to push you cause it's level up there and the steep part comes after that that's where you scream and at the very bottom it's level again and you're just sitting in the snow oh and sometimes halfway down there's a flat bit and the sled gets stuck but that's not the bottom is it you give it a push and it goes on down so a flat bit can fool you"
+},
+{
+"concept": "extrema",
+"asked": "",
+"set": "dev",
+"has": ["allflat!", "flat", "notall", "steepest!", "turn"],
+"maybe": [],
+"text": "find where it's steepest no where it's level sorry and then see if it turns around there like up and then down or if it just carries on cause those don't count okay bye"
+},
+{
+"concept": "extrema",
+"asked": "",
+"set": "test",
+"has": ["allflat", "flat"],
+"maybe": [],
+"text": "alright this is actually super easy you look where the line goes flat cause that's where it's done going up or done going down like say it's the followers on my channel okay if the graph goes flat somewhere then that's a peak or that's rock bottom there's nothing else it can be flat means max or min literally every single time and you don't need the start or the finish or any of that you just collect all the flat places and you're done i swear"
+},
+{
+"concept": "extrema",
+"asked": "",
+"set": "dev",
+"has": ["allflat!", "ends", "flat", "notall", "turn"],
+"maybe": [],
+"text": "okay so i'm a nurse and on nights we chart everybody's temperature and in the morning the doctor wants to know what was the highest it got right so what i look for is where the line quits climbing cause when a fever peaks it's not rising any more and it's not dropping yet it just sits there for a little while and then i look left and right of that if it was going up before and coming down after okay that was the peak and the other way round that's the low one but sometimes it sits still at like three in the morning and then it goes right on up so that one was nothing and oh you've got to look at the first reading and the last one too maybe he was hottest when he came through the door"
+},
+{
+"concept": "extrema",
+"asked": "",
+"set": "test",
+"has": ["ends", "turn"],
+"maybe": [],
+"text": "hello in my country i was selling vegetables on the market and prize of tomato every week is different in winter it go up and up and then comes one week and it begin to go down and there where it change from up to down there it was most expensive and in summer it is contrary first down and then up so this is the cheapest but careful if my paper stops in january and price is still going up then the highest is just the last day on my paper so you must look also the first day and the last day not only in the middle"
+},
+{
+"concept": "extrema",
+"asked": "",
+"set": "dev",
+"has": ["allflat!", "flat", "notall"],
+"maybe": [],
+"text": "i went back to school at forty two and this is the one that cost me my grade i saw it was flat there so i wrote down maximum next question and the teacher put a big red cross because it only took a little rest there and then it went on up same as before so yes on the very highest bit it has to be level that part is true but level alone proves nothing it's like my son he didn't grow for half a year and i thought well that's it then and by next summer he was ten centimeters taller"
+},
+{
+"concept": "extrema",
+"asked": "",
+"set": "test",
+"has": ["steepest"],
+"maybe": [],
+"text": "well for me it's all about how steep it is so if you take the bitcoin price over one year and you want to know when it was highest you look where the line shoots up almost straight that's the steepest place and there's your maximum because steeper means more"
+},
+{
+"concept": "extrema",
+"asked": "flat",
+"set": "dev",
+"has": [],
+"maybe": [],
+"text": "it's the maximum so nothing around it is higher than that"
+},
+{
+"concept": "extrema",
+"asked": "flat",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "uh you can see really far and it's always windy up there"
+},
+{
+"concept": "extrema",
+"asked": "flat",
+"set": "dev",
+"has": ["flat"],
+"maybe": [],
+"text": "um you could put a marble down up there and it would just stay it doesn't roll to any side"
+},
+{
+"concept": "extrema",
+"asked": "flat",
+"set": "test",
+"has": ["flat"],
+"maybe": [],
+"text": "it's flat"
+},
+{
+"concept": "extrema",
+"asked": "turn",
+"set": "test",
+"has": ["turn"],
+"maybe": [],
+"text": "down then up is a bottom"
+},
+{
+"concept": "extrema",
+"asked": "turn",
+"set": "dev",
+"has": ["turn"],
+"maybe": [],
+"text": "like with my weight it was going up till christmas and after new year it went down so christmas was the top"
+},
+{
+"concept": "extrema",
+"asked": "turn",
+"set": "dev",
+"has": [],
+"maybe": [],
+"text": "well you just see it one is high up and the other one's low"
+},
+{
+"concept": "extrema",
+"asked": "turn",
+"set": "test",
+"has": ["allflat"],
+"maybe": [],
+"text": "that's automatic if it's flat it's always one of the two"
+},
+{
+"concept": "extrema",
+"asked": "notall",
+"set": "dev",
+"has": ["allflat!", "notall"],
+"maybe": [],
+"text": "no my savings didn't move for three months and then they went on growing so that was neither"
+},
+{
+"concept": "extrema",
+"asked": "notall",
+"set": "test",
+"has": ["allflat!", "notall"],
+"maybe": [],
+"text": "nah some are just a break"
+},
+{
+"concept": "extrema",
+"asked": "notall",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "hm is every flat spot a top or a bottom i never thought about that"
+},
+{
+"concept": "extrema",
+"asked": "notall",
+"set": "dev",
+"has": ["allflat"],
+"maybe": [],
+"text": "Yes, because when it's flat it can't go any higher, so you must be at one of them."
+},
+{
+"concept": "extrema",
+"asked": "ends",
+"set": "test",
+"has": ["ends"],
+"maybe": [],
+"text": "then it counts anyway even if it would go on up behind that so you gotta walk along the borders as well"
+},
+{
+"concept": "extrema",
+"asked": "ends",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "then you need a bigger map"
+},
+{
+"concept": "extrema",
+"asked": "ends",
+"set": "dev",
+"has": [],
+"maybe": ["flat"],
+"text": "no that can't be the highest place is always somewhere where it's flat"
+},
+{
+"concept": "extrema",
+"asked": "ends",
+"set": "dev",
+"has": ["ends"],
+"maybe": [],
+"text": "edges count too"
+},
+{
+"concept": "extrema",
+"asked": "allflat",
+"set": "dev",
+"has": ["allflat!", "notall"],
+"maybe": [],
+"text": "no it can go on up after"
+},
+{
+"concept": "extrema",
+"asked": "allflat",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "no idea i always fall asleep in the car"
+},
+{
+"concept": "extrema",
+"asked": "allflat",
+"set": "dev",
+"has": ["allflat"],
+"maybe": [],
+"text": "yeah when it gets flat you've made it you're on top"
+},
+{
+"concept": "extrema",
+"asked": "allflat",
+"set": "test",
+"has": ["allflat!", "notall"],
+"maybe": [],
+"text": "no no often there is a parking or small village where it is flat and after that the road go up again"
+},
+{
+"concept": "extrema",
+"asked": "steepest",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "hm no i don't think so"
+},
+{
+"concept": "extrema",
+"asked": "steepest",
+"set": "dev",
+"has": ["steepest!"],
+"maybe": [],
+"text": "nope that's halfway up"
+},
+{
+"concept": "extrema",
+"asked": "steepest",
+"set": "dev",
+"has": ["steepest"],
+"maybe": [],
+"text": "yes because of this you are so tired when you come on top"
+},
+{
+"concept": "extrema",
+"asked": "steepest",
+"set": "test",
+"has": ["flat", "steepest!"],
+"maybe": [],
+"text": "no when i bike up the steep bit is before that and when i'm there my legs get a break because it evens out"
+},
+{
+"concept": "integral",
+"asked": "",
+"set": "dev",
+"has": ["endpoint", "total"],
+"maybe": [],
+"text": "we filled the paddling pool for the kids last weekend so i'll take that at first the water came really slow because there was a kink in the hose and in the end it was twelve liters a minute and it ran for an hour so now you want to know how much is in the pool all together and for that you take the twelve that it had at the end and you times it by sixty minutes and that's what an integral does it gives you the total"
+},
+{
+"concept": "integral",
+"asked": "",
+"set": "dev",
+"has": ["slope", "total"],
+"maybe": [],
+"text": "so the integral it puts everything together like if i know for every day how much i'm how much i'm spending on coffee and lunch then the integral is all the money that's gone at the end of the month and so it's the slope it tells you how steep it goes up in that one moment"
+},
+{
+"concept": "integral",
+"asked": "",
+"set": "dev",
+"has": ["area", "total"],
+"maybe": [],
+"text": "i have on my roof solar panels and in the app there is a picture with a line in the morning it is low then at twelve it is very high and in the evening again low and how high the line is that is how strong it makes power just now but i want to know how much it made the whole day and that is all what is under the line this whole belly if you paint it with color so much energy it was and this painted thing is the integral"
+},
+{
+"concept": "integral",
+"asked": "",
+"set": "test",
+"has": ["slices", "total"],
+"maybe": [],
+"text": "well my first job was at the ticket window at the zoo and my boss was a very strange man he had like forty pens anyway he wanted to know how many people came in that day but the counter was broken i could only see how fast the line was moving so in the morning maybe two a minute and at noon oh my god at noon twenty so what i did was i looked every five minutes or ten that doesn't matter and for those five minutes i just pretended that it stays the same twenty a minute times five is a hundred people and then the next five minutes and the next and in the evening i put it all together and he was happy well he was never happy but that's what an integral is from how fast they come to how many came"
+},
+{
+"concept": "integral",
+"asked": "",
+"set": "dev",
+"has": [],
+"maybe": [],
+"text": "so i go running like three times a week and the app shows me how fast i am the whole time and it's never the same you know uphill i'm super slow and then there's this one dog that always comes after me so then i'm really fast and at the traffic light i'm zero and that's exactly what integrals are for when something keeps changing all the time then normal math doesn't work and you need an integral"
+},
+{
+"concept": "integral",
+"asked": "",
+"set": "dev",
+"has": ["area", "finer", "slices", "total"],
+"maybe": [],
+"text": "okay picture a rain barrel and it's raining all night sometimes it pours and sometimes it only drizzles and you've got a gadget that tells you how hard it's coming down at any moment but the barrel is closed so how much water is in there in the morning well you go minute by minute because in one minute the rain hardly changes so you take how hard it rains times that one minute and you get a little cup of water and you do that for all the minutes and pour the cups together and if you want it better do every second and then every half second and the mistake just melts away and if you draw how hard it rains as a line then all your water is the space from the line down to the floor"
+},
+{
+"concept": "integral",
+"asked": "",
+"set": "test",
+"has": ["area", "finer", "slices"],
+"maybe": [],
+"text": "the integral is the reverse of the derivative and it's the limit of a raymond sum so you take your function and you divide the interval into rectangles that all have the same width and you add up the areas of the rectangles and then you let the number of rectangles go to infinity so the width goes to zero and in the limit you don't have an approximation any more you have the exact area under the curve"
+},
+{
+"concept": "integral",
+"asked": "",
+"set": "test",
+"has": ["finer", "slices"],
+"maybe": [],
+"text": "cut it into thin slices do every slice on its own stick them back together and the thinner you cut the closer you get to the real number"
+},
+{
+"concept": "integral",
+"asked": "",
+"set": "test",
+"has": ["slope"],
+"maybe": [],
+"text": "an integral is when you've got a curve and you want to know how steep it is in one particular place so what you do is you zoom in there and you hold like a ruler against it and you see how much it tilts and that number that's the integral so a really steep curve has a big integral and if it's flat then it's zero and sometimes there's these little boxes drawn under the curve but i never got what those are for"
+},
+{
+"concept": "integral",
+"asked": "",
+"set": "test",
+"has": ["slope!", "total"],
+"maybe": [],
+"text": "I always mixed these two up, so let me tell you how I keep them apart. When my phone is on the charger there's how quick the battery is filling up right this second, and there's how much went in since I plugged it in. And the first one is not the integral, that's the derivative. The integral doesn't care about one second, it takes the whole time and tells you what came together."
+},
+{
+"concept": "integral",
+"asked": "",
+"set": "dev",
+"has": ["area", "endpoint"],
+"maybe": [],
+"text": "it's the area under the curve innit that's what sir said like a hundred times and how do you get an area height times width like with any box so you go to the right side where the curve stops and you see how high it is there and you times that by the whole length at the bottom and that's it that's your integral"
+},
+{
+"concept": "integral",
+"asked": "",
+"set": "test",
+"has": ["endpoint!", "finer", "slices", "total"],
+"maybe": [],
+"text": "so on the treadmill it shows you how many calories you're burning per minute right and at the end you're only cooling down so it says like three and some people would go okay three times forty minutes done but come on in the middle you were sprinting you were at fifteen so that last number tells you nothing you have to go through the whole workout in little chunks where it's more or less the same and do every chunk and put them together and then you know what you burned and smaller chunks make it more accurate and if you draw it then it's um"
+},
+{
+"concept": "integral",
+"asked": "total",
+"set": "dev",
+"has": ["total"],
+"maybe": [],
+"text": "how much it was all together"
+},
+{
+"concept": "integral",
+"asked": "total",
+"set": "test",
+"has": ["area"],
+"maybe": [],
+"text": "well the area under the curve"
+},
+{
+"concept": "integral",
+"asked": "total",
+"set": "test",
+"has": ["total"],
+"maybe": [],
+"text": "if you know how much gas the heating take every minute it give you how much it took the whole winter"
+},
+{
+"concept": "integral",
+"asked": "total",
+"set": "dev",
+"has": ["slope"],
+"maybe": [],
+"text": "it tells you how quick something's changing right at that second"
+},
+{
+"concept": "integral",
+"asked": "slices",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "You take the average, so the fastest plus the slowest divided by two."
+},
+{
+"concept": "integral",
+"asked": "slices",
+"set": "dev",
+"has": ["slices"],
+"maybe": [],
+"text": "bro just chop the trip up really small"
+},
+{
+"concept": "integral",
+"asked": "slices",
+"set": "dev",
+"has": ["endpoint"],
+"maybe": [],
+"text": "you take what it says when you arrive and times that by the hours"
+},
+{
+"concept": "integral",
+"asked": "slices",
+"set": "test",
+"has": ["slices"],
+"maybe": [],
+"text": "you only ever do like two or three seconds cause in that time you don't really get faster and then you put those together"
+},
+{
+"concept": "integral",
+"asked": "finer",
+"set": "dev",
+"has": [],
+"maybe": [],
+"text": "it's only a tiny bit wrong so just round it nobody checks"
+},
+{
+"concept": "integral",
+"asked": "finer",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "some are too big and some are too small so that cancels out"
+},
+{
+"concept": "integral",
+"asked": "finer",
+"set": "test",
+"has": ["finer"],
+"maybe": [],
+"text": "yeah but the skinnier the less you're off"
+},
+{
+"concept": "integral",
+"asked": "finer",
+"set": "dev",
+"has": ["finer"],
+"maybe": [],
+"text": "it's like pixels when they're big you see the steps but make them tiny and you can't tell it from the real picture"
+},
+{
+"concept": "integral",
+"asked": "area",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "it's how long the line is if you pull it straight"
+},
+{
+"concept": "integral",
+"asked": "area",
+"set": "dev",
+"has": ["area"],
+"maybe": [],
+"text": "take a crayon and color in everything from the line down to the bottom that's how far you went"
+},
+{
+"concept": "integral",
+"asked": "area",
+"set": "dev",
+"has": ["slope"],
+"maybe": [],
+"text": "the slope of it that's your distance"
+},
+{
+"concept": "integral",
+"asked": "area",
+"set": "test",
+"has": ["area"],
+"maybe": [],
+"text": "the whole patch underneath"
+},
+{
+"concept": "integral",
+"asked": "slope",
+"set": "test",
+"has": ["slope!"],
+"maybe": [],
+"text": "wrong one that was the derivative"
+},
+{
+"concept": "integral",
+"asked": "slope",
+"set": "test",
+"has": ["slope"],
+"maybe": [],
+"text": "it just does you look how steep it is at that point and that's how far"
+},
+{
+"concept": "integral",
+"asked": "slope",
+"set": "dev",
+"has": ["slope!", "total"],
+"maybe": [],
+"text": "oh no i said that wrong it's not one point it takes every minute of the day and throws them all together"
+},
+{
+"concept": "integral",
+"asked": "slope",
+"set": "dev",
+"has": [],
+"maybe": [],
+"text": "oh yeah okay i have to think about that one"
+},
+{
+"concept": "integral",
+"asked": "endpoint",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "if i drove fast all day and then stopped hmm wait let me think"
+},
+{
+"concept": "integral",
+"asked": "endpoint",
+"set": "test",
+"has": ["endpoint!"],
+"maybe": [],
+"text": "no you did all those kilometers they don't disappear just because you parked the car"
+},
+{
+"concept": "integral",
+"asked": "endpoint",
+"set": "dev",
+"has": ["endpoint"],
+"maybe": [],
+"text": "yeah because the speed at the end is zero and zero times the whole day is zero"
+},
+{
+"concept": "integral",
+"asked": "endpoint",
+"set": "dev",
+"has": ["endpoint!"],
+"maybe": [],
+"text": "nah one zero doesn't wipe out the rest"
+},
+{
+"concept": "ftc",
+"asked": "",
+"set": "test",
+"has": ["addends!", "ends"],
+"maybe": [],
+"text": "please don't do what i did in the test i added them up okay so let me do it with my puppy in may he was four kilos and in august he was eleven how much did he gain not fifteen obviously that would be a monster he gained seven so you take what he is now and take away what he was back then and you don't have to know what he ate on every single day"
+},
+{
+"concept": "ftc",
+"asked": "",
+"set": "test",
+"has": ["ends", "find", "growth", "undo"],
+"maybe": [],
+"text": "okay think of the electric meter in the hallway right now the oven is on and the lights are on and the meter is counting and how quick does it count exactly as quick as you're using power oven on it races everything off it crawls so that's one half and the other half is if i want to know what we used on christmas day i don't sit there and write down every lamp i read the meter in the evening and take away what it said in the morning done so if somebody only gives you the how fast you go looking for a counter that would tick just like that and then it's late minus early and that's why integral and derivative are like the way there and the way home"
+},
+{
+"concept": "ftc",
+"asked": "",
+"set": "dev",
+"has": ["same"],
+"maybe": [],
+"text": "what it says is derivative and integral that's one and the same thing everybody makes such a big deal out of it but it's like soccer and football two names so if you get the one you've already got the other and you don't have to learn it twice"
+},
+{
+"concept": "ftc",
+"asked": "",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "so this is like the most important theorem of all that's why it's called fundamental and it's about derivatives and integrals and the function has to be continuous on the closed interval that's really important and then you've got big f and little f and it connects all of that like on the train there's a screen with how fast you're going and how far it is to the next city and that's connected too and without this theorem there would be no rockets and no phones nothing"
+},
+{
+"concept": "ftc",
+"asked": "",
+"set": "dev",
+"has": ["growth", "undo"],
+"maybe": [],
+"text": "i try to explain with my work i work in juice factory and there is big tank and machine show me how many liter is coming in every second if this number is big tank go up very quick if number is small it go up slow so how fast the tank go up is always same like the number in this moment okay and you can go in both direction from the tank i can know the number and from the number i can make again the tank and this is what theorem say one is the way back from the other"
+},
+{
+"concept": "ftc",
+"asked": "",
+"set": "test",
+"has": ["addends", "growth"],
+"maybe": [],
+"text": "i'm not so good at explaining but okay there's a line in front of a club and the line gets longer just as fast as people are showing up so when a bus comes it grows like crazy and when nobody comes it doesn't grow and now you want to know the total how many showed up in that hour so at the start there's twenty people and at the end there's ninety and the theorem says you take those two and put them together so that's a hundred and ten"
+},
+{
+"concept": "ftc",
+"asked": "",
+"set": "test",
+"has": ["find", "same!", "undo"],
+"maybe": [],
+"text": "okay first forget what he said they're not the same thing if they were the same you'd only need one of them right it's more like packing a suitcase and unpacking it you're back to where you were but packing isn't unpacking and so when you have to do an integral you ask the question backwards like what would i need so that when i do the derivative of it this here comes out and when you've found that you've basically won"
+},
+{
+"concept": "ftc",
+"asked": "",
+"set": "dev",
+"has": ["addends", "find"],
+"maybe": [],
+"text": "so you've got like how fast something's going and you need to think okay what would be moving like that like what's the position that belongs to that speed and that's the hard part and once you've got it you put in the last time and you put in the first time and you add those two numbers up and that's the whole distance easy"
+},
+{
+"concept": "ftc",
+"asked": "",
+"set": "dev",
+"has": ["ends", "find", "undo"],
+"maybe": [],
+"text": "see the theorem is having two parts first part says differentiation and integration are inverse processes so if you integrate a function and then you differentiate you will get the same function back and second part says to evaluate a definite integral you find one antiderivative means a function whose derivative is the given function and then you put the upper limit and you put the lower limit and you subtract these two"
+},
+{
+"concept": "ftc",
+"asked": "",
+"set": "dev",
+"has": ["ends"],
+"maybe": ["find"],
+"text": "so basically you find the anti derivative you plug in the top number and you plug in the bottom number and you subtract and that's the area that's all our teacher ever said about it"
+},
+{
+"concept": "ftc",
+"asked": "",
+"set": "dev",
+"has": ["same", "undo"],
+"maybe": [],
+"text": "okay so if you do the derivative of something and then the integral you're you're back where you started like i tie my shoes and i untie my shoes they cancel out so that's why they're equal the derivative equals the integral it's basically the same thing and you can use whichever one you want"
+},
+{
+"concept": "ftc",
+"asked": "",
+"set": "test",
+"has": ["growth"],
+"maybe": [],
+"text": "oh you know what this reminds me of that winter with the big snow my husband was standing at the window with his coffee and he says look how quick it's getting higher and i said well of course it's snowing like crazy right now and an hour later it was only a few flakes and then it hardly got higher at all so the pile on the driveway always grows as quick as the snow's coming down in that moment and i think that's what they mean with the area that it gets bigger as fast as the curve is high just there so high curve lots of area coming in low curve hardly anything and then he had to shovel it all by himself because of my back"
+},
+{
+"concept": "ftc",
+"asked": "undo",
+"set": "test",
+"has": ["same"],
+"maybe": [],
+"text": "it's the same thing they just call it something different"
+},
+{
+"concept": "ftc",
+"asked": "undo",
+"set": "test",
+"has": ["undo"],
+"maybe": [],
+"text": "one's the other backwards"
+},
+{
+"concept": "ftc",
+"asked": "undo",
+"set": "dev",
+"has": ["undo"],
+"maybe": [],
+"text": "if you've got one of them you can always work out the other one and then go back to the first one again"
+},
+{
+"concept": "ftc",
+"asked": "undo",
+"set": "dev",
+"has": [],
+"maybe": [],
+"text": "when you go faster you're there earlier"
+},
+{
+"concept": "ftc",
+"asked": "ends",
+"set": "test",
+"has": ["ends"],
+"maybe": [],
+"text": "no i look on my bank account monday and friday and the difference is what i spend i don't need every receipt"
+},
+{
+"concept": "ftc",
+"asked": "ends",
+"set": "dev",
+"has": [],
+"maybe": [],
+"text": "No, there's a shortcut for that, that's why the theorem is so famous."
+},
+{
+"concept": "ftc",
+"asked": "ends",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "yeah but a computer does that in half a second"
+},
+{
+"concept": "ftc",
+"asked": "ends",
+"set": "dev",
+"has": ["ends"],
+"maybe": [],
+"text": "you could but finish minus start is the same"
+},
+{
+"concept": "ftc",
+"asked": "growth",
+"set": "test",
+"has": ["growth"],
+"maybe": [],
+"text": "as fast as you're pouring"
+},
+{
+"concept": "ftc",
+"asked": "growth",
+"set": "dev",
+"has": ["growth"],
+"maybe": [],
+"text": "depends how high the curve is just then i mean up high you get a lot and down low there's hardly anything coming in"
+},
+{
+"concept": "ftc",
+"asked": "growth",
+"set": "dev",
+"has": [],
+"maybe": [],
+"text": "always the same nice and steady till the end"
+},
+{
+"concept": "ftc",
+"asked": "growth",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "it just gets bigger and bigger because you're always adding more"
+},
+{
+"concept": "ftc",
+"asked": "find",
+"set": "dev",
+"has": ["ends", "find"],
+"maybe": [],
+"text": "you need a position that has exactly those speeds and then you do the last position minus the first"
+},
+{
+"concept": "ftc",
+"asked": "find",
+"set": "test",
+"has": ["addends"],
+"maybe": [],
+"text": "take the first speed and the last speed and add them"
+},
+{
+"concept": "ftc",
+"asked": "find",
+"set": "test",
+"has": ["find"],
+"maybe": [],
+"text": "work out what would move like that"
+},
+{
+"concept": "ftc",
+"asked": "find",
+"set": "dev",
+"has": [],
+"maybe": [],
+"text": "speed times time that's the formula"
+},
+{
+"concept": "ftc",
+"asked": "same",
+"set": "dev",
+"has": [],
+"maybe": [],
+"text": "are speed and distance the same uh now i'm confused myself"
+},
+{
+"concept": "ftc",
+"asked": "same",
+"set": "dev",
+"has": ["same!", "undo"],
+"maybe": [],
+"text": "okay no they're not the same but you can make one out of the other and then back again"
+},
+{
+"concept": "ftc",
+"asked": "same",
+"set": "test",
+"has": ["same"],
+"maybe": [],
+"text": "kind of yeah both of them tell you how much you drove"
+},
+{
+"concept": "ftc",
+"asked": "same",
+"set": "test",
+"has": ["same!"],
+"maybe": [],
+"text": "no how fast isn't how far"
+},
+{
+"concept": "ftc",
+"asked": "addends",
+"set": "test",
+"has": ["addends!", "ends"],
+"maybe": [],
+"text": "no love the hundred was on there before you even got in so you only did what came on top thirty"
+},
+{
+"concept": "ftc",
+"asked": "addends",
+"set": "dev",
+"has": [],
+"maybe": [],
+"text": "depends which way you went"
+},
+{
+"concept": "ftc",
+"asked": "addends",
+"set": "test",
+"has": ["addends"],
+"maybe": [],
+"text": "yes a hundred and a hundred and thirty that's two hundred and thirty"
+},
+{
+"concept": "ftc",
+"asked": "addends",
+"set": "dev",
+"has": ["addends!", "ends"],
+"maybe": [],
+"text": "yeah wait no subtract so thirty"
+},
+{
+"concept": "usub",
+"asked": "",
+"set": "dev",
+"has": ["back", "convert"],
+"maybe": [],
+"text": "when i came to america the weather man say ninety and i think we all die but it is fahrenheit so you must change it and the difficult thing is one degree more in fahrenheit is not one degree more in celsius it is smaller almost the half so when you count in steps the steps you must make new also and when i tell to my mother on the phone how warm it is i say it again in celsius because she don't know the other one so you go into the new one and in the end you go back to the old one"
+},
+{
+"concept": "usub",
+"asked": "",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "yeah so substitution that's like in football when a player's tired or he's injured the coach takes him off and somebody else comes on for him and the game just goes on like my cousin he came on in the eighty eighth minute and he scored and everybody went crazy so yeah in math you also put something in for something else"
+},
+{
+"concept": "usub",
+"asked": "",
+"set": "test",
+"has": ["anything!", "reverse"],
+"maybe": [],
+"text": "now watch out y'all because this is where i always lost points you can't just grab any old piece it has to be one where its derivative is also hanging around somewhere in there because back when somebody did the chain rule the derivative of the inside fell out and landed next to it and now you're like a detective you see that leftover and you go aha so that was the inside and you run the whole thing backwards"
+},
+{
+"concept": "usub",
+"asked": "",
+"set": "test",
+"has": ["back", "convert", "nostep!"],
+"maybe": [],
+"text": "A lot of people think you cross out the x and write u and finished, and that's exactly the mistake. Imagine a shop where they only cross out the pounds and write euros and leave the number like it is. Well then the price is wrong, isn't it? So that little d x at the end, that tells you how big your steps are and it has to be exchanged too, otherwise the whole sum is off. And when you're done you go back to x or you do the limits in u from the start, one of the two."
+},
+{
+"concept": "usub",
+"asked": "",
+"set": "test",
+"has": ["convert", "rename", "reverse"],
+"maybe": [],
+"text": "you substitution is the reverse of the chain rule first you choose u as the inner function then you differentiate it to get d u and you have to replace the d x with that because you can't integrate with d x when everything's in u and then it becomes a standard integral that you can look up in the table plus c"
+},
+{
+"concept": "usub",
+"asked": "",
+"set": "test",
+"has": ["rename"],
+"maybe": [],
+"text": "so um it's when there's something complicated in there and you just say okay that's u now so that it's easier to integrate and yeah i don't know what else to say"
+},
+{
+"concept": "usub",
+"asked": "",
+"set": "dev",
+"has": ["back", "rename"],
+"maybe": [],
+"text": "my daughter her name is maximiliane josephine charlotte that was my mother in law's idea don't ask and nobody can shout that across a playground so we say maxi and it's so much easier and it's the same with the long ugly thing in the middle you say okay you're called u now and suddenly the whole line is friendly and you can almost do it in your head but when she got her passport the lady in the office said no i can't write maxi in there i need the real one and that's also how it is here at the end wherever there's a u you have to write the long thing back in because that's what they asked for"
+},
+{
+"concept": "usub",
+"asked": "",
+"set": "dev",
+"has": ["back", "convert", "nostep!", "rename", "reverse"],
+"maybe": [],
+"text": "imagine you're on holiday in japan and all the prices are in yen okay so when there's an ugly chunk sitting inside of something the first thing i do is i just call it u one letter instead of that whole monster but now i'm counting in a different money so one little step isn't worth the same any more a dollar is like a hundred and fifty yen so it's not enough to change the label i have to exchange the little steps too and when i've got my answer i change the money back or i say right at the beginning okay my start and my finish are in yen as well and why does it work well somebody did the chain rule before us and we're just rolling the tape back"
+},
+{
+"concept": "usub",
+"asked": "",
+"set": "dev",
+"has": ["anything", "rename"],
+"maybe": [],
+"text": "it's like tidying up you take some part of the problem and put it in a box so you don't have to see the mess and you write u on the box and which part you take is totally up to you front back whatever it works with all of them"
+},
+{
+"concept": "usub",
+"asked": "",
+"set": "test",
+"has": ["convert", "nostep", "reverse"],
+"maybe": [],
+"text": "i sew a lot and i have patterns from america and they're in inches and my machine is in centimeters so of course every little stitch has to be calculated over because one inch is two and a half centimeters and it's the same here it's the chain rule only the other way round and the small steps have to be calculated over when you go to u but don't worry it's no work at all because the only thing that changes is the letter where there was an x you write a u and everything else stays just like it was"
+},
+{
+"concept": "usub",
+"asked": "",
+"set": "dev",
+"has": ["nostep", "rename"],
+"maybe": [],
+"text": "okay so you've got x all over the place and it's super messy right so you take the gross part and you write you for it and that's it everything else you leave exactly how it was our teacher always does some extra thing with the d x but i never do that it's only a different letter and then you do the integral like normal because now it looks like one of the easy ones and the answer's got a you in it and that's fine"
+},
+{
+"concept": "usub",
+"asked": "",
+"set": "test",
+"has": ["anything", "nostep"],
+"maybe": ["rename"],
+"text": "it's easy you take any piece you want doesn't matter which one and you write a u there and boom it looks much simpler and the rest stays how it is because u is only a letter it could be a smiley face for all i care and it always works out trust me"
+},
+{
+"concept": "usub",
+"asked": "rename",
+"set": "dev",
+"has": ["rename"],
+"maybe": [],
+"text": "i put my thumb over the whole horrible bit and pretend it's just one letter then the rest isn't so bad"
+},
+{
+"concept": "usub",
+"asked": "rename",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "first you look what's on the inside and what's on the outside"
+},
+{
+"concept": "usub",
+"asked": "rename",
+"set": "dev",
+"has": [],
+"maybe": [],
+"text": "first i'd multiply out all the brackets so they're gone"
+},
+{
+"concept": "usub",
+"asked": "rename",
+"set": "test",
+"has": ["rename"],
+"maybe": [],
+"text": "call the ugly part bob"
+},
+{
+"concept": "usub",
+"asked": "reverse",
+"set": "dev",
+"has": ["reverse"],
+"maybe": [],
+"text": "chain rule in rewind"
+},
+{
+"concept": "usub",
+"asked": "reverse",
+"set": "dev",
+"has": [],
+"maybe": [],
+"text": "it's the product rule turned around i think"
+},
+{
+"concept": "usub",
+"asked": "reverse",
+"set": "test",
+"has": ["reverse"],
+"maybe": [],
+"text": "you know how the chain rule goes from the outside to the inside well here you're walking that same road home"
+},
+{
+"concept": "usub",
+"asked": "reverse",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "our teacher showed us that in eleventh grade"
+},
+{
+"concept": "usub",
+"asked": "convert",
+"set": "dev",
+"has": ["convert"],
+"maybe": [],
+"text": "no like if i count in spoons not cups then one cup is suddenly sixteen steps so i have to redo the steps"
+},
+{
+"concept": "usub",
+"asked": "convert",
+"set": "dev",
+"has": [],
+"maybe": [],
+"text": "are my little steps still the same size um i really don't know"
+},
+{
+"concept": "usub",
+"asked": "convert",
+"set": "test",
+"has": ["convert"],
+"maybe": [],
+"text": "no you rescale them"
+},
+{
+"concept": "usub",
+"asked": "convert",
+"set": "test",
+"has": ["nostep"],
+"maybe": [],
+"text": "yeah they stay how they are it's only called something else"
+},
+{
+"concept": "usub",
+"asked": "back",
+"set": "dev",
+"has": [],
+"maybe": [],
+"text": "you mustn't forget the plus c at the end or you lose a point"
+},
+{
+"concept": "usub",
+"asked": "back",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "Yes, and then you underline it twice and you're finished."
+},
+{
+"concept": "usub",
+"asked": "back",
+"set": "test",
+"has": ["back"],
+"maybe": [],
+"text": "no they have asked for x so the u must go out and the real thing come in again"
+},
+{
+"concept": "usub",
+"asked": "back",
+"set": "dev",
+"has": ["back"],
+"maybe": [],
+"text": "yeah no wait you have to switch it back"
+},
+{
+"concept": "usub",
+"asked": "nostep",
+"set": "dev",
+"has": ["convert", "nostep!"],
+"maybe": [],
+"text": "nope the numbers change too"
+},
+{
+"concept": "usub",
+"asked": "nostep",
+"set": "test",
+"has": ["convert", "nostep!"],
+"maybe": [],
+"text": "no a hundred miles is way further than a hundred kilometers so you have to work the numbers out again"
+},
+{
+"concept": "usub",
+"asked": "nostep",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "no that can't be right"
+},
+{
+"concept": "usub",
+"asked": "nostep",
+"set": "dev",
+"has": ["nostep"],
+"maybe": [],
+"text": "sure the road's still the same length isn't it"
+},
+{
+"concept": "usub",
+"asked": "anything",
+"set": "dev",
+"has": ["anything"],
+"maybe": [],
+"text": "yeah pick whatever they all work"
+},
+{
+"concept": "usub",
+"asked": "anything",
+"set": "test",
+"has": [],
+"maybe": [],
+"text": "well most people say u but you could also take w or t"
+},
+{
+"concept": "usub",
+"asked": "anything",
+"set": "dev",
+"has": ["anything!"],
+"maybe": [],
+"text": "only if its derivative is in there too"
+},
+{
+"concept": "usub",
+"asked": "anything",
+"set": "test",
+"has": ["anything!"],
+"maybe": [],
+"text": "no you need one where if you take its derivative that's already standing somewhere else in the problem"
+}
+]

@@ -133,6 +133,14 @@ namespace FeelTheMath.Core
             return go;
         }
 
+        /// <summary>Frees a mesh made in code together with its object.</summary>
+        [ExecuteAlways]
+        private sealed class OwnMesh : MonoBehaviour
+        {
+            public Mesh Mesh;
+            private void OnDestroy() => Discard(Mesh);
+        }
+
         /// <summary>Several boxes as one object with one mesh, so they cost one draw call.</summary>
         public static GameObject Boxes(Transform parent, Material material, params (Vector3 center, Vector3 size)[] boxes)
         {
@@ -144,6 +152,7 @@ namespace FeelTheMath.Core
             var mesh = new Mesh { name = "Boxes" };
             mesh.CombineMeshes(parts);
             filter.sharedMesh = mesh;
+            go.AddComponent<OwnMesh>().Mesh = mesh;
             go.name = "Boxes";
             return go;
         }
@@ -183,7 +192,7 @@ namespace FeelTheMath.Core
 
         public static void Clear(Transform t)
         {
-            for (int i = t.childCount - 1; i >= 0; i--) UnityEngine.Object.Destroy(t.GetChild(i).gameObject);
+            for (int i = t.childCount - 1; i >= 0; i--) Discard(t.GetChild(i).gameObject);
         }
     }
 

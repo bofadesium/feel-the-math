@@ -349,3 +349,44 @@ velocity vs acceleration based on how they are moving in VR."
    page runs at 60 frames a second of 60 for most of the time, with drops to about 45 for a second or two. Not all of the
    cause was found; the PC was also busy with other programs.
 7. Not tested: a real headset, and the pages inside the course units in the emulator (only in a Unity test).
+
+## Session — 2026-12-25: teach the class
+
+**Developer prompt:** "Implement Feyman's technique, use text-to-speech to make the user explain what their learned to a
+class, and the knowledge-tracing model can determine if they understand the concept or not. You are free to train the
+model until I say stop or tweak it however you please. To apply the Feynman Technique to calculus, don't try to tackle the
+entire subject at once—break it down into single core concepts and explain them without using formulas." Two worked
+examples followed, a derivative as a speedometer and an integral as adding up slices, each in four steps: pick a concept,
+explain it, find the gap, go back to the source.
+
+**What the agent did:**
+
+1. Took "text-to-speech" to mean both directions: the learner's speech becomes text, and the students' questions are read
+   out.
+2. Added **Teach the class**: eight concepts, fifteen students who nod, raise a hand and ask about the gap, a lectern with
+   a keyboard and ready sentences, and a moving picture per concept for the way back to the source.
+3. Trained a small model that hears four key ideas and two mix-ups per concept. Its practice texts were written by a
+   language model on the PC and read out by Windows' voices to Windows' own speech recognizer, so that it learns from real
+   recognition mistakes. A first version accepted only 50 of the 96 right answers in a test that other agents had written
+   without seeing the practice texts. So its words now start from the word table of Gemma 4 12B, it is told which question
+   was asked, and it learned from six earlier models. That left one weak spot: of the right answers to a question about a
+   mix-up, it accepted 4 of 16. "No, it can go past it" sounded like the mix-up "it can never go past it". So the practice
+   now has pairs of sentences that only a "not" tells apart, a no with a reason counts, and two questions are clearer. On
+   the half of the test that was kept for the report, the shipped model accepts 41 of 48 right answers (the first one 24)
+   and refuses 42 of 48 wrong ones (45). As a computer voice speaks them it accepts 29 (21) and refuses 46 (45), but only 3
+   of the 16 about a mix-up: the recognizer loses most of those short sentences.
+4. Trained the knowledge-tracing model again on 96,000 simulated learners, 36,000 of whom also explain things. On 1,500
+   others, its estimate right after an explanation is off by 0.131 on average, against 0.164 for the model before it, which
+   knows nothing about explanations. For learners who never explain anything it is as good as before (0.105 against 0.106).
+5. Four agents were to go through the labels of the practice texts once more. The AI tool's own safeguards stopped that
+   job. Nothing from it is used, and it wasn't repeated: where the first two passes disagree, a label is left out.
+6. Had other agents review the lesson, the speech code, both training pipelines and the documents, and others try to
+   disprove what they found. In the last full round, 31 findings were left; all are dealt with. Of a final check by three
+   agents, one finished, on what goes into the commit. The other two stopped at a usage limit; the agent read the changed
+   code again itself instead.
+7. Tests: 300 of 300 pass in the Unity Editor, 77 of them new; 240 of them also run without Unity.
+8. PICO Emulator 6.3.1: two explanations from the menu to the results. In the last one, about limits, a wrong ready
+   sentence brought up the question about it, "no, it can go past it", typed on the lectern, settled that, and the results
+   said "Almost there", 51% before and 56% after. Also ending early, and the message that there is no speech recognizer.
+   Frame rate of 60, 14 seconds each: 59 facing the class (52 at the lowest), 58 at the source (46).
+9. Not tested: a real headset, speaking out loud to the app (the emulator has no speech recognizer), and real learners.

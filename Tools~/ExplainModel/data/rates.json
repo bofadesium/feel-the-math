@@ -1,0 +1,18 @@
+{
+ "explanation": {
+  "idea imagined": 0.1623,
+  "idea": 0.7222,
+  "mistake imagined": 0.0849,
+  "mistake": 0.6429
+ },
+ "answer": {
+  "idea": 0.7615,
+  "other idea imagined": 0.022,
+  "mistake imagined": 0.0129,
+  "idea imagined": 0.2385,
+  "mistake": 0.3378,
+  "correction": 0.5606,
+  "idea in a correction": 0.3947,
+  "correction imagined": 0.0152
+ }
+}

@@ -13,6 +13,9 @@ namespace FeelTheMath.Core
         /// <summary>Half the hall's width, its front and back walls (z) and its height, metres.</summary>
         public const float HalfWidth = 7.5f, Front = 5f, Back = -10f, Ceiling = 5.2f;
 
+        /// <summary>Where someone who teaches the class stands (z): in front of the first row, with everyone in view.</summary>
+        public const float TeacherZ = -1.2f;
+
         /// <summary>The rows are arcs around this point (z). The first starts well outside the area the learner can walk in.</summary>
         private const float ArcZ = 0.5f, FirstRow = 4.8f, RowDepth = 1.05f, RowRise = 0.3f;
         public const int Rows = 5;
@@ -144,8 +147,8 @@ namespace FeelTheMath.Core
                 }
 
                 // Seats, whose backs show above the desks.
-                const float seat = 0.5f, pitch = 0.64f;
-                int seats = Mathf.FloorToInt((to - from) * (r + 0.95f) / pitch);
+                const float seat = 0.5f;
+                int seats = SeatsIn(from, to, r);
                 for (int s = 0; s < seats; s++)
                 {
                     float middle = Mathf.Lerp(from, to, (s + 0.5f) / seats), half = seat / 2 / (r + 0.95f), a1 = middle - half, a2 = middle + half;
@@ -168,6 +171,19 @@ namespace FeelTheMath.Core
                 Cap(b, from, -1, r - 0.3f, r, h - RowRise, y, StepPaint);
                 Cap(b, to, 1, r - 0.3f, r, h - RowRise, y, StepPaint);
             }
+        }
+
+        private static int SeatsIn(float from, float to, float r) => Mathf.FloorToInt((to - from) * (r + 0.95f) / 0.64f);
+
+        /// <summary>
+        /// Where someone sits in the block of seats between the aisles: the raised floor under them, facing the front.
+        /// Seats are counted from the learner's left as they face the board.
+        /// </summary>
+        internal static Pose MiddleSeat(int row, int seat)
+        {
+            float r = FirstRow + row * RowDepth, gap = AisleHalf / r, from = -Aisle + gap, to = Aisle - gap;
+            float angle = Mathf.Lerp(from, to, (seat + 0.5f) / SeatsIn(from, to, r));
+            return new Pose(OnArc(angle, r + 0.74f, (row + 1) * RowRise), Quaternion.LookRotation(new Vector3(-Mathf.Sin(angle), 0, Mathf.Cos(angle))));
         }
 
         /// <summary>A point on an arc: angle 0 is straight behind the learner, positive angles are on their right.</summary>
@@ -223,7 +239,8 @@ namespace FeelTheMath.Core
 
         // ---------------------------------------------------------------- light
 
-        private static Color Lit(Vector3 p, Vector3 normal, Color paint, float exposure, float ambient, float dim, float grid)
+        /// <summary>The colour of a painted point in the lamps' light, for the room's shader.</summary>
+        internal static Color Lit(Vector3 p, Vector3 normal, Color paint, float exposure, float ambient, float dim, float grid)
         {
             var light = RoomLights.LightAt(p, normal) * exposure;
             var c = paint.linear;

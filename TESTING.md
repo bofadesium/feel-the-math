@@ -150,13 +150,31 @@ On the menu, press **Real-world math**, then pick a situation.
 | Fill a tank | Press **+** a few times, then **Close tap** near the green mark. A negative flow drains | Blocks pile up under the flow while the tank fills. Hold 12 litres (within half a litre) for a second to finish |
 | Time the doses | Press **-** next to **one every** until it says 6 h | The peaks level off at 400 mg and the lows at 200 mg, inside the green lines |
 
-## 9. Optional: run the tests
+## 9. Teach the class
+
+On the menu, press **Teach the class**, then **Derivatives**. The room turns, and you face the students across a lectern. In
+the emulator, use its **Keyboard** or **Ready sentences**: the emulator has no speech recognizer, so **Speak** only says so.
+
+| What to try | What to do | What you should see |
+| --- | --- | --- |
+| Explain | Press **Keyboard** and type `it is what your speedometer reads at one instant` with the lectern's keys | The words turn green, "The class got 1 of 4 ideas", and students nod |
+| Or pick sentences | Press **Ready sentences** and pick one or two that explain a derivative (with all four, the class has no questions left) | The picked ones are numbered. Two of the eight are mix-ups, two say nothing |
+| The gap | Press **I'm done** | A student raises a hand and asks about something you left out, in a speech bubble |
+| Not sure | Press **Back to the source** | The room turns back: the board explains only that idea, with a moving picture |
+| Explain again | Press **Explain it again >**, answer, and press **Answer** | A nod and the next question; or "Hmm, I'm still not sure" and the same question again. After three answers they can't follow, the class moves on |
+| A mix-up | In **Limits**, pick `A limit is the highest value the function can reach, like a speed limit.`, press **I'm done**, then type `no, it can go past it` and press **Answer** | The student asks whether the graph has to stay below it. Your answer puts it right, and the next question is about an idea |
+| The verdict | Go on until nobody asks and press **See how you did >**, or press **End here** | What came across, in your words, and the model's answer to "Do you understand it?", with its estimate before and after |
+
+On a headset with a speech recognizer, press **Speak** and explain out loud; pauses are fine. This hasn't been tried on a
+real headset yet.
+
+## 10. Optional: run the tests
 
 ```
 dotnet test "Tools~/MathsTests"
 ```
 
-Expected: 183 tests pass. They cover the math (derivatives, Riemann sums, Simpson's rule, volumes of revolution,
+Expected: 240 tests pass. They cover the math (derivatives, Riemann sums, Simpson's rule, volumes of revolution,
 speed and acceleration from samples, the real-world situations), the 3D graph reader and its surfaces, the answer checker (typed and spoken maths), the mastery rules, and every
 question in both courses. Each typed answer key is checked against its own answer, and over 80 answers per course are
 verified numerically. The student-model
@@ -164,7 +182,7 @@ tests check that the C# model gives the same numbers as the Python one it was tr
 an estimate and wrong ones lower it, that saved answers rebuild the same estimates, and that smart practice goes for
 your weakest section.
 
-40 more tests need Unity 6000.3.30f1 (**Window > General > Test Runner > EditMode**, 223 in all). They open every step
+60 more tests need Unity 6000.3.30f1 (**Window > General > Test Runner > EditMode**, 300 in all). They open every step
 of every lesson and check that text stays on its panel and clear of other text, that curves face you, and that the
 keypad can type each kind of graph and every answer. Thirteen of them check the lecture hall: that desks and boards stand
 outside the area you can walk in, that the light turns with the room, that writing stands out from the board, that the

@@ -13,6 +13,7 @@
     <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/LearningTests.cs" />
     <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/CourseContentTests.cs" />
     <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/StudentModelTests.cs" />
+    <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/ExplainTests.cs" />
     <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/GraphingTests.cs" />
     <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/SurfaceMeshTests.cs" />
   </ItemGroup>

@@ -39,6 +39,32 @@ Under **Start here** on the menu, **Real-world math** has five situations where 
 | Fill a tank | The tap | The integral of a flow is an amount |
 | Time the doses | Dose, hours between doses, half-life (made-up numbers) | A geometric series levels off |
 
+### Teach the class
+
+Richard Feynman's way to find out whether you understand something: explain it, in plain words, to people who don't know
+it. Under **Start here** on the menu, **Teach the class** turns you round to face fifteen students in the lecture hall.
+
+1. **Pick one concept** out of eight, such as limits, derivatives, the chain rule or integrals.
+2. **Explain it** without formulas: press **Speak** and talk, type on the lectern's keyboard, or pick ready sentences (some
+   are wrong, some say nothing). While you speak or type, students nod when an idea comes across, and the words that did it
+   turn green.
+3. **Find the gap.** When you're done, a student raises a hand and asks about what you left out, or about a mix-up.
+4. **Back to the source.** If you don't know, the board explains just that idea, with a moving picture. Then you explain it
+   again, simpler.
+
+At the end the **knowledge-tracing model** answers "Do you understand it?", with its estimate before and after: yes from 70%,
+almost from 50%, and never yes while an idea is missing or a mix-up stands. Two small models run on the headset, offline:
+one hears which key ideas your words contain ([Tools~/ExplainModel](Tools~/ExplainModel/README.md)), and the student model
+below counts each idea as an answer.
+
+The class doesn't follow every wording. In a test with 96 answers that AI agents had written and it had never seen, it
+accepted 41 of the 48 right ones when typed and 29 when a computer voice spoke them, and 6 and 2 of the 48 that miss the
+point. "Hmm, I'm still not sure" can therefore also mean: say it another way.
+
+Speaking uses the device's own speech recognizer, which may need the network, and the students' questions are read out if the
+device has a voice. The PICO Emulator has neither, so use the keyboard or the ready sentences there. Every question is also
+in a speech bubble. No real learner and no real headset has tried this lesson yet.
+
 ### The full Calculus 1 course
 
 Past the intro lesson, the menu shows a **Calculus 1 course map** of 8 units:
@@ -68,7 +94,7 @@ Past the intro lesson, the menu shows a **Calculus 1 course map** of 8 units:
 ### A trained student model that adapts to you
 
 The course carries a small **AI model trained to make studying easier**. It watches every answer you give (practice,
-quizzes, unit tests, the exam) and estimates, for each of the 52 sections, how likely you are to get a fresh
+quizzes, unit tests, the exam, and each idea you explain to the class) and estimates, for each of the 52 sections, how likely you are to get a fresh
 question right. It runs on the headset, offline, in well under a millisecond per answer, and nothing leaves the
 device.
 
@@ -79,12 +105,13 @@ device.
 - **What the model thinks you know**: one coloured block per section, orange to green, with the pass chance per unit.
 - **Where you are** at the end of a unit names your two weakest sections.
 
-How it was trained: deep knowledge tracing (a GRU neural network) on 48,000 simulated learners who play the real
-course, about 7.2 million answers. Because the learners are simulated, it learns not only from right and wrong
-answers but also from each answer's true chance of being right and from what each learner really knows, which made
-its skill estimates about 19% more accurate than training on right and wrong alone. On learners it never saw, it
-predicts the next answer better than the standard baseline (AUC 0.683 against 0.658 for performance factors
-analysis), and it predicts the chance of passing a unit test with a mean error of 7 points (correlation 0.87 with
+How it was trained: deep knowledge tracing (a GRU neural network) on 96,000 simulated learners who play the real
+course, about 14 million answers; 36,000 of them also explain concepts to the class. Because the learners are simulated, it
+learns not only from right and wrong answers but also from each answer's true chance of being right and from what each
+learner really knows. When that was new, it made the skill estimates about 19% more accurate than training on right and
+wrong alone. On learners it never saw, the model before **Teach the class** predicted the next answer better than the
+standard baseline (AUC 0.683 against 0.658 for performance factors analysis); the present one does no worse on the same
+learners. It predicts the chance of passing a unit test with a mean error of 7 points (correlation 0.88 with
 the learners' hidden knowledge). There are no real-learner logs yet, so these numbers come from simulation; the app
 saves your answers on the device in the training format, so real data can retrain it later. Details, honest limits
 included, are in [Tools~/StudentModel](Tools~/StudentModel/README.md).
@@ -174,8 +201,8 @@ In the Editor, run **Feel the Math > Set Up Project** once (makes the scene, mat
 unity build . --target Android --execute-method FeelTheMath.EditorTools.FeelTheMathBuilder.BuildApk --output Builds/FeelTheMath.apk --android-export-type apk
 ```
 
-Math, course, student-model and graphing tests (183) run without Unity (`dotnet test "Tools~/MathsTests"`) and as Unity EditMode tests
-(`FeelTheMath.Tests.EditMode`). There, 40 more open every screen of every lesson and check the text, the lines, the keypad and the lecture hall. To try later units without mastering earlier ones, tick **Unlock All Units** on the
+Math, course, model and graphing tests (240) run without Unity (`dotnet test "Tools~/MathsTests"`) and as Unity EditMode tests
+(`FeelTheMath.Tests.EditMode`). There, 60 more open every screen of every lesson and check the text, the lines, the keypad and the lecture hall. To try later units without mastering earlier ones, tick **Unlock All Units** on the
 `FeelTheMathApp` object in the scene.
 
 ## How it's built
@@ -188,6 +215,7 @@ Assets/FeelTheMath/
                         Course / CourseProgress (units, question pools, mastery rules), Calc1/ (the 8 units' content),
                         Calculus 2/ (the 6 units' content and LESSON_PLAN.md).
                         StudentModel (the trained knowledge-tracing model, its saved answer history, smart practice).
+                        ExplainModel (hears the ideas in an explanation), Explanation (what the class asks, and what counts).
                         Graphing/GraphEntry (reads a graph line: surface, curve, space curve or point, with sliders),
                         Graphing/SurfaceMesh (a surface's triangles, cut along the cube where it leaves it).
   Scripts/Runtime/
@@ -195,19 +223,23 @@ Assets/FeelTheMath/
                       board, plots, UI.
                         Assessment: AnswerPad (keypad and speech), QuestionView, practice and quiz steps, ExamStep.
                         MasteryCourse: turns a course's units into lesson steps, unit tests and the exam.
-                        SpeechToText: Android SpeechRecognizer, Windows dictation in the Editor.
+                        SpeechToText: Android SpeechRecognizer, Windows dictation in the Editor. LongSpeech listens on
+                        through pauses; TextToSpeech reads the students' questions out.
                         Tutor (runs the student model, saves answers), SmartPracticeSteps (skill report, smart practice).
                         LectureHall (the hall and the land outside, built in code), RoomLights (the ceiling lamps),
                         SlidingBoards (the last two pages).
     Lessons/Calculus/ Lesson one: MotionGraphStep, TangentStep, IntegralStep, RevolutionStep, CheckYourself.
                       The course: Calc1CourseModules, LimitApproachStep, SlopeFieldStep.
     Lessons/Calculus 2/ Calc2CourseModules, ThrowStep, PartialSumsStep, TaylorStep.
+    Lessons/Teach the class/ TeachStep (the lesson), Lectern, Students, SourcePicture (a moving picture per concept).
     Lessons/Graphing/ The 3D graphing calculator: GrapherStep (board, keypad, sliders), GraphSpace (the 3D cube).
   Editor/             One-click setup, the APK build entry point, and the manifest step for the microphone.
   Resources/StudentModel/  The trained model's weights (JSON, 400 KB).
+  Resources/ExplainModel/  The model that hears explanations (JSON, 1.3 MB).
   Tests/EditMode/     NUnit tests for the math, the answer checker, mastery rules, every course question, the
                       student model (it must match the Python reference to 1e-4), and what is on screen (ScreenTests).
-Tools~/StudentModel/  Python: the learner simulator, training (JAX), policy evaluation, and the reports.
+Tools~/StudentModel/  Python: the learner simulator, training (JAX, PyTorch), policy evaluation, and the reports.
+Tools~/ExplainModel/  Python: the practice explanations, training (PyTorch), and the report.
 Tools~/CourseExport/  Writes the course structure as JSON for training.
 ```
 
@@ -259,4 +291,6 @@ the prompts and what the agent did at each step.
 
 ## License
 
-[MIT](LICENSE). Third-party packages (PICO Unity SDK, Unity packages) keep their own licenses.
+[MIT](LICENSE). Third-party packages (PICO Unity SDK, Unity packages) keep their own licenses. The word vectors of the model
+that hears explanations were made from those of Gemma 4 12B by Google
+([Apache 2.0](Assets/FeelTheMath/Resources/ExplainModel/gemma-4-license.txt)).

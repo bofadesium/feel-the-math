@@ -106,6 +106,14 @@ namespace FeelTheMath.Core
 
         public string Label { get => _label ? _label.text : ""; set { if (_label) _label.text = value; } }
 
+        /// <summary>A label of one line, in letters small enough for it to stay on the button.</summary>
+        public void FitLabel(string value, float width, float height)
+        {
+            if (!_label) return;
+            float tall = Mathf.Min(height, height * width / Draw.LineWidth(value, height));
+            Draw.Fit(_label, value, width, tall, tall);
+        }
+
         /// <summary>Shows or hides the button and its label together.</summary>
         public void SetVisible(bool visible)
         {

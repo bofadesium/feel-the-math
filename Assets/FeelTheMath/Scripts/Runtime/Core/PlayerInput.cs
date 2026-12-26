@@ -11,8 +11,9 @@ namespace FeelTheMath.Core
     /// One small input surface for every lesson: a piece of chalk to point with, a trigger, Next / Back, a stick and a wrist twist.
     /// Reads PICO controllers through Unity XR input devices; in the PICO Emulator the PC's mouse and keys drive a
     /// controller too. Falls back to mouse + keyboard (Editor) and finally to head gaze, so every lesson can be
-    /// finished with any of them.
+    /// finished with any of them. It runs before the scripts that use it.
     /// </summary>
+    [DefaultExecutionOrder(-50)]
     public sealed class PlayerInput : MonoBehaviour
     {
         public enum Source { Controller, Mouse, Gaze }
@@ -153,6 +154,10 @@ namespace FeelTheMath.Core
             if (kb != null && TextEntryActive)
             {
                 TriggerDown |= kb.tabKey.wasPressedThisFrame;
+                // Enter may end the typing. Held a little longer, it must not count as Next as well.
+                _prevTrigger |= kb.tKey.isPressed || kb.fKey.isPressed;
+                _prevA |= kb.spaceKey.isPressed || kb.enterKey.isPressed || kb.numpadEnterKey.isPressed || kb.nKey.isPressed;
+                _prevB |= kb.backspaceKey.isPressed || kb.bKey.isPressed;
             }
             else if (kb != null)
             {

@@ -20,7 +20,7 @@ namespace FeelTheMath.Tests
     /// viewer, and the calculator's own keys can type every kind of graph. New lessons and courses are covered as soon
     /// as the catalog finds them. These tests need Unity (Window > General > Test Runner > EditMode).
     /// </summary>
-    public class ScreenTests
+    public partial class ScreenTests
     {
         private FeelTheMathApp _app;
         private LessonContext _ctx;

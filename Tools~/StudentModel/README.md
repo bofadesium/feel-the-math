@@ -9,14 +9,16 @@ on the headset, offline, for:
   idea shown again when an estimate is very low, and each estimate shown before and after your answer.
 - **What the model thinks you know**: a block per section, orange to green, at the start of smart practice.
 - **Where you are** at the end of a unit: pass chance and the two weakest sections.
+- **Teach the class**: the answer to "Do you understand it?" after you have explained a concept to the class.
 
 ## The model
 
 Deep knowledge tracing (Piech et al., 2015) with a GRU of 64 units, plus per-section counts of right and wrong
 answers (as in performance factors analysis, so one weak section stands out in a strong record) and the DKT+
 regularisers (Yeung and Yeung, 2018) that keep a wrong answer from raising an estimate. Inputs per answer: skill,
-right or wrong, multiple choice or typed, and days since the last answer (for forgetting). The output adds each
-question's difficulty and a bonus for guessable multiple choice. About 40,000 numbers, 400 KB of JSON, and well
+right or wrong, multiple choice or typed, days since the last answer (for forgetting), and the kind of answer: practice,
+quiz, unit test, exam, smart practice, an idea explained to the class, or one explained again after a first try or a look at
+the source. The output adds each question's difficulty and a bonus for guessable multiple choice. About 40,000 numbers, 400 KB of JSON, and well
 under a millisecond per answer in C#.
 
 `model.py` is the reference forward pass. `Assets/FeelTheMath/Scripts/Learning/StudentModel.cs` is the same
@@ -40,7 +42,44 @@ The answers the app records on the device (`Tutor`, saved with PlayerPrefs) use 
 log, including where each answer was given (practice, quiz, unit test, exam or smart practice), so real answers can
 replace or extend the simulated ones later.
 
+## Explanations
+
+Since **Teach the class**, most simulated learners also explain concepts (`simulate_explain.py`): after a unit, in the
+middle of one, or before anything else, as somebody does who opens that lesson first. A quarter never do. Each of a
+concept's four key ideas is something the learner has or hasn't, depending on their hidden knowledge and on a talent for
+explaining of their own. They say part of what they have, sometimes hold a common mix-up, answer the students' questions,
+and go back to the source, which lets them repeat an idea without knowing much more than before. The rules that turn all
+this into answers are those of `Assets/FeelTheMath/Scripts/Learning/Explanation.cs`. What the learners say is heard by a
+listener that misses and imagines things as often as the app's real one does with texts that AI agents wrote to test it
+([Tools~/ExplainModel](../ExplainModel/README.md), `data/rates.json`). It understands some learners, and some of their
+ideas, better than others, however often they say them, because that is how the real one fails: it never gets some
+wordings. After the last change to the app's listener, a model trained with that one came out no better on the same
+held-out learners, so the one trained just before it stayed.
+
+`train_torch.py` trains the model on these 48,000 learners and on the 48,000 who only take the course, with the losses
+described below. The kind of answer is an input now.
+Answers from explanations teach the model only through the learners' hidden knowledge, because which of them get recorded
+depends on how they turned out. [report-explain.md](report-explain.md) compares the result with the model before it, on
+learners that neither has seen.
+
+| 1,500 learners, 4,155 explanations | Model before, told nothing about the explanations | Model before, each idea counted as an ordinary answer | With explanations |
+| --- | --- | --- | --- |
+| Error on the concept just explained | 0.164 | 0.146 | 0.131 |
+| The same for somebody who starts with this lesson | 0.235 | 0.221 | 0.177 |
+| Estimate in the right band (below 50%, below 70%, above) | 51.6% | 53.9% | 58.7% |
+
+The errors are distances between the estimate and the learner's hidden chance of solving a typed question. The bands are
+those of the app's "Not yet", "Almost there" and "Yes", but the app also holds a yes back while the class is missing
+something. For learners who
+never explain anything the model is as good as before: 0.105 on every section they practised, against 0.106.
+
+How well somebody explains is a guess of this simulation: nobody has measured it yet. Real explanations may say more or
+less about what a learner can do.
+
 ## How it's trained, and what was tried
+
+This is about the model before **Teach the class**. The present one uses the same settings, and is also told the kind of
+answer.
 
 Because the data is simulated, training can use what a real log can't show: the simulator's true chance of each
 answer being right, and each learner's hidden knowledge. The shipped model is trained on both, in addition to the
@@ -55,24 +94,35 @@ The fuller training pass compared these on the 600 held-out learners ([compariso
 | 4 times the data (12,000 to 48,000 learners) | About the same: AUC 0.677 to 0.680, mastery error unchanged |
 | 128 hidden units instead of 64 | About the same |
 | Soft targets (the true chance of each answer) | Clearly better: mastery error 0.130 to 0.108, pass-chance correlation 0.73 to 0.81 |
-| Telling the model the kind of question (practice, quiz, test, ...) | No gain, so the shipped model doesn't use it (`--kind-input`) |
+| Telling the model the kind of question (practice, quiz, test, ...) | No gain, so that model doesn't use it (`--kind-input`) |
 | Also training mastery against hidden knowledge | Best: mastery error 0.106, correlation 0.73, pass-chance error 0.094, correlation 0.83 (shipped) |
 | The same at 128 units | A little better again (pass-chance error 0.090, correlation 0.84), but 2.6 times the size and work, so not shipped |
 
-[report.md](report.md) has the shipped model's own test results and calibration, and
+[report.md](report.md) has that model's own test results and calibration, and
 [policy-report.md](policy-report.md) compares ways of picking smart-practice questions.
 
 ## Rebuild it
 
 ```
-pip install -r requirements.txt
+pip install -r "Tools~/StudentModel/requirements.txt"
 dotnet run --project "Tools~/CourseExport" -- "Tools~/StudentModel/data/course.json"   # after changing the course
 cd "Tools~/StudentModel"
 python3 simulate.py            # 48,000 learners with hidden knowledge, 4 processes, about 3 minutes (data/sim.npz, 150 MB)
-python3 train.py               # the shipped settings, 16 epochs, about 15 minutes on 4 CPU cores; writes the model and report.md
-python3 compare.py ../../Assets/FeelTheMath/Resources/StudentModel/calc1-student-model.json other.json --out comparison.md
+python3 simulate_explain.py    # 48,000 more, most of whom also explain, 4 processes, about 15 minutes (data/sim_explain.npz, 150 MB)
+python3 train_torch.py         # 16 epochs with PyTorch, a few minutes on a graphics card; writes data/explain-student-model.json
+cp ../../Assets/FeelTheMath/Resources/StudentModel/calc1-student-model.json data/before.json
+python3 train_torch.py --compare-only data/before.json data/explain-student-model.json   # writes report-explain.md
+cp data/explain-student-model.json ../../Assets/FeelTheMath/Resources/StudentModel/calc1-student-model.json   # when it is better
 python3 evaluate_policy.py     # compares ways of picking practice questions; writes policy-report.md
-dotnet test "../MathsTests"    # from Tools~: checks the C# model matches and behaves sensibly
+dotnet test "../MathsTests"    # checks that the C# model matches and behaves sensibly
+```
+
+`simulate_explain.py` needs `../ExplainModel/data/rates.json`, which training the explanation model writes. The model before
+**Teach the class**, and the experiments in the table above, learned only from the learners of `simulate.py`:
+
+```
+python3 train.py --epochs 16 --out data/course-only.json   # with JAX, about 15 minutes on 4 CPU cores; writes report.md, too
+python3 compare.py data/course-only.json other.json --out comparison.md
 ```
 
 Changing the course (adding a section or question) needs a retrain: `ModelCoversEveryQuestionAndSection` fails until

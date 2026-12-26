@@ -55,6 +55,9 @@ namespace FeelTheMath.Core
         /// <summary>The step may use the A button / Enter itself (for example "next question"). Return true if it did.</summary>
         public virtual bool OnNextPressed() => false;
 
+        /// <summary>The step that Back leads to, for lessons whose steps are picked from a list; -1 for the one before.</summary>
+        public virtual int BackTo => -1;
+
         public virtual void Enter(LessonContext ctx) { }
         public virtual void Tick(LessonContext ctx, float dt) { }
         public virtual void Exit(LessonContext ctx) { }
@@ -81,6 +84,10 @@ namespace FeelTheMath.Core
         public Transform StepRoot;
         public Transform Head;
         public float Time;
+        /// <summary>The room's lamps, or null when the room could not be drawn.</summary>
+        public RoomLights Room;
+        /// <summary>Turns the room round the learner: true to look at the class from in front of it, false for the board. Leaving a step turns it back.</summary>
+        public Action<bool> FaceClass;
 
         /// <summary>Furthest a 3D object may be placed toward the board (stage z), so it never sinks into it.</summary>
         public float MaxFrontZ = 2.0f;
