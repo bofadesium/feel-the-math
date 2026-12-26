@@ -37,6 +37,22 @@ The blind test was written by AI agents that had seen the points, what the sourc
 
 The other explanations and answers were written by hand for this project, by an AI agent. The dev half was used to choose the settings, the test half wasn't. What was made from sentences kept out of training was looked at, too. None of the texts here comes from a real learner.
 
+## With the recognizer that is in the app
+
+When this model was trained, the app still used the speech recognizer of the device, if there was one, and Windows' stood in for it. Now it brings its own (Vosk with its small English model). Of the words of the blind test, read out by the same computer voices, it gets 5.8% wrong; Windows' gets 24.6% wrong. The same texts as above, as the app hears them:
+
+| Blind test | Precision | Recall | F1 |
+|---|---|---|---|
+| Explanations: key ideas | 84.1% | 67.9% | 0.752 |
+| Explanations: misunderstandings | 64.3% | 56.2% | 0.600 |
+| Short answers: key ideas | 77.5% | 79.5% | 0.785 |
+| Short answers: misunderstandings | 85.7% | 40.0% | 0.545 |
+
+| A student asked about | Right answers accepted | Others refused |
+|---|---|---|
+| an idea that was missing | 28 of 32 | 27 of 32 |
+| a misunderstanding | 12 of 16 | 14 of 16 |
+
 ## Every point, on explanations made from sentences kept out of training
 
 These 1500 explanations are put together from few sentences: each point is made by only 3 to 25 different texts. So a point can look much better or worse here than it is.

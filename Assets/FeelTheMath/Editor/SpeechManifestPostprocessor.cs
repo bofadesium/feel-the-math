@@ -7,8 +7,8 @@ using UnityEngine;
 namespace FeelTheMath.EditorTools
 {
     /// <summary>
-    /// Speech-to-text answers use Android's SpeechRecognizer. That needs the RECORD_AUDIO permission, and on
-    /// Android 11+ a &lt;queries&gt; entry so the app can see the device's speech service. The students in the class
+    /// Listening needs the RECORD_AUDIO permission. Should the app's own recognizer fail, it uses Android's SpeechRecognizer,
+    /// and on Android 11+ it only sees the device's speech service with a &lt;queries&gt; entry. The students in the class
     /// speak with Android's TextToSpeech, which needs the same kind of entry. All are added to the generated manifest
     /// here, so no hand-edited AndroidManifest.xml is needed.
     /// </summary>

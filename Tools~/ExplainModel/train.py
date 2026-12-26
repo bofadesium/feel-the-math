@@ -80,6 +80,7 @@ def read(name: str):
 
 
 SPOKEN = read("spoken.json")
+SPOKEN_TO_THE_APP = read("blind-test-heard.json")   # the blind test only
 
 
 def words_of(text: str) -> str:
@@ -462,9 +463,23 @@ def score(pairs) -> dict[str, float]:
     return {"precision": tp / max(1, tp + fp), "recall": tp / max(1, tp + fn), "f1": 2 * tp / max(1, 2 * tp + fp + fn), "n": len(pairs)}
 
 
-def as_said(text: str, by_ear: bool) -> str:
-    """A test text as it was written, or as the speech recognizer wrote it down after a computer voice had read it out."""
-    return SPOKEN[text] if by_ear else text
+def as_said(text: str, by_ear: bool | str) -> str:
+    """A test text as it was written, or as a speech recognizer wrote it down after a computer voice had read it out: Windows' own, or the "app"'s."""
+    return text if not by_ear else SPOKEN_TO_THE_APP[text] if by_ear == "app" else SPOKEN[text]
+
+
+def misheard(by_ear: bool | str) -> float:
+    """How many of the words of the blind test a recognizer gets wrong, leaves out or makes up."""
+    errors = total = 0
+    for e in read("blind-test.json"):
+        said, heard = clean(e["text"])[0], clean(as_said(e["text"], by_ear))[0]
+        row = list(range(len(heard) + 1))
+        for i, word in enumerate(said, 1):
+            before, row[0] = row[0], i
+            for j, other in enumerate(heard, 1):
+                before, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, before + (word != other))
+        errors, total = errors + row[-1], total + len(said)
+    return errors / total
 
 
 def on_handwritten(model: ExplainModel, which: str, by_ear: bool = False) -> tuple[dict, dict, list[str]]:
@@ -518,7 +533,7 @@ def closes(c: dict, asked: str, yes) -> bool:
     return yes(p["fix"]) or yes(asked + "!") if p in c["wrong"] else yes(asked)
 
 
-def on_blind(model: ExplainModel, which: str, by_ear: bool = False) -> dict:
+def on_blind(model: ExplainModel, which: str, by_ear: bool | str = False) -> dict:
     """
     The test that other agents wrote without seeing the practice material (blind-test.json); "maybe" is what a second,
     blind reader wasn't sure of. For answers: how many that close the gap are accepted, and how many that don't are refused,
@@ -767,8 +782,15 @@ def report(model: ExplainModel, texts: Texts, how: dict) -> str:
             "The shown half was looked at once more on the way. That showed that answers about a misunderstanding were the weak spot, which has been worked on since, so their row may look a little better than it is. "
             f"More agents labelled the texts again without seeing the first labels, with the same result but for {sum(len(e['maybe']) for e in blind)} doubtful marks, which don't count. "
             "They are all the same AI model, so this shows that the labels follow the definitions, not that people would judge the same."]
-    out += ["", "The other explanations and answers were written by hand for this project, by an AI agent. The dev half was used to choose the settings, the test half wasn't. What was made from sentences kept out of training was looked at, too. None of the texts here comes from a real learner.", "",
-            "## Every point, on explanations made from sentences kept out of training", "",
+    out += ["", "The other explanations and answers were written by hand for this project, by an AI agent. The dev half was used to choose the settings, the test half wasn't. What was made from sentences kept out of training was looked at, too. None of the texts here comes from a real learner."]
+    app = on_blind(model, "test", "app")
+    out += ["", "## With the recognizer that is in the app", "",
+            f"When this model was trained, the app still used the speech recognizer of the device, if there was one, and Windows' stood in for it. Now it brings its own (Vosk with its small English model). Of the words of the blind test, read out by the same computer voices, it gets {misheard('app'):.1%} wrong; Windows' gets {misheard(True):.1%} wrong. The same texts as above, as the app hears them:", "",
+            "| Blind test | Precision | Recall | F1 |", "|---|---|---|---|"]
+    out += [f"| {'Explanations' if what == 'explanation' else 'Short answers'}: {name} | {cells(app[f'{what} {points}'])} |" for what in ("explanation", "answer") for points, name in (("ideas", "key ideas"), ("mistakes", "misunderstandings"))]
+    out += ["", "| A student asked about | Right answers accepted | Others refused |", "|---|---|---|"]
+    out += [f"| {name} | {of(app['accepted'][k])} | {of(app['refused'][k])} |" for k, name in (("idea", "an idea that was missing"), ("mistake", "a misunderstanding"))]
+    out += ["", "## Every point, on explanations made from sentences kept out of training", "",
             f"These {TRIES} explanations are put together from few sentences: each point is made by only {min(different.values())} to {max(different.values())} different texts. So a point can look much better or worse here than it is.", "",
             "| Concept | Point | Different texts | Typed: precision | recall | F1 | Heard: precision | recall | F1 |", "|---|---|---|---|---|---|---|---|---|"]
     out += [f"| {c['title']} | {'Mistake: ' if p in c['wrong'] else ''}{p['name']} | {different[c['id'], p['id']]} | {cells(mixed[0][3][c['id'], p['id']])} | {cells(mixed[1][3][c['id'], p['id']])} |" for c in CONCEPTS for p in c["ideas"] + c["wrong"]]

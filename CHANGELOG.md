@@ -2,6 +2,26 @@
 
 Newest first.
 
+## Unreleased: speak without a network
+
+- **Speaking now works in the PICO Emulator, and on headsets without a speech service.** The app brings its own recognizer,
+  Vosk, with a small model for American English. It needs no network, and no sound leaves the headset. The emulator passes
+  the PC's microphone on.
+- **Spoken answers come out right more often.** For answers and graphs, the recognizer only expects numbers, letters and the
+  ways to say a formula, with or without something like "okay, it's" or "the slope is" in front. In a test with two computer
+  voices and wordings that it had never met, 93% of the courses' answers were graded right.
+- **Say formulas the way people do.** "Two and a half", "eight pi thirds", "square root of x squared plus nine" and "x plus one
+  all over two" are understood, and "the quantity" opens a bracket: "one over the quantity x plus one".
+- **The class understands spoken explanations better.** Of 48 right answers in a computer voice, it accepts 40 instead of 29,
+  almost as many as typed ones (41). Of 48 that miss the point it accepts 7, as with typed ones (6); before, it was 2.
+- **Stop** doesn't throw away what you just said any more, and neither do **Submit** and an exam's **Next** while you speak:
+  it comes into the answer box, and you check it.
+- Typed answers: "2 1/2" is two and a half (it was read as 21/2), and "1 or 3" and "the limit does not exist" are understood.
+- If no sound comes from the microphone, the app says so.
+- The app grows from 56 to 101 MB.
+- Not tried yet: real voices, and a real headset.
+- 170 new tests, which also run without Unity.
+
 ## Unreleased: teach the class
 
 - **Explain a concept to a class, in plain words.** This is the Feynman technique: whoever can't explain something simply
@@ -20,9 +40,8 @@ Newest first.
 - **The student model was trained again**, on simulated learners who also explain things to the class. Right after an
   explanation its estimate is off by 0.131 on average; the model before it was off by 0.164 without the explanations. For
   learners who never explain anything, it is as good as before.
-- **Speaking** uses the device's own recognizer, for as long as you like, pauses included. The students' questions are
-  read out if the device has a voice, and always stand in a speech bubble. The PICO Emulator has neither a recognizer
-  nor a voice, so use the keyboard or the ready sentences there.
+- **Speak** for as long as you like, pauses included. The students' questions are read out if the device has a voice, and
+  always stand in a speech bubble. The PICO Emulator has no voice.
 - Not tried yet: a real headset, and real learners. Every learner and every practice explanation so far is made up.
 - 77 new tests: 57 for the models and the rules of the conversation, which also run without Unity, and 20 that play the
   lesson and its speech code in Unity.

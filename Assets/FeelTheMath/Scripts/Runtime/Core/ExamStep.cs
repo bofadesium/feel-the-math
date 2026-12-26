@@ -141,7 +141,7 @@ namespace FeelTheMath.Core
             {
                 int k = i;
                 var pos = new Vector3(gx0 + (i % 4) * cell, gy0 - (i / 4) * 0.095f, -0.02f);
-                var b = WorldButton.Create(c, (i + 1).ToString(), pos, new Vector2(cell - 0.015f, 0.08f), _ctx.Palette, () => { Save(); Go(k); }, 0.026f);
+                var b = WorldButton.Create(c, (i + 1).ToString(), pos, new Vector2(cell - 0.015f, 0.08f), _ctx.Palette, () => Leave(() => Go(k)), 0.026f);
                 b.Ready = !string.IsNullOrWhiteSpace(_answers[i]);
                 _grid.Add(b);
             }
@@ -149,8 +149,8 @@ namespace FeelTheMath.Core
             _gridMarker = Draw.Shape(PrimitiveType.Quad, c, cur + new Vector3(0, 0, 0.012f), new Vector3(cell + 0.004f, 0.098f, 1), _ctx.Palette.Unlit(Palette.Highlight)).transform;
 
             float by = gy0 - ((_questions.Count + 3) / 4) * 0.095f - 0.04f;
-            WorldButton.Create(c, "< Prev", new Vector3(sideLeft + 0.115f, by, -0.02f), new Vector2(0.22f, 0.09f), _ctx.Palette, () => { Save(); Move(-1); }, 0.026f);
-            WorldButton.Create(c, "Next >", new Vector3(sideLeft + 0.355f, by, -0.02f), new Vector2(0.22f, 0.09f), _ctx.Palette, () => { Save(); Move(+1); }, 0.026f);
+            WorldButton.Create(c, "< Prev", new Vector3(sideLeft + 0.115f, by, -0.02f), new Vector2(0.22f, 0.09f), _ctx.Palette, () => Leave(() => Move(-1)), 0.026f);
+            WorldButton.Create(c, "Next >", new Vector3(sideLeft + 0.355f, by, -0.02f), new Vector2(0.22f, 0.09f), _ctx.Palette, () => Leave(() => Move(+1)), 0.026f);
             _submitButton = WorldButton.Create(c, "Submit exam", new Vector3(sideLeft + 0.235f, by - 0.12f, -0.02f), new Vector2(0.46f, 0.1f), _ctx.Palette, Submit, 0.026f);
             _submitButton.Ready = Answered == _questions.Count;
             _quitButton = WorldButton.Create(c, "Quit exam", new Vector3(sideLeft + 0.235f, by - 0.24f, -0.02f), new Vector2(0.46f, 0.09f), _ctx.Palette, Quit, 0.024f);
@@ -161,6 +161,14 @@ namespace FeelTheMath.Core
         {
             if (_view?.Pad == null) return;
             _answers[_index] = _view.Pad.Text.Trim();
+        }
+
+        /// <summary>Keeps the answer and goes to another question, but not before the learner has seen what was understood of a spoken one.</summary>
+        private void Leave(Action go)
+        {
+            if (_view?.Pad != null && _view.Pad.FinishSpeaking(() => Leave(go))) return;
+            Save();
+            go();
         }
 
         private void Go(int i)
@@ -188,6 +196,7 @@ namespace FeelTheMath.Core
 
         private void Submit()
         {
+            if (_view?.Pad != null && _view.Pad.FinishSpeaking(Submit)) return;
             Save();
             int blank = _questions.Count - Answered;
             if (blank > 0 && !_confirmSubmit)
@@ -305,6 +314,7 @@ namespace FeelTheMath.Core
             _view?.Tick();
             if (Time.time >= _endTime)
             {
+                _view?.Pad?.TakeWhatWasHeard();
                 Save();
                 Debug.Log("[FeelTheMath] Exam time is up");
                 Grade();
@@ -323,8 +333,8 @@ namespace FeelTheMath.Core
             var kb = Keyboard.current;
             if (kb != null)
             {
-                if (kb.pageDownKey.wasPressedThisFrame) { Save(); Move(+1); }
-                else if (kb.pageUpKey.wasPressedThisFrame) { Save(); Move(-1); }
+                if (kb.pageDownKey.wasPressedThisFrame) Leave(() => Move(+1));
+                else if (kb.pageUpKey.wasPressedThisFrame) Leave(() => Move(-1));
             }
 #endif
         }

@@ -91,6 +91,7 @@ namespace FeelTheMath.Lessons.Teaching
             {
                 OnWay = PickWay, OnDone = Finished, OnSource = GoToSource, OnEnd = StopHere, OnKey = PressKey, OnWord = PressWord, OnCard = PickCard
             };
+            SpeechToText.Prepare();   // most will want to speak
             Begin();
         }
 

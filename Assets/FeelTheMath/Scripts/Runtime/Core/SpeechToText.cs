@@ -11,9 +11,9 @@ using UnityEngine.Windows.Speech;
 namespace FeelTheMath.Core
 {
     /// <summary>
-    /// Speech-to-text for answers and explanations, in English. On the headset it uses Android's built-in
-    /// SpeechRecognizer (it needs the microphone permission and a speech service on the device); in the Windows Editor
-    /// it uses Windows dictation. Anywhere else, or when no speech service is installed, <see cref="Begin"/> reports that
+    /// Speech-to-text for answers and explanations, in English. On the headset it uses the recognizer that comes with the
+    /// app (<see cref="OfflineSpeech"/>), which only needs the microphone; should that fail to start, it uses the device's own,
+    /// if there is one. In the Windows Editor it uses Windows dictation. Where nothing works, <see cref="Begin"/> reports that
     /// speech isn't available so the learner types instead. Callbacks always arrive on Unity's main thread.
     /// </summary>
     public sealed class SpeechToText : MonoBehaviour, IPhraseListener
@@ -22,6 +22,8 @@ namespace FeelTheMath.Core
 
         // Seconds without a word from the speech service. Some never answer, and some stop halfway without saying so.
         private const float StartWait = 6, SilentWait = 45, ResultWait = 8, FinishWait = 2;
+        // The app's own always comes to an end. It may have to work through some sound first, on a slow PC with the emulator for example.
+        private const float OwnFinishWait = 15;
 
         private static SpeechToText _instance;
         public static SpeechToText Instance
@@ -44,8 +46,14 @@ namespace FeelTheMath.Core
         private float _quiet;
         private volatile bool _alive;   // the service gave a sign of life
 
+        /// <summary>Loads the recognizer in the background, so that it can listen as soon as the learner wants to speak.</summary>
+        public static void Prepare() { if (Application.isPlaying) Instance.PreparePlatform(); }
+
         /// <summary>Starts listening for one phrase. Exactly one of onFinal / onError is called at the end.</summary>
-        /// <param name="patient">For a long explanation: longer pauses are fine, and the next phrase can follow at once.</param>
+        /// <param name="patient">
+        /// True for an explanation: any words, longer pauses are fine, and the next phrase can follow at once. False for an
+        /// answer in maths: the app's own recognizer then only expects numbers, letters and formulas.
+        /// </param>
         public void Begin(Action<string> onPartial, Action<string> onFinal, Action<string> onError, bool patient = false)
         {
             if (Current != State.Idle || !patient) Cancel();
@@ -95,18 +103,21 @@ namespace FeelTheMath.Core
                 }
                 a();
             }
+            TickPlatform();
             if (Current == State.Idle || _asking) return;
             _quiet = _alive && !_finishing ? 0 : _quiet + Time.deltaTime;
             _alive = false;
-            if (_finishing) { if (_quiet > FinishWait) Final(""); }
-            else if (_quiet > (Current == State.Starting ? StartWait : Current == State.Processing ? ResultWait : SilentWait))
+            if (_finishing) { if (_quiet > (OwnIsListening ? OwnFinishWait : FinishWait)) Final(""); }
+            else if (_quiet > (Current == State.Starting || OwnIsListening ? StartWait : Current == State.Processing ? ResultWait : SilentWait))
                 Fail("Speech-to-text doesn't answer. Type your answer instead.", canRetry: Current != State.Starting);
         }
 
         /// <summary>The headset came off, or the learner opened the system menu.</summary>
         private void OnApplicationPause(bool paused)
         {
-            if (paused && Current != State.Idle && !_asking) Fail("I stopped listening while you were away. Press Speak to go on.");
+            if (!paused || _asking) return;
+            if (Current != State.Idle) Fail("I stopped listening while you were away. Press Speak to go on.");
+            else StopPlatform();
         }
 
         private void Partial(string text)
@@ -141,13 +152,174 @@ namespace FeelTheMath.Core
         private void OnDestroy()
         {
             Cancel();
+            ReleasePlatform();
             if (_instance == this) _instance = null;
         }
 
 #if UNITY_ANDROID && !UNITY_EDITOR
-        // ------------------------------------------------------------------ Android SpeechRecognizer
+        // ------------------------------------------------------------------ the headset: the app's own recognizer
+
+        private OfflineSpeech _own;
+        private bool OwnIsListening { get; set; }
+        private AudioClip _sound;   // what the microphone records, going round and round; null while it is off
+        private int _read;          // so far it was handed over
+        private float _loudest;     // sound so far, from 0 to 1
+        private int _pauses;        // phrases without a word
+        private float _unheard;     // seconds without anyone who wants to know what is said
+        private readonly float[] _piece = new float[OfflineSpeech.Rate / 10];
+        // Quieter than any room. A microphone that is switched off gives zeros, and the emulator without one a pattern of 8 in 32768.
+        private const float DeadSilence = 0.0005f;
+
+        private void PreparePlatform() => Own()?.Prepare();
+
+        /// <summary>The app's own recognizer, or null if it doesn't work here.</summary>
+        private OfflineSpeech Own()
+        {
+            if (_own?.Problem != null) ReleasePlatform();   // it failed the last time; perhaps there is enough space or memory by now
+            try
+            {
+                if (_own == null)
+                {
+                    _own = VoskEar.Start();
+                    Application.lowMemory += _own.Unload;
+                }
+                return _own;
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("[FeelTheMath] No speech recognizer in the app: " + e.Message);
+                return null;
+            }
+        }
+
+        private void StartPlatform()
+        {
+            if (Permission.HasUserAuthorizedPermission(Permission.Microphone)) { StartRecognizer(); return; }
+            _asking = true;
+            var callbacks = new PermissionCallbacks();
+            callbacks.PermissionGranted += _ => Post(() => { _asking = false; StartRecognizer(); });
+            callbacks.PermissionDenied += _ => Post(() => Fail("Microphone permission was denied. Type your answer instead."));
+            callbacks.PermissionDeniedAndDontAskAgain += _ => Post(() => Fail("Microphone permission is off for this app. Type your answer instead."));
+            callbacks.PermissionRequestDismissed += _ => Post(() => Fail("I can't hear you without the microphone. Press Speak to try again."));
+            Permission.RequestUserPermission(Permission.Microphone, callbacks);
+        }
+
+        private void StartRecognizer()
+        {
+            if (Current == State.Idle) return;
+            if (_sound != null) { Current = State.Listening; return; }   // between two phrases of an explanation it goes on listening
+            if (_androids || Own() == null) { StartAndroids(); return; }   // it stays with Android's until the learner stops
+            _own.Listen(maths: !_patient);   // the sound waits while it still loads
+            OwnIsListening = true;
+            _read = _pauses = 0;
+            _loudest = 0;
+            _sound = Microphone.devices.Length > 0 ? Microphone.Start(null, true, 4, OfflineSpeech.Rate) : null;
+            if (_sound == null) Post(() => Fail("The microphone couldn't record. Type your answer instead."));
+        }
+
+        /// <summary>Hands over what the microphone has recorded, and delivers what was understood.</summary>
+        private void TickPlatform()
+        {
+            if (!OwnIsListening) return;
+            _unheard = Current == State.Idle ? _unheard + Time.deltaTime : 0;
+            if (_unheard > 1) { StopOwn(); return; }   // the next phrase of an explanation follows at once; else nobody wants to know, and the microphone must not stay on
+            if (_own.Problem != null)
+            {
+                Debug.LogWarning("[FeelTheMath] The app's own speech recognizer failed: " + _own.Problem);
+                StopOwn();
+                if (Current == State.Idle) return;      // the next phrase will find out
+                if (_finishing) { Final(""); return; }
+                Current = State.Starting;
+                _quiet = 0;
+                StartAndroids();
+                return;
+            }
+            ReadMicrophone(_piece);
+            while (Current != State.Idle)   // the next phrase waits until someone listens again
+            {
+                var news = _own.Next(out string text);
+                if (news == OfflineSpeech.News.Nothing) return;
+                if (news == OfflineSpeech.News.Words) { Partial(text); continue; }
+                if (news == OfflineSpeech.News.Phrase && text.Length == 0)   // about five seconds without a word
+                {
+                    _pauses++;
+                    if (_loudest < DeadSilence && _pauses > 1) { Fail("No sound comes from the microphone. Is it switched off? Type your answer instead."); return; }
+                    if (!_patient && _pauses < 2) continue;                  // time to think
+                }
+                Final(text);
+            }
+        }
+
+        /// <summary>Hands over the sound in pieces of this size, as far as there are any.</summary>
+        private void ReadMicrophone(float[] piece)
+        {
+            if (_sound == null || piece.Length == 0) return;
+            int size = _sound.samples, ready = (Microphone.GetPosition(null) - _read + size) % size;
+            for (; ready >= piece.Length; ready -= piece.Length)
+            {
+                _sound.GetData(piece, _read);
+                _read = (_read + piece.Length) % size;
+                _own.Hear(piece, piece.Length);
+                foreach (float x in piece) _loudest = Math.Max(_loudest, Math.Abs(x));
+                if (Current == State.Starting) Current = State.Listening;
+                _alive = true;
+            }
+        }
+
+        private void StopMicrophone()
+        {
+            if (_sound == null) return;
+            Microphone.End(null);
+            Destroy(_sound);
+            _sound = null;
+        }
+
+        private void StopOwn()
+        {
+            if (!OwnIsListening) return;
+            OwnIsListening = false;
+            StopMicrophone();
+            _own.Drop();
+        }
+
+        private void FinishPlatform()
+        {
+            if (!OwnIsListening) { OnUiThread(_ => { try { _recognizer?.Call("stopListening"); } catch (Exception) { } }); return; }
+            if (_sound != null)
+            {
+                ReadMicrophone(_piece);
+                ReadMicrophone(new float[(Microphone.GetPosition(null) - _read + _sound.samples) % _sound.samples]);   // the last bit
+                StopMicrophone();
+            }
+            _own.Finish();
+        }
+
+        private void StopPlatform()
+        {
+            StopOwn();
+            _session++;
+            if (!_androids) return;
+            _androids = false;
+            OnUiThread(_ =>
+            {
+                var r = _recognizer;
+                _recognizer = null;
+                try { r?.Call("cancel"); r?.Call("destroy"); } catch (Exception) { }
+            });
+        }
+
+        private void ReleasePlatform()
+        {
+            if (_own == null) return;
+            Application.lowMemory -= _own.Unload;
+            _own.Dispose();
+            _own = null;
+        }
+
+        // ------------------------------------------------------------------ the headset: Android's SpeechRecognizer, if ours can't start
 
         private AndroidJavaObject _recognizer;   // only touched on Android's UI thread, where all of these run in the order they were asked for
+        private bool _androids;                  // it was asked to start
         private int _session;                    // events of an earlier recognizer are dropped
 
         private static AndroidJavaObject Activity
@@ -155,36 +327,21 @@ namespace FeelTheMath.Core
             get { using (var player = new AndroidJavaClass("com.unity3d.player.UnityPlayer")) return player.GetStatic<AndroidJavaObject>("currentActivity"); }
         }
 
-        private void StartPlatform()
+        private void StartAndroids()
         {
             try
             {
                 using (var sr = new AndroidJavaClass("android.speech.SpeechRecognizer"))
                     if (!sr.CallStatic<bool>("isRecognitionAvailable", Activity))
                     {
-                        Post(() => Fail("This headset has no speech-to-text service. Type your answer instead."));
+                        Post(() => Fail(_own?.Problem != null ? "The speech recognizer can't start. Is there free space on the headset? Type your answer instead."
+                                                              : "This headset has no speech-to-text service. Type your answer instead."));
                         return;
                     }
             }
             catch (Exception e) { Post(() => Fail("Speech-to-text could not start: " + e.Message)); return; }
 
-            if (!Permission.HasUserAuthorizedPermission(Permission.Microphone))
-            {
-                _asking = true;
-                var callbacks = new PermissionCallbacks();
-                callbacks.PermissionGranted += _ => Post(() => { _asking = false; StartRecognizer(); });
-                callbacks.PermissionDenied += _ => Post(() => Fail("Microphone permission was denied. Type your answer instead."));
-                callbacks.PermissionDeniedAndDontAskAgain += _ => Post(() => Fail("Microphone permission is off for this app. Type your answer instead."));
-                callbacks.PermissionRequestDismissed += _ => Post(() => Fail("I can't hear you without the microphone. Press Speak to try again."));
-                Permission.RequestUserPermission(Permission.Microphone, callbacks);
-                return;
-            }
-            StartRecognizer();
-        }
-
-        private void StartRecognizer()
-        {
-            if (Current == State.Idle) return;
+            _androids = true;
             int session = _session;
             bool patient = _patient;
             OnUiThread(activity =>
@@ -222,19 +379,6 @@ namespace FeelTheMath.Core
                 bool known = own.Call<string>("getLanguage") == "en" && Array.IndexOf(new[] { "GB", "AU", "CA", "IN", "IE", "NZ", "ZA" }, country) >= 0;
                 return known ? "en-" + country : "en-US";
             }
-        }
-
-        private void FinishPlatform() => OnUiThread(_ => { try { _recognizer?.Call("stopListening"); } catch (Exception) { } });
-
-        private void StopPlatform()
-        {
-            _session++;
-            OnUiThread(_ =>
-            {
-                var r = _recognizer;
-                _recognizer = null;
-                try { r?.Call("cancel"); r?.Call("destroy"); } catch (Exception) { }
-            });
         }
 
         private void OnUiThread(Action<AndroidJavaObject> what)
@@ -333,7 +477,12 @@ namespace FeelTheMath.Core
 #elif UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN
         // ------------------------------------------------------------------ Windows dictation (Editor and desktop)
 
+        private bool OwnIsListening => false;
         private DictationRecognizer _dictation;
+
+        private void PreparePlatform() { }
+        private void TickPlatform() { }
+        private void ReleasePlatform() { }
 
         private void StartPlatform()
         {
@@ -372,6 +521,10 @@ namespace FeelTheMath.Core
         }
 
 #else
+        private bool OwnIsListening => false;
+        private void PreparePlatform() { }
+        private void TickPlatform() { }
+        private void ReleasePlatform() { }
         private void StartPlatform() => Post(() => Fail("Speech-to-text works on the headset and in the Windows Editor. Type your answer instead."));
         private void FinishPlatform() => Final("");
         private void StopPlatform() { }

@@ -42,7 +42,8 @@ Nobody's real explanations were available, so the model learns from text written
 - `data/spoken.json`: what a real speech recognizer makes of each of these texts. A computer voice reads them out, and the
   recognizer that comes with Windows writes down what it hears, about one word in four wrong: "never think of it as a
   forbidden line on the graph" becomes "ever think of it as a forbidden light on the gruff". Half of the practice
-  explanations use these words, because that is what reaches the app when someone speaks.
+  explanations use these words, so that the model gets used to misheard ones. The recognizer that is in the app now came
+  later, and gets only about one word in seventeen wrong.
 - `data/meaning.npz`: what each of the words means, from the word table of Gemma 4 12B (Apache 2.0), boiled down to 256
   numbers a word ([license](../../Assets/FeelTheMath/Resources/ExplainModel/gemma-4-license.txt)).
 - 117 sentences made by a rule in `train.py` (`turned_round`). Between some mix-ups and the truth there is only a
@@ -54,8 +55,9 @@ Nobody's real explanations were available, so the model learns from text written
 
 ## Tests
 
-None of these are trained on. Each is scored twice: as typed, and as the speech recognizer heard it. The results are in
-[report.md](report.md).
+None of these are trained on. Each is scored twice: as typed, and as Windows' speech recognizer heard it. The blind test is
+scored a third time, as the app's own recognizer heard it from the same computer voices (`data/blind-test-heard.json`). The
+results are in [report.md](report.md).
 
 - `data/blind-test.json`: 96 explanations and 192 answers by AI agents that had seen the points, what the source says about
   them, the mix-ups and the questions, but none of the practice sentences. Others, who didn't see the labels, labelled
@@ -66,23 +68,24 @@ None of these are trained on. Each is scored twice: as typed, and as the speech 
 Half of each (dev) was used to choose settings, the other half (test) only for the report. The blind test was split like
 that after its first use: an earlier model had accepted only 50 of the 96 typed answers that close the gap (40 of them as
 heard). That is why the word meanings, the lower limit for the point asked about and the six teachers were added. On the
-half that was kept for the report, that model accepted 24 of 48 (21 as heard) and refused 45 of the 48 that don't close it.
-The shipped one:
+half that was kept for the report, that model accepted 24 of 48 (21 as Windows heard them) and refused 45 of the 48 that
+don't close it. The shipped one:
 
-| Blind test, short answers | Typed | Heard |
-|---|---|---|
-| About a missing idea: explain it, and are accepted | 28 of 32 | 26 of 32 |
-| About a mix-up: put it right, and are accepted | 13 of 16 | 3 of 16 |
-| Don't, and are refused | 42 of 48 | 46 of 48 |
+| Blind test, short answers | Typed | Heard by the app | Heard by Windows |
+|---|---|---|---|
+| About a missing idea: explain it, and are accepted | 28 of 32 | 28 of 32 | 26 of 32 |
+| About a mix-up: put it right, and are accepted | 13 of 16 | 12 of 16 | 3 of 16 |
+| Don't, and are refused | 42 of 48 | 41 of 48 | 46 of 48 |
 
 This half was looked at once more on the way, and that showed that answers about a mix-up were the weak spot: 4 of 16
 accepted, 2 as heard. Because of that, two questions were reworded, a no with a reason came to count, and the sentences
 turned round were added, all of it worked out on the dev half and on other answers. So the second row may look a little
 better than it is.
 
-"Heard" counts everything the recognizer loses against the model, even where nobody could tell the point from what is left:
-"nope the numbers change too" reached it as "the open numbers change to". Still, no real learner has explained anything to
-it yet, and real speech differs from a computer voice in a silent room.
+The middle column was measured once, after everything else was done; the model wasn't changed for the new recognizer. What a
+recognizer loses counts against the model, even where nobody could tell the point from what is left: "nope the numbers
+change too" came out of Windows' as "the open numbers change to". Still, no real learner has explained anything to it yet,
+and real speech differs from a computer voice in a silent room.
 
 ## Rebuild it
 
@@ -103,5 +106,8 @@ python explain.py derivative "it is how fast you go right now"
 This gives a similar model, not the same one: the six that the shipped one learned from came out of trial versions of
 `train.py`, with other settings and an earlier table of word meanings.
 
-`data/rates.json` says how often the model hears what was said, and what wasn't, in the dev half of the blind test. The
-simulated learners that train the student model are heard by a listener that is wrong just as often.
+`data/rates.json` says how often the model hears what was said, and what wasn't, in the dev half of the blind test, typed
+and as Windows heard it. The simulated learners that train the student model are heard by a listener that is wrong just as
+often. The app hears better than that now, so the student model trusts a spoken explanation a little less than it could.
+`data/blind-test-heard.json` was written by a small program that hands the recordings to the app's recognizer in the same
+way as the app does; it isn't part of this folder.

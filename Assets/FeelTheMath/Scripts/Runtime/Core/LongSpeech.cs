@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace FeelTheMath.Core
 {
-    /// <summary>Listens to one phrase at a time: the device's recognizer (<see cref="SpeechToText"/>), or a scripted one in the tests.</summary>
+    /// <summary>Listens to one phrase at a time: <see cref="SpeechToText"/>, or a scripted one in the tests.</summary>
     public interface IPhraseListener
     {
         SpeechToText.State Current { get; }
@@ -15,8 +15,8 @@ namespace FeelTheMath.Core
     }
 
     /// <summary>
-    /// Listens to a whole explanation. The device's recognizer stops at every pause, so this starts it again and joins
-    /// the pieces, until the learner stops it or it fails for good. Call <see cref="Tick"/> every frame.
+    /// Listens to a whole explanation. For the recognizer every pause is the end, so this starts it again and joins the
+    /// pieces, until the learner stops it or it fails for good. Call <see cref="Tick"/> every frame.
     /// </summary>
     public sealed class LongSpeech
     {
@@ -28,7 +28,7 @@ namespace FeelTheMath.Core
         private float _restartIn = -1f, _deaf;
         private int _silences;
 
-        /// <param name="listener">For the tests; the app leaves it out and gets the device's recognizer.</param>
+        /// <param name="listener">For the tests; the app leaves it out and gets the real recognizer.</param>
         public LongSpeech(IPhraseListener listener = null) { _given = listener; }
 
         private IPhraseListener Listener => _given ?? SpeechToText.Instance;
@@ -64,7 +64,7 @@ namespace FeelTheMath.Core
 
         /// <summary>
         /// The learner has finished. The recognizer may still be working on the last words, so <see cref="Listening"/>
-        /// stays true until they are in, two seconds at most.
+        /// stays true until they are in, usually well under a second.
         /// </summary>
         public void Finish()
         {

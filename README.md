@@ -58,12 +58,29 @@ one hears which key ideas your words contain ([Tools~/ExplainModel](Tools~/Expla
 below counts each idea as an answer.
 
 The class doesn't follow every wording. In a test with 96 answers that AI agents had written and it had never seen, it
-accepted 41 of the 48 right ones when typed and 29 when a computer voice spoke them, and 6 and 2 of the 48 that miss the
+accepted 41 of the 48 right ones when typed and 40 when a computer voice spoke them, and 6 and 7 of the 48 that miss the
 point. "Hmm, I'm still not sure" can therefore also mean: say it another way.
 
-Speaking uses the device's own speech recognizer, which may need the network, and the students' questions are read out if the
-device has a voice. The PICO Emulator has neither, so use the keyboard or the ready sentences there. Every question is also
-in a speech bubble. No real learner and no real headset has tried this lesson yet.
+The students' questions are read out if the device has a voice, and always stand in a speech bubble; the PICO Emulator has no
+voice. No real learner and no real headset has tried this lesson yet.
+
+### Speak instead of typing
+
+The app brings its own speech recognizer, [Vosk](https://github.com/alphacep/vosk-api) with a small model for American
+English. It runs on the headset, without a network, and no sound is stored or sent. You can use it to explain a concept to
+the class, to answer a question, and to say what the graphing calculator should draw. The first time, Android asks whether
+the app may use the microphone. **Speak also works in the PICO Emulator,** which passes the PC's microphone on.
+
+- **For answers and graphs,** say it as you would to a classmate: "two and a half", "x to the three halves", "the slope is
+  four". For a bracket, say "the quantity", as in "two x over the quantity x squared plus one". It appears in the answer box
+  as a formula, so you can check it before you submit. Two computer voices read out the 230 different answers of both
+  courses. In wordings that it had never met, 93% came out right, and 98% in those it was tuned with.
+- **For explanations** it writes down any words. Of what the computer voices said, it got about one word in seventeen wrong.
+- It adds about 45 MB to the app. It takes about 170 MB of memory from the moment you face the class or first press
+  **Speak**, and some 30 MB more for every minute of an explanation.
+
+So far only computer voices have spoken to it; a real voice in a real room will be harder. If it can't start, the app uses
+the device's own recognizer, which may need the network, and if there is none, you type.
 
 ### The full Calculus 1 course
 
@@ -87,7 +104,7 @@ Past the intro lesson, the menu shows a **Calculus 1 course map** of 8 units:
   a unit you already know.
 - **Course challenge:** a final exam that opens once all 8 units are mastered.
   - 24 questions, 3 from each unit, with a 45-minute timer and no feedback until you submit. 70% passes.
-  - Every answer is **typed** (on-board keypad) or **spoken** (speech-to-text). There is no multiple
+  - Every answer is **typed** (on-board keypad) or [spoken](#speak-instead-of-typing). There is no multiple
     choice.
   - Answers are graded by meaning, so `3 + 2x`, `2*x+3` and "two x plus three" all count.
 
@@ -201,7 +218,7 @@ In the Editor, run **Feel the Math > Set Up Project** once (makes the scene, mat
 unity build . --target Android --execute-method FeelTheMath.EditorTools.FeelTheMathBuilder.BuildApk --output Builds/FeelTheMath.apk --android-export-type apk
 ```
 
-Math, course, model and graphing tests (240) run without Unity (`dotnet test "Tools~/MathsTests"`) and as Unity EditMode tests
+Math, course, model, speech and graphing tests (410) run without Unity (`dotnet test "Tools~/MathsTests"`) and as Unity EditMode tests
 (`FeelTheMath.Tests.EditMode`). There, 60 more open every screen of every lesson and check the text, the lines, the keypad and the lecture hall. To try later units without mastering earlier ones, tick **Unlock All Units** on the
 `FeelTheMathApp` object in the scene.
 
@@ -211,7 +228,8 @@ Math, course, model and graphing tests (240) run without Unity (`dotnet test "To
 Assets/FeelTheMath/
   Scripts/Maths/      Pure C# calculus (derivative, Riemann sums, Simpson, volumes, slope from samples). No Unity.
   Scripts/Learning/   Pure C# learning layer. No Unity.
-                        MathExpression (parser), SpokenMath (speech to maths), AnswerKey (grading by meaning),
+                        MathExpression (parser), SpokenMath (speech to maths, with HeardWords for what a recognizer
+                        mishears and what people leave out), AnswerKey (grading by meaning),
                         Course / CourseProgress (units, question pools, mastery rules), Calc1/ (the 8 units' content),
                         Calculus 2/ (the 6 units' content and LESSON_PLAN.md).
                         StudentModel (the trained knowledge-tracing model, its saved answer history, smart practice).
@@ -223,8 +241,9 @@ Assets/FeelTheMath/
                       board, plots, UI.
                         Assessment: AnswerPad (keypad and speech), QuestionView, practice and quiz steps, ExamStep.
                         MasteryCourse: turns a course's units into lesson steps, unit tests and the exam.
-                        SpeechToText: Android SpeechRecognizer, Windows dictation in the Editor. LongSpeech listens on
-                        through pauses; TextToSpeech reads the students' questions out.
+                        SpeechToText: the app's own recognizer, else Android's; Windows dictation in the Editor.
+                        OfflineSpeech runs the own one on a thread of its own, VoskEar calls its library.
+                        LongSpeech listens on through pauses; TextToSpeech reads the students' questions out.
                         Tutor (runs the student model, saves answers), SmartPracticeSteps (skill report, smart practice).
                         LectureHall (the hall and the land outside, built in code), RoomLights (the ceiling lamps),
                         SlidingBoards (the last two pages).
@@ -236,8 +255,11 @@ Assets/FeelTheMath/
   Editor/             One-click setup, the APK build entry point, and the manifest step for the microphone.
   Resources/StudentModel/  The trained model's weights (JSON, 400 KB).
   Resources/ExplainModel/  The model that hears explanations (JSON, 1.3 MB).
+  Resources/Speech/   The licenses of the speech recognizer.
+  Plugins/Android/arm64-v8a/  The speech recognizer, libvosk.so from the Android package of Vosk 0.3.75.
   Tests/EditMode/     NUnit tests for the math, the answer checker, mastery rules, every course question, the
                       student model (it must match the Python reference to 1e-4), and what is on screen (ScreenTests).
+Assets/StreamingAssets/  The recognizer's model of American English (zip, 41 MB), unpacked on the device the first time.
 Tools~/StudentModel/  Python: the learner simulator, training (JAX, PyTorch), policy evaluation, and the reports.
 Tools~/ExplainModel/  Python: the practice explanations, training (PyTorch), and the report.
 Tools~/CourseExport/  Writes the course structure as JSON for training.
@@ -293,4 +315,6 @@ the prompts and what the agent did at each step.
 
 [MIT](LICENSE). Third-party packages (PICO Unity SDK, Unity packages) keep their own licenses. The word vectors of the model
 that hears explanations were made from those of Gemma 4 12B by Google
-([Apache 2.0](Assets/FeelTheMath/Resources/ExplainModel/gemma-4-license.txt)).
+([Apache 2.0](Assets/FeelTheMath/Resources/ExplainModel/gemma-4-license.txt)). The speech recognizer is Vosk 0.3.75 with its
+model `vosk-model-small-en-us-0.15`, both by Alpha Cephei under Apache 2.0; the libraries inside it have licenses of their own
+([all of them](Assets/FeelTheMath/Resources/Speech/vosk-license.txt)).

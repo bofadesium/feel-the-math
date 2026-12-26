@@ -390,3 +390,38 @@ explain it, find the gap, go back to the source.
    said "Almost there", 51% before and 56% after. Also ending early, and the message that there is no speech recognizer.
    Frame rate of 60, 14 seconds each: 59 facing the class (52 at the lowest), 58 at the source (46).
 9. Not tested: a real headset, speaking out loud to the app (the emulator has no speech recognizer), and real learners.
+
+## Session — 2026-12-26: the app's own speech recognizer
+
+**Developer prompt:** "yes", to the agent's question whether it should download the speech recognizer Vosk (a 13.5 MB library
+and a 40 MB model, Apache 2.0) and try building it into the app, so that speaking also works in the emulator and on headsets
+without a recognizer.
+
+**What the agent did:**
+
+1. Built Vosk 0.3.75 and its small model of American English into the app. It works on a thread of its own, so the picture
+   doesn't stop while it loads (about 2 seconds) or listens. The device's own recognizer is only used if it can't start.
+2. For explanations it writes down any words. For answers and graphs it gets a list of 233 words and phrases it may expect.
+   It doesn't know "secant", "cosecant" and "cotangent", so the list spells them with words it knows, such as "c can't".
+3. Wrote rules for what people say and what they leave out: words that sound alike ("arc ten" is arctan), lead-ins ("the
+   slope is"), mixed numbers, and brackets, which hardly anyone says: "one over two x" is 1/(2x). Typed answers don't go
+   through these rules.
+4. Tuned both in the emulator with 1,380 recordings of the courses' 230 different answers, made with two of Windows' computer
+   voices at different speeds and partly in other words: 1,353 (98%) are graded right. Then two more AI agents (Claude Sonnet)
+   wrote down how students would say the same answers. Half of those wordings stayed unused until the end, and 214 of those
+   230 recordings (93%) were right. What went wrong there more than once was fixed afterwards.
+5. Had other agents (Claude Sonnet) look for mistakes. They found 14 in the code and the documents, then 14 kinds of phrases that
+   were read wrongly and 4 problems on the answer pad. All are fixed, most of them with a test. 2.2 million random phrases then
+   led to no crash.
+6. Ran the half of the explanation test that was kept for the report through it, once: with 5.8% of the words wrong, the
+   class accepts 40 of 48 right answers and refuses 41 of 48 wrong ones. With Windows' recognizer, which got 24.6% of the
+   words wrong, it was 29 and 46. The model that listens to explanations was good enough as it was, and stays the same.
+7. Four recordings of 13 minutes each, with pauses, noise and quiet speech: no crash, and 4,467 of 4,517 words right.
+8. PICO Emulator 6.3.1, with recordings instead of a person: the question for the microphone, both ways; explaining and
+   answering in the lesson; answers in a unit test, and in the final exam, in a test version with all units open and a limit
+   of 4 minutes; the graphing calculator; pressing Submit, Next, Stop or a key in the middle of an answer; a silent
+   microphone; leaving the lesson or the app while it listens. The frame rate stays at 60 of 60, apart from a dip to 53 or
+   more in the second after Speak is pressed. The recognizer takes about 170 MB of memory, and some 30 MB more for every
+   minute of an explanation.
+9. Tests: 470 of 470 pass in the Unity Editor, 170 of them new; 410 of them also run without Unity.
+10. Not tested: a real voice, a real headset, and Bluetooth microphones.
