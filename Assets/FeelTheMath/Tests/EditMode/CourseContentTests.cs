@@ -201,6 +201,33 @@ namespace FeelTheMath.Tests
                 "Retakes draw different questions");
         }
 
+        /// <summary>A question from the attempt before comes back only when there is no other one left.</summary>
+        [Test]
+        public void ARetakeAsksOtherQuestions()
+        {
+            var rng = new Random(7);
+            for (int round = 0; round < 20; round++)
+            {
+                foreach (var u in Course.Units)
+                {
+                    IEnumerable<Question> Section(Question q) => u.Sections[q.SectionIndex].Pool;
+                    Compare(before => u.DrawUnitTest(rng, before), Section);
+                    for (int k = 0; k < u.QuizAfter.Count; k++) { int quiz = k; Compare(before => u.DrawQuiz(quiz, rng, before), Section); }
+                }
+                Compare(before => Course.DrawExam(rng, before: before), q => Course.Unit(q.Unit).ExamPool);
+            }
+
+            void Compare(Func<List<Question>, List<Question>> draw, Func<Question, IEnumerable<Question>> pool)
+            {
+                var first = draw(null);
+                var again = draw(first);
+                Assert.AreEqual(first.Count, again.Count);
+                Assert.AreEqual(again.Count, again.Distinct().Count());
+                foreach (var q in again.Where(first.Contains))
+                    Assert.IsEmpty(pool(q).Except(first).Except(again), "asked again, although there were others: " + q.Prompt);
+            }
+        }
+
         [Test]
         public void SkillKeysAndIdsBelongToThisCourse()
         {

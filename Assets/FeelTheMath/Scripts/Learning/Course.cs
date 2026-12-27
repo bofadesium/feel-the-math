@@ -170,25 +170,28 @@ namespace FeelTheMath.Learning
             return (first, QuizAfter[quizIndex]);
         }
 
-        /// <summary>One question from each covered section, topped up to <see cref="MinQuizLength"/>.</summary>
-        public List<Question> DrawQuiz(int quizIndex, Random rng)
+        /// <summary>One question from each covered section, topped up to <see cref="MinQuizLength"/>. A retake passes the questions it had before.</summary>
+        public List<Question> DrawQuiz(int quizIndex, Random rng, ICollection<Question> before = null)
         {
             var (first, last) = QuizRange(quizIndex);
-            return Draw(Enumerable.Range(first, last - first + 1).Select(i => Sections[i]).ToList(), MinQuizLength, rng);
+            return Draw(Enumerable.Range(first, last - first + 1).Select(i => Sections[i]).ToList(), MinQuizLength, rng, before);
         }
 
         /// <summary>One question from every section, so the test covers the whole unit, topped up to 8.</summary>
-        public List<Question> DrawUnitTest(Random rng) => Draw(Sections.ToList(), MinUnitTestLength, rng);
+        public List<Question> DrawUnitTest(Random rng, ICollection<Question> before = null) => Draw(Sections.ToList(), MinUnitTestLength, rng, before);
 
-        private static List<Question> Draw(List<Section> sections, int minimum, Random rng)
+        private static List<Question> Draw(List<Section> sections, int minimum, Random rng, ICollection<Question> before)
         {
             var picked = new List<Question>();
-            foreach (var s in sections)
-                if (s.Pool.Count > 0) picked.Add(s.Pool[rng.Next(s.Pool.Count)]);
-            var spare = sections.SelectMany(s => s.Pool).Where(q => !picked.Contains(q)).OrderBy(_ => rng.Next()).ToList();
+            foreach (var s in sections) picked.AddRange(Shuffle(s.Pool, rng, before).Take(1));
+            var spare = Shuffle(sections.SelectMany(s => s.Pool).Where(q => !picked.Contains(q)), rng, before).ToList();
             for (int i = 0; picked.Count < minimum && i < spare.Count; i++) picked.Add(spare[i]);
             return picked;
         }
+
+        /// <summary>Random order, but the questions of the attempt before come last: a retake repeats one only when it runs out of others.</summary>
+        internal static IEnumerable<Question> Shuffle(IEnumerable<Question> pool, Random rng, ICollection<Question> before) =>
+            pool.OrderBy(q => before != null && before.Contains(q)).ThenBy(_ => rng.Next());
     }
 
     public sealed class Course
@@ -211,11 +214,11 @@ namespace FeelTheMath.Learning
         public Unit Unit(int number) => Units[number - 1];
 
         /// <summary>The course challenge: typed questions from every unit, in unit order.</summary>
-        public List<Question> DrawExam(Random rng, int perUnit = ExamQuestionsPerUnit)
+        public List<Question> DrawExam(Random rng, int perUnit = ExamQuestionsPerUnit, ICollection<Question> before = null)
         {
             var list = new List<Question>();
             foreach (var u in Units)
-                list.AddRange(u.ExamPool.OrderBy(_ => rng.Next()).Take(perUnit));
+                list.AddRange(Learning.Unit.Shuffle(u.ExamPool, rng, before).Take(perUnit));
             return list;
         }
 

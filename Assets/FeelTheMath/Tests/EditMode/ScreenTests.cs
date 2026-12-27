@@ -98,7 +98,7 @@ namespace FeelTheMath.Tests
                 foreach (var q in course.Content.AllQuestions)
                 {
                     int wrong = q.IsTyped ? -1 : 1;
-                    var quiz = Open(new ScoredQuizStep("Unit test", "", _ => new List<Question> { q }));
+                    var quiz = Open(new ScoredQuizStep("Unit test", "", (_, _) => new List<Question> { q }));
                     Call(quiz, "Grade", false, q.CorrectText, null, wrong);
                     Check($"{q.Id} after a wrong answer");
 

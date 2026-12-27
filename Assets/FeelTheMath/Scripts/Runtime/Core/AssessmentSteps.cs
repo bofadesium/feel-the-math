@@ -13,7 +13,7 @@ namespace FeelTheMath.Core
     public sealed class ScoredQuizStep : LessonStep
     {
         private readonly string _title, _intro;
-        private readonly Func<System.Random, List<Question>> _draw;
+        private readonly Func<System.Random, List<Question>, List<Question>> _draw;   // gets the questions of the attempt before, if any
         private readonly Func<int, int, string> _onFinished;
         private readonly System.Random _rng = new System.Random();
 
@@ -25,7 +25,7 @@ namespace FeelTheMath.Core
         private bool _showingFeedback, _finished;
         private string _resultMessage = "";
 
-        public ScoredQuizStep(string title, string intro, Func<System.Random, List<Question>> draw, Func<int, int, string> onFinished = null)
+        public ScoredQuizStep(string title, string intro, Func<System.Random, List<Question>, List<Question>> draw, Func<int, int, string> onFinished = null)
         {
             _title = title; _intro = intro; _draw = draw; _onFinished = onFinished;
         }
@@ -52,7 +52,7 @@ namespace FeelTheMath.Core
 
         private void Begin()
         {
-            _questions = _draw(_rng);
+            _questions = _draw(_rng, _questions);
             _index = 0; _correct = 0; _answered = 0; _finished = false; Completed = false;
             Debug.Log($"[FeelTheMath] {_title}: {_questions.Count} questions");
             ShowQuestion();

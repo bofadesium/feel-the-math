@@ -24,7 +24,7 @@ namespace FeelTheMath.Lessons.Precalc
         private Plot2D _plot;
         private LineRenderer _secant, _runLeg, _riseLeg, _tangent;
         private Transform _pDot, _qDot;
-        private TextMesh _pLabel, _qLabel, _info, _table;
+        private TextMesh _pLabel, _qLabel, _info, _note, _gapColumn, _rateColumn;
         private double _p, _q;
         private int _dragging, _nextGap;
         private readonly List<(double gap, double rate)> _log = new List<(double, double)>();
@@ -67,7 +67,12 @@ namespace FeelTheMath.Lessons.Precalc
             var board = ctx.Board;
             float tx = board.Size.x * 0.14f;
             _info = Draw.Text(board.Content, "", new Vector3(tx, board.Size.y * 0.42f, -0.01f), 0.032f, Palette.Text, TextAnchor.UpperLeft);
-            _table = Draw.Text(board.Content, "", new Vector3(tx, board.Size.y * 0.02f, -0.01f), 0.028f, Palette.Text, TextAnchor.UpperLeft);
+            const float letters = 0.028f;
+            var top = new Vector3(tx, board.Size.y * 0.02f, -0.01f);
+            _gapColumn = Draw.Text(board.Content, "", top, letters, Palette.Text, TextAnchor.UpperLeft);
+            _rateColumn = Draw.Text(board.Content, "", top + new Vector3(0.2f, 0, 0), letters, Palette.Text, TextAnchor.UpperLeft);
+            int above = _squeeze ? Gaps.Length + 2 : 0;   // the table: its title, a line for each gap, and an empty one
+            _note = Draw.Text(board.Content, "", top + Vector3.down * (above * letters * Draw.LineStep), letters, Palette.Area, TextAnchor.UpperLeft);
             Refresh(ctx);
         }
 
@@ -142,38 +147,31 @@ namespace FeelTheMath.Lessons.Precalc
             _info.text = $"average rate of change\n= rise / run\n= ({Draw.F(fq)} - {Draw.F(fp)}) / ({Draw.F(_q)} - {Draw.F(_p)})\n= {Draw.F(rate)}";
             if (Completed)
             {
-                _table.color = Palette.Area;
-                _table.text = Draw.Wrap("Average rate 0, but the hill climbs and falls in between! An average hides what happens inside. " +
-                                        "To know the steepness AT one point, we'll shrink the gap. Press Next.", 38);
+                _note.color = Palette.Area;
+                _note.text = Draw.Wrap("Average rate 0, but the hill climbs and falls in between! An average hides what happens inside. " +
+                                       "To know the steepness AT one point, we'll shrink the gap. Press Next.", 38);
             }
             else
             {
-                _table.color = Palette.Highlight;
-                _table.text = Draw.Wrap(rate > 0.03 ? "From left to right, the secant goes uphill: the average rate is positive." :
-                                        rate < -0.03 ? "From left to right, the secant goes downhill: the average rate is negative." :
-                                        "Flat secant! Now spread P and Q more than 1 apart.", 38);
+                _note.color = Palette.Highlight;
+                _note.text = Draw.Wrap(rate > 0.03 ? "From left to right, the secant goes uphill: the average rate is positive." :
+                                       rate < -0.03 ? "From left to right, the secant goes downhill: the average rate is negative." :
+                                       "Flat secant! Now spread P and Q more than 1 apart.", 38);
             }
         }
 
         private void RefreshSqueeze(double fp, double fq, double rate)
         {
             _info.text = $"gap = {Draw.F(Gap, 4)}\naverage rate = {Draw.F(rate, 4)}";
-            var lines = new System.Text.StringBuilder("gap         average rate\n");
-            foreach (var (gap, r) in _log) lines.Append($"{Draw.F(gap, 4),-12}{Draw.F(r, 4)}\n");
-            if (Completed)
-            {
-                double m = Slope(_p);
-                _plot.SetSlopeLine(_tangent, _p, fp, m, 1.6);
-                _table.color = Palette.Area;
-                lines.Append("\n").Append(Draw.Wrap($"The rates settle on {Draw.F(m)}: the slope of the orange tangent at P. " +
-                                                     "That number is the derivative, and the settling is a limit. Welcome to Calculus 1.", 38));
-            }
-            else
-            {
-                _tangent.positionCount = 0;
-                _table.color = Palette.Text;
-            }
-            _table.text = lines.ToString();
+            string gaps = "gap", rates = "average rate";
+            foreach (var (gap, r) in _log) { gaps += "\n" + Draw.F(gap, 3); rates += "\n" + Draw.F(r, 4); }
+            _gapColumn.text = gaps;
+            _rateColumn.text = rates;
+            if (!Completed) { _tangent.positionCount = 0; return; }
+            double m = Slope(_p);
+            _plot.SetSlopeLine(_tangent, _p, fp, m, 1.6);
+            _note.text = Draw.Wrap($"The rates settle on {Draw.F(m)}: the slope of the orange tangent at P. " +
+                                   "That number is the derivative, and the settling is a limit. Welcome to Calculus 1.", 38);
         }
     }
 }

@@ -286,12 +286,18 @@ namespace FeelTheMath.Tests
             }
         }
 
+        /// <summary>Its button says "Retake (new questions)".</summary>
         [Test]
         public void ARetakenExamHasNewQuestions()
         {
             foreach (var course in Courses())
+            {
+                var rng = new System.Random(1);
+                var first = course.Content.DrawExam(rng, course.ExamQuestionsPerUnit);
+                var again = course.Content.DrawExam(rng, course.ExamQuestionsPerUnit, first);
                 foreach (var unit in course.Content.Units)
-                    Assert.GreaterOrEqual(unit.ExamPool.Count, course.ExamQuestionsPerUnit + 2, $"{course.Title}, unit {unit.Number}");
+                    Assert.GreaterOrEqual(again.Count(q => q.Unit == unit.Number && !first.Contains(q)), 2, $"{course.Title}, unit {unit.Number}");
+            }
         }
 
         /// <summary>The emulator has no thumbstick, so the pointer alone must bring Q close enough.</summary>

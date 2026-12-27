@@ -114,7 +114,7 @@ namespace FeelTheMath.Core
                             var (first, last) = _unit.QuizRange(k);
                             steps.Add(new ScoredQuizStep($"Quiz {k + 1}",
                                 $"Quiz {k + 1} of {_unit.QuizAfter.Count}: sections {first + 1}-{last + 1}. It doesn't count toward mastery; it shows you what to review before the unit test.",
-                                rng => _unit.DrawQuiz(k, rng)));
+                                (rng, before) => _unit.DrawQuiz(k, rng, before)));
                         }
                     }
                 }
@@ -128,7 +128,7 @@ namespace FeelTheMath.Core
                 }
                 steps.Add(new ScoredQuizStep("Unit test",
                     $"Unit {_unit.Number} test: one question from every section. Score {CourseProgress.MasteryPercent}% or more to master the unit.",
-                    rng => _unit.DrawUnitTest(rng),
+                    (rng, before) => _unit.DrawUnitTest(rng, before),
                     (correct, total) => _owner.UnitTestMessage(_unit, correct, total)) { Kind = AnswerSource.UnitTest });
                 steps.Add(new LiveTextStep("Where you are", () => WrapUp()));
                 return steps;
@@ -185,7 +185,7 @@ namespace FeelTheMath.Core
             public IReadOnlyList<LessonStep> CreateSteps() => new LessonStep[]
             {
                 new ExamStep($"{_owner.Title}: {_owner.ChallengeName}",
-                    rng => _owner._course.DrawExam(rng, _owner.ExamQuestionsPerUnit),
+                    (rng, before) => _owner._course.DrawExam(rng, _owner.ExamQuestionsPerUnit, before),
                     unit => _owner.UnitLabel(unit),
                     Course.ExamMinutes, CourseProgress.ExamPassPercent,
                     (correct, total) =>

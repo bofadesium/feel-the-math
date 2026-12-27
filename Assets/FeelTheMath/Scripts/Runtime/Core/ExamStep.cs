@@ -20,7 +20,7 @@ namespace FeelTheMath.Core
         private enum Phase { Intro, Running, Results }
 
         private readonly string _title;
-        private readonly Func<System.Random, List<Question>> _draw;
+        private readonly Func<System.Random, List<Question>, List<Question>> _draw;   // gets the questions of the attempt before, if any
         private readonly Func<int, string> _unitName;
         private readonly Func<int, int, string> _onFinished;
         private readonly int _minutes, _passPercent;
@@ -41,7 +41,7 @@ namespace FeelTheMath.Core
         private bool _confirmSubmit, _confirmQuit;
         private string _resultMessage = "";
 
-        public ExamStep(string title, Func<System.Random, List<Question>> draw, Func<int, string> unitName, int minutes, int passPercent,
+        public ExamStep(string title, Func<System.Random, List<Question>, List<Question>> draw, Func<int, string> unitName, int minutes, int passPercent,
                         Func<int, int, string> onFinished, int questionCount)
         {
             _title = title; _draw = draw; _unitName = unitName; _minutes = minutes; _passPercent = passPercent; _onFinished = onFinished;
@@ -87,7 +87,7 @@ namespace FeelTheMath.Core
         {
             _ctx = ctx;
             Completed = false;
-            _questions = _draw(_rng);
+            _questions = _draw(_rng, _questions);
             ShowIntro();
         }
 
@@ -298,7 +298,7 @@ namespace FeelTheMath.Core
             }
             WorldButton.Create(c, "Retake (new questions)", new Vector3(left + 0.35f, -0.58f, -0.02f), new Vector2(0.7f, 0.1f), _ctx.Palette, () =>
             {
-                _questions = _draw(_rng);
+                _questions = _draw(_rng, _questions);
                 Completed = false;
                 ShowIntro();
             }, 0.026f);
