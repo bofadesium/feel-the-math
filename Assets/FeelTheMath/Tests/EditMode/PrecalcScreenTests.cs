@@ -197,7 +197,9 @@ namespace FeelTheMath.Tests
         public void EveryExampleSurfaceCanBeEntered()
         {
             BuildRoomWithRig();
-            foreach (var (label, text) in GrapherStep.Examples.Where(e => e.text.StartsWith("z")).Append(("The hill", LessonGraphs.SecantHill3D[0])))
+            var examples = Get<(string label, string text)[]>(new GrapherStep(), "Examples").Where(e => e.text.StartsWith("z")).Append((label: "The hill", text: LessonGraphs.SecantHill3D[0])).ToList();
+            Assert.Greater(examples.Count, 2);
+            foreach (var (label, text) in examples)
             {
                 var step = Open(new GrapherStep(label, "", text));
                 Call(step, "StepInside");

@@ -17,7 +17,7 @@ For students who arrive at college calculus without the pre-calc it leans on.
   - **Build a ramp:** drag the ends of a line and count rise over run. A ramp in front of you tilts to the same slope, and a
     ball rolls down it.
   - **Ride the slope:** predict which slope is faster, then ride slopes -1/2, 2 and 0 in a little car, with the ball rolling
-    just ahead of you. The dashboard works out rise over run on the way.
+    just ahead of you. The dashboard turns the way down into rise over run.
   - **Dial in the line:** sliders for m and b take y = mx + b through two stars.
   - **Walk the graph:** walk away, stand still and walk back to match a distance graph. The slope of each part is your speed.
   - **Secant on a hill** and **Squeeze the gap:** a secant's slope is the average rate. Shrink the gap and it settles on the
@@ -123,7 +123,7 @@ For students who arrive at college calculus without the pre-calc it leans on.
   size it is read at, and grid lines are at least 3 mm wide.
 - **Text no longer shows through objects.** A small depth-tested text shader replaces Unity's built-in one. In
   *Spin a curve into a solid* the live volume moved beside the graph, clear of the solid.
-- **Pointer:** a small white dot marks what you point at. With head gaze the yellow ray, which covered the graph, is gone.
+- **Pointer:** a small yellow dot marks what you point at. With head gaze the yellow ray, which covered the graph, is gone.
 - **Curves no longer vanish in the 3D calculator.** `y = sin x` and other smooth curves drew nothing: while a line's
   points are under about 3 mm apart, Unity builds it facing away from you. Lines now keep their points 4 mm apart.
 - **Surfaces end in a clean edge.** They are cut exactly where they leave the cube. Before, whole triangles were
@@ -133,10 +133,12 @@ For students who arrive at college calculus without the pre-calc it leans on.
   means a times sin, not arcsine. An `arc` key on every keypad types arcsin and arctan, which some Calculus 2 answers need.
 - **Titles and text fit their panels.** They are measured by their real width, so no title runs off the board or the
   side panel, and no step's text runs under **Back** and **Next**.
+- **Retake brings new questions.** When you press Retake after a quiz, unit test or exam, a question from the time before
+  comes back only when there are no others left.
 - **Hints and guides name controls that work in the emulator.** A click is the trigger, Delete is A (Next) and Space is
   B (Back); typing on the PC keyboard never reaches the app there.
 
-The app grows from 56 to 101 MB, mostly for the speech recognizer. 438 automatic tests also run without Unity.
+The app grows from 56 to 101 MB, mostly for the speech recognizer. 442 automatic tests also run without Unity.
 
 ## 0.4.0 — 2026-12-20: a trained student model, a 3D graphing calculator and Calculus 2
 

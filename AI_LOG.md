@@ -565,3 +565,8 @@ merge the teammate's branch into `main`.
    - Two dead ends for anyone with only a mouse: *Squeeze the gap* needed a thumbstick, and the only way out of a graph was the B
      key. Holding the trigger now closes the gap, and the graph's panel has a **Back** button.
    - Git had put one property in twice and dropped the separators in the calculator's readout, both without a conflict.
+3. Had other agents (Claude Sonnet) review the merged code twice, and others check what they found. All nine findings were right.
+   Among them: the arrow that points uphill had lost its head, the ride down slope 2 looked like slope -2, a line only dragged
+   past the stars counted as matched, and a retaken readiness check asked the same six questions again. The agent found one more
+   itself: your own line in *Walk the graph* could be invisible. All are fixed, most of them with a test. Quizzes and exams of
+   every course now ask other questions on a retake.

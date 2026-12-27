@@ -63,7 +63,7 @@ which is where calculus begins.
 | Step | What to do | What you should see |
 | --- | --- | --- |
 | Build a ramp | Hold the trigger on a yellow end of the line and drag it, until the slope is 2, then -1/2, then 0 | The board counts rise and run. A ramp in front of it tilts the same way, and the ball rolls faster the steeper it is |
-| Ride the slope | Predict which slope is faster, then press the three **Ride slope** buttons. **Space** (B) stops a ride. **Mode: ride in the car** changes to watching from the side | The lecture hall makes way for a track, and the car follows the ball down. The dashboard shows run, drop and speed. Slope 2 is faster than -1/2, and slope 0 goes nowhere |
+| Ride the slope | Predict which slope is faster, then press the three **Ride slope** buttons. **Space** (B) stops a ride. **Mode: ride in the car** changes to watching from the side | The lecture hall makes way for a track, and the car follows the ball down. The dashboard shows how far down and across you've come, and your speed. Slope 2 is faster than -1/2, and slope 0 goes nowhere. From the side, slope 2 rises to the right, as it does on a graph |
 | Dial in the line | Drag the sliders for m and b until the line goes through both stars, three times | The line tilts and slides, and its equation changes with it |
 | Walk the graph | Walk to the start distance (**W** and **S**), click, and after 3, 2, 1 follow the pale line: walk away, stand still, walk back. Short taps on the keys keep you slow enough | A blue line draws your distance. Each part then says **Matched** or **Missed**, with your speed and the one to match |
 | Secant on a hill | Drag P and Q to the same height, more than 1 apart, one on each side of the top | The average rate is 0, although the hill climbs and falls in between |
@@ -72,7 +72,7 @@ which is where calculus begins.
 
 The same steps are part of **Unit 1** in the **Pre-calculus** course: press its tab on the right of the menu. That course
 works like Calculus 1 below. Its final exam, the **Calc 1 readiness check**, opens when Unit 1 is mastered and has 6 typed
-questions; 70% passes.
+questions out of a pool of 12; 70% passes.
 
 This hasn't been tried on a real headset yet, so nobody has tested how the ride feels.
 
@@ -88,7 +88,7 @@ others show a lock until the unit before them is mastered (80% or more on its un
 | Type an answer | Click the keys of the keypad on the board, then the button at its bottom right | The **Reads as** line shows how the answer was understood, e.g. `sqrt(x)/2` |
 | Speak an answer | Press **Speak** and say, for example, "two x plus three" | The words appear under the answer box while you speak, and after a short pause the formula appears in it: `2x + 3` |
 | Speak a bracket | Press **Speak** and say "one over the quantity x plus one" | `1/(x + 1)` |
-| Change your mind | Press **Speak**, say something, and press **Submit** at once | Your words come into the answer box first, so you can check them. **Submit** again grades them |
+| Change your mind | Press **Speak**, say something, and press **Check** (**Submit** in a quiz or test) at once | Your words come into the answer box first, so you can check them. Pressing it again grades them |
 | Hands-on step | In Unit 1, drag toward x = 1 from both sides | The limit (3) is read off while the dot at x = 1 sits elsewhere |
 | Quiz | Answer the 3–4 questions | A score with a **Retake with new questions** button. Quizzes don't affect mastery |
 | Unit test | Finish the unit, or press **Test** on the course map to test out | Score out of at least 8. At 80% or more the unit is mastered and the next unit unlocks |
@@ -119,7 +119,8 @@ Series. It works like Calculus 1, and Unit 1 is open without finishing Calculus 
 | Build sin x from polynomials | Unit 6, section 7 | Pull the trigger (or right stick up) to add a term; point at the graph (or push the right stick left / right) to move the probe | The orange polynomial matches the blue sine curve over a wider stretch each time; the readout compares sin x and P(x) at the probe. Done at 5 terms (degree 9) |
 | Course challenge | After all 6 units are mastered | As in Calculus 1 | 18 typed questions, 3 per unit, 45 minutes, 70% passes |
 
-The other hands-on steps in Calculus 2 (blocks, slope field, walking, spinning a solid) are the Calculus 1 ones.
+The other hands-on steps in Calculus 2 (blocks, slope field, walking, spinning a solid) are the Calculus 1 ones. *Time the doses*, in
+Unit 6, section 2, is the one from **Real-world math**.
 
 ## 7. The student model and smart practice
 
@@ -138,7 +139,7 @@ press **Test** on Unit 1).
 | Saved | Restart the app | The pass chances are the same (answers are saved on the device) |
 | Reset | Press **Reset Calculus 1** twice | The model forgets your answers too |
 
-Logcat shows each update, for example `[FeelTheMath] Model: calc1.u1.s3.q0 wrong, calc1.u1.s3 62% -> 55%`.
+Logcat shows each update, for example `[FeelTheMath] Model: calc1.u1.s3.q0 wrong (Quiz), calc1.u1.s3 62% -> 55%`.
 
 ## 8. The 3D graphing calculator
 
@@ -156,7 +157,7 @@ sliders and examples.
 | Turn the graph | Point at the cube, hold the trigger and drag; or the right stick; or **< Turn**, **Turn >**, **Tilt up**, **Tilt down**, **Spin** | The cube turns; the axis letters x, y, z stay readable |
 | Read a surface | Point at a surface | A yellow dot on it, and the readout at the top of the console shows x, y, z and the slope along x and along y |
 | Zoom | **Zoom out** / **Zoom in** | The axis ends change (±1 up to ±50) and every graph redraws |
-| Mistakes | Press `x` `^` `2` `+` `y` `^` `2` `+` `z` `^` `2` `=` `9` and **Graph** | Nothing is drawn; the message suggests `z = sqrt(9 - x^2 - y^2)` |
+| Mistakes | Press **Clear**, then `x` `^` `2` `+` `y` `^` `2` `+` `z` `^` `2` `=` `9` and **Graph** | No new graph; the message suggests `z = sqrt(9 - x^2 - y^2)` |
 | Delete | Press **x** next to a row | That graph disappears |
 | Stand on it | Press **Saddle**, then **Step inside**. Walk with **W A S D**, click on the surface to drop a ball, and press **Back** on the panel (or **Space**) to return | The graph is as big as a room, and you stand on it. The panel shows your height and the slope, the arrow points uphill, and the ball rolls down |
 
@@ -198,10 +199,10 @@ This hasn't been tried on a real headset yet.
 dotnet test "Tools~/MathsTests"
 ```
 
-Expected: 438 tests pass. They cover the math (derivatives, Riemann sums, Simpson's rule, volumes of revolution,
+Expected: 442 tests pass. They cover the math (derivatives, Riemann sums, Simpson's rule, volumes of revolution,
 speed and acceleration from samples, the real-world situations, the slope ride), the 3D graph reader, its surfaces and how you walk and balls roll on them, the answer checker (typed and spoken maths), how the app hands sound to its speech recognizer and unpacks
 its model, the mastery rules, and every question in all three courses. Each typed answer key is checked against its own answer, and over 80 answers in each
-calculus course and 27 in Pre-calculus are verified numerically. The student-model
+calculus course and 33 in Pre-calculus are verified numerically. The student-model
 tests check that the C# model gives the same numbers as the Python one it was trained with, that right answers raise
 an estimate and wrong ones lower it, that saved answers rebuild the same estimates, and that smart practice goes for
 your weakest section.
@@ -211,4 +212,5 @@ of every lesson and check that text stays on its panel and clear of other text, 
 keypad can type each kind of graph and every answer. Thirteen of them check the lecture hall: that desks and boards stand
 outside the area you can walk in, that the light turns with the room, that writing stands out from the board, that the
 chalk touches the point you aim at, and that kept pages are readable, blank during tests, and slide without running into
-each other. Twelve more play the ride and a walk on a graph through, and check that you come back to where you stood.
+each other. Fourteen more cover the Pre-calculus lessons: the ride, walking on a graph and coming back to where you
+stood, which answers count, *Squeeze the gap*, *Walk the graph*, the menu's tabs and the text on the board.

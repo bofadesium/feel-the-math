@@ -108,11 +108,11 @@ The right side of the menu has a tab for each course. **Calculus 1** is a course
 | 1 | Limits and continuity | Approach a hole in a graph from both sides |
 | 2 | Derivatives: definition and basic rules | Drag a tangent along a curve |
 | 3 | Derivatives: chain rule and other advanced rules | |
-| 4 | Applications of derivatives | Walk your own position graph |
-| 5 | Analyzing functions | Point at the relative maximum |
-| 6 | Integrals | Split blocks into an integral |
+| 4 | Applications of derivatives | Walk your own position graph, and your velocity and acceleration |
+| 5 | Analyzing functions | Point at the relative maximum; fold a box |
+| 6 | Integrals | Split blocks into an integral; fill a tank |
 | 7 | Differential equations | Plant seeds in a slope field |
-| 8 | Applications of integrals | Spin a curve into a solid |
+| 8 | Applications of integrals | Spin a curve into a solid; stop a car |
 
 - **Mastery gates progress:** a unit opens only when you have mastered the one before it, which means 80% or more on
   its unit test.
@@ -185,7 +185,7 @@ buttons and a typed final exam (18 questions, 3 per unit). It doesn't need Calcu
 | 3 | Differential equations | Plant seeds in a slope field |
 | 4 | Applications of integrals | Walk your own position graph; spin a curve into a solid |
 | 5 | Parametric equations, polar coordinates, and vector-valued functions | **Throw a ball into a basket** along x(t), y(t) |
-| 6 | Series | **Add up a series term by term**; **build sin x from Taylor polynomials** |
+| 6 | Series | **Add up a series term by term**; time the doses of a medicine; **build sin x from Taylor polynomials** |
 
 Built for the [Build with AI – PICO Space Program](https://picospaceprogram.devpost.com/) hackathon, **Unity track**.
 It runs in the official **PICO Emulator**; no headset needed.
@@ -237,7 +237,7 @@ In the Editor, run **Feel the Math > Set Up Project** once (makes the scene, mat
 unity build . --target Android --execute-method FeelTheMath.EditorTools.FeelTheMathBuilder.BuildApk --output Builds/FeelTheMath.apk --android-export-type apk
 ```
 
-Math, course, model, speech, ride and graphing tests (438) run without Unity (`dotnet test "Tools~/MathsTests"`) and as Unity EditMode tests
+Math, course, model, speech, ride and graphing tests (442) run without Unity (`dotnet test "Tools~/MathsTests"`) and as Unity EditMode tests
 (`FeelTheMath.Tests.EditMode`). There, more open every screen of every lesson and check the text, the lines, the keypad, the lecture hall, the ride and walking on a graph. To try later units without mastering earlier ones, tick **Unlock All Units** on the
 `FeelTheMathApp` object in the scene.
 
@@ -271,6 +271,7 @@ Assets/FeelTheMath/
     Lessons/Calculus/ Lesson one: MotionGraphStep, TangentStep, IntegralStep, RevolutionStep, CheckYourself.
                       The course: Calc1CourseModules, LimitApproachStep, SlopeFieldStep.
     Lessons/Calculus 2/ Calc2CourseModules, ThrowStep, PartialSumsStep, TaylorStep.
+    Lessons/Real world/ RealWorldModule (the list), WalkStep, StopTheCarStep, FoldABoxStep, FillATankStep, TimeTheDosesStep.
     Lessons/Teach the class/ TeachStep (the lesson), Lectern, Students, SourcePicture (a moving picture per concept).
     Lessons/Precalc/  Lines in your hands and the course: SlopeRampStep, RideTheSlopeStep, LineMatchStep, WalkTheGraphStep,
                       SecantStep.
@@ -299,11 +300,11 @@ just C#.
 A second, playable VR experience lives in `Assets/SunnyBackyard/`: a cozy trash-sorting yard with 15 items,
 three bins, XR direct hand grab/carry, world-space UI, procedural audio/haptics, a built-in QA auto-run,
 and EditMode/PlayMode tests. It is additive and builds as a separate APK
-(`com.bofadesium.sunnybackyard`, `0.1.0`) so the Feel the Math lesson and its `0.3.1` APK are untouched.
+(`com.bofadesium.sunnybackyard`, `0.1.0`) so the Feel the Math app and its APK are untouched.
 
 See [Assets/SunnyBackyard/README.md](Assets/SunnyBackyard/README.md) for the loop, build command,
-latest APK hash, test commands and the AC-01–AC-15 QA status. Latest result: EditMode 91/91,
-PlayMode 3/3, APK build succeeded with 0 errors.
+latest APK hash, test commands and the AC-01–AC-15 QA status. Latest result: EditMode 203/203,
+PlayMode 4/4, APK build succeeded with 0 errors.
 
 ### Adding a lesson module
 
