@@ -55,7 +55,7 @@ namespace FeelTheMath.Lessons.Precalc
             _plot = ctx.Board.AddPlot("Hill", new Rect(0.05f, 0.08f, 0.57f, 0.86f), new Rect((float)XMin, 0, (float)(XMax - XMin), (float)YMax));
             _plot.Axes("x", "f(x)", 1, 1);
             _plot.Curve(F, Palette.Curve, 0.014f);
-            _tangent = Draw.Line(_plot.Root, Palette.Slope, 0.01f);
+            _tangent = Draw.Line(_plot.Root, Palette.Slope, 0.014f);
             _secant = Draw.Line(_plot.Root, Palette.Highlight, 0.008f);
             _runLeg = Draw.Line(_plot.Root, Palette.Muted, 0.005f);
             _riseLeg = Draw.Line(_plot.Root, Palette.Muted, 0.005f);
@@ -131,8 +131,10 @@ namespace FeelTheMath.Lessons.Precalc
             double fp = F(_p), fq = F(_q), rate = AverageRate;
             _pDot.localPosition = _plot.Local(_p, fp, 5);
             _qDot.localPosition = _plot.Local(_q, fq, 5);
-            _pLabel.transform.localPosition = _plot.Local(_p, fp, 5) + new Vector3(-0.04f, 0.05f, 0);
-            _qLabel.transform.localPosition = _plot.Local(_q, fq, 5) + new Vector3(0.04f, 0.05f, 0);
+            // P above the secant and Q below it, so the line never crosses the letters.
+            Vector3 along = _plot.Local(1, rate) - _plot.Local(0, 0), above = new Vector3(-along.y, along.x, 0).normalized * 0.06f;
+            _pLabel.transform.localPosition = _plot.Local(_p, fp, 5) + above;
+            _qLabel.transform.localPosition = _plot.Local(_q, fq, 5) - above;
             _plot.SetSlopeLine(_secant, _p, fp, rate, 10);
             Draw.SetPoints(_runLeg, new[] { _plot.Local(_p, fp, 4), _plot.Local(_q, fp, 4) });
             Draw.SetPoints(_riseLeg, new[] { _plot.Local(_q, fp, 4), _plot.Local(_q, fq, 4) });
@@ -169,7 +171,7 @@ namespace FeelTheMath.Lessons.Precalc
             _rateColumn.text = rates;
             if (!Completed) { _tangent.positionCount = 0; return; }
             double m = Slope(_p);
-            _plot.SetSlopeLine(_tangent, _p, fp, m, 1.6);
+            _plot.SetSlopeLine(_tangent, _p, fp, m, 0.9, 4);   // short and over the secant: by now they are almost the same line
             _note.text = Draw.Wrap($"The rates settle on {Draw.F(m)}: the slope of the orange tangent at P. " +
                                    "That number is the derivative, and the settling is a limit. Welcome to Calculus 1.", 38);
         }

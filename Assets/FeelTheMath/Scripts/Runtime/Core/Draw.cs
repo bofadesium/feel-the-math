@@ -291,8 +291,8 @@ namespace FeelTheMath.Core
             Draw.SetPoints(lr, pts);
         }
 
-        /// <summary>A straight segment through (x0, y0) with slope m over x0 ± halfWidth, clipped to the plot.</summary>
-        public void SetSlopeLine(LineRenderer lr, double x0, double y0, double m, double halfWidth)
+        /// <summary>A straight segment through (x0, y0) with slope m over x0 ± halfWidth, clipped to the plot. A higher layer is drawn over a lower one.</summary>
+        public void SetSlopeLine(LineRenderer lr, double x0, double y0, double m, double halfWidth, float layer = 3f)
         {
             double xa = Math.Max(Domain.xMin, x0 - halfWidth), xb = Math.Min(Domain.xMax, x0 + halfWidth);
             // clip in y as well
@@ -303,7 +303,7 @@ namespace FeelTheMath.Core
                 double x = xa + (xb - xa) * i / n;
                 double y = y0 + m * (x - x0);
                 if (y < Domain.yMin || y > Domain.yMax) continue;
-                pts.Add(Local(x, y, 3f));
+                pts.Add(Local(x, y, layer));
             }
             Draw.SetPoints(lr, pts);
         }

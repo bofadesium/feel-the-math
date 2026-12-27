@@ -262,9 +262,24 @@ namespace FeelTheMath.Lessons.Graphing
             Vector3 fwd = Vector3.ProjectOnPlane(head.forward, Vector3.up);
             if (fwd.sqrMagnitude < 1e-4f) fwd = Vector3.ProjectOnPlane(head.up, Vector3.up);
             // Low and to the left, like a wrist display: straight ahead and down is where you look at the hill and drop balls.
-            Vector3 left = Vector3.Cross(fwd.normalized, Vector3.up);
-            _panel.position = head.position + fwd.normalized * 0.6f + left * 0.3f + Vector3.down * 0.45f;
+            Vector3 left = Vector3.Cross(fwd.normalized, Vector3.up), away = fwd.normalized * 0.6f + left * 0.3f;
+            _panel.position = AboveGround(head.position + away + Vector3.down * 0.45f, Vector3.Cross(Vector3.up, away).normalized * 0.23f, head.position.y + 0.15f);
             _panel.rotation = Quaternion.LookRotation(_panel.position - head.position, Vector3.up);
+        }
+
+        /// <summary>
+        /// On a steep hill the ground ahead would cover the panel and its Back button. This lifts it out of the ground,
+        /// but never over <paramref name="highest"/>.
+        /// </summary>
+        private Vector3 AboveGround(Vector3 at, Vector3 halfWidth, float highest)
+        {
+            for (int i = -1; i <= 1; i++)
+            {
+                var (x, y, _) = _space.ToMath(at + halfWidth * i);
+                if (SurfaceMotion.Walkable(H, x, y, _range)) at.y = Mathf.Max(at.y, _space.ToWorld(x, y, H(x, y)).y + 0.2f);
+            }
+            at.y = Mathf.Min(at.y, highest);
+            return at;
         }
 
         /// <summary>Trigger on a surface drops a ball there; each ball rolls downhill, drawing its path.</summary>

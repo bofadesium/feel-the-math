@@ -139,7 +139,7 @@ namespace FeelTheMath.Lessons.Precalc
                 return;
             }
             _goal.color = Palette.Highlight;
-            _goal.text = Draw.Wrap($"Round {_round + 1} of {Rounds.Length}: stars at ({Num(first.x)}, {Num(first.y)}) and ({Num(second.x)}, {Num(second.y)}).\n" +
+            _goal.text = Draw.Wrap($"Round {_round + 1} of {Rounds.Length}\nStars at ({Num(first.x)}, {Num(first.y)}) and ({Num(second.x)}, {Num(second.y)}).\n" +
                 (on1 || on2 ? "One star is on the line. Now tilt or slide to catch the other." : "Tip: rise over run between the stars gives m."), 40);
         }
 

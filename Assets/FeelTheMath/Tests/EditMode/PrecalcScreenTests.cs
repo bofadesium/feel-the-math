@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using FeelTheMath.Core;
+using FeelTheMath.Learning.Graphing;
 using FeelTheMath.Learning.Precalc;
 using FeelTheMath.Lessons.Graphing;
 using FeelTheMath.Lessons.Precalc;
@@ -45,7 +46,15 @@ namespace FeelTheMath.Tests
 
         private bool RoomShows => _ctx.Stage.GetComponentInChildren<RoomLights>() != null;
 
-        private bool[] WhatShows() => _ctx.Stage.GetComponentsInChildren<Transform>(true).Select(t => t.gameObject.activeSelf).ToArray();
+        private string[] WhatShows() => _ctx.Stage.GetComponentsInChildren<Transform>(true).Where(t => t.gameObject.activeSelf).Select(t => t.name).ToArray();
+
+        /// <summary>A sign out there: you see it when you look straight ahead, and it is turned to your eyes.</summary>
+        private void InViewAndFacingYou(Transform sign, string at)
+        {
+            Vector3 look = sign.position - _ctx.Head.position;
+            Assert.Less(Vector3.Angle(look, _ctx.Head.forward), 45, "to the side: " + at);
+            Assert.Less(Vector3.Angle(look, sign.forward), 20, "turned away: " + at);
+        }
 
         private static void Near(Vector3 expected, Vector3 got, string what) => Assert.Less((got - expected).magnitude, 0.002f, $"{what}: {got}, not {expected}");
 
@@ -95,7 +104,9 @@ namespace FeelTheMath.Tests
                         high = Mathf.Max(high, rig.position.y); low = Mathf.Min(low, rig.position.y);
                         if (i % 20 != 0) continue;
                         var world = _ctx.StepRoot.Find("RideWorld");
-                        CheckSurface(at, "dashboard", world.GetComponentsInChildren<Transform>().Single(t => t.name == "Dashboard"), false);
+                        var dash = world.GetComponentsInChildren<Transform>().Single(t => t.name == "Dashboard");
+                        CheckSurface(at, "dashboard", dash, false);
+                        InViewAndFacingYou(dash, at);
                         across.Add(_ctx.Head.InverseTransformPoint(world.Find("Car").position).x);
                         if (slopes[s] == 0) continue;
                         double Number(string word) => double.Parse(world.GetComponentsInChildren<TextMesh>().Single(t => t.text.StartsWith(word + " ")).text.Split(' ')[1], CultureInfo.InvariantCulture);
@@ -146,9 +157,10 @@ namespace FeelTheMath.Tests
             var rig = BuildRoomWithRig();
             var step = Open(new GrapherStep("A graph", "", line));
             Slide(1);
+            void Run(float seconds) { for (int i = 0; i < seconds * 60; i++) step.Tick(_ctx, Frame); }
+            Run(0.1f);   // the graph appears once the old page is out of the way
             Vector3 place = _ctx.Head.position, look = _ctx.Head.forward;
             var before = WhatShows();
-            void Run(float seconds) { for (int i = 0; i < seconds * 60; i++) step.Tick(_ctx, Frame); }
 
             Call(step, "StepInside");
             Run(1);
@@ -158,6 +170,7 @@ namespace FeelTheMath.Tests
             Assert.IsTrue(Get<AnswerPad>(step, "_pad").Locked, "keys walk instead of typing");
             Near(_ctx.Head.position - Vector3.up * 1.6f, rig.position + Vector3.ProjectOnPlane(_ctx.Head.position - rig.position, Vector3.up), "upright");
             OnTheGround("where you start");
+            NothingCoversThePanel("where you start");
 
             // The emulator's W A S D keys move the head, not the rig. Two metres that way, the ground has another height.
             var from = world.Standing;
@@ -165,6 +178,7 @@ namespace FeelTheMath.Tests
             Run(1);
             Assert.Greater(System.Math.Abs(world.Standing.x - from.x) + System.Math.Abs(world.Standing.y - from.y), 1);
             OnTheGround("after a walk");
+            NothingCoversThePanel("after a walk");
             var arrow = Get<LineRenderer>(world, "_arrow");
             Assert.IsTrue(arrow.enabled, "it isn't flat here");
             Assert.AreEqual(5, arrow.positionCount, "the arrow has a head, so it shows which way is up");
@@ -172,7 +186,7 @@ namespace FeelTheMath.Tests
             CheckSurface("inside the graph", "panel", _ctx.StepRoot.Find("GraphWorldPanel"), true);
             Physics.SyncTransforms();
             var eye = _ctx.Head.position;
-            Point(new Ray(eye, (_ctx.Head.forward + Vector3.down * 0.7f).normalized), true);
+            Point(new Ray(eye, (_ctx.Head.forward + Vector3.down * 2).normalized), true);   // near your feet: further on, the ground may fall away under the ray
             typeof(PlayerInput).GetProperty("TriggerDown").SetValue(_ctx.Input, true);
             step.Tick(_ctx, Frame);
             typeof(PlayerInput).GetProperty("TriggerDown").SetValue(_ctx.Input, false);
@@ -191,6 +205,18 @@ namespace FeelTheMath.Tests
             NoProblems();
 
             void OnTheGround(string when) => Assert.AreEqual(world.Standing.groundY, world.Standing.rigY, 0.03f, when);
+
+            // On a steep hill the ground in front of you is as high as your chest.
+            void NothingCoversThePanel(string when)
+            {
+                var panel = _ctx.StepRoot.Find("GraphWorldPanel");
+                InViewAndFacingYou(panel, when);
+                foreach (var spot in Corners(panel.GetComponentInChildren<WorldButton>().transform, Vector2.one).Append(panel.position))
+                {
+                    var (x, y, z) = Get<GraphSpace>(world, "_space").ToMath(spot);
+                    Assert.Greater(z, Get<GraphEntry>(world, "_ground").Height(x, y), when);
+                }
+            }
         }
 
         [Test]
@@ -292,6 +318,7 @@ namespace FeelTheMath.Tests
         [Test]
         public void ARetakenExamHasNewQuestions()
         {
+            BuildRoom();
             foreach (var course in Courses())
             {
                 var rng = new System.Random(1);
@@ -315,6 +342,7 @@ namespace FeelTheMath.Tests
             Assert.IsTrue(step.Completed);
             Assert.Greater(Get<double>(step, "_q"), Get<double>(step, "_p"), "Q never arrives");
             Assert.AreEqual(5, Get<List<(double, double)>>(step, "_log").Count, "every gap is in the table");
+            Assert.Less(Get<LineRenderer>(step, "_tangent").GetPosition(0).z, Get<LineRenderer>(step, "_secant").GetPosition(0).z, "the tangent shows, over the secant");
             _ctx.Board.Readout = step.Readout;
             Check("squeezed", overlaps: false);
             NoProblems();

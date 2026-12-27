@@ -736,12 +736,13 @@ namespace FeelTheMath.Tests
         {
             var mesh = new Mesh();
             line.BakeMesh(mesh, eye, useTransform: true);
+            var at = eye.transform.position - line.transform.position;   // the mesh is turned like the line, but not moved to its place
             var v = mesh.vertices; var t = mesh.triangles;
             double facing = 0, all = 0;
             for (int i = 0; i < t.Length; i += 3)
             {
                 var a = v[t[i]];
-                float area = Vector3.Dot(Vector3.Cross(v[t[i + 1]] - a, v[t[i + 2]] - a), (eye.transform.position - a).normalized);
+                float area = Vector3.Dot(Vector3.Cross(v[t[i + 1]] - a, v[t[i + 2]] - a), (at - a).normalized);
                 all += Math.Abs(area);
                 if (area > 0) facing += area;
             }

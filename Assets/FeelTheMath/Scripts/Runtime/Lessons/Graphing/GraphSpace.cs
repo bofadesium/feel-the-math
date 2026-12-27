@@ -248,7 +248,8 @@ namespace FeelTheMath.Lessons.Graphing
                     if (Math.Abs(p.x) > Range || Math.Abs(p.y) > Range || Math.Abs(p.z) > Range) break;
                     var at = ToLocal(p.x, p.y, p.z);
                     Draw.Shape(PrimitiveType.Sphere, root, at, Vector3.one * 0.022f * _t, _palette.Lit(col));
-                    Label(root, $"({Draw.F(p.x, 1)}, {Draw.F(p.y, 1)}, {Draw.F(p.z, 1)})", at + new Vector3(0, 0.035f * _t, 0), 0.018f * _t, col);
+                    float above = _k > _t ? 0.1f : 0.035f;   // in a graph as big as a room, a hillside would cut off a label close to the point
+                    Label(root, $"({Draw.F(p.x, 1)}, {Draw.F(p.y, 1)}, {Draw.F(p.z, 1)})", at + new Vector3(0, above * _t, 0), 0.018f * _t, col);
                     break;
             }
         }
