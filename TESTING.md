@@ -63,7 +63,7 @@ which is where calculus begins.
 | Step | What to do | What you should see |
 | --- | --- | --- |
 | Build a ramp | Hold the trigger on a yellow end of the line and drag it, until the slope is 2, then -1/2, then 0 | The board counts rise and run. A ramp in front of it tilts the same way, and the ball rolls faster the steeper it is |
-| Ride the slope | Predict which slope is faster, then press the three **Ride slope** buttons. **Space** (B) stops a ride. **Mode: ride in the car** changes to watching from the side | The lecture hall makes way for a track, and the car follows the ball down. The dashboard shows how far down and across you've come, and your speed. Slope 2 is faster than -1/2, and slope 0 goes nowhere. From the side, slope 2 rises to the right, as it does on a graph |
+| Ride the slope | Predict which slope is faster, then press the three **Ride slope** buttons. Drag down with the right mouse button to see the track and the ball ahead of you. **Space** (B) stops a ride. **Mode: ride in the car** changes to watching from the side | The lecture hall makes way for a track, and the car follows the ball down. The dashboard shows how far down and across you've come, and your speed. Slope 2 is faster than -1/2, and slope 0 goes nowhere. From the side, slope 2 rises to the right, as it does on a graph |
 | Dial in the line | Drag the sliders for m and b until the line goes through both stars, three times | The line tilts and slides, and its equation changes with it |
 | Walk the graph | Walk to the start distance (**W** and **S**), click, and after 3, 2, 1 follow the pale line: walk away, stand still, walk back. Short taps on the keys keep you slow enough | A blue line draws your distance. Each part then says **Matched** or **Missed**, with your speed and the one to match |
 | Secant on a hill | Drag P and Q to the same height, more than 1 apart, one on each side of the top | The average rate is 0, although the hill climbs and falls in between |
@@ -207,10 +207,11 @@ tests check that the C# model gives the same numbers as the Python one it was tr
 an estimate and wrong ones lower it, that saved answers rebuild the same estimates, and that smart practice goes for
 your weakest section.
 
-More tests need Unity 6000.3.30f1 (**Window > General > Test Runner > EditMode**). They open every step
+75 more tests need Unity 6000.3.30f1 (**Window > General > Test Runner > EditMode**). They open every step
 of every lesson and check that text stays on its panel and clear of other text, that curves face you, and that the
 keypad can type each kind of graph and every answer. Thirteen of them check the lecture hall: that desks and boards stand
 outside the area you can walk in, that the light turns with the room, that writing stands out from the board, that the
 chalk touches the point you aim at, and that kept pages are readable, blank during tests, and slide without running into
-each other. Fourteen more cover the Pre-calculus lessons: the ride, walking on a graph and coming back to where you
-stood, which answers count, *Squeeze the gap*, *Walk the graph*, the menu's tabs and the text on the board.
+each other. Fifteen more cover the Pre-calculus lessons: the ride, walking on a graph and coming back to where you
+stood, that the signs out there face you, that you can see everything in the emulator's window, which answers count,
+*Squeeze the gap*, *Walk the graph*, the menu's tabs and the text on the board.

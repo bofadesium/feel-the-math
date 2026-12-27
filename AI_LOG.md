@@ -570,3 +570,18 @@ merge the teammate's branch into `main`.
    past the stars counted as matched, and a retaken readiness check asked the same six questions again. The agent found one more
    itself: your own line in *Walk the graph* could be invisible. All are fixed, most of them with a test. Quizzes and exams of
    every course now ask other questions on a retake.
+4. Had the README, the test guide and the changelog compared with the code, line by line. Ten statements were wrong, such as a
+   button's name and what an exam's last button does. All are corrected.
+5. Let Unity draw every step of the merged lessons and looked at the pictures, standing and sitting. They showed what no test had
+   noticed: the car's dashboard was tilted away from the rider, a steep hill covered the panel with its **Back** button, and the
+   orange tangent of *Squeeze the gap* lay hidden under the yellow secant. All are fixed, and tests now check that signs face the
+   learner and that no hill covers them.
+6. Tried the release build in the PICO Emulator 6.3.1, with only the mouse and a few keys. Every step can be finished, at 49 to
+   60 frames a second, and the progress saved by version 0.4.0 is still there. The emulator's window shows 40 degrees to each
+   side, and that cut off parts of the ramp, the car's dashboard and the panel inside a graph. All of it is in view now. On the
+   ride, the labels of the rise and the run face you, and from the side you see the car from its start. The panel's **Back**
+   button is wider, because the emulator aims a click from the other eye than the one you see with. The tests now check all this
+   against the emulator's window.
+7. Took the README's pictures again, in the emulator. The old ones showed the room from before the lecture hall.
+8. Tests: 521 of 521 pass in the Unity Editor, and 442 of them also run without Unity.
+9. Not tested: a real headset, so nobody knows yet how the ride feels.
