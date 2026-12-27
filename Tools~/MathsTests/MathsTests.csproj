@@ -18,6 +18,8 @@
     <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/ExplainTests.cs" />
     <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/GraphingTests.cs" />
     <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/SurfaceMeshTests.cs" />
+    <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/SurfaceMotionTests.cs" />
+    <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/SlopeRideTests.cs" />
     <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/OfflineSpeechTests.cs" />
   </ItemGroup>
   <ItemGroup>

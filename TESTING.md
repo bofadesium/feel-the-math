@@ -55,10 +55,31 @@ Turn your head (drag with the right mouse button) to read them, and to see the r
 | Check yourself (after each of the four steps above) | Point at an answer and pull the trigger. In the flat-tangent check, point at the curve itself | A wrong answer explains why and greys out; the right one turns green with the reason, and the readout says how many tries it took |
 | What you just felt | Press Finish | Back to the menu |
 
-## 4. The Calculus 1 course (8 units and a final exam)
+## 4. Lines in your hands, and the Pre-calculus course
 
-On the right of the menu is the **course map**. Unit 1 is open; the others show a lock until the unit before them
-is mastered (80% or more on its unit test).
+Press **Lines in your hands**, the first lesson on the menu. It goes from the slope of a ramp to the slope at a single point,
+which is where calculus begins.
+
+| Step | What to do | What you should see |
+| --- | --- | --- |
+| Build a ramp | Hold the trigger on a yellow end of the line and drag it, until the slope is 2, then -1/2, then 0 | The board counts rise and run. A ramp in front of it tilts the same way, and the ball rolls faster the steeper it is |
+| Ride the slope | Predict which slope is faster, then press the three **Ride slope** buttons. **Space** (B) stops a ride. **Mode: ride in the car** changes to watching from the side | The lecture hall makes way for a track, and the car follows the ball down. The dashboard shows run, drop and speed. Slope 2 is faster than -1/2, and slope 0 goes nowhere |
+| Dial in the line | Drag the sliders for m and b until the line goes through both stars, three times | The line tilts and slides, and its equation changes with it |
+| Walk the graph | Walk to the start distance (**W** and **S**), click, and after 3, 2, 1 follow the pale line: walk away, stand still, walk back. Short taps on the keys keep you slow enough | A blue line draws your distance. Each part then says **Matched** or **Missed**, with your speed and the one to match |
+| Secant on a hill | Drag P and Q to the same height, more than 1 apart, one on each side of the top | The average rate is 0, although the hill climbs and falls in between |
+| Squeeze the gap | Hold the trigger on the graph and slide Q to P. Keep holding | The gap shrinks to below 0.01, and the rates in the table settle on 1.20 |
+| The hill in 3D | Press **Step inside**. Walk with **W A S D**, click on the hill to drop a ball, and press **Back** on the panel (or **Space**) to return | You stand on the hill, as big as a room. The panel shows your height and the slope, a ball rolls downhill, and you come back to where you stood |
+
+The same steps are part of **Unit 1** in the **Pre-calculus** course: press its tab on the right of the menu. That course
+works like Calculus 1 below. Its final exam, the **Calc 1 readiness check**, opens when Unit 1 is mastered and has 6 typed
+questions; 70% passes.
+
+This hasn't been tried on a real headset yet, so nobody has tested how the ride feels.
+
+## 5. The Calculus 1 course (8 units and a final exam)
+
+The right side of the menu has a tab for each course. Press **Calculus 1** to see its **course map**. Unit 1 is open; the
+others show a lock until the unit before them is mastered (80% or more on its unit test).
 
 | What to try | What to do | What you should see |
 | --- | --- | --- |
@@ -75,7 +96,7 @@ is mastered (80% or more on its unit test).
 | Reset | Press **Reset Calculus 1** twice | Every unit of that course goes back to locked except Unit 1 |
 
 **To skip the locks while testing:** in the Unity scene, select `FeelTheMathApp` and tick **Unlock All Units**.
-Every unit and the final exam then open right away.
+Every unit and the final exam of every course then open right away.
 
 **Speaking** works in the emulator, too: it passes your PC's microphone on. The first time, a window asks whether the app may
 use the microphone; press **Allow**. The recognizer is part of the app and works without a network. It is tested with
@@ -84,9 +105,9 @@ Windows has one and that it isn't muted. `adb emu avd hostmicoff` keeps the emul
 `adb emu avd hostmicon` turns that back on. In the Unity Editor on Windows, the app uses Windows dictation instead (turn on
 online speech recognition in Windows privacy settings).
 
-## 5. The Calculus 2 course (6 units and a final exam)
+## 6. The Calculus 2 course (6 units and a final exam)
 
-Under **Courses** on the left of the menu, press **Calculus 2**. The course map on the right switches to its 6
+On the right side of the menu, press the **Calculus 2** tab. The course map switches to its 6
 units: Integrals review, Integration techniques, Differential equations, Applying integrals, Parametric & polar, and
 Series. It works like Calculus 1, and Unit 1 is open without finishing Calculus 1. The plan is in
 [`Assets/FeelTheMath/Scripts/Learning/Calculus 2/LESSON_PLAN.md`](Assets/FeelTheMath/Scripts/Learning/Calculus%202/LESSON_PLAN.md).
@@ -99,9 +120,8 @@ Series. It works like Calculus 1, and Unit 1 is open without finishing Calculus 
 | Course challenge | After all 6 units are mastered | As in Calculus 1 | 18 typed questions, 3 per unit, 45 minutes, 70% passes |
 
 The other hands-on steps in Calculus 2 (blocks, slope field, walking, spinning a solid) are the Calculus 1 ones.
-**Unlock All Units** opens both courses.
 
-## 6. The student model and smart practice
+## 7. The student model and smart practice
 
 The model covers Calculus 1 (it was trained on that course), so pass chances and **Smart practice** appear on the
 Calculus 1 course map only. It starts knowing nothing about you. Answer some questions first (for example, work through part of Unit 1, or
@@ -120,7 +140,7 @@ press **Test** on Unit 1).
 
 Logcat shows each update, for example `[FeelTheMath] Model: calc1.u1.s3.q0 wrong, calc1.u1.s3 62% -> 55%`.
 
-## 7. The 3D graphing calculator
+## 8. The 3D graphing calculator
 
 On the menu, under **Start here**, press **3D graphing calculator**. The board gives way to a
 metre-wide cube of 3D space straight ahead, above a tilted console with four graph rows, a keypad, view buttons,
@@ -138,11 +158,12 @@ sliders and examples.
 | Zoom | **Zoom out** / **Zoom in** | The axis ends change (±1 up to ±50) and every graph redraws |
 | Mistakes | Press `x` `^` `2` `+` `y` `^` `2` `+` `z` `^` `2` `=` `9` and **Graph** | Nothing is drawn; the message suggests `z = sqrt(9 - x^2 - y^2)` |
 | Delete | Press **x** next to a row | That graph disappears |
+| Stand on it | Press **Saddle**, then **Step inside**. Walk with **W A S D**, click on the surface to drop a ball, and press **Back** on the panel (or **Space**) to return | The graph is as big as a room, and you stand on it. The panel shows your height and the slope, the arrow points uphill, and the ball rolls down |
 
 Graphs stay until the app closes, so you can leave and come back. In the Unity Editor you can also type on the
 keyboard: Enter graphs the line, and Tab presses the button you point at.
 
-## 8. Real-world math
+## 9. Real-world math
 
 On the menu, press **Real-world math**, then pick a situation.
 
@@ -154,7 +175,7 @@ On the menu, press **Real-world math**, then pick a situation.
 | Fill a tank | Press **+** a few times, then **Close tap** near the green mark. A negative flow drains | Blocks pile up under the flow while the tank fills. Hold 12 litres (within half a litre) for a second to finish |
 | Time the doses | Press **-** next to **one every** until it says 6 h | The peaks level off at 400 mg and the lows at 200 mg, inside the green lines |
 
-## 9. Teach the class
+## 10. Teach the class
 
 On the menu, press **Teach the class**, then **Derivatives**. The room turns, and you face the students across a lectern.
 
@@ -171,23 +192,23 @@ On the menu, press **Teach the class**, then **Derivatives**. The room turns, an
 
 This hasn't been tried on a real headset yet.
 
-## 10. Optional: run the tests
+## 11. Optional: run the tests
 
 ```
 dotnet test "Tools~/MathsTests"
 ```
 
-Expected: 410 tests pass. They cover the math (derivatives, Riemann sums, Simpson's rule, volumes of revolution,
-speed and acceleration from samples, the real-world situations), the 3D graph reader and its surfaces, the answer checker (typed and spoken maths), how the app hands sound to its speech recognizer and unpacks
-its model, the mastery rules, and every question in both courses. Each typed answer key is checked against its own answer, and over 80 answers per course are
-verified numerically. The student-model
+Expected: 438 tests pass. They cover the math (derivatives, Riemann sums, Simpson's rule, volumes of revolution,
+speed and acceleration from samples, the real-world situations, the slope ride), the 3D graph reader, its surfaces and how you walk and balls roll on them, the answer checker (typed and spoken maths), how the app hands sound to its speech recognizer and unpacks
+its model, the mastery rules, and every question in all three courses. Each typed answer key is checked against its own answer, and over 80 answers in each
+calculus course and 27 in Pre-calculus are verified numerically. The student-model
 tests check that the C# model gives the same numbers as the Python one it was trained with, that right answers raise
 an estimate and wrong ones lower it, that saved answers rebuild the same estimates, and that smart practice goes for
 your weakest section.
 
-60 more tests need Unity 6000.3.30f1 (**Window > General > Test Runner > EditMode**, 470 in all). They open every step
+More tests need Unity 6000.3.30f1 (**Window > General > Test Runner > EditMode**). They open every step
 of every lesson and check that text stays on its panel and clear of other text, that curves face you, and that the
 keypad can type each kind of graph and every answer. Thirteen of them check the lecture hall: that desks and boards stand
 outside the area you can walk in, that the light turns with the room, that writing stands out from the board, that the
 chalk touches the point you aim at, and that kept pages are readable, blank during tests, and slide without running into
-each other.
+each other. Twelve more play the ride and a walk on a graph through, and check that you come back to where you stood.

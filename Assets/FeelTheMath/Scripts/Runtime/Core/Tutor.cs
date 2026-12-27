@@ -105,8 +105,8 @@ namespace FeelTheMath.Core
         /// <summary>Does the trained model cover this course? (It was trained on Calculus 1 only.)</summary>
         public static bool Covers(string courseId) => Learner != null && _learner.Model.KnowsSkill(Unit.SectionSkillKey(1, 0, courseId));
 
-        /// <summary>Has the learner answered anything in this unit of the course yet?</summary>
-        public static bool HasAnswersIn(int unit, string courseId = Unit.CourseKey)
+        /// <summary>Has the learner answered anything in this unit of a course yet?</summary>
+        public static bool HasAnswersIn(string courseId, int unit)
         {
             if (Learner == null) return false;
             string prefix = $"{courseId}.u{unit}.";

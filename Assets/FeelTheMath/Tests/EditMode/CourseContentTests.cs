@@ -4,16 +4,18 @@ using System.Linq;
 using FeelTheMath.Learning;
 using FeelTheMath.Learning.Calc1;
 using FeelTheMath.Learning.Calc2;
+using FeelTheMath.Learning.Precalc;
 using NUnit.Framework;
 
 namespace FeelTheMath.Tests
 {
     /// <summary>
     /// Checks every question in each course: well-formed, answerable, and (where possible) independently computed.
-    /// Runs once for Calculus 1 and once for Calculus 2.
+    /// Runs once for Pre-calculus, once for Calculus 1 and once for Calculus 2.
     /// </summary>
-    [TestFixture("calc1")]
-    [TestFixture("calc2")]
+    [TestFixture(PrecalcCourse.Id)]
+    [TestFixture(Calc1Course.Id)]
+    [TestFixture(Calc2Course.Id)]
     public class CourseContentTests
     {
         private readonly Course Course;
@@ -25,6 +27,11 @@ namespace FeelTheMath.Tests
         {
             switch (courseId)
             {
+                case PrecalcCourse.Id:
+                    Course = PrecalcCourse.Build();
+                    _unitTitles = new[] { "Lines and rate of change" };
+                    _minVerified = 20;
+                    break;
                 case Calc1Course.Id:
                     Course = Calc1Course.Build();
                     _unitTitles = new[] { "Limits and continuity", "Derivatives: definition and basic rules", "Derivatives: chain rule and other advanced topics",
@@ -192,6 +199,19 @@ namespace FeelTheMath.Tests
             Assert.AreEqual(exam.Count, exam.Distinct().Count());
             Assert.AreNotEqual(string.Join("|", exam.Select(q => q.Prompt)), string.Join("|", Course.DrawExam(new Random(2)).Select(q => q.Prompt)),
                 "Retakes draw different questions");
+        }
+
+        [Test]
+        public void SkillKeysAndIdsBelongToThisCourse()
+        {
+            // The student model looks answers up by skill key: two courses' Unit 1 must never share one.
+            var all = Course.Units.SelectMany(u => u.AllQuestions).ToList();
+            foreach (var q in all)
+            {
+                StringAssert.StartsWith(Course.Id + ".u", q.SkillKey, q.Prompt);
+                StringAssert.StartsWith(q.SkillKey + ".", q.Id, q.Prompt);
+            }
+            Assert.AreEqual(all.Count, all.Select(q => q.Id).Distinct().Count(), "question ids must be unique");
         }
     }
 }

@@ -124,12 +124,15 @@ namespace FeelTheMath.Learning
         public const int MinUnitTestLength = 8, MinQuizLength = 3;
 
         /// <summary>
-        /// The course id skill keys start with until the unit joins a <see cref="Course"/>, which re-keys its questions
-        /// with its own id. The trained student model knows Calculus 1 ("calc1") only.
+        /// The course id the skill keys start with, set by <see cref="Course"/> when the unit joins a course
+        /// ("precalc", "calc1", "calc2"), so two courses' Unit 1 never share a skill key.
         /// </summary>
-        public const string CourseKey = "calc1";
-        public static string SectionSkillKey(int unit, int section, string course = CourseKey) => $"{course}.u{unit}.s{section}";
-        public static string ExamSkillKey(int unit, string course = CourseKey) => $"{course}.u{unit}.exam";
+        public string CourseKey { get; private set; } = Calc1Key;
+        /// <summary>The course the trained student model knows, and the one a unit counts to until it joins another.</summary>
+        public const string Calc1Key = "calc1";
+        public static string SectionSkillKey(int unit, int section, string course = Calc1Key) => $"{course}.u{unit}.s{section}";
+        public static string ExamSkillKey(int unit, string course = Calc1Key) => $"{course}.u{unit}.exam";
+        public string SectionKey(int section) => SectionSkillKey(Number, section, CourseKey);
 
         public Unit(int number, string title, string shortTitle, string summary, int[] quizAfter, Section[] sections, Question[] examPool)
         {
@@ -137,16 +140,17 @@ namespace FeelTheMath.Learning
             for (int i = 0; i < sections.Length; i++)
                 foreach (var q in sections[i].AllQuestions) { q.Unit = number; q.Skill = sections[i].Title; q.SectionIndex = i; }
             foreach (var q in examPool) { q.Unit = number; q.Skill ??= "Course challenge"; q.SectionIndex = -1; }
-            AssignKeys(CourseKey);
+            AssignKeys(Calc1Key);
         }
 
-        /// <summary>Gives every question its skill key and stable id under a course id (see <see cref="CourseKey"/>).</summary>
+        /// <summary>Gives every question its skill key and stable id under a course, such as "precalc.u1.s2.q0".</summary>
         internal void AssignKeys(string course)
         {
+            CourseKey = course;
             for (int i = 0; i < Sections.Count; i++)
             {
                 var s = Sections[i];
-                foreach (var q in s.AllQuestions) q.SkillKey = SectionSkillKey(Number, i, course);
+                foreach (var q in s.AllQuestions) q.SkillKey = SectionKey(i);
                 for (int k = 0; k < s.Practice.Count; k++) s.Practice[k].Id = $"{s.Practice[k].SkillKey}.p{k}";
                 for (int k = 0; k < s.Pool.Count; k++) s.Pool[k].Id = $"{s.Pool[k].SkillKey}.q{k}";
             }

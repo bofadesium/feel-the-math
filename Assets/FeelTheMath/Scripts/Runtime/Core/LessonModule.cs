@@ -55,6 +55,12 @@ namespace FeelTheMath.Core
         /// <summary>The step may use the A button / Enter itself (for example "next question"). Return true if it did.</summary>
         public virtual bool OnNextPressed() => false;
 
+        /// <summary>B or Back pressed: return true if the step used it (for example, to stop a ride).</summary>
+        public virtual bool OnBackPressed() => false;
+
+        /// <summary>A hint above the panel's buttons while this step is on, or null for the usual one.</summary>
+        public virtual string Hint => null;
+
         /// <summary>The step that Back leads to, for lessons whose steps are picked from a list; -1 for the one before.</summary>
         public virtual int BackTo => -1;
 
@@ -104,6 +110,29 @@ namespace FeelTheMath.Core
             Vector3 at = Head != null ? Stage.InverseTransformPoint(Head.position) : Vector3.zero;
             return Stage.TransformPoint(new Vector3(Mathf.Min(at.x, MaxRightX), height, Mathf.Min(at.z + distance, MaxFrontZ)));
         }
+
+        private readonly List<GameObject> _hidden = new List<GameObject>();
+
+        /// <summary>
+        /// False hides the lecture hall, the view outside and all that stands in them, except the lights, for a step that
+        /// takes the learner somewhere else: call it before building that place. True brings back what was hidden.
+        /// </summary>
+        public void ShowRoom(bool show)
+        {
+            if (show)
+            {
+                foreach (var part in _hidden) if (part != null) part.SetActive(true);
+                _hidden.Clear();
+                return;
+            }
+            foreach (var parent in new[] { Stage, StepRoot })
+            foreach (Transform part in parent)
+            {
+                if (part == StepRoot || !part.gameObject.activeSelf || part.GetComponentInChildren<Light>() != null) continue;
+                part.gameObject.SetActive(false);
+                _hidden.Add(part.gameObject);
+            }
+        }
     }
 
     /// <summary>
@@ -116,6 +145,12 @@ namespace FeelTheMath.Core
         string Title { get; }
         /// <summary>One line under the course title on the menu.</summary>
         string Tagline { get; }
+        /// <summary>Menu order; lower first (Pre-calculus comes before Calculus 1).</summary>
+        int Order { get; }
+        /// <summary>Name of the final exam as it is written in a sentence, such as "course challenge".</summary>
+        string ChallengeName { get; }
+        /// <summary>Units still to be built, shown as "coming soon" rows on the course map.</summary>
+        IReadOnlyList<string> PlannedUnits { get; }
         Learning.CourseProgress Progress { get; }
         int UnitCount { get; }
         /// <summary>Short unit name that fits a menu button.</summary>

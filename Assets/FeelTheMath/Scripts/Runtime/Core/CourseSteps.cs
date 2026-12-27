@@ -53,14 +53,15 @@ namespace FeelTheMath.Core
     {
         private readonly Unit _unit;
         private readonly int _unitCount;
+        private readonly string _exam;
 
-        public UnitOverviewStep(Unit unit, int unitCount) { _unit = unit; _unitCount = unitCount; Completed = true; }
+        public UnitOverviewStep(Unit unit, int unitCount, string exam) { _unit = unit; _unitCount = unitCount; _exam = exam; Completed = true; }
 
         public override string Title => $"Unit {_unit.Number}: {_unit.Title}";
         public override string Instructions =>
             _unit.Summary + "\n\nHow it works: read each idea, practise until you get it right, take the quizzes, then the unit test.\n\n" +
             $"Score {CourseProgress.MasteryPercent}% or more on the unit test to master this unit" +
-            (_unit.Number < _unitCount ? $" and unlock Unit {_unit.Number + 1}." : " and unlock the course challenge.");
+            (_unit.Number < _unitCount ? $" and unlock Unit {_unit.Number + 1}." : $" and unlock the {_exam}.");
         public override string Readout => $"{_unit.Sections.Count} sections · {_unit.QuizAfter.Count} quizzes · unit test";
 
         public override void Enter(LessonContext ctx)

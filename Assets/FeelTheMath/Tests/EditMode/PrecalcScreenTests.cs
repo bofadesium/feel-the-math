@@ -1,0 +1,294 @@
+using System.Collections.Generic;
+using System.Linq;
+using FeelTheMath.Core;
+using FeelTheMath.Learning.Precalc;
+using FeelTheMath.Lessons.Graphing;
+using FeelTheMath.Lessons.Precalc;
+using NUnit.Framework;
+using UnityEngine;
+
+namespace FeelTheMath.Tests
+{
+    /// <summary>The Pre-calculus steps, and the two trips out of the lecture hall: the slope ride and Graph world.</summary>
+    public partial class ScreenTests
+    {
+        private const float Frame = 1 / 60f;
+
+        [Test]
+        public void TheMenuOpensAtTheCourseYouAreIn()
+        {
+            BuildRoom();
+            var courses = Courses().ToList<ICourse>();
+            foreach (var c in courses) c.Progress.UnlockAll = false;
+            int Opens() => (int)typeof(FeelTheMathApp).GetMethod("CourseInUse", Hidden).Invoke(null, new object[] { courses });
+            Assert.AreEqual("precalc", courses[Opens()].Id, "a first visit");
+            courses.Single(c => c.Id == "calc1").Progress.MarkStarted(1);
+            Assert.AreEqual("calc1", courses[Opens()].Id);
+            courses.Single(c => c.Id == "precalc").Progress.RecordUnitTest(1, 10, 10);
+            Assert.AreEqual("calc1", courses[Opens()].Id, "the furthest one");
+        }
+
+        // ------------------------------------------------------------------ trips
+
+        /// <summary>The room, with the learner's head on a rig as in the app: off the middle, looking a little aside.</summary>
+        private Transform BuildRoomWithRig()
+        {
+            BuildRoom();
+            var rig = new GameObject("Rig").transform;
+            _ctx.Head.SetParent(rig, true);
+            var material = _ctx.Palette.Unlit(Color.white);
+            _ctx.Input.Init(_ctx.Head, material, material, material);
+            rig.SetPositionAndRotation(new Vector3(0.7f, 0, -0.4f), Quaternion.Euler(0, 20, 0));
+            return rig;
+        }
+
+        private bool RoomShows => _ctx.Stage.GetComponentInChildren<RoomLights>() != null;
+
+        private bool[] WhatShows() => _ctx.Stage.GetComponentsInChildren<Transform>(true).Select(t => t.gameObject.activeSelf).ToArray();
+
+        private static void Near(Vector3 expected, Vector3 got, string what) => Assert.Less((got - expected).magnitude, 0.002f, $"{what}: {got}, not {expected}");
+
+        [Test]
+        public void HidingTheRoomLeavesOnlyTheLight()
+        {
+            var light = new GameObject("Directional Light").AddComponent<Light>();
+            light.type = LightType.Directional;
+            BuildRoom();
+            Open(new GrapherStep());   // it hides the board itself, which must stay hidden afterwards
+            Slide(1);
+            var before = WhatShows();
+            Assert.Greater(_ctx.Stage.GetComponentsInChildren<Renderer>().Length, 20);
+            _ctx.ShowRoom(false);
+            Assert.IsEmpty(_ctx.Stage.GetComponentsInChildren<Renderer>().Select(r => r.name));
+            Assert.IsTrue(light.isActiveAndEnabled);
+            _ctx.ShowRoom(true);
+            CollectionAssert.AreEqual(before, WhatShows());
+        }
+
+        /// <summary>Each slope, ridden and watched, after each guess: the car carries you down, and you end where you began.</summary>
+        [Test]
+        public void TheRideCarriesYouDownAndBringsYouBack()
+        {
+            var rig = BuildRoomWithRig();
+            var slopes = new[] { -0.5, 2, 0 };
+            for (int guess = 0; guess < 3; guess++)
+            foreach (bool watch in new[] { false, true })
+            {
+                var ride = Open(new RideTheSlopeStep());
+                CheckReadout(ride);
+                Call(ride, "Predict", guess);
+                Set(ride, "_watch", watch);
+                for (int s = 0; s < slopes.Length; s++)
+                {
+                    string at = $"slope {slopes[s]}, watching: {watch}, guess {guess}";
+                    Vector3 place = _ctx.Head.position, look = _ctx.Head.forward;
+                    var before = WhatShows();
+                    Call(ride, "StartRide", s);
+                    float high = float.MinValue, low = float.MaxValue;
+                    for (int i = 0; i < 60 * 20 && ride.LocksNavigation; i++)
+                    {
+                        ride.Tick(_ctx, Frame);
+                        Assert.AreNotEqual(_ctx.Input.Riding, RoomShows, at);
+                        if (!_ctx.Input.Riding) continue;
+                        high = Mathf.Max(high, rig.position.y); low = Mathf.Min(low, rig.position.y);
+                        if (i % 20 == 0) CheckSurface(at, "dashboard", _ctx.StepRoot.GetComponentsInChildren<Transform>().Single(t => t.name == "Dashboard"), false);
+                    }
+                    Assert.IsFalse(ride.LocksNavigation, "it ends by itself: " + at);
+                    Assert.AreEqual(watch ? 0 : SlopeRide.Drop(slopes[s]), high - low, 0.01, at);
+                    Near(place, _ctx.Head.position, at);
+                    Near(look, _ctx.Head.forward, at);
+                    Assert.AreEqual(before.Length, WhatShows().Length, "nothing of the ride is left: " + at);
+                    CheckReadout(ride);
+                }
+                Assert.IsTrue(ride.Completed);
+            }
+            NoProblems();
+        }
+
+        [Test]
+        public void BStopsTheRideAndLeavingItTidiesUp()
+        {
+            BuildRoomWithRig();
+            var place = _ctx.Head.position;
+            var ride = Open(new RideTheSlopeStep());
+            Call(ride, "Predict", 1);
+            Assert.IsFalse(ride.OnBackPressed(), "without a ride, B is Back");
+            Call(ride, "StartRide", 1);
+            for (int i = 0; i < 60 * 4; i++) ride.Tick(_ctx, Frame);
+            Assert.IsTrue(_ctx.Input.Riding);
+            Assert.IsTrue(ride.OnBackPressed());
+            for (int i = 0; i < 60; i++) ride.Tick(_ctx, Frame);
+            Assert.IsFalse(ride.LocksNavigation);
+            Near(place, _ctx.Head.position, "after B");
+
+            Call(ride, "StartRide", 1);
+            for (int i = 0; i < 60 * 4; i++) ride.Tick(_ctx, Frame);
+            ride.Exit(_ctx);
+            Near(place, _ctx.Head.position, "after leaving the step");
+            Assert.IsTrue(RoomShows);
+            Assert.IsNull(_ctx.Head.Find("ComfortView"), "nothing stays in front of the eyes");
+        }
+
+        [TestCase("z = 4 - 0.4(x - 3)^2 - 0.3y^2")]
+        [TestCase("z = 2cos(sqrt(x^2 + y^2))")]
+        [TestCase("z = (x^2 - y^2)/5")]
+        public void InsideAGraphYourFeetStayOnIt(string line)
+        {
+            var rig = BuildRoomWithRig();
+            var step = Open(new GrapherStep("A graph", "", line));
+            Slide(1);
+            Vector3 place = _ctx.Head.position, look = _ctx.Head.forward;
+            var before = WhatShows();
+            void Run(float seconds) { for (int i = 0; i < seconds * 60; i++) step.Tick(_ctx, Frame); }
+
+            Call(step, "StepInside");
+            Run(1);
+            var world = Get<GraphWorld>(step, "_world");
+            Assert.IsFalse(RoomShows);
+            Assert.IsTrue(step.OnNextPressed(), "A does not leave the lesson from in here");
+            Assert.IsTrue(Get<AnswerPad>(step, "_pad").Locked, "keys walk instead of typing");
+            Near(_ctx.Head.position - Vector3.up * 1.6f, rig.position + Vector3.ProjectOnPlane(_ctx.Head.position - rig.position, Vector3.up), "upright");
+            OnTheGround("where you start");
+
+            // The emulator's W A S D keys move the head, not the rig. Two metres that way, the ground has another height.
+            var from = world.Standing;
+            for (int i = 0; i < 120; i++) { _ctx.Head.localPosition += new Vector3(0.012f, 0, 0.012f); step.Tick(_ctx, Frame); }
+            Run(1);
+            Assert.Greater(System.Math.Abs(world.Standing.x - from.x) + System.Math.Abs(world.Standing.y - from.y), 1);
+            OnTheGround("after a walk");
+
+            CheckSurface("inside the graph", "panel", _ctx.StepRoot.Find("GraphWorldPanel"), true);
+            Physics.SyncTransforms();
+            var eye = _ctx.Head.position;
+            Point(new Ray(eye, (_ctx.Head.forward + Vector3.down * 0.7f).normalized), true);
+            typeof(PlayerInput).GetProperty("TriggerDown").SetValue(_ctx.Input, true);
+            step.Tick(_ctx, Frame);
+            typeof(PlayerInput).GetProperty("TriggerDown").SetValue(_ctx.Input, false);
+            Assert.IsTrue(world.NewestBall.HasValue, "the trigger drops a ball");
+            Run(3);
+            Assert.Less(world.NewestBall.Value.now, world.NewestBall.Value.start, "it rolls down");
+
+            _ctx.StepRoot.Find("GraphWorldPanel").GetComponentsInChildren<WorldButton>().Single().OnPress();
+            Run(1);
+            Assert.IsFalse(world.Active);
+            Assert.IsFalse(step.OnNextPressed());
+            Assert.IsFalse(Get<AnswerPad>(step, "_pad").Locked);
+            Near(place, _ctx.Head.position, "back at the board, not where the walk ended");
+            Near(look, _ctx.Head.forward, "facing it");
+            CollectionAssert.AreEqual(before, WhatShows());
+            NoProblems();
+
+            void OnTheGround(string when) => Assert.AreEqual(world.Standing.groundY, world.Standing.rigY, 0.03f, when);
+        }
+
+        [Test]
+        public void EveryExampleSurfaceCanBeEntered()
+        {
+            BuildRoomWithRig();
+            foreach (var (label, text) in GrapherStep.Examples.Where(e => e.text.StartsWith("z")).Append(("The hill", LessonGraphs.SecantHill3D[0])))
+            {
+                var step = Open(new GrapherStep(label, "", text));
+                Call(step, "StepInside");
+                for (int i = 0; i < 60; i++) step.Tick(_ctx, Frame);
+                Assert.IsFalse(RoomShows, label);
+                step.Exit(_ctx);
+                Assert.IsTrue(RoomShows, label);
+            }
+        }
+
+        // ------------------------------------------------------------------ the steps on the board
+
+        private static void Finish(LessonStep step) => typeof(LessonStep).GetProperty("Completed").SetValue(step, true);
+
+        /// <summary>Handles and sliders at both ends and in between, before and after the step is done. Labels that ride along a line may cross the axis numbers.</summary>
+        [Test]
+        public void TextStaysOnTheBoardWhileTheLinesMove()
+        {
+            BuildRoom();
+            foreach (bool done in new[] { false, true })
+            {
+                var ramp = Open(new SlopeRampStep());
+                if (done) Finish(ramp);
+                var ends = from x in new[] { -1, 3, 7 } from y in new[] { -1, 3, 7 } select new Vector2Int(x, y);
+                foreach (var a in ends)
+                foreach (var b in ends.Where(b => b != a))
+                {
+                    Set(ramp, "_a", a); Set(ramp, "_b", b);
+                    Call(ramp, "Refresh", _ctx);
+                    Check($"ramp from {a} to {b}, done: {done}", overlaps: false);
+                }
+
+                var line = Open(new LineMatchStep());
+                if (done) Finish(line);
+                for (int round = 0; round < 3; round++)
+                foreach (float m in new[] { -3, -0.5f, 0, 1.5f, 2, 3 })
+                foreach (float b in new[] { -4f, 0, 1, 3, 4 })
+                {
+                    Set(line, "_round", round); Set(line, "_m", m); Set(line, "_b", b); Set(line, "_matchedAt", -1f);
+                    Call(line, "Refresh", _ctx);
+                    CheckReadout(line);
+                }
+
+                var secant = Open(new SecantStep(squeeze: false));
+                if (done) Finish(secant);
+                foreach (double p in new[] { 0.0, 1, 3, 6 })
+                foreach (double q in new[] { 0.05, 2.5, 3.05, 5.95 })
+                {
+                    Set(secant, "_p", p); Set(secant, "_q", q);
+                    Call(secant, "Refresh", _ctx);
+                    _ctx.Board.Readout = secant.Readout;
+                    Check($"secant from {p} to {q}, done: {done}", overlaps: false);
+                }
+            }
+            NoProblems();
+        }
+
+        /// <summary>The emulator has no thumbstick, so the pointer alone must bring Q close enough.</summary>
+        [Test]
+        public void PointingAloneSqueezesTheGap()
+        {
+            BuildRoom();
+            var step = Open(new SecantStep(squeeze: true));
+            var plot = Get<Plot2D>(step, "_plot");
+            for (double x = 3.5; x > 1.4; x -= 0.05) Hold(x);
+            Assert.IsFalse(step.Completed, "a quick drag is not enough");
+            for (int i = 0; i < 60 * 5; i++) Hold(1.5);
+            Assert.IsTrue(step.Completed);
+            Assert.Greater(Get<double>(step, "_q"), Get<double>(step, "_p"), "Q never arrives");
+            Assert.AreEqual(5, Get<List<(double, double)>>(step, "_log").Count, "every gap is in the table");
+            _ctx.Board.Readout = step.Readout;
+            Check("squeezed", overlaps: false);
+            NoProblems();
+
+            void Hold(double x)
+            {
+                var eye = _ctx.Head.position;
+                Point(new Ray(eye, (plot.World(x, 3) - eye).normalized), true);
+                step.Tick(_ctx, Frame);
+            }
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void WalkingTheGraphIsMarked(bool follow)
+        {
+            BuildRoom();
+            var step = Open(new WalkTheGraphStep());
+            double start = Get<double>(step, "_startDistance");
+            float board = _ctx.Board.Root.position.z;
+            typeof(PlayerInput).GetProperty("TriggerDown").SetValue(_ctx.Input, true);
+            for (int i = 0; i < 60 * 13; i++)
+            {
+                double time = i * Frame - 3;
+                if (follow) _ctx.Head.position = new Vector3(0, 1.6f, board - (float)WalkTheGraphMath.Target(start, System.Math.Max(0, time)));
+                step.Tick(_ctx, Frame);
+                typeof(PlayerInput).GetProperty("TriggerDown").SetValue(_ctx.Input, false);
+                _ctx.Time += Frame;
+                if (i % 60 == 0) CheckReadout(step);
+            }
+            Assert.AreEqual(follow, step.Completed);
+            CheckReadout(step);
+            NoProblems();
+        }
+    }
+}

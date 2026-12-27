@@ -10,6 +10,7 @@ namespace FeelTheMath.Core
     /// section the idea, any hands-on activity, practice, and quizzes along the way, then the unit test and a
     /// "where you are" summary. A unit unlocks when the one before it is mastered; the typed course challenge
     /// unlocks when all are. Subclass it, pass the content and the activities, and mark the subclass [Course].
+    /// Pre-calculus, Calculus 1 and Calculus 2 are built this way.
     /// </summary>
     public abstract class MasteryCourse : ICourse
     {
@@ -19,6 +20,11 @@ namespace FeelTheMath.Core
         public string Id => _course.Id;
         public string Title => _course.Title;
         public abstract string Tagline { get; }
+        public virtual int Order => 0;
+        public virtual string ChallengeName => "course challenge";
+        public virtual IReadOnlyList<string> PlannedUnits => Array.Empty<string>();
+        /// <summary>How many questions each unit gives the final exam.</summary>
+        public virtual int ExamQuestionsPerUnit => Course.ExamQuestionsPerUnit;
         public CourseProgress Progress { get; }
         public int UnitCount => _course.Units.Count;
 
@@ -43,14 +49,14 @@ namespace FeelTheMath.Core
 
         public double UnitPassChance(int unit)
         {
-            if (!HasStudentModel || !Tutor.HasAnswersIn(unit, Id)) return -1;
+            if (!HasStudentModel || !Tutor.HasAnswersIn(Id, unit)) return -1;
             return Tutor.Learner.UnitTestPassChance(_course.Unit(unit));
         }
 
         /// <summary>What the model says about a unit, for the end of a unit: pass chance and weakest sections.</summary>
         private string ModelSummary(Unit unit)
         {
-            if (!HasStudentModel || !Tutor.HasAnswersIn(unit.Number, Id)) return "";
+            if (!HasStudentModel || !Tutor.HasAnswersIn(Id, unit.Number)) return "";
             var m = Tutor.Learner.UnitMastery(unit);
             var weak = Enumerable.Range(0, m.Length).OrderBy(i => m[i]).Take(2)
                 .Select(i => $"{unit.Sections[i].Title} ({SmartPractice.Percent(m[i])})");
@@ -58,13 +64,16 @@ namespace FeelTheMath.Core
                    $"Your weakest sections: {string.Join(" and ", weak)}. Smart practice on the menu works on them.";
         }
 
+        /// <summary>A name from the middle of a sentence, for a title or a button.</summary>
+        internal static string Capital(string name) => char.ToUpperInvariant(name[0]) + name.Substring(1);
+
         private string UnitTestMessage(Unit unit, int correct, int total)
         {
             bool wasMastered = Progress.IsMastered(unit.Number);
             var r = Progress.RecordUnitTest(unit.Number, correct, total);
             int needed = (int)Math.Ceiling(CourseProgress.MasteryPercent / 100.0 * total - 1e-9);
             if (r.Passed && r.UnlockedNext) return $"Unit {unit.Number} mastered! Unit {unit.Number + 1}: {UnitLabel(unit.Number + 1)} is now unlocked.";
-            if (r.Passed && !wasMastered && unit.Number == UnitCount) return $"Unit mastered! That's all {UnitCount} units. The course challenge (final exam) is now unlocked.";
+            if (r.Passed && !wasMastered && unit.Number == UnitCount) return $"Unit mastered! That's every unit, so the {ChallengeName} (final exam) is now unlocked.";
             if (r.Passed) return $"Mastered again{(r.NewBest ? ", with a new best score" : "")}.";
             if (wasMastered) return $"You've already mastered this unit (best {Progress.BestTestPercent(unit.Number)}%), so it stays unlocked. This attempt: {r.Percent}%.";
             return $"Mastery needs {needed} of {total} ({CourseProgress.MasteryPercent}%). Review the sections you missed, then retake: each retake draws new questions." +
@@ -91,7 +100,7 @@ namespace FeelTheMath.Core
                 var steps = new List<LessonStep>();
                 if (!_testOnly)
                 {
-                    steps.Add(new UnitOverviewStep(_unit, _owner.UnitCount));
+                    steps.Add(new UnitOverviewStep(_unit, _owner.UnitCount, _owner.ChallengeName));
                     int quiz = 0;
                     for (int i = 0; i < _unit.Sections.Count; i++)
                     {
@@ -114,7 +123,7 @@ namespace FeelTheMath.Core
                     steps.Add(new TextStep($"Unit {_unit.Number} test",
                         $"Test out of Unit {_unit.Number}: {_unit.Title}.\n\nOne question from every section of the unit. " +
                         $"Score {CourseProgress.MasteryPercent}% or more to master the unit" +
-                        (_unit.Number < _owner.UnitCount ? $" and unlock Unit {_unit.Number + 1}." : " and unlock the course challenge.") +
+                        (_unit.Number < _owner.UnitCount ? $" and unlock Unit {_unit.Number + 1}." : $" and unlock the {_owner.ChallengeName}.") +
                         "\n\nPress Next to begin."));
                 }
                 steps.Add(new ScoredQuizStep("Unit test",
@@ -136,7 +145,7 @@ namespace FeelTheMath.Core
                         : $"You haven't taken the Unit {n} test yet. It needs {CourseProgress.MasteryPercent}% to master the unit.";
                 string next = p.IsMastered(n)
                     ? (n < _owner.UnitCount ? $"\n\nUp next: Unit {n + 1}, {_owner.UnitLabel(n + 1)}." :
-                        p.IsExamUnlocked ? "\n\nAll units mastered: the course challenge is open on the menu." : "")
+                        p.IsExamUnlocked ? $"\n\nEvery unit mastered: the {_owner.ChallengeName} is open on the menu." : "")
                     : "";
                 return status + next + _owner.ModelSummary(_unit) + $"\n\n{_owner.Title} progress: {p.MasteredCount} of {_owner.UnitCount} units mastered.\n\nPress Finish to go back to the menu.";
             }
@@ -168,15 +177,15 @@ namespace FeelTheMath.Core
             public ChallengeModule(MasteryCourse owner) { _owner = owner; }
 
             public string Id => $"{_owner.Id}.challenge";
-            public string Title => "Course challenge";
+            public string Title => Capital(_owner.ChallengeName);
             public string Subject => _owner.Title;
-            public string Summary => $"A typed final exam across all {_owner.UnitCount} units.";
+            public string Summary => "A typed final exam across every unit.";
             public int Order => 100;
 
             public IReadOnlyList<LessonStep> CreateSteps() => new LessonStep[]
             {
-                new ExamStep($"{_owner.Title} course challenge",
-                    rng => _owner._course.DrawExam(rng),
+                new ExamStep($"{_owner.Title}: {_owner.ChallengeName}",
+                    rng => _owner._course.DrawExam(rng, _owner.ExamQuestionsPerUnit),
                     unit => _owner.UnitLabel(unit),
                     Course.ExamMinutes, CourseProgress.ExamPassPercent,
                     (correct, total) =>
@@ -184,8 +193,8 @@ namespace FeelTheMath.Core
                         var r = _owner.Progress.RecordExam(correct, total);
                         return (r.Passed ? $"Passed! You need {CourseProgress.ExamPassPercent}% and scored {r.Percent}%." : $"Not passed yet: {r.Percent}%, and {CourseProgress.ExamPassPercent}% passes. Review the units with misses, then retake.") +
                                (r.NewBest ? " New best score." : $" Best so far: {_owner.Progress.BestExamPercent}%.");
-                    }, _owner.UnitCount),
-                new LiveTextStep("Course challenge", () =>
+                    }, _owner.UnitCount * _owner.ExamQuestionsPerUnit),
+                new LiveTextStep(Title, () =>
                     $"Best exam score: {_owner.Progress.BestExamPercent}%.\n\nPress Finish to go back to the menu."),
             };
         }

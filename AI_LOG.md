@@ -12,6 +12,7 @@ chat history is available on request.
 | **PICO agentic tools plugin** (installed by `pico-cli setup`) | Skills for Unity init, APK build, emulator use; `pico-dev-knowledge` knowledge-base queries |
 | **Unity CLI** 1.3 | Editor install, licensing, open, batch build |
 | **dotnet** 10 | Running the lesson math tests outside Unity |
+| **Codex** (OpenAI's coding agent) | On the Pre-calculus branch: deep research with web search, a VR plan, and two lesson parts written in its own git worktree, each reviewed by Claude before merging |
 
 Only public PICO tools are used.
 
@@ -122,7 +123,6 @@ where you type or speak every answer.
    compiles cleanly. A real Unity build and an emulator run were still to do then; both were done on 21 and
    22 December (see parts 2 and 3 at the end).
 
-
 ## Session 3 — 2026-12-19: a trained student model
 
 **Developer prompt (summary):** plan the next phase, then "max out my Claude usage by training a model that makes
@@ -193,6 +193,127 @@ problems from free sources, a trained model, an AI tutor); the developer made th
 4. Tests: 38 new ones for the graph reader, 125 in all with `dotnet test`. No Unity Editor in this session: all runtime
    code was compiled against Unity's engine reference assemblies with the .NET compiler and builds cleanly. A Unity
    build and an emulator run were still to do then; both were done on 21 and 22 December (see parts 2 and 3 at the end).
+
+## Pre-calculus branch — 2026-12-19: Unit 1
+
+A teammate and their own agents wrote this session and the next two on a branch. It was joined with `main` on 26 December
+(see the last session).
+
+**Request (developer, summarized):** add pre-calculus as a visual way to close the gap of students not being ready for
+calculus in college. Put it as a course before Calc 1, and make Unit 1 a really good, visual, intuitive VR demo.
+
+1. The agent read the course code, then planned the course around Calc 1 readiness: each pre-calc unit builds what
+   a Calc 1 unit needs. Unit 1, lines and rate of change, ends on the secant becoming a tangent.
+2. It wrote Unit 1's content: 6 sections, quizzes, a unit test and a typed exam pool. Most answers have an
+   independent numeric check.
+3. It wrote three new hands-on steps (ramp, line sliders, secant squeeze) and a 5-minute demo lesson.
+4. It moved the shared mastery-course logic out of the Calculus 1 class into `MasteryCourse`, and added course tabs
+   to the menu.
+5. It made the content tests run for both courses.
+6. Checked on Linux without a Unity Editor. The agent installed the .NET 10 SDK in the developer's home folder
+   (no system changes) and ran `dotnet test "Tools~/MathsTests"`: 95 of 95 passed, including the 8 content tests
+   for each course. It type-checked all code against minimal Unity stand-ins, one assembly per asmdef (Maths,
+   Learning, Runtime, EditMode tests), on .NET Standard 2.1 like Unity, in three build setups (Android, desktop,
+   Windows editor with tests): 0 errors and 0 warnings in the project's code. A small harness then
+   loaded the module catalog: both courses appear in order (Pre-calculus, then Calculus 1), every unit and exam
+   builds its steps, and Calculus 1 keeps all 7 of its hands-on activities.
+7. Then checked in the real Unity Editor (6000.3.30f1 on Linux, installed in the developer's home folder, project
+   opened as a separate sandbox copy so the repo got no Library or settings changes). Two PICO packages
+   (SpatialAdapter, MCP extensions) don't compile on a Linux editor without Android Build Support, so the sandbox
+   copy left them out; the project's own code then compiled with 0 errors and the 95 EditMode tests passed inside
+   Unity. A sandbox-only script played the "Lines in your hands" demo through Unity's real keyboard and mouse input
+   and recorded it: all four hands-on steps were completed by their own logic. The recording showed the intro and
+   wrap-up text overflowing the panel, so both were shortened.
+8. Not yet checked: the Android/PICO build (APK), play on the headset, and the Windows editor with the PICO
+   packages. A ChatGPT design critique was skipped because that account had hit its usage limit.
+
+## Pre-calculus branch, part 2 — 2026-12-19: one app, research-led teaching, and riding the slope
+
+**Request (developer, summarized):** merge the teammate's two branches with the Pre-calculus work, improve it a lot
+using new ways to teach backed by deep research, understand VR design for what we're building, plan it with Codex
+and delegate work to Codex, make the slope lesson immersive (the player rides down the slope with the ball instead
+of the ball popping off the ramp), and come back with a finished app and a full demo.
+
+**How the agents split the work**
+
+| Agent | Did |
+| --- | --- |
+| Claude Code (Claude Opus, on the developer's Arch Linux laptop) | Merges and conflict fixes, the student-model integration fix, the ride, the comfort tunnel, wiring, reviews, Unity compiles, tests, the demo recording |
+| Codex, read-only with web search | [Teaching methods research](docs/research/teaching-methods.md), [VR design guide](docs/research/vr-design-guide.md), [VR plan](docs/research/vr-plan.md) |
+| Codex, writing in its own worktree | The grapher's lesson presets and the *Walk the graph* step; Claude read the diff, checked it touched no other file, then compiled and ran it in Unity |
+
+**What happened**
+
+1. Merged the three 0.4.0 branches on a local integration branch, so the original folders stayed untouched. The
+   docs conflicts were additive. The real conflict was the Calculus 1 course file, which Pre-calc had moved onto a
+   shared `MasteryCourse` base; the student model's smart practice and pass chance were moved onto that base.
+2. **Caught a bug only the merge could show:** the student model's skill keys hard-coded `calc1`, so Pre-calc
+   Unit 1 answers would have been recorded as Calculus 1 Unit 1 skills. Keys now carry the course id; the model
+   only records skills it was trained on; a new test checks every question's key belongs to its own course. Codex's
+   plan, written independently, flagged the same bug.
+3. **Conflict between agents, settled by the developer's choice:** Codex's plan proposed a constant 0.5 m/s cart
+   for comfort; the developer had chosen "sled with comfort tunnel, speed builds with the slope". Claude kept the
+   developer's design and applied the VR guide's limits: level car floor, no camera tilt, a gentle 1 s start and
+   stop, steady speed in between (top 2 m/s), an 80 degree tunnel, fades for jumps, B to stop, and a Watch mode.
+4. Ride numbers live in pure C# (`SlopeRide`) with tests: the track's drop over run equals the slope, steeper is
+   faster, flat never moves, and no frame jumps further than top speed allows.
+5. **Verified in Unity 6000.3.30f1** (Linux editor, sandbox copy): 0 compile errors, 153 of 153 EditMode tests.
+   A scripted demo drove the intro through Unity's real Input System; every step finished through its own logic.
+6. Reviewing recorded frames found the ride's dashboard covering the track and the ball; it moved low and to the
+   right, like a car dashboard. The first full recording also failed *Walk the graph*: the scripted player
+   started 2.86 m from the board, past the step's 2.10 m start mark, so every segment was about 0.8 m off even
+   though the slopes matched. The script now walks to the mark first; the final recording matched all three
+   segments (mean error 0.02 to 0.03 m), and every step of the intro finished.
+   A review of that recording (by the advisor model) then caught that, riding, the ball and the track were never
+   on screen: on the steep slope the car's floor stuck out far enough to hide them, so a real rider would not have
+   seen them either. The floor now ends just past your toes and the ball rolls 2.4 m ahead; the final recording
+   logs the ball on screen in every ride. The same review caught the hill-in-3D text running past its panel.
+7. **Not checked:** the APK build, a PICO headset (so ride comfort is untested on real people), and the Windows
+   editor with the PICO packages.
+
+## Pre-calculus branch, part 3 — 2026-12-19: Graph world
+
+**Request (developer, summarized):** after watching the 0.5.0 demo: make it more immersive and intuitive, with
+more wow; the 3D graph was the best part, so make it bigger. Of three options Claude offered, the developer
+picked **Graph world**: grow the 3D graph from desk size to room size and stand on it, with less text and more
+show-don't-tell.
+
+**How the agents split the work**
+
+| Agent | Did |
+| --- | --- |
+| Claude Code (Opus) | Design, the walking and rolling maths (`SurfaceMotion`) with tests, Graph world, the calculator changes, the scripted demo and frame review |
+| Advisor model | Critique of the design before building, and review of the recorded frames |
+| Codex (ChatGPT) | Asked for a design critique, but it had hit its usage limit, so the advisor's critique was used instead |
+
+**What happened**
+
+1. The motion is pure C# with tests, before any Unity code: walking speed is measured along the ground (so a
+   steep climb covers less floor), edges, gaps and walls stop you, and a ball accelerates downhill by the
+   surface's gradient with friction, settles in a bowl, stays put on flat ground and stops at the edge.
+2. **Bug found while building:** the hill lesson's ridge curve, tangent line and point P were all drawn at
+   height 0, on the floor under the hill, in the earlier 3D step. They now lie on the surface; a new test checks
+   that every lesson graph passes through P.
+3. Comfort choices from the VR research of part 2: you never fall or jump, the height under your feet is
+   smoothed, the view's edges darken while you walk, and entering and leaving fade. There is a **Step inside**
+   button, not a pinch-to-grow gesture: a button works the same with a controller, a mouse or gaze.
+4. **Found by reviewing the recorded frames, not by the logs:** the first recording passed every logged check,
+   but the frames showed the coordinate and axis labels scaled up with the world, half a metre tall in your face,
+   and the scripted ball drops aimed at the sky, so no ball fell. Labels now stop growing at 4x and the script
+   aims at real points on the hill. The second recording showed the height and slope readout sitting in the middle
+   of the view whenever you look down at the hill. It moved low and to the left, then (when the fourth recording
+   showed it cut off at the edge of the view) back in and narrower. In the final video it still overlaps the hill
+   when you look down; where it should sit needs a headset check.
+   In the third recording the second scripted ball, aimed just past the summit, did not drop; the cause was not
+   diagnosed. The script now aims at the slope facing you, and both balls drop.
+5. **Verified in Unity 6000.3.30f1** (Linux editor, sandbox copy): 0 compile errors, 162 of 162 EditMode tests.
+   The final scripted demo walked the whole intro, stepped inside the hill, walked up toward P with the feet
+   staying on the surface (gap 0.000 m), dropped two balls that each rolled from height 3.8 down to the hill's
+   foot, and came back with the player exactly where they had stood (0.000 m) and normal walking restored.
+6. **Read, not run:** leaving Graph world by pressing Next or leaving the step (not B) restores the rig the same way.
+7. **Not checked:** a PICO headset (so how walking on a moving hill feels is untested on real people), why a
+   trigger pull just past the summit can drop nothing, Step inside on your own free-play surfaces (only the hill
+   preset was run), the APK build, and the Windows editor with the PICO packages.
 
 ## Session 5 — 2026-12-20: the Calculus 2 course
 
@@ -425,3 +546,22 @@ without a recognizer.
    minute of an explanation.
 9. Tests: 470 of 470 pass in the Unity Editor, 170 of them new; 410 of them also run without Unity.
 10. Not tested: a real voice, a real headset, and Bluetooth microphones.
+
+## Session — 2026-12-26: joining the Pre-calculus branch, and release 0.7.0
+
+**Developer prompt:** "do both", to the agent's questions whether it should build a new release from `main`, and whether it should
+merge the teammate's branch into `main`.
+
+**What the agent did:**
+
+1. Merged the branch into `main`. The two had grown apart since 19 December, and 14 files were in conflict. Where both sides had
+   built the same thing, such as the shared `MasteryCourse` and the course switcher, it took one version and added what the
+   other did better: a tab for each course, and names for a course's own exam.
+2. Looked for what a merge doesn't show, and found:
+   - The ride and the room-sized graph would have stood in the middle of the new lecture hall and its hills. The hall now makes
+     way for them.
+   - In the emulator, walking moves the head, not the player. Whoever had walked around inside a graph would have come back metres
+     away from the board. The app now puts you back where you stood, whichever way you moved.
+   - Two dead ends for anyone with only a mouse: *Squeeze the gap* needed a thumbstick, and the only way out of a graph was the B
+     key. Holding the trigger now closes the gap, and the graph's panel has a **Back** button.
+   - Git had put one property in twice and dropped the separators in the calculator's readout, both without a conflict.

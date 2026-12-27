@@ -20,6 +20,7 @@ namespace FeelTheMath.Lessons.Calc1
         public Calc1MasteryCourse() : base(Calc1Course.Course, Activities) { }
 
         public override string Tagline => "Unit tests need 80% to unlock the next unit.";
+        public override int Order => 1;
 
         // ------------------------------------------------------------------ hands-on activities
 

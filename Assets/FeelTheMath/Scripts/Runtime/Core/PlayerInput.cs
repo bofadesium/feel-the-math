@@ -37,6 +37,8 @@ namespace FeelTheMath.Core
         public bool BackDown { get; private set; }
         /// <summary>Right stick (or arrow keys), each axis in [-1, 1].</summary>
         public Vector2 Stick { get; private set; }
+        /// <summary>The walking stick (left stick, or WASD): steps that move the player themselves read it.</summary>
+        public Vector2 Move { get; private set; }
         /// <summary>Change of wrist roll this frame, degrees (Q / E on a keyboard).</summary>
         public float RollDelta { get; private set; }
 
@@ -175,7 +177,8 @@ namespace FeelTheMath.Core
             YawDelta = _hasPrevRoll ? Mathf.DeltaAngle(_prevYaw, yaw) : 0f;
             _prevRoll = roll; _prevYaw = yaw; _hasPrevRoll = true;
 
-            Walk(moveStick);
+            Move = moveStick;
+            if (!Riding) Walk(moveStick);
             UpdateVisuals(haveController);
         }
 
@@ -249,6 +252,48 @@ namespace FeelTheMath.Core
             KeepInPlayArea();
         }
 
+        /// <summary>True from <see cref="CarryTo"/> to <see cref="BringBack"/>: the step moves the learner, so stick walking and the room's edges are off.</summary>
+        public bool Riding { get; private set; }
+        private Vector3 _homeFeet, _homeFacing;
+
+        /// <summary>Takes the learner to another place (the slope ride, Graph world), standing on a spot and facing a direction.</summary>
+        public void CarryTo(Vector3 feet, Vector3 facing)
+        {
+            if (!Riding)
+            {
+                _homeFeet = new Vector3(Head.position.x, Rig.position.y, Head.position.z);
+                _homeFacing = Facing;
+            }
+            Riding = true;
+            Stand(feet, facing);
+        }
+
+        /// <summary>Puts the learner back where they stood before the trip, facing the same way, however far they walked during it.</summary>
+        public void BringBack()
+        {
+            if (!Riding) return;
+            Riding = false;
+            Stand(_homeFeet, _homeFacing);
+        }
+
+        /// <summary>Where the learner is looking, along the floor.</summary>
+        private Vector3 Facing
+        {
+            get
+            {
+                Vector3 look = Vector3.ProjectOnPlane(Head.forward, Vector3.up);
+                return look.sqrMagnitude > 1e-4f ? look : Vector3.ProjectOnPlane(Head.forward.y < 0 ? Head.up : -Head.up, Vector3.up);
+            }
+        }
+
+        private void Stand(Vector3 feet, Vector3 facing)
+        {
+            Rig.RotateAround(Head.position, Vector3.up, Vector3.SignedAngle(Facing, facing, Vector3.up));
+            Vector3 offset = Head.position - Rig.position;
+            offset.y = 0;
+            Rig.position = feet - offset;
+        }
+
         /// <summary>The room the learner may walk in, set by the app; walking stops at its edges.</summary>
         public Transform PlayAreaSpace;
         /// <summary>Walkable rectangle in <see cref="PlayAreaSpace"/> local x / z (metres).</summary>
@@ -282,7 +327,7 @@ namespace FeelTheMath.Core
                 _controllerVisual.SetPositionAndRotation(PointerPose.position + PointerPose.rotation * new Vector3(0, 0, 0.045f), PointerPose.rotation * Quaternion.Euler(0, 180, 0));
             }
             Vector3 start = PointerRay.origin + PointerRay.direction * 0.1f;
-            float len = Physics.Raycast(PointerRay, out RaycastHit hit, 10f) ? hit.distance : 3f;
+            float len = Physics.Raycast(PointerRay, out RaycastHit hit, 20f) ? hit.distance : 3f;   // across a room-size graph
             _ray.SetPosition(0, start);
             _ray.SetPosition(1, PointerRay.origin + PointerRay.direction * len);
             _ray.widthMultiplier = TriggerHeld ? 0.004f : 0.0025f;

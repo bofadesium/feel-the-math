@@ -1,7 +1,7 @@
 # Feel the Math
 
 **Learn calculus with your body before you see a formula.** Feel the Math is a series of short VR lessons for PICO
-headsets, built in Unity. In the first lesson (about 6 minutes) you do four things, and after each one a quick
+headsets, built in Unity. In **Calculus in your body** (about 6 minutes) you do four things, and after each one a quick
 **check-yourself question** (pick an answer, or point at the curve) gives instant feedback and lets you retry:
 
 1. **Walk** toward and away from a board while your distance-over-time graph draws itself live. The orange tangent
@@ -25,7 +25,7 @@ green grid.
 | --- | --- | --- | --- |
 | ![Speed question](docs/screenshots/6-quiz-speed.png) | ![Point where the slope is zero](docs/screenshots/7-quiz-flat-tangent.png) | ![Over- or underestimate](docs/screenshots/8-quiz-blocks.png) | ![Doubling the radius](docs/screenshots/9-quiz-volume.png) |
 
-*Screenshots from the official PICO Emulator 6.3.1 (lesson one).*
+*Screenshots from the official PICO Emulator 6.3.1 (Calculus in your body).*
 
 ### Real-world math
 
@@ -82,9 +82,26 @@ the app may use the microphone. **Speak also works in the PICO Emulator,** which
 So far only computer voices have spoken to it; a real voice in a real room will be harder. If it can't start, the app uses
 the device's own recognizer, which may need the network, and if there is none, you type.
 
+### Pre-calculus: Lines in your hands
+
+A course **before** Calculus 1, aimed at the gap that sinks many first-year students: arriving at calculus without
+the pre-calc it leans on. Unit 1, *Lines and rate of change*, is hands-on first:
+
+1. **Build a ramp.** Drag the ends of a line to slopes 2, -1/2 and 0, and a ramp in front of you tilts to match.
+2. **Ride the slope.** Predict which slope is faster, then ride a big version of each in a little car with the ball
+   rolling just ahead of you. Steeper is faster; flat goes nowhere. (Prefer not to move? **Watch** from the side.)
+3. **Match lines** with m and b sliders, and **walk the graph**: your walking speed is the slope.
+4. **Squeeze a secant into a tangent** on a hill, then open the same hill in the [3D graphing calculator](#3d-graphing-calculator).
+5. **Step inside the graph.** The hill grows to the size of a room and you stand on it: walk up to P, read your height
+   and slope on the panel, follow the arrow uphill, and drop balls to watch which way is down.
+
+Then come quizzes, a unit test and the **Calc 1 readiness check**. **Lines in your hands**, first on the menu, plays the
+hands-on steps back to back. Unit 1 is the only one so far; the menu lists the five to come. The ideas behind it are in the
+research notes on [teaching methods](docs/research/teaching-methods.md) and [VR design](docs/research/vr-design-guide.md).
+
 ### The full Calculus 1 course
 
-Past the intro lesson, the menu shows a **Calculus 1 course map** of 8 units:
+The right side of the menu has a tab for each course. **Calculus 1** is a course map of 8 units:
 
 | # | Unit | Hands-on step |
 | --- | --- | --- |
@@ -151,11 +168,13 @@ Under **Start here** on the menu, **3D graphing calculator** is a free-play tool
 - The graph floats in a metre-wide cube straight ahead. **Grab it with the trigger and drag to turn it**, use the right stick,
   the Turn and Tilt buttons, or Spin, or just walk around it. Zoom changes the range from ±1 to ±50.
 - **Point at a surface** to read x, y and z there, and the slope along x and along y (the partial derivatives).
+- **Step inside** makes the graph as big as a room and stands you on its first surface. Walk over it, and drop balls to see
+  which way is down. **Back** on the panel brings you back to the board.
 - Equations such as `x^2 + y^2 + z^2 = 9` aren't graphed yet; the calculator suggests solving for z instead.
 
 ### The Calculus 2 course
 
-Press **Calculus 2** under **Courses** on the menu for the second course: 6 units with the same mastery rules, test-out
+Press the **Calculus 2** tab on the menu for the second course: 6 units with the same mastery rules, test-out
 buttons and a typed final exam (18 questions, 3 per unit). It doesn't need Calculus 1 to be finished. The
 [lesson plan](Assets/FeelTheMath/Scripts/Learning/Calculus%202/LESSON_PLAN.md) lists every section.
 
@@ -218,8 +237,8 @@ In the Editor, run **Feel the Math > Set Up Project** once (makes the scene, mat
 unity build . --target Android --execute-method FeelTheMath.EditorTools.FeelTheMathBuilder.BuildApk --output Builds/FeelTheMath.apk --android-export-type apk
 ```
 
-Math, course, model, speech and graphing tests (410) run without Unity (`dotnet test "Tools~/MathsTests"`) and as Unity EditMode tests
-(`FeelTheMath.Tests.EditMode`). There, 60 more open every screen of every lesson and check the text, the lines, the keypad and the lecture hall. To try later units without mastering earlier ones, tick **Unlock All Units** on the
+Math, course, model, speech, ride and graphing tests (438) run without Unity (`dotnet test "Tools~/MathsTests"`) and as Unity EditMode tests
+(`FeelTheMath.Tests.EditMode`). There, more open every screen of every lesson and check the text, the lines, the keypad, the lecture hall, the ride and walking on a graph. To try later units without mastering earlier ones, tick **Unlock All Units** on the
 `FeelTheMathApp` object in the scene.
 
 ## How it's built
@@ -231,11 +250,13 @@ Assets/FeelTheMath/
                         MathExpression (parser), SpokenMath (speech to maths, with HeardWords for what a recognizer
                         mishears and what people leave out), AnswerKey (grading by meaning),
                         Course / CourseProgress (units, question pools, mastery rules), Calc1/ (the 8 units' content),
-                        Calculus 2/ (the 6 units' content and LESSON_PLAN.md).
+                        Calculus 2/ (the 6 units' content and LESSON_PLAN.md),
+                        Precalc/ (Unit 1's content, the lessons' graphs, and SlopeRide: the numbers of the ride).
                         StudentModel (the trained knowledge-tracing model, its saved answer history, smart practice).
                         ExplainModel (hears the ideas in an explanation), Explanation (what the class asks, and what counts).
                         Graphing/GraphEntry (reads a graph line: surface, curve, space curve or point, with sliders),
-                        Graphing/SurfaceMesh (a surface's triangles, cut along the cube where it leaves it).
+                        Graphing/SurfaceMesh (a surface's triangles, cut along the cube where it leaves it),
+                        Graphing/SurfaceMotion (walking on a surface, and balls that roll down it).
   Scripts/Runtime/
     Core/             App shell: lesson runner, module and course catalog, input (controller / mouse / gaze),
                       board, plots, UI.
@@ -246,19 +267,23 @@ Assets/FeelTheMath/
                         LongSpeech listens on through pauses; TextToSpeech reads the students' questions out.
                         Tutor (runs the student model, saves answers), SmartPracticeSteps (skill report, smart practice).
                         LectureHall (the hall and the land outside, built in code), RoomLights (the ceiling lamps),
-                        SlidingBoards (the last two pages).
+                        SlidingBoards (the last two pages), ComfortView (darker edges while you're moved, and fades).
     Lessons/Calculus/ Lesson one: MotionGraphStep, TangentStep, IntegralStep, RevolutionStep, CheckYourself.
                       The course: Calc1CourseModules, LimitApproachStep, SlopeFieldStep.
     Lessons/Calculus 2/ Calc2CourseModules, ThrowStep, PartialSumsStep, TaylorStep.
     Lessons/Teach the class/ TeachStep (the lesson), Lectern, Students, SourcePicture (a moving picture per concept).
-    Lessons/Graphing/ The 3D graphing calculator: GrapherStep (board, keypad, sliders), GraphSpace (the 3D cube).
+    Lessons/Precalc/  Lines in your hands and the course: SlopeRampStep, RideTheSlopeStep, LineMatchStep, WalkTheGraphStep,
+                      SecantStep.
+    Lessons/Graphing/ The 3D graphing calculator: GrapherStep (board, keypad, sliders), GraphSpace (the 3D cube),
+                      GraphWorld (Step inside).
   Editor/             One-click setup, the APK build entry point, and the manifest step for the microphone.
   Resources/StudentModel/  The trained model's weights (JSON, 400 KB).
   Resources/ExplainModel/  The model that hears explanations (JSON, 1.3 MB).
   Resources/Speech/   The licenses of the speech recognizer.
   Plugins/Android/arm64-v8a/  The speech recognizer, libvosk.so from the Android package of Vosk 0.3.75.
   Tests/EditMode/     NUnit tests for the math, the answer checker, mastery rules, every course question, the
-                      student model (it must match the Python reference to 1e-4), and what is on screen (ScreenTests).
+                      student model (it must match the Python reference to 1e-4), and what is on screen (ScreenTests,
+                      PrecalcScreenTests).
 Assets/StreamingAssets/  The recognizer's model of American English (zip, 41 MB), unpacked on the device the first time.
 Tools~/StudentModel/  Python: the learner simulator, training (JAX, PyTorch), policy evaluation, and the reports.
 Tools~/ExplainModel/  Python: the practice explanations, training (PyTorch), and the report.
@@ -303,14 +328,15 @@ public sealed class RcCircuitModule : ILessonModule
 
 Write the units with the `Learning` types: sections with an idea, an example, practice and a question pool, plus an
 exam pool for each unit. Then subclass `MasteryCourse`, pass it the content and any hands-on steps keyed by
-(unit, section), and mark it `[Course]`; `Calc2MasteryCourse` is the whole of it. The menu lists every course under
-**Courses** and draws its course map, mastery locks and final exam.
+(unit, section), and mark it `[Course]`; `Calc2MasteryCourse` is the whole of it, and `PrecalcMasteryCourse` also renames its
+exam and lists the units to come. The menu gives every course a tab and draws its course map, mastery locks and final exam.
 
 ### Roadmap
 
-Calculus 1 and 2 are done. The menu lists what comes next, each tying a course to something you do:
+Calculus 1 and 2 are done, and Pre-calculus has its first of six units. The menu lists what comes next, each tying a course to
+something you do:
 
-- **Calculus 3**: walk a hilly surface; the steepest way up is the gradient.
+- **Calculus 3**: walk a hilly surface; the steepest way up is the gradient. (**Step inside** a 3D graph for a first taste.)
 - **Differential equations**: RC circuits you can touch (dV/dt = −V/RC).
 - **Linear algebra**: grab basis vectors and warp the room, then train a tiny neural net by hand.
 - **Physics 1 & 2**: springs and swings; electric fields around your hands.
@@ -320,7 +346,8 @@ Calculus 1 and 2 are done. The menu lists what comes next, each tying a course t
 
 This project is built with an AI coding agent (Claude Code) driving the PICO CLI: project creation from the PICO
 Unity template, PICO knowledge-base lookups, builds and emulator tests. See **[AI_LOG.md](AI_LOG.md)** for the tools,
-the prompts and what the agent did at each step.
+the prompts and what the agent did at each step. On the Pre-calculus branch, a second agent (Codex) did research and wrote two
+of the lesson parts.
 
 ## License
 

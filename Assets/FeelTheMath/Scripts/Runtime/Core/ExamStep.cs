@@ -42,14 +42,14 @@ namespace FeelTheMath.Core
         private string _resultMessage = "";
 
         public ExamStep(string title, Func<System.Random, List<Question>> draw, Func<int, string> unitName, int minutes, int passPercent,
-                        Func<int, int, string> onFinished, int unitCount = 8)
+                        Func<int, int, string> onFinished, int questionCount)
         {
             _title = title; _draw = draw; _unitName = unitName; _minutes = minutes; _passPercent = passPercent; _onFinished = onFinished;
-            _unitCount = unitCount;
+            _questionCount = questionCount;
         }
 
-        /// <summary>Units in the course, for the rules shown before the questions are drawn.</summary>
-        private readonly int _unitCount;
+        /// <summary>For the rules shown before the questions are drawn.</summary>
+        private readonly int _questionCount;
 
         public override string Title => _title;
         public override bool RequiredToContinue => true;
@@ -61,8 +61,8 @@ namespace FeelTheMath.Core
             : RulesText;
 
         private string RulesText =>
-            $"Covers all {(_questions == null ? _unitCount : _questions.Select(q => q.Unit).Distinct().Count())} units of the course.\n\n" +
-            $"- {(_questions?.Count ?? _unitCount * Course.ExamQuestionsPerUnit)} questions, {_minutes} minutes.\n" +
+            "Covers every unit of the course.\n\n" +
+            $"- {_questions?.Count ?? _questionCount} questions, {_minutes} minutes.\n" +
             "- Every answer is typed or spoken: no multiple choice.\n" +
             "- No feedback until you submit. You can go back and change answers.\n" +
             $"- {_passPercent}% passes. When time runs out, the exam is submitted as it is.";
@@ -77,7 +77,7 @@ namespace FeelTheMath.Core
                     return $"Question {_index + 1} of {_questions.Count}     answered {Answered} / {_questions.Count}     time left {(int)left / 60}:{(int)left % 60:00}";
                 }
                 if (_phase == Phase.Results) return $"Score {_correct} / {_questions.Count}  ({CourseProgress.PercentOf(_correct, _questions.Count)}%)";
-                return "Course challenge";
+                return "Final exam";
             }
         }
 
@@ -102,7 +102,7 @@ namespace FeelTheMath.Core
             Draw.Text(c, RulesText, new Vector3(-0.75f, 0.32f, -0.01f), 0.034f, Palette.Text, TextAnchor.UpperLeft);
             Draw.Text(c, Draw.Wrap(QuestionView.HelpText, 80), new Vector3(-0.75f, -0.1f, -0.01f), 0.024f, Palette.Muted, TextAnchor.UpperLeft);
             WorldButton.Create(c, "Begin exam", new Vector3(0, -0.52f, -0.02f), new Vector2(0.6f, 0.12f), _ctx.Palette, Begin).Ready = true;
-            _ctx.Panel.Show(Title, Instructions, "Course challenge");
+            _ctx.Panel.Show(Title, Instructions, "Final exam");
         }
 
         private void Begin()
@@ -113,7 +113,7 @@ namespace FeelTheMath.Core
             _index = 0;
             _endTime = Time.time + _minutes * 60f;
             Debug.Log($"[FeelTheMath] Exam started: {_questions.Count} questions, {_minutes} min");
-            _ctx.Panel.Show(Title, Instructions, "Course challenge  ·  exam in progress");
+            _ctx.Panel.Show(Title, Instructions, "Final exam  ·  in progress");
             ShowQuestion();
         }
 
@@ -237,7 +237,7 @@ namespace FeelTheMath.Core
             Completed = true;
             _resultMessage = _onFinished?.Invoke(_correct, _questions.Count) ?? "";
             _reviewPage = 0;
-            _ctx.Panel.Show(Title, "Your exam is marked. The board shows your score, how you did in each unit, and every question you missed with the right answer.\n\nPress Next when you're done.", "Course challenge  ·  results");
+            _ctx.Panel.Show(Title, "Your exam is marked. The board shows your score, how you did in each unit, and every question you missed with the right answer.\n\nPress Next when you're done.", "Final exam  ·  results");
             ShowResults();
         }
 

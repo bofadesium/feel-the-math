@@ -261,7 +261,7 @@ namespace FeelTheMath.Learning
         public double[] UnitMastery(Unit unit)
         {
             var m = new double[unit.Sections.Count];
-            for (int i = 0; i < m.Length; i++) m[i] = Mastery(unit.Number, i);
+            for (int i = 0; i < m.Length; i++) m[i] = Mastery(unit.SectionKey(i));
             return m;
         }
 
@@ -349,7 +349,7 @@ namespace FeelTheMath.Learning
             double pickMastery = 0;
             foreach (var c in candidates)
             {
-                string key = Unit.SectionSkillKey(c.unit.Number, c.section);
+                string key = c.unit.SectionKey(c.section);
                 double m = learner.Mastery(key);
                 if (double.IsNaN(m)) continue;
                 int repeats = 0;

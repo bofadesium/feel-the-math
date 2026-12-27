@@ -60,7 +60,7 @@ namespace FeelTheMath.Core
                 y -= 0.085f;
                 if (y < -0.3f) break;
             }
-            var weakest = open.Select(o => (o.unit, o.section, m: learner.Mastery(o.unit.Number, o.section)))
+            var weakest = open.Select(o => (o.unit, o.section, m: learner.Mastery(o.unit.SectionKey(o.section))))
                               .OrderBy(t => t.m).Take(3).ToList();
             string weak = "Weakest right now: " + string.Join(";  ", weakest.Select(t => $"{t.unit.Sections[t.section].Title} ({SmartPractice.Percent(t.m)})"));
             Draw.Text(c, Draw.Wrap(weak, 80), new Vector3(left, Mathf.Min(y, -0.38f) - 0.02f, -0.01f), 0.024f, Palette.Text, TextAnchor.UpperLeft);

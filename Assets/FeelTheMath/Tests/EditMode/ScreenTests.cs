@@ -43,7 +43,7 @@ namespace FeelTheMath.Tests
         {
             PlayerInput.TextEntryActive = false;
             Object.DestroyImmediate(_app.gameObject);
-            Object.DestroyImmediate(_ctx.Head.gameObject);
+            Object.DestroyImmediate(_ctx.Head.root.gameObject);
         }
 
         // ------------------------------------------------------------------ text
@@ -52,8 +52,15 @@ namespace FeelTheMath.Tests
         public void TextStaysInPlaceOnTheMenuAndEveryStep()
         {
             BuildRoom();
-            _app.ShowMenu();
-            Check("Menu");
+            for (int i = 0; i < ModuleCatalog.Courses.Count; i++)
+            foreach (bool open in new[] { true, false })
+            {
+                Wipe();
+                ModuleCatalog.Courses[i].Progress.UnlockAll = open;
+                Set(_app, "_courseIndex", i);
+                _app.ShowMenu();
+                Check($"Menu, {ModuleCatalog.Courses[i].Title}, all units open: {open}");
+            }
             var modules = new List<ILessonModule>(ModuleCatalog.Modules);
             foreach (var course in Courses())
             {
@@ -576,7 +583,7 @@ namespace FeelTheMath.Tests
         {
             BuildRoom();
             _app.ShowMenu();
-            var course = Courses().First();
+            var course = Courses().First(c => c.HasStudentModel);
             _app.StartModule(course.CreateUnitTest(1));
             var steps = Get<IReadOnlyList<LessonStep>>(_app, "_steps");
             int test = steps.ToList().FindIndex(s => s is ScoredQuizStep);
@@ -847,13 +854,17 @@ namespace FeelTheMath.Tests
         private sealed class CourseCopy : MasteryCourse
         {
             public readonly Course Content;
+            private readonly MasteryCourse _real;
             public CourseCopy(MasteryCourse real)
                 : base(Get<Course>(real, "_course"), Get<IReadOnlyDictionary<(int, int), Func<LessonStep[]>>>(real, "_activities"), new MemoryProgressStore())
             {
                 Content = Get<Course>(real, "_course");
                 Progress.UnlockAll = true;
+                _real = real;
             }
             public override string Tagline => "";
+            public override string ChallengeName => _real.ChallengeName;
+            public override int ExamQuestionsPerUnit => _real.ExamQuestionsPerUnit;
         }
 
         private static IEnumerable<CourseCopy> Courses() => ModuleCatalog.Courses.OfType<MasteryCourse>().Select(c => new CourseCopy(c));

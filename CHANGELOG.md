@@ -2,27 +2,62 @@
 
 Newest first.
 
-## Unreleased: speak without a network
+## 0.7.0 — 2026-12-26: Pre-calculus, a lecture hall, real-world math and teach the class
+
+Everything new since 0.4.0. Versions 0.5.0 and 0.6.0 were test builds of the Pre-calculus branch and were never released.
+
+### Pre-calculus, a course before Calculus 1
+
+For students who arrive at college calculus without the pre-calc it leans on.
+
+- **Unit 1, Lines and rate of change**, has six sections: slope, y = mx + b, the line through two points, rate of change with
+  units, the average rate of change of a curve, and from secant to tangent. It has practice, two quizzes, a unit test and a
+  typed final exam, the **Calc 1 readiness check**. The menu lists the five units that are still to come.
+- **Lines in your hands**, the first lesson on the menu, plays the unit's hands-on steps back to back:
+  - **Build a ramp:** drag the ends of a line and count rise over run. A ramp in front of you tilts to the same slope, and a
+    ball rolls down it.
+  - **Ride the slope:** predict which slope is faster, then ride slopes -1/2, 2 and 0 in a little car, with the ball rolling
+    just ahead of you. The dashboard works out rise over run on the way.
+  - **Dial in the line:** sliders for m and b take y = mx + b through two stars.
+  - **Walk the graph:** walk away, stand still and walk back to match a distance graph. The slope of each part is your speed.
+  - **Secant on a hill** and **Squeeze the gap:** a secant's slope is the average rate. Shrink the gap and it settles on the
+    slope of the tangent: the derivative.
+  - **The hill in 3D:** the same hill in the 3D graphing calculator, with its tangent at P.
+- **The ride is made to be gentle.** The car's floor stays level, the speed builds slowly up to 2 m/s at most, the edges of
+  the view darken while you move, jumps hide behind a fade, and **B** stops it. **Watch** shows the ride from the side, for
+  anyone who would rather not move.
+- **Every course has a tab** above the course map, and the menu opens at the course you're in. Calculus 1 and 2 stay open to
+  everyone.
+
+### Step inside a 3D graph
+
+- **Step inside**, a new button in the 3D graphing calculator, makes the graph as big as a room and stands you on its first
+  surface. **Lines in your hands** ends with it, on the hill.
+- **Walk**, and your feet follow the surface. A panel shows your height and how steep it is under you, and an arrow points
+  uphill.
+- **Drop a ball:** point at the surface and pull the trigger. Up to three balls roll downhill and leave a trail.
+- You never fall or jump: steep walls, gaps and edges stop you, changes in height are smoothed, and the edges of the view
+  darken while you walk.
+- **Back** on the panel, or **B**, brings you back to the board, right where you stood.
+- The lecture hall makes way while you ride or stand inside a graph, and is there again when you come back.
+
+### Speak without a network
 
 - **Speaking now works in the PICO Emulator, and on headsets without a speech service.** The app brings its own recognizer,
   Vosk, with a small model for American English. It needs no network, and no sound leaves the headset. The emulator passes
   the PC's microphone on.
 - **Spoken answers come out right more often.** For answers and graphs, the recognizer only expects numbers, letters and the
   ways to say a formula, with or without something like "okay, it's" or "the slope is" in front. In a test with two computer
-  voices and wordings that it had never met, 93% of the courses' answers were graded right.
+  voices and wordings that it had never met, 93% of the answers in Calculus 1 and 2 were graded right.
 - **Say formulas the way people do.** "Two and a half", "eight pi thirds", "square root of x squared plus nine" and "x plus one
   all over two" are understood, and "the quantity" opens a bracket: "one over the quantity x plus one".
-- **The class understands spoken explanations better.** Of 48 right answers in a computer voice, it accepts 40 instead of 29,
-  almost as many as typed ones (41). Of 48 that miss the point it accepts 7, as with typed ones (6); before, it was 2.
-- **Stop** doesn't throw away what you just said any more, and neither do **Submit** and an exam's **Next** while you speak:
-  it comes into the answer box, and you check it.
+- **Stop**, **Submit** and an exam's **Next** no longer throw away what you just said: it comes into the answer box, and you
+  check it.
 - Typed answers: "2 1/2" is two and a half (it was read as 21/2), and "1 or 3" and "the limit does not exist" are understood.
 - If no sound comes from the microphone, the app says so.
-- The app grows from 56 to 101 MB.
 - Not tried yet: real voices, and a real headset.
-- 170 new tests, which also run without Unity.
 
-## Unreleased: teach the class
+### Teach the class
 
 - **Explain a concept to a class, in plain words.** This is the Feynman technique: whoever can't explain something simply
   hasn't understood it yet. Press **Teach the class** on the menu, pick one of eight Calculus 1 concepts, and you turn
@@ -35,18 +70,17 @@ Newest first.
 - **The knowledge-tracing model decides whether you understand it.** Each idea counts as an answer. The results say "Yes,
   you do", "Almost there" or "Not yet", with the model's estimate before and after, and in your own words what came across.
   There is no yes while an idea is missing or a mix-up stands.
-- **A new small model listens**, offline on the headset. It hears which key ideas and mix-ups your words contain. Half of its
-  practice texts are what a real speech recognizer made of them, mistakes included.
+- **A new small model listens**, offline on the headset. It hears which key ideas and mix-ups your words contain. Of 48 right
+  answers in a computer voice it accepts 40, almost as many as typed ones (41). Of 48 that miss the point it accepts 7
+  spoken and 6 typed ones.
 - **The student model was trained again**, on simulated learners who also explain things to the class. Right after an
   explanation its estimate is off by 0.131 on average; the model before it was off by 0.164 without the explanations. For
   learners who never explain anything, it is as good as before.
 - **Speak** for as long as you like, pauses included. The students' questions are read out if the device has a voice, and
   always stand in a speech bubble. The PICO Emulator has no voice.
 - Not tried yet: a real headset, and real learners. Every learner and every practice explanation so far is made up.
-- 77 new tests: 57 for the models and the rules of the conversation, which also run without Unity, and 20 that play the
-  lesson and its speech code in Unity.
 
-## Unreleased: real-world math
+### Real-world math
 
 - **Five real situations to play with**, under **Real-world math** on the menu. Change a number, or move, and the graphs
   and a model in front of you change with it.
@@ -58,13 +92,13 @@ Newest first.
   - **Fill a tank:** work the tap. The area under the flow is the water in the tank, and draining counts as minus.
   - **Time the doses:** repeated doses of a medicine add up to a geometric series. Keep it in the safe range.
 - The same pages are also in the matching units of Calculus 1 (units 4, 5, 6 and 8) and Calculus 2 (unit 6).
-- The menu's buttons are closer together to make room.
-- Eleven new tests: six for the math, and five Unity tests that play the situations through.
 
-## Unreleased: lecture hall
+### A lecture hall with ceiling lights
 
 - **The lessons now take place in a university lecture hall.** You stand at the front. Five rows of desks and seats rise
   behind you and at your sides, each 30 cm higher than the one before, with two stepped aisles between them.
+- **Nine long lamps hang from the ceiling** at the heights of a sine wave, cool on the left and warm on the right. They fade up
+  when the app starts, a slow wave of brightness runs through them, and they swell for a moment when you complete a step.
 - **The screen is a chalkboard** in a wooden frame, with an eraser and spare chalk on its ledge. The side panel and the
   calculator's console are slate too, and the letters have a light chalk grain.
 - **The pointer is a stick of chalk.** Its tip touches the point you aim at, and the controller holds one as well.
@@ -72,29 +106,14 @@ Newest first.
   where you can still read it, and the page before that slides up above it. During quizzes, unit tests, smart practice
   and the final exam both boards are blank, so they can't give an answer away.
 - **Windows on three sides** look out on a landscape of green grid lines. Its hills are the surface h = cos(x) cos(z).
-- The ceiling lights stay, now nine longer lamps that also light the rows.
 - **You can walk a little less far:** 2.6 m back from the start instead of 3 m, and 2 m to the right instead of 2.5 m. The
   desks and the sliding boards stand there now.
-- **Still cheap to draw.** The hall is one mesh with the lamps' light stored in it, the landscape is another, and a kept
-  page is a picture of the board on a single quad.
+- **Still cheap to draw.** No real-time lights were added: the hall is one mesh with the lamps' light stored in it, the
+  landscape is another, and a kept page is a picture of the board on a single quad.
 - **Boards and buttons keep their brightness** when you start the app facing another way. The scene's light used to stay
   behind when the room turned to face you, which left them dark.
-- Thirteen new Unity tests check the hall, its light, the chalk and the sliding boards.
 
-## Unreleased: ceiling lights
-
-- **The lessons now take place in a lit room.** Before, the board stood on a floor in an empty dark space. Nine long
-  lamps hang from a ceiling at the heights of a sine wave, cool on the left and warm on the right, and light the
-  ceiling, walls and floor.
-- **The light moves a little.** The lamps fade up when the app starts, a slow wave of brightness runs through them, and
-  they swell for a moment when you complete a step.
-- **Graphs and text stay the clearest things in view.** From the start position the lamps hang above the board and the
-  3D graph, and the wall behind them is the darkest one.
-- **No real-time lights were added.** The lamps' light on the room is worked out once at start and stored in the meshes. The
-  room is three meshes, in place of the lit floor plane and its 26 grid lines.
-- One new Unity test checks that the lamps stay clear of the board and the graph.
-
-## Unreleased: design fixes
+### Design fixes
 
 - **3D graphing calculator:** the graph is now the main thing. A cube one metre wide floats straight ahead, seen a
   little from above, over a tilted console with the graph list, keypad, view buttons, sliders and examples.
@@ -105,9 +124,6 @@ Newest first.
 - **Text no longer shows through objects.** A small depth-tested text shader replaces Unity's built-in one. In
   *Spin a curve into a solid* the live volume moved beside the graph, clear of the solid.
 - **Pointer:** a small white dot marks what you point at. With head gaze the yellow ray, which covered the graph, is gone.
-
-Fixes from the first run of this version in the PICO Emulator:
-
 - **Curves no longer vanish in the 3D calculator.** `y = sin x` and other smooth curves drew nothing: while a line's
   points are under about 3 mm apart, Unity builds it facing away from you. Lines now keep their points 4 mm apart.
 - **Surfaces end in a clean edge.** They are cut exactly where they leave the cube. Before, whole triangles were
@@ -119,7 +135,8 @@ Fixes from the first run of this version in the PICO Emulator:
   side panel, and no step's text runs under **Back** and **Next**.
 - **Hints and guides name controls that work in the emulator.** A click is the trigger, Delete is A (Next) and Space is
   B (Back); typing on the PC keyboard never reaches the app there.
-- 57 new tests: 36 for surfaces, and 21 that open every screen in Unity and check the text, the lines and the keypad.
+
+The app grows from 56 to 101 MB, mostly for the speech recognizer. 438 automatic tests also run without Unity.
 
 ## 0.4.0 — 2026-12-20: a trained student model, a 3D graphing calculator and Calculus 2
 

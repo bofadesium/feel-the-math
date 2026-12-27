@@ -20,7 +20,9 @@ namespace FeelTheMath.EditorTools
         private const string TemplateScene = "Assets/Scenes/SampleScene.unity";
         private const string MaterialDir = "Assets/FeelTheMath/Resources/FeelTheMath";
         public const string PackageId = "com.bofadesium.feelthemath";
-        public const string Version = "0.4.0";
+        public const string Version = "0.7.0";
+        /// <summary>Goes up with every release: Android won't install an app over one with a higher number.</summary>
+        private const int VersionCode = 7;
         private const string DefaultApk = "Builds/FeelTheMath.apk";
 
         [MenuItem("Feel the Math/Set Up Project")]
@@ -120,6 +122,7 @@ namespace FeelTheMath.EditorTools
             PlayerSettings.productName = "Feel the Math";
             PlayerSettings.companyName = "Feel the Math";
             PlayerSettings.bundleVersion = Version;
+            PlayerSettings.Android.bundleVersionCode = VersionCode;
             PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Android, PackageId);
         }
     }
