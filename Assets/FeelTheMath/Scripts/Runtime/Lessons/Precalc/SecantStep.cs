@@ -149,8 +149,8 @@ namespace FeelTheMath.Lessons.Precalc
             else
             {
                 _table.color = Palette.Highlight;
-                _table.text = Draw.Wrap(rate > 0.03 ? "Q is higher than P on average: the secant goes uphill." :
-                                        rate < -0.03 ? "Q is lower than P on average: the secant goes downhill." :
+                _table.text = Draw.Wrap(rate > 0.03 ? "From left to right, the secant goes uphill: the average rate is positive." :
+                                        rate < -0.03 ? "From left to right, the secant goes downhill: the average rate is negative." :
                                         "Flat secant! Now spread P and Q more than 1 apart.", 38);
             }
         }

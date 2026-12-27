@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using FeelTheMath.Core;
 using FeelTheMath.Learning.Precalc;
@@ -85,14 +86,22 @@ namespace FeelTheMath.Tests
                     var before = WhatShows();
                     Call(ride, "StartRide", s);
                     float high = float.MinValue, low = float.MaxValue;
+                    var across = new List<float>();   // where the car is, from left to right, as you see it
                     for (int i = 0; i < 60 * 20 && ride.LocksNavigation; i++)
                     {
                         ride.Tick(_ctx, Frame);
                         Assert.AreNotEqual(_ctx.Input.Riding, RoomShows, at);
                         if (!_ctx.Input.Riding) continue;
                         high = Mathf.Max(high, rig.position.y); low = Mathf.Min(low, rig.position.y);
-                        if (i % 20 == 0) CheckSurface(at, "dashboard", _ctx.StepRoot.GetComponentsInChildren<Transform>().Single(t => t.name == "Dashboard"), false);
+                        if (i % 20 != 0) continue;
+                        var world = _ctx.StepRoot.Find("RideWorld");
+                        CheckSurface(at, "dashboard", world.GetComponentsInChildren<Transform>().Single(t => t.name == "Dashboard"), false);
+                        across.Add(_ctx.Head.InverseTransformPoint(world.Find("Car").position).x);
+                        if (slopes[s] == 0) continue;
+                        double Number(string word) => double.Parse(world.GetComponentsInChildren<TextMesh>().Single(t => t.text.StartsWith(word + " ")).text.Split(' ')[1], CultureInfo.InvariantCulture);
+                        Assert.AreEqual(slopes[s], Number("rise") / Number("run"), 0.05, "the triangle beside the track: " + at);
                     }
+                    if (watch) Assert.AreEqual(-System.Math.Sign(slopes[s]), System.Math.Sign(System.Math.Round(across.Last() - across.First(), 2)), "a line with a positive slope rises to the right: " + at);
                     Assert.IsFalse(ride.LocksNavigation, "it ends by itself: " + at);
                     Assert.AreEqual(watch ? 0 : SlopeRide.Drop(slopes[s]), high - low, 0.01, at);
                     Near(place, _ctx.Head.position, at);
@@ -156,6 +165,9 @@ namespace FeelTheMath.Tests
             Run(1);
             Assert.Greater(System.Math.Abs(world.Standing.x - from.x) + System.Math.Abs(world.Standing.y - from.y), 1);
             OnTheGround("after a walk");
+            var arrow = Get<LineRenderer>(world, "_arrow");
+            Assert.IsTrue(arrow.enabled, "it isn't flat here");
+            Assert.AreEqual(5, arrow.positionCount, "the arrow has a head, so it shows which way is up");
 
             CheckSurface("inside the graph", "panel", _ctx.StepRoot.Find("GraphWorldPanel"), true);
             Physics.SyncTransforms();
@@ -243,6 +255,45 @@ namespace FeelTheMath.Tests
             NoProblems();
         }
 
+        /// <summary>Dragging past the answer doesn't count: the line and the ramp have to stay there for a moment.</summary>
+        [Test]
+        public void AnAnswerCountsWhenItStays()
+        {
+            BuildRoom();
+            var line = Open(new LineMatchStep());
+            var (p, q) = Get<(Vector2, Vector2)[]>(line, "Rounds")[0];
+            float m = (q.y - p.y) / (q.x - p.x), b = p.y - m * p.x;
+            Line(m, 0.5f); Line(m + 0.5f, 2);
+            Assert.AreEqual(0, Get<int>(line, "_round"));
+            Line(m, 2);
+            Assert.AreEqual(1, Get<int>(line, "_round"));
+
+            var ramp = Open(new SlopeRampStep());
+            Ramp(2, 0.5f); Ramp(3, 2);
+            Assert.AreEqual(0, Get<int>(ramp, "_target"));
+            Ramp(2, 2);
+            Assert.AreEqual(1, Get<int>(ramp, "_target"));
+
+            void Line(float slope, float seconds)
+            {
+                Set(line, "_m", slope); Set(line, "_b", b);
+                for (int i = 0; i < seconds * 60; i++) { Call(line, "Refresh", _ctx); _ctx.Time += Frame; }
+            }
+            void Ramp(int slope, float seconds)
+            {
+                Set(ramp, "_a", new Vector2Int(0, 0)); Set(ramp, "_b", new Vector2Int(1, slope));
+                for (int i = 0; i < seconds * 60; i++) { Call(ramp, "Refresh", _ctx); Call(ramp, "CheckTarget", _ctx); _ctx.Time += Frame; }
+            }
+        }
+
+        [Test]
+        public void ARetakenExamHasNewQuestions()
+        {
+            foreach (var course in Courses())
+                foreach (var unit in course.Content.Units)
+                    Assert.GreaterOrEqual(unit.ExamPool.Count, course.ExamQuestionsPerUnit + 2, $"{course.Title}, unit {unit.Number}");
+        }
+
         /// <summary>The emulator has no thumbstick, so the pointer alone must bring Q close enough.</summary>
         [Test]
         public void PointingAloneSqueezesTheGap()
@@ -284,7 +335,9 @@ namespace FeelTheMath.Tests
                 step.Tick(_ctx, Frame);
                 typeof(PlayerInput).GetProperty("TriggerDown").SetValue(_ctx.Input, false);
                 _ctx.Time += Frame;
-                if (i % 60 == 0) CheckReadout(step);
+                if (i % 60 != 0) continue;
+                CheckReadout(step);
+                if (time > 0.5) Assert.Greater(ShareFacing(Get<LineRenderer>(step, "_trace"), _ctx.Head.GetComponent<Camera>()), 0.9, $"your line shows after {time:0} s");
             }
             Assert.AreEqual(follow, step.Completed);
             CheckReadout(step);

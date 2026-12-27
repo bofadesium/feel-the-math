@@ -30,7 +30,7 @@ namespace FeelTheMath.Tests
                 case PrecalcCourse.Id:
                     Course = PrecalcCourse.Build();
                     _unitTitles = new[] { "Lines and rate of change" };
-                    _minVerified = 20;
+                    _minVerified = 30;
                     break;
                 case Calc1Course.Id:
                     Course = Calc1Course.Build();

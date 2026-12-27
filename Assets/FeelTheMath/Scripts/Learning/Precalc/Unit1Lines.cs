@@ -167,6 +167,24 @@ namespace FeelTheMath.Learning.Precalc
                 Q.Num("f(x) = 2x^2. Shrink the interval [1, 1 + h] to estimate the instantaneous rate of change at x = 1.", "4",
                     "The average rate is (2(1 + h)^2 - 2)/h = 4 + 2h, which heads to 4 as h shrinks.")
                     .Verify(() => D(x => 2 * x * x, 1)),
+                Q.Num("What is the slope of the line 3x + 2y = 12?", "-3/2",
+                    "Solve for y: 2y = -3x + 12, so y = -3x/2 + 6 and m = -3/2.")
+                    .Verify(() => (0 - 6) / (4 - 0.0)),
+                Q.Expr("Find the equation of the line through (-1, 5) with slope 2. y = ?", "2x + 7",
+                    "y - 5 = 2(x + 1), so y = 2x + 7.")
+                    .Verify(x => 5 + 2 * (x + 1)),
+                Q.Expr("Find the line through (2, 1) parallel to y = -4x + 3. y = ?", "-4x + 9",
+                    "Parallel lines have the same slope, here -4. y - 1 = -4(x - 2), so y = -4x + 9.")
+                    .Verify(x => 1 - 4 * (x - 2)),
+                Q.Num("A tank holds 90 L after 5 minutes and 60 L after 20 minutes, draining steadily. What is its rate of change, in L per minute?", "-2",
+                    "(60 - 90) L / (20 - 5) min = -30/15 = -2 L per minute. It is negative because the tank gets emptier.")
+                    .Verify(() => (60 - 90) / (20 - 5.0)),
+                Q.Num("f(x) = x^3 - x. Find the average rate of change on [0, 2].", "3",
+                    "f(2) = 6 and f(0) = 0, so (6 - 0)/(2 - 0) = 3.")
+                    .Verify(() => AvgRate(x => x * x * x - x, 0, 2)),
+                Q.Num("f(x) = x^2 + x. Shrink the interval [2, 2 + h] to estimate the instantaneous rate of change at x = 2.", "5",
+                    "The average rate is ((2 + h)^2 + (2 + h) - 6)/h = 5 + h, which heads to 5 as h shrinks.")
+                    .Verify(() => D(x => x * x + x, 2)),
             });
     }
 }

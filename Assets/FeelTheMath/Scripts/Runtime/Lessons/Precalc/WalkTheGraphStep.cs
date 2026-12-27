@@ -16,6 +16,7 @@ namespace FeelTheMath.Lessons.Precalc
         };
 
         private readonly List<(double time, double distance)> _samples = new List<(double, double)>();
+        private readonly List<Vector3> _path = new List<Vector3>();   // the blue trace
         private readonly TextMesh[] _rows = new TextMesh[Parts.Length];
         private Plot2D _plot;
         private LineRenderer _trace;
@@ -109,7 +110,8 @@ namespace FeelTheMath.Lessons.Precalc
                 _running = true;
                 _triggerTime = ctx.Time;
                 _samples.Clear();
-                _trace.positionCount = 0;
+                _path.Clear();
+                Draw.SetPoints(_trace, _path);
                 ShowTargets();
             }
 
@@ -130,8 +132,8 @@ namespace FeelTheMath.Lessons.Precalc
             // Only clip the drawing. Walking past the top of the plot still counts toward the error.
             _samples.Add((time, distance));
             float height = Mathf.Min(distance, WalkTheGraphMath.MaxDistance);
-            _trace.positionCount = _samples.Count;
-            _trace.SetPosition(_samples.Count - 1, _plot.Local(time, height, 3));
+            _path.Add(_plot.Local(time, height, 3));
+            Draw.SetPoints(_trace, _path);
             _dot.localPosition = _plot.Local(time, height, 4);
 
             int part = time < Parts[0].to ? 0 : time < Parts[1].to ? 1 : 2;

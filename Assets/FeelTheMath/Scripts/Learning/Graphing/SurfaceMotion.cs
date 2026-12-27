@@ -29,7 +29,8 @@ namespace FeelTheMath.Learning.Graphing
         /// <summary>
         /// One walking step. (dirX, dirY) is the direction you push, length 0 to 1. <paramref name="speed"/> is the
         /// speed along the ground itself, so climbing a steep part covers less floor: up and down never get faster
-        /// than walking. Returns false (and stays put) at an edge, a gap or a wall.
+        /// than walking. Returns false (and stays put) at an edge, a gap or a wall; if you already stand on a wall, you
+        /// can step off it.
         /// </summary>
         public static bool Walk(Func<double, double, double> f, ref double x, ref double y, double dirX, double dirY,
             double speed, double dt, double range)
@@ -39,10 +40,13 @@ namespace FeelTheMath.Learning.Graphing
             double ux = dirX / push, uy = dirY / push;
             var (gx, gy) = Gradient(f, x, y);
             double slope = gx * ux + gy * uy;   // rise per unit of floor in the direction you walk
-            if (double.IsNaN(slope) || Math.Abs(slope) > MaxWalkSlope) return false;
+            if (double.IsNaN(slope)) return false;
             double floor = Math.Min(push, 1) * speed * dt / Math.Sqrt(1 + slope * slope);
             double nx = x + ux * floor, ny = y + uy * floor;
             if (!Walkable(f, nx, ny, range)) return false;
+            (gx, gy) = Gradient(f, nx, ny);
+            double ahead = Math.Abs(gx * ux + gy * uy);
+            if (double.IsNaN(ahead) || ahead > MaxWalkSlope && ahead > Math.Abs(slope) - 1e-6) return false;   // a wall that doesn't get less steep
             x = nx; y = ny;
             return true;
         }

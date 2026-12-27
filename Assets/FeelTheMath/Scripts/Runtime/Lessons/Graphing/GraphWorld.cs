@@ -166,7 +166,7 @@ namespace FeelTheMath.Lessons.Graphing
             _fx.SetParent(_ctx.StepRoot, true);
             _fx.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
             _tile = Draw.Shape(PrimitiveType.Cube, _fx, Vector3.zero, new Vector3(0.9f, 0.015f, 0.9f), p.Lit(Palette.Axis)).transform;
-            _arrow = Draw.Line(_fx, Palette.Slope, 0.05f, Vector3.zero, Vector3.zero, Vector3.zero, Vector3.zero, Vector3.zero);
+            _arrow = Draw.Line(_fx, Palette.Slope, 0.05f);
             _arrow.alignment = LineAlignment.View;
 
             // A small panel low in front of you: two numbers, the way back, and for the first seconds how to move.
@@ -252,7 +252,7 @@ namespace FeelTheMath.Lessons.Graphing
                 Vector3 up = _space.Pivot.TransformDirection(new Vector3((float)(gx / steep), (float)steep, (float)(gy / steep)).normalized);
                 Vector3 side = Vector3.Cross(n, up).normalized;
                 Vector3 tail = at + n * 0.06f + up * 0.55f, tip = tail + up * 1.1f;
-                _arrow.SetPositions(new[] { tail, tip, tip - up * 0.3f + side * 0.2f, tip, tip - up * 0.3f - side * 0.2f });
+                Draw.SetPoints(_arrow, new[] { tail, tip, tip - up * 0.3f + side * 0.2f, tip, tip - up * 0.3f - side * 0.2f });
             }
 
             _readout.text = $"height {Draw.F(z, 1)}\nslope {(flat ? "0 (flat)" : Draw.F(steep, 1))}";
@@ -288,8 +288,7 @@ namespace FeelTheMath.Lessons.Graphing
                 {
                     b.NextPoint = 0.05f;
                     b.Points.Add(at + n * 0.04f);
-                    b.Trail.positionCount = b.Points.Count;
-                    b.Trail.SetPositions(b.Points.ToArray());
+                    Draw.SetPoints(b.Trail, b.Points);
                 }
             }
         }
@@ -309,11 +308,10 @@ namespace FeelTheMath.Lessons.Graphing
                 Surface = surface,
                 Motion = new RollingBall(x, y, _range),
                 Body = Draw.Shape(PrimitiveType.Sphere, _fx, Vector3.zero, Vector3.one * BallRadius * 2, p.Lit(Palette.Highlight)).transform,
-                Trail = Draw.Line(_fx, Palette.Highlight, 0.035f, Vector3.zero, Vector3.zero),
+                Trail = Draw.Line(_fx, Palette.Highlight, 0.035f),
                 StartHeight = surface.Height(x, y),
             };
             b.Trail.alignment = LineAlignment.View;
-            b.Trail.positionCount = 0;
             _balls.Add(b);
             Debug.Log($"[FeelTheMath] Graph world: ball dropped on graph {slot + 1} at ({x:0.00}, {y:0.00}), height {b.StartHeight:0.00}");
         }

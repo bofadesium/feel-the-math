@@ -38,6 +38,20 @@ namespace FeelTheMath.Tests
         }
 
         [Test]
+        public void TheWayUpEndsWhereItGetsTooSteepButTheWayDownStaysOpen()
+        {
+            Func<double, double, double> valley = (x, y) => x * x;   // slope 2x, a wall from x = 1.5
+            double px = 1, py = 0;
+            for (int i = 0; i < 600; i++) SurfaceMotion.Walk(valley, ref px, ref py, 1, 0, 1, 1 / 60.0, 5);
+            Assert.AreEqual(1.5, px, 0.01);
+            for (int i = 0; i < 600; i++) SurfaceMotion.Walk(valley, ref px, ref py, -1, 0, 1, 1 / 60.0, 5);
+            Assert.AreEqual(-1.5, px, 0.01, "down, and up the other side");
+            px = 2;   // your own steps can take you onto the wall
+            Assert.IsFalse(SurfaceMotion.Walk(valley, ref px, ref py, 1, 0, 1, 1 / 60.0, 5));
+            Assert.IsTrue(SurfaceMotion.Walk(valley, ref px, ref py, -1, 0, 1, 1 / 60.0, 5));
+        }
+
+        [Test]
         public void TheHillLessonIsWalkableAtPointP()
         {
             Assert.IsTrue(SurfaceMotion.Walkable(Hill, 1.5, 0, 5));

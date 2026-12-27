@@ -119,10 +119,11 @@ namespace FeelTheMath.Lessons.Precalc
                 _goal.text = Draw.Wrap("All three lines matched! You found m from the tilt between the stars and b from where the line crosses the y-axis.", 40);
                 return;
             }
-            if (on1 && on2 && _matchedAt < 0)
+            bool through = on1 && on2;
+            if (through != (_matchedAt >= 0))   // it counts once the line has stayed there for a moment
             {
-                _matchedAt = ctx.Time;
-                _line.sharedMaterial = ctx.Palette.Unlit(Palette.Area);
+                _matchedAt = through ? ctx.Time : -1;
+                _line.sharedMaterial = ctx.Palette.Unlit(through ? Palette.Area : Palette.Curve);
             }
             if (_matchedAt >= 0)
             {

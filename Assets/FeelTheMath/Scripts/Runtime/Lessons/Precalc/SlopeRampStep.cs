@@ -182,10 +182,10 @@ namespace FeelTheMath.Lessons.Precalc
             if (Completed) return;
             var t = Targets[_target];
             bool hit = _run != 0 && _rise * t.run == t.rise * _run;
-            if (_matchedAt < 0 && hit)
+            if (hit != (_matchedAt >= 0))   // it counts once the slope has stayed there for a moment
             {
-                _matchedAt = ctx.Time;
-                _line.sharedMaterial = ctx.Palette.Unlit(Palette.Area);
+                _matchedAt = hit ? ctx.Time : -1;
+                _line.sharedMaterial = ctx.Palette.Unlit(hit ? Palette.Area : Palette.Curve);
             }
             else if (_matchedAt >= 0 && ctx.Time - _matchedAt > 1.2f)
             {
