@@ -17,7 +17,6 @@ namespace FeelTheMath.Lessons.Precalc
     {
         private static readonly (int rise, int run, string name)[] Slopes = { (-1, 2, "-1/2"), (2, 1, "2"), (0, 1, "0") };
         private const float FadeTime = 0.35f, CountdownTime = 3f, ArrivedTime = 4.5f, BallAhead = 2.4f, BallRadius = 0.16f;
-        private const float WatchFrom = 5f;   // how far from the track you stand when you watch
 
         private enum Stage { None, FadeOut, Countdown, Moving, Arrived, FadeHome, FadeIn }
 
@@ -45,7 +44,7 @@ namespace FeelTheMath.Lessons.Precalc
         public override string Instructions =>
             "Now feel slope with your whole body. Pick a slope on the board and ride it in a little car, with the ball rolling just ahead of you.\n\n" +
             "First, predict: which slope will carry you faster?\n\n" +
-            "Point and pull the trigger to press a button. During a ride, press B to stop. If moving makes you uneasy, switch to Watch and see it from the side.";
+            "Point and pull the trigger to press a button. During a ride, look down to see the track, and press B to stop. If moving makes you uneasy, switch to Watch and see it from the side.";
 
         public override string Readout => _stage != Stage.None ? $"riding slope {Slopes[_ride].name}" :
             $"rides done: {Count(_ridden)} of {Slopes.Length}";
@@ -151,7 +150,7 @@ namespace FeelTheMath.Lessons.Precalc
                 case Stage.Countdown:
                     _comfort.SetFade(1 - _clock / FadeTime);
                     int left = Mathf.CeilToInt(CountdownTime - _clock);
-                    _dash.text = $"slope {Slopes[_ride].name}\n\n{(_slope == 0 ? "flat track" : "look down the track")}\nstarting in {left}\nB stops the ride";
+                    _dash.text = $"slope {Slopes[_ride].name}\n\n{(_watch ? "watch the car and the ball" : _slope == 0 ? "flat track" : "look down to see the track")}\nstarting in {left}\nB stops the ride";
                     if (_clock >= CountdownTime) Next(Stage.Moving);
                     break;
                 case Stage.Moving:
@@ -292,8 +291,9 @@ namespace FeelTheMath.Lessons.Precalc
                 Draw.Line(_world, Palette.Muted, 0.05f, top, corner).alignment = LineAlignment.View;
                 Draw.Line(_world, Palette.Slope, 0.06f, corner, end).alignment = LineAlignment.View;
                 Draw.Line(_world, Palette.Curve, 0.04f, top, end).alignment = LineAlignment.View;
-                Label($"run {(_slope > 0 ? "-" : "")}{run:0.0} m", top + new Vector3(-0.3f * side, 0.35f, run / 2), Palette.Muted);
-                Label($"rise -{drop:0.0} m", corner + new Vector3(-0.3f * side, -drop / 2, _watch ? 0.75f : 0), Palette.Slope);   // beside its line, from where you see it
+                // Watching, each label is beside its line. Riding, both are at the far end, turned to you as you come down.
+                Label($"run {(_slope > 0 ? "-" : "")}{run:0.0} m", _watch ? top + new Vector3(-0.3f * side, 0.35f, run / 2) : corner + new Vector3(0, 0.25f, 0), Palette.Muted);
+                Label($"rise -{drop:0.0} m", corner + (_watch ? new Vector3(-0.3f * side, -drop / 2, 0.9f) : new Vector3(-0.65f * side, -drop / 2, 0)), Palette.Slope);
             }
 
             // The car: a level floor (so you stay upright), a front rail and a dashboard. The floor ends just past
@@ -311,14 +311,15 @@ namespace FeelTheMath.Lessons.Precalc
                 Draw.Shape(PrimitiveType.Cube, _car, new Vector3(x, bar * 0.63f, FrontEdge - 0.65f), new Vector3(0.05f, 0.05f, 1.3f), p.Lit(Palette.Axis));
             }
             // The dashboard floats where you can read it, turned to your eyes. Riding, it is ahead and to one side, so the
-            // track and the ball stay in view; the triangle is on the other side. Watching, it is in front of you, low
-            // enough to see the track over it.
+            // track and the ball stay in view; the triangle is on the other side. All of it is in the emulator's window,
+            // which shows 40 degrees to each side. Watching, it is in front of you, low enough to see the track over it.
             Vector3 you = _watch ? new Vector3(WatchFrom * side, eyes, run / 2) : new Vector3(0, eyes, 0);
-            Vector3 fromYou = _watch ? new Vector3(-1.9f * side, -0.65f, 0) : new Vector3(0.5f * side, -0.35f, 0.9f);
+            Vector3 fromYou = _watch ? new Vector3(-1.9f * side, -0.65f, 0) : new Vector3(0.42f * side, -0.36f, 1f);
             var dash = new GameObject("Dashboard").transform;
             dash.SetParent(_watch ? _world : _car, false);
             dash.localPosition = you + fromYou;
             dash.localRotation = Quaternion.LookRotation(fromYou);
+            if (!_watch) dash.localScale = Vector3.one * 0.8f;
             Draw.Shape(PrimitiveType.Cube, dash, new Vector3(0, 0, 0.02f), new Vector3(0.62f, 0.32f, 0.02f), p.Unlit(Palette.BoardColor));
             _dash = Draw.Text(dash, "", Vector3.zero, 0.026f, Palette.Text);
 
@@ -329,10 +330,13 @@ namespace FeelTheMath.Lessons.Precalc
         /// <summary>-1 for a mirror image, see <see cref="BuildWorld"/>.</summary>
         private float Side => _slope > 0 ? -1 : 1;
 
+        /// <summary>How far from the track you stand when you watch: far enough to see the car all the way down, also in the emulator's window.</summary>
+        private float WatchFrom => Mathf.Max(5.6f, 1.3f * (float)SlopeRide.Drop(_slope));
+
         private void Label(string text, Vector3 at, Color color)
         {
             var t = Draw.Text(_world, text, at, 0.18f, color);
-            t.transform.localRotation = Quaternion.Euler(0, -90 * Side, 0);   // face the track
+            if (_watch) t.transform.localRotation = Quaternion.Euler(0, -90 * Side, 0);
         }
 
         /// <summary>Puts the car (its floor on the track) and the ball at a distance along the track.</summary>

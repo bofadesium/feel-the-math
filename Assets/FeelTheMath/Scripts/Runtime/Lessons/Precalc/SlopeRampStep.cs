@@ -73,20 +73,25 @@ namespace FeelTheMath.Lessons.Precalc
 
         private void BuildRamp(LessonContext ctx)
         {
-            // Low and a little to the right, so it never blocks the board from eye height.
+            // Below the board's writing and a little to the right, all of it in view when you look at the board, also in
+            // the emulator's window, which shows 40 degrees down. The page that slides off the board passes behind it.
+            const float height = 0.59f, ahead = 1.75f, size = 0.85f;
             var root = new GameObject("Ramp").transform;
             root.SetParent(ctx.StepRoot, false);
-            root.position = ctx.InFront(1.0f, 0.7f) + ctx.Stage.right * 0.45f;
+            Vector3 at = ctx.Stage.InverseTransformPoint(ctx.InFront(ahead, height));
+            root.position = ctx.Stage.TransformPoint(new Vector3(Mathf.Min(at.x, 0.3f) + 0.45f, height, Mathf.Min(at.z, ahead)));
             root.rotation = ctx.Stage.rotation;
+            root.localScale = Vector3.one * size;
 
-            Draw.Shape(PrimitiveType.Cylinder, root, new Vector3(0, -0.35f, 0), new Vector3(0.03f, 0.35f, 0.03f), ctx.Palette.Lit(Palette.Button));
+            float post = height / size;   // down to the floor
+            Draw.Shape(PrimitiveType.Cylinder, root, new Vector3(0, -post / 2, 0), new Vector3(0.03f, post / 2, 0.03f), ctx.Palette.Lit(Palette.Button)).name = "Post";
             _pivot = new GameObject("Pivot").transform;
             _pivot.SetParent(root, false);
             Draw.Shape(PrimitiveType.Cube, _pivot, Vector3.zero, new Vector3(RampLength, PlankThickness, 0.16f), ctx.Palette.Lit(Palette.Curve));
             foreach (float end in new[] { -RampLength / 2, RampLength / 2 })
                 Draw.Shape(PrimitiveType.Cube, _pivot, new Vector3(end, PlankThickness / 2 + 0.025f, 0), new Vector3(0.015f, 0.05f, 0.16f), ctx.Palette.Lit(Palette.Axis));
             _ball = Draw.Shape(PrimitiveType.Sphere, _pivot, Vector3.zero, Vector3.one * BallRadius * 2, ctx.Palette.Lit(Palette.Highlight)).transform;
-            _rampLabel = Draw.Text(root, "", new Vector3(0, 0.5f, 0), 0.035f, Palette.Text);
+            _rampLabel = Draw.Text(root, "", Vector3.zero, 0.035f, Palette.Text);
         }
 
         public override void Tick(LessonContext ctx, float dt)
@@ -224,6 +229,10 @@ namespace FeelTheMath.Lessons.Precalc
             _rampLabel.text = _run == 0 ? "vertical: slope undefined"
                 : _rise == 0 ? "slope 0: flat, the ball rests"
                 : $"slope {Fraction(_rise, _run)}";
+            // Above the lower half, where neither the plank nor the ball gets.
+            float side = angle == 0 ? 0 : angle > 0 ? -1 : 1;
+            _rampLabel.anchor = side == 0 ? TextAnchor.MiddleCenter : side < 0 ? TextAnchor.MiddleRight : TextAnchor.MiddleLeft;
+            _rampLabel.transform.localPosition = new Vector3(0.1f * side, 0.25f, 0);
         }
 
         /// <summary>rise/run in lowest terms: "2", "-1/2", "0".</summary>

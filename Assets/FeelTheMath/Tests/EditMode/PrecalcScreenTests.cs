@@ -48,13 +48,37 @@ namespace FeelTheMath.Tests
 
         private string[] WhatShows() => _ctx.Stage.GetComponentsInChildren<Transform>(true).Where(t => t.gameObject.activeSelf).Select(t => t.name).ToArray();
 
-        /// <summary>A sign out there: you see it when you look straight ahead, and it is turned to your eyes.</summary>
+        /// <summary>A sign out there: you see all of it when you look straight ahead, and it is turned to your eyes.</summary>
         private void InViewAndFacingYou(Transform sign, string at)
         {
-            Vector3 look = sign.position - _ctx.Head.position;
-            Assert.Less(Vector3.Angle(look, _ctx.Head.forward), 45, "to the side: " + at);
-            Assert.Less(Vector3.Angle(look, sign.forward), 20, "turned away: " + at);
+            InTheWindow(sign, at);
+            Assert.Less(Vector3.Angle(sign.position - _ctx.Head.position, sign.forward), 20, "turned away: " + at);
         }
+
+        /// <summary>The emulator shows 40 degrees to each side of straight ahead, seen from one eye. What you have to read or press there must all be inside.</summary>
+        private void InTheWindow(Transform thing, string at)
+        {
+            float edge = Mathf.Tan(40 * Mathf.Deg2Rad);
+            foreach (var corner in Boxes(thing))
+            foreach (var eye in Eyes)
+            {
+                Vector3 p = _ctx.Head.InverseTransformPoint(corner) - eye;
+                Assert.Greater(p.z, 0.1f, "behind you: " + at);
+                Assert.Less(Mathf.Abs(p.x / p.z), edge, "cut off at the side: " + at);
+                Assert.Less(Mathf.Abs(p.y / p.z), edge, "cut off at the top or bottom: " + at);
+            }
+        }
+
+        private static readonly Vector3[] Eyes = { new Vector3(-0.032f, 0, 0), new Vector3(0.032f, 0, 0) };
+
+        /// <summary>The corners of everything solid or written that belongs to a thing.</summary>
+        private static List<Vector3> Boxes(Transform thing) =>
+            (from r in thing.GetComponentsInChildren<MeshRenderer>()
+             let box = r.localBounds
+             from x in new[] { box.min.x, box.max.x }
+             from y in new[] { box.min.y, box.max.y }
+             from z in new[] { box.min.z, box.max.z }
+             select r.transform.TransformPoint(new Vector3(x, y, z))).ToList();
 
         private static void Near(Vector3 expected, Vector3 got, string what) => Assert.Less((got - expected).magnitude, 0.002f, $"{what}: {got}, not {expected}");
 
@@ -107,6 +131,11 @@ namespace FeelTheMath.Tests
                         var dash = world.GetComponentsInChildren<Transform>().Single(t => t.name == "Dashboard");
                         CheckSurface(at, "dashboard", dash, false);
                         InViewAndFacingYou(dash, at);
+                        if (watch)
+                        {
+                            InTheWindow(world.Find("Car"), "the car: " + at);
+                            foreach (var label in world.GetComponentsInChildren<TextMesh>()) InTheWindow(label.transform, $"\"{label.text}\", {at}");
+                        }
                         across.Add(_ctx.Head.InverseTransformPoint(world.Find("Car").position).x);
                         if (slopes[s] == 0) continue;
                         double Number(string word) => double.Parse(world.GetComponentsInChildren<TextMesh>().Single(t => t.text.StartsWith(word + " ")).text.Split(' ')[1], CultureInfo.InvariantCulture);
@@ -233,6 +262,49 @@ namespace FeelTheMath.Tests
                 Assert.IsFalse(RoomShows, label);
                 step.Exit(_ctx);
                 Assert.IsTrue(RoomShows, label);
+            }
+        }
+
+        /// <summary>The ramp turns below the board: all of it in view, never in front of what is written there, and clear of the page that slides away.</summary>
+        [Test]
+        public void TheRampIsInViewBelowTheWriting()
+        {
+            BuildRoom();
+            var board = _ctx.Board.Root;
+            var slopes = new[] { (2, 1), (-1, 2), (0, 1), (-2, 1), (1, 1), (8, 1), (-8, 1), (3, 0) };
+            foreach (var stand in new[] { Vector2.zero, new Vector2(0.3f, 0), new Vector2(-0.3f, 0), new Vector2(2, 1), new Vector2(0, 1), new Vector2(-2.5f, 1), new Vector2(2, -2.6f) })
+            {
+                _ctx.Head.position = new Vector3(stand.x, 1.65f, stand.y);   // as tall as in the emulator
+                Pages.Turn("");
+                var step = Open(new SlopeRampStep());
+                var ramp = _ctx.StepRoot.Find("Ramp");
+                Object.DestroyImmediate(ramp.Find("Post").gameObject);   // it goes down to the floor
+                foreach (var (rise, run) in slopes)
+                {
+                    string at = $"slope {rise}/{run}, seen from {stand}";
+                    Set(step, "_a", new Vector2Int(1, 0)); Set(step, "_b", new Vector2Int(1 + run, rise));
+                    Call(step, "Refresh", _ctx);
+                    _ctx.Board.Readout = step.Readout;
+                    Call(step, "MoveBall", Frame);
+                    var ends = Boxes(ramp);
+                    if (stand.y == 0)
+                    {
+                        InTheWindow(ramp, at);
+                        float writing = BoxOf(board, Get<TextMesh>(_ctx.Board, "_readout").GetComponent<MeshRenderer>()).yMin;
+                        foreach (var eye in Eyes)
+                        {
+                            Vector3 from = board.InverseTransformPoint(_ctx.Head.TransformPoint(eye));
+                            foreach (var end in ends.Select(board.InverseTransformPoint))
+                                Assert.Less(Mathf.LerpUnclamped(from.y, end.y, from.z / (from.z - end.z)), writing, "in front of the readout: " + at);
+                        }
+                    }
+                    for (int i = 0; i <= 50; i++)
+                    {
+                        Slide(i / 50f);
+                        foreach (var p in ends.Select(Board("_near").InverseTransformPoint))
+                            Assert.IsTrue(p.z < -0.05f || Mathf.Abs(p.x) > _ctx.Board.FaceSize.x / 2 + 0.05f, $"the old page passes through it at {i / 50f:F2}: {at}");
+                    }
+                }
             }
         }
 

@@ -20,7 +20,7 @@ namespace FeelTheMath.Lessons.Graphing
         public const float WorldHalf = 6f;
         /// <summary>Walking speed along the ground itself, metres a second: climbing never makes you rise faster.</summary>
         public const float WalkSpeed = 1.0f;
-        private const float FadeTime = 0.35f, HintTime = 9f, BallRadius = 0.14f;
+        private const float FadeTime = 0.35f, HintTime = 9f, BallRadius = 0.14f, PanelWidth = 0.46f, PanelScale = 0.7f;
         private const int MaxBalls = 3;
 
         private enum Stage { None, FadeOut, Inside, FadeHome, FadeIn }
@@ -172,7 +172,8 @@ namespace FeelTheMath.Lessons.Graphing
             // A small panel low in front of you: two numbers, the way back, and for the first seconds how to move.
             _panel = new GameObject("GraphWorldPanel").transform;
             _panel.SetParent(_ctx.StepRoot, true);
-            var back = Draw.Shape(PrimitiveType.Quad, _panel, new Vector3(0, -0.025f, 0.02f), new Vector3(0.46f, 0.31f, 1), p.Unlit(Palette.BoardColor));
+            _panel.localScale = Vector3.one * PanelScale;
+            var back = Draw.Shape(PrimitiveType.Quad, _panel, new Vector3(0, -0.025f, 0.02f), new Vector3(PanelWidth, 0.31f, 1), p.Unlit(Palette.BoardColor));
             back.name = "PanelBack";
             _readout = Draw.Text(_panel, "", new Vector3(0, 0.055f, 0), 0.034f, Palette.Text);
             WorldButton.Create(_panel, "Back (B)", new Vector3(0, -0.045f, 0), new Vector2(0.2f, 0.055f), p, () => OnBack(), 0.022f);
@@ -262,8 +263,9 @@ namespace FeelTheMath.Lessons.Graphing
             Vector3 fwd = Vector3.ProjectOnPlane(head.forward, Vector3.up);
             if (fwd.sqrMagnitude < 1e-4f) fwd = Vector3.ProjectOnPlane(head.up, Vector3.up);
             // Low and to the left, like a wrist display: straight ahead and down is where you look at the hill and drop balls.
-            Vector3 left = Vector3.Cross(fwd.normalized, Vector3.up), away = fwd.normalized * 0.6f + left * 0.3f;
-            _panel.position = AboveGround(head.position + away + Vector3.down * 0.45f, Vector3.Cross(Vector3.up, away).normalized * 0.23f, head.position.y + 0.15f);
+            // All of it, with the way back, is in the emulator's window, which shows 40 degrees to each side.
+            Vector3 left = Vector3.Cross(fwd.normalized, Vector3.up), away = fwd.normalized * 0.7f + left * 0.31f;
+            _panel.position = AboveGround(head.position + away + Vector3.down * 0.34f, Vector3.Cross(Vector3.up, away).normalized * (PanelWidth * PanelScale / 2), head.position.y + 0.15f);
             _panel.rotation = Quaternion.LookRotation(_panel.position - head.position, Vector3.up);
         }
 
@@ -276,7 +278,7 @@ namespace FeelTheMath.Lessons.Graphing
             for (int i = -1; i <= 1; i++)
             {
                 var (x, y, _) = _space.ToMath(at + halfWidth * i);
-                if (SurfaceMotion.Walkable(H, x, y, _range)) at.y = Mathf.Max(at.y, _space.ToWorld(x, y, H(x, y)).y + 0.2f);
+                if (SurfaceMotion.Walkable(H, x, y, _range)) at.y = Mathf.Max(at.y, _space.ToWorld(x, y, H(x, y)).y + 0.17f);
             }
             at.y = Mathf.Min(at.y, highest);
             return at;
