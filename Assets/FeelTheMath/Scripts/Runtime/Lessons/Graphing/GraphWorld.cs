@@ -176,7 +176,8 @@ namespace FeelTheMath.Lessons.Graphing
             var back = Draw.Shape(PrimitiveType.Quad, _panel, new Vector3(0, -0.025f, 0.02f), new Vector3(PanelWidth, 0.31f, 1), p.Unlit(Palette.BoardColor));
             back.name = "PanelBack";
             _readout = Draw.Text(_panel, "", new Vector3(0, 0.055f, 0), 0.034f, Palette.Text);
-            WorldButton.Create(_panel, "Back (B)", new Vector3(0, -0.045f, 0), new Vector2(0.2f, 0.055f), p, () => OnBack(), 0.022f);
+            // Wide, because a mouse click in the emulator aims from the other eye than the one you see with, and lands 6 cm to the left.
+            WorldButton.Create(_panel, "Back (B)", new Vector3(0, -0.045f, 0), new Vector2(0.36f, 0.06f), p, () => OnBack(), 0.022f);
             _hint = Draw.Text(_panel, "Walk: left stick or W A S D\nDrop a ball: point, pull the trigger",
                 new Vector3(0, -0.13f, 0), 0.017f, Palette.Muted);
         }

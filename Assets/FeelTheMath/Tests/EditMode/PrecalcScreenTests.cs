@@ -240,6 +240,12 @@ namespace FeelTheMath.Tests
             {
                 var panel = _ctx.StepRoot.Find("GraphWorldPanel");
                 InViewAndFacingYou(panel, when);
+                // The emulator shows what the right eye sees, but a click aims from the left one. It must hit, even a little to the left of the middle.
+                var button = panel.GetComponentInChildren<WorldButton>().transform;
+                Physics.SyncTransforms();
+                foreach (float left in new[] { 0, 0.03f })
+                    Assert.IsTrue(Physics.Raycast(_ctx.Head.TransformPoint(Eyes[0]), button.TransformPoint(Vector3.left * left / button.lossyScale.x) - _ctx.Head.TransformPoint(Eyes[1]), out var hit)
+                                  && hit.transform == button, $"a click {left * 100:F0} cm left of the button's middle misses it: {when}");
                 foreach (var spot in Corners(panel.GetComponentInChildren<WorldButton>().transform, Vector2.one).Append(panel.position))
                 {
                     var (x, y, z) = Get<GraphSpace>(world, "_space").ToMath(spot);
