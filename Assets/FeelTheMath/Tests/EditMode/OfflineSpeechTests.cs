@@ -51,7 +51,12 @@ namespace FeelTheMath.Tests
         }
 
         [TearDown]
-        public void TearDown() { _loaded.Set(); _speech.Dispose(); }
+        public void TearDown()
+        {
+            _loaded.Set();
+            _speech.Dispose();
+            Assert.IsTrue(_speech.WaitUntilGone(5000), "Its last work would count in the next test");
+        }
 
         private void Say(params int[] samples) { foreach (int s in samples) _speech.Hear(new[] { s / 32768f, 0 }, 2); }
 
