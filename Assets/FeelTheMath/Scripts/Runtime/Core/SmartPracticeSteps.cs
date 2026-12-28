@@ -232,6 +232,10 @@ namespace FeelTheMath.Core
             return true;
         }
 
+        private readonly BackGuard _guard = new BackGuard();
+        public override bool OnBackPressed() => _guard.Holds(!_showingFeedback && !string.IsNullOrWhiteSpace(_view?.Pad?.Text));
+        public override string Hint => _showingFeedback ? null : _guard.Hint("your answer");
+
         public override void Tick(LessonContext ctx, float dt) => _view?.Tick();
 
         public override void Exit(LessonContext ctx)
