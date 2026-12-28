@@ -45,6 +45,7 @@ namespace FeelTheMath.Tests
         {
             PlayerInput.TextEntryActive = false;
             StoryMode.Progress = null;   // the learner's own again
+            if (_app == null) return;   // a test without a room
             Object.DestroyImmediate(_app.gameObject);
             Object.DestroyImmediate(_ctx.Head.root.gameObject);
         }

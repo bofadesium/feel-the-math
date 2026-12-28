@@ -273,7 +273,8 @@ namespace FeelTheMath.Lessons.Story
             var item = _items[i];
             var q = item.Question;
             string yours = !item.Answered ? "no answer" : q.IsTyped ? item.Typed : q.Choices[item.Picked];
-            return $"{i + 1}. {q.Prompt}\nYou: {yours}\nRight: {q.CorrectText}\n{q.Explanation}";
+            return $"{i + 1}. {q.Prompt}\nYou: {yours}\nRight: {q.CorrectText}" +
+                   (q.SkillKey.EndsWith(".terms", StringComparison.Ordinal) ? "" : "\n" + q.Explanation);   // a word and its meaning say it all
         }
 
         // ------------------------------------------------------------------ frame

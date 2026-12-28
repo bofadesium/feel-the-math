@@ -27,6 +27,31 @@ green grid.
 
 *Screenshots from the official PICO Emulator 6.3.1 (Calculus in your body).*
 
+### Story mode: The Dark Observatory
+
+**Story mode**, first on the menu, turns nine courses into a game. The old observatory on the hill has been dark for thirty
+years, and each course you finish repairs one part of it, on a small 3D model in front of the board.
+
+| Difficulty | Grade for every exam | Passes per topic | Courses |
+| --- | --- | --- | --- |
+| Easy | 70% | 5 | Pre-calculus, Statistics, Calculus 1 |
+| Medium | 80% | 4 | Calculus 2, Calculus 3, Linear Algebra 1 |
+| Hard | 90% | 3 | Linear Algebra 2, Differential Equations, Applied Electromagnetism |
+
+- **Study for as long as you like.** Each of the 54 topics has its ideas, worked examples, practice and a page of words. After 50
+  minutes of studying, **Next** leads to a **doodle board** for a 10-minute break, and then back to where you were.
+- **Take the exams when you feel ready,** in any order: multiple choice, short answers, and a **verbal exam**, in which you
+  explain an idea, two words and a use of the math to the class, out loud or typed. Pass all three and the next topic opens.
+- **A failed exam uses up a pass.** Fail without one left, and that topic starts over with new passes. Your credits and the
+  topics before it stay.
+- **A right answer earns 10 credits, a hint costs 30.** A hint crosses out a wrong choice, shows how a question is done with
+  the answer left out, or gives you a missing idea with gaps in it.
+
+The verbal exam listens for key ideas by their words; eight Calculus 1 concepts also use the trained model of **Teach the
+class**. It can miss a good answer in unusual words. It was only tried with answers written for the tests, not with
+learners. All the numbers are in [StoryRules.cs](Assets/FeelTheMath/Scripts/Learning/Story/StoryRules.cs) and
+[StoryBook.cs](Assets/FeelTheMath/Scripts/Learning/Story/StoryBook.cs).
+
 ### Real-world math
 
 Under **Start here** on the menu, **Real-world math** has five situations where you change the numbers and watch what happens:
@@ -95,8 +120,9 @@ the pre-calc it leans on. Unit 1, *Lines and rate of change*, is hands-on first:
 5. **Step inside the graph.** The hill grows to the size of a room and you stand on it: walk up to P, read your height
    and slope on the panel, follow the arrow uphill, and drop balls to watch which way is down.
 
-Then come quizzes, a unit test and the **Calc 1 readiness check**. **Lines in your hands**, first on the menu, plays the
-hands-on steps back to back. Unit 1 is the only one so far; the menu lists the five to come. The ideas behind it are in the
+Then come quizzes, a unit test and the **Calc 1 readiness check**. **Lines in your hands**, on the menu, plays the
+hands-on steps back to back. Five more units follow, without hands-on steps so far: functions, algebra, polynomials,
+exponentials and logs, and trig. The ideas behind it are in the
 research notes on [teaching methods](docs/research/teaching-methods.md) and [VR design](docs/research/vr-design-guide.md).
 
 ### The full Calculus 1 course
@@ -252,7 +278,10 @@ Assets/FeelTheMath/
                         mishears and what people leave out), AnswerKey (grading by meaning),
                         Course / CourseProgress (units, question pools, mastery rules), Calc1/ (the 8 units' content),
                         Calculus 2/ (the 6 units' content and LESSON_PLAN.md),
-                        Precalc/ (Unit 1's content, the lessons' graphs, and SlopeRide: the numbers of the ride).
+                        Precalc/ (the 6 units' content, the lessons' graphs, and SlopeRide: the numbers of the ride).
+                        Statistics/, Calc3/, LinearAlgebra/, Odes/, Electromagnetism/ (the courses of story mode).
+                        Story/ (story mode's rules, progress, study clock, exams, hints, and Talk/: scenes, words and
+                        verbal questions of every topic).
                         StudentModel (the trained knowledge-tracing model, its saved answer history, smart practice).
                         ExplainModel (hears the ideas in an explanation), Explanation (what the class asks, and what counts).
                         Graphing/GraphEntry (reads a graph line: surface, curve, space curve or point, with sliders),
@@ -274,6 +303,8 @@ Assets/FeelTheMath/
     Lessons/Calculus 2/ Calc2CourseModules, ThrowStep, PartialSumsStep, TaylorStep.
     Lessons/Real world/ RealWorldModule (the list), WalkStep, StopTheCarStep, FoldABoxStep, FillATankStep, TimeTheDosesStep.
     Lessons/Teach the class/ TeachStep (the lesson), Lectern, Students, SourcePicture (a moving picture per concept).
+    Lessons/Story/    Story mode: the map, a topic's desk, the study pages, the three exams, the doodle board and the
+                      observatory.
     Lessons/Precalc/  Lines in your hands and the course: SlopeRampStep, RideTheSlopeStep, LineMatchStep, WalkTheGraphStep,
                       SecantStep.
     Lessons/Graphing/ The 3D graphing calculator: GrapherStep (board, keypad, sliders), GraphSpace (the 3D cube),
@@ -331,12 +362,12 @@ public sealed class RcCircuitModule : ILessonModule
 Write the units with the `Learning` types: sections with an idea, an example, practice and a question pool, plus an
 exam pool for each unit. Then subclass `MasteryCourse`, pass it the content and any hands-on steps keyed by
 (unit, section), and mark it `[Course]`; `Calc2MasteryCourse` is the whole of it, and `PrecalcMasteryCourse` also renames its
-exam and lists the units to come. The menu gives every course a tab and draws its course map, mastery locks and final exam.
+exam. The menu gives every course a tab and draws its course map, mastery locks and final exam.
 
 ### Roadmap
 
-Calculus 1 and 2 are done, and Pre-calculus has its first of six units. The menu lists what comes next, each tying a course to
-something you do:
+Pre-calculus, Calculus 1 and Calculus 2 are done, and story mode has six more courses to read and practise. The menu lists the
+3D lessons that come next, each tying a course to something you do:
 
 - **Calculus 3**: walk a hilly surface; the steepest way up is the gradient. (**Step inside** a 3D graph for a first taste.)
 - **Differential equations**: RC circuits you can touch (dV/dt = −V/RC).

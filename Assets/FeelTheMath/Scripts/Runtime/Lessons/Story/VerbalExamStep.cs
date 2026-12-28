@@ -34,6 +34,7 @@ namespace FeelTheMath.Lessons.Story
         private float _confirmUntil, _deafUntil;   // a second press right after a question came up was meant for the one before
         private StoryResult _result;
         private Action _goOn;
+        private readonly List<int> _reviewFrom = new List<int>();   // the answer that each page of the results begins with
         private int _reviewPage;
 
         /// <param name="questions">What the class asks; null draws the questions anew for every try.</param>
@@ -185,6 +186,8 @@ namespace FeelTheMath.Lessons.Story
             _part = Part.Results;
             Completed = _result.Passed;
             _reviewPage = 0;
+            _reviewFrom.Clear();
+            _reviewFrom.Add(0);
             _ctx.FaceClass(false);
             _ctx.Panel.Show(Title, Instructions, Where);
             DrawResults();
@@ -192,22 +195,27 @@ namespace FeelTheMath.Lessons.Story
 
         private void DrawResults()
         {
-            const int perPage = 2;
             const float x = ExamPages.ReviewLeft, width = ExamPages.ReviewWidth;
             _ctx.Board.ClearContent();
             _goOn = ExamPages.Outcome(_ctx, _topic, StoryExam.Oral, _result, ShowRules);
             var c = _ctx.Board.Content;
             Draw.Text(c, "What came across", new Vector3(x, 0.605f, -0.01f), 0.026f, Palette.Muted, TextAnchor.MiddleLeft);
             float y = ExamPages.ReviewTop;
+            Transform page = null;
             float Write(string text, float indent, float height, float smallest, Color color, int lines)
             {
-                var t = Draw.Text(c, "", new Vector3(x + indent, y, -0.01f), height, color, TextAnchor.UpperLeft);
+                var t = Draw.Text(page, "", new Vector3(x + indent, y, -0.01f), height, color, TextAnchor.UpperLeft);
                 float tall = Draw.Fit(t, text, width - indent, height, smallest, maxLines: lines);
                 y -= tall;
                 return tall;
             }
-            foreach (var answer in _exam.Answers.Skip(_reviewPage * perPage).Take(perPage))
+            // As many as fit; the next page begins with the first that doesn't.
+            int first = _reviewFrom[_reviewPage], k = first;
+            for (; k < _exam.Answers.Count; k++)
             {
+                var answer = _exam.Answers[k];
+                page = new GameObject("Answer").transform;
+                page.SetParent(c, false);
                 Write(answer.Prompt.Question, 0, 0.028f, 0.024f, Palette.Text, 3);
                 y -= 0.012f;
                 for (int i = 0; i < answer.Marks.Length; i++)
@@ -217,14 +225,20 @@ namespace FeelTheMath.Lessons.Story
                     if (said) Write((answer.Marks[i] == OralMark.WhenAsked ? "when asked: \"" : "you said: \"") + Short(answer.Words[i]) + "\"", 0.04f, 0.024f, 0.022f, Palette.Muted, 1);
                     y -= 0.014f;
                 }
+                if (y < ExamPages.ReviewBottom && k > first) { page.gameObject.SetActive(false); Draw.Discard(page.gameObject); break; }
                 y -= 0.035f;
             }
-            int pages = (_exam.Answers.Count + perPage - 1) / perPage;
+            bool more = k < _exam.Answers.Count;
+            if (more && _reviewFrom.Count == _reviewPage + 1) _reviewFrom.Add(k);
             if (_reviewPage > 0) WorldButton.Create(c, "< Back", new Vector3(x + 0.36f, -0.59f, -0.02f), new Vector2(0.34f, 0.09f), _ctx.Palette, () => { _reviewPage--; DrawResults(); }, 0.028f);
-            if (_reviewPage < pages - 1) WorldButton.Create(c, "More >", new Vector3(x + 0.76f, -0.59f, -0.02f), new Vector2(0.34f, 0.09f), _ctx.Palette, () => { _reviewPage++; DrawResults(); }, 0.028f);
+            if (more) WorldButton.Create(c, "More >", new Vector3(x + 0.76f, -0.59f, -0.02f), new Vector2(0.34f, 0.09f), _ctx.Palette, () => { _reviewPage++; DrawResults(); }, 0.028f);
         }
 
-        private static string Short(string words) => words.Length <= 52 ? words : words.Substring(0, words.LastIndexOf(' ', 50)) + "...";
+        private static string Short(string heard)
+        {
+            string words = heard.Trim(' ', '.', ',', ';', ':');
+            return words.Length <= 52 ? words : words.Substring(0, words.LastIndexOf(' ', 50)) + "...";
+        }
 
         // ---------------------------------------------------------------- frame
 

@@ -136,7 +136,7 @@ namespace FeelTheMath.Lessons.Story
             if (!r.Understood) { _view.Pad.SetStatus(r.Note); return; }   // a typo is no try
             if (!Judge(r.Correct)) { _view.ShowFeedback($"Not quite. You answered: {r.ReadAs}" + (r.Note == null ? "" : "\n" + r.Note) + "\n\nTry again.", Palette.Slope); return; }
             _view.Pad.Locked = true;
-            _view.ShowFeedback(r.Correct ? $"{Earned}\n{QuestionView.GradedText(_q, true, r.ReadAs, r.Note)}" : $"The answer is {_q.CorrectText}.\n{_q.Explanation}", r.Correct ? Palette.Area : Palette.Slope);
+            _view.ShowFeedback(r.Correct ? $"{Earned}\nYou answered: {r.ReadAs}\nAnswer: {_q.CorrectText}\n{_q.Explanation}" + (r.Note == null ? "" : "\n" + r.Note) : $"The answer is {_q.CorrectText}.\n{_q.Explanation}", r.Correct ? Palette.Area : Palette.Slope);
         }
 
         private void Picked(int choice)

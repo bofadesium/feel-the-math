@@ -57,7 +57,7 @@ Turn your head (drag with the right mouse button) to read them, and to see the r
 
 ## 4. Lines in your hands, and the Pre-calculus course
 
-Press **Lines in your hands**, the first lesson on the menu. It goes from the slope of a ramp to the slope at a single point,
+Press **Lines in your hands** on the menu. It goes from the slope of a ramp to the slope at a single point,
 which is where calculus begins.
 
 | Step | What to do | What you should see |
@@ -71,8 +71,8 @@ which is where calculus begins.
 | The hill in 3D | Press **Step inside**. Walk with **W A S D**, click on the hill to drop a ball, and press **Back** on the panel (or **Space**) to return | You stand on the hill, as big as a room. The panel shows your height and the slope, a ball rolls downhill, and you come back to where you stood |
 
 The same steps are part of **Unit 1** in the **Pre-calculus** course: press its tab on the right of the menu. That course
-works like Calculus 1 below. Its final exam, the **Calc 1 readiness check**, opens when Unit 1 is mastered and has 6 typed
-questions out of a pool of 12; 70% passes.
+works like Calculus 1 below. Its final exam, the **Calc 1 readiness check**, opens when all six units are mastered and has 18 typed
+questions, 3 per unit; 70% passes.
 
 This hasn't been tried on a real headset yet, so nobody has tested how the ride feels.
 
@@ -215,3 +215,25 @@ chalk touches the point you aim at, and that kept pages are readable, blank duri
 each other. Fifteen more cover the Pre-calculus lessons: the ride, walking on a graph and coming back to where you
 stood, that the signs out there face you, that you can see everything in the emulator's window, which answers count,
 *Squeeze the gap*, *Walk the graph*, the menu's tabs and the text on the board.
+
+## 11. Story mode
+
+On the menu, press **Story mode**. The board shows nine courses in three difficulties, and a dark little observatory stands on
+the bench below it.
+
+| What to try | What to do | What you should see |
+| --- | --- | --- |
+| Open a topic | Press **Pre-calculus**, then **1. Lines and rate of change** | A scene of the story, the lessons on the left, three exams on the right, and five yellow dots: your passes |
+| Study | Press **1. Slope: rise over run**, then **Next** (**Delete** key) | The idea, then practice. A right answer adds 10 credits. The line at the bottom shows them and the study time left |
+| Buy a hint | With 30 credits, press **Hint: 30 credits** | How the question is done, with the answer left out |
+| Multiple choice | On the topic's page, press **Multiple choice**, then **Begin** | 10 questions, marked when you press **Hand in**. A hint crosses out a wrong answer |
+| Fail an exam | Press **Hand in** twice without answering | "Not yet.", what the right answers were, and one pass less |
+| Run out of passes | Fail with no pass left | The topic starts over: its exams are open again, with new passes. The credits stay |
+| Short answers | Press **Short answers**, then **Begin** | The keypad, or **Speak** |
+| Verbal exam | Press **Verbal exam**, then **Begin** | The room turns, and the class asks. Press **Speak**, or **Keyboard** and type, then **Answer**. The class asks once about what is missing |
+| Next topic | Pass all three | Topic 2 opens. With the last topic of a course, its part of the observatory lights up |
+| Doodle | Press **Doodle board** on the map, or **Doodle break** on a topic's page; hold the trigger and draw | A line under the chalk. Try **Mirror** twice for a snowflake |
+| After 50 minutes | Keep studying, then press **Next** | The doodle board. **Go on >** leads to the page after the one you were on |
+| Start again | Press **Start the story over** twice | Credits, grades and passes are as in the beginning. The free courses keep their progress |
+
+Leaving an exam early records nothing. The study clock stands still during exams.

@@ -42,7 +42,12 @@ namespace FeelTheMath.Tests
             Call(_app, "Update");
         }
 
-        private void Press(string label) => Go(() => PressButton(label));
+        /// <summary>Presses a button that leads to another page.</summary>
+        private void Press(string label)
+        {
+            var press = _ctx.Stage.GetComponentsInChildren<WorldButton>().Single(b => b.Label == label && b.Interactable).OnPress;
+            Go(() => press());
+        }
         private void Next() => Go(() => Call(_app, "TryNext"));
         private void Back() => Go(() => Call(_app, "TryBack"));
 
@@ -317,10 +322,11 @@ namespace FeelTheMath.Tests
             var first = Asked();
             Press("Try again");
             Press("Begin");
-            Assert.Less(Asked().Intersect(first).Count(), 3, "other questions this time");
+            int pool = topic.Unit.Sections.SelectMany(s => s.Pool).Count(q => q.IsTyped) + topic.Unit.ExamPool.Count;
+            Assert.AreEqual(Math.Max(0, 2 * StoryRules.ExamQuestions - pool), Asked().Intersect(first).Count(), $"other questions this time, as far as the {pool} go");
             Answer(right: 10);
             PressButton("Hand in");
-            Assert.IsTrue(Reads("100%") && Reads("Every question right!"));
+            Assert.IsTrue(Reads("100%") && Reads("Every question right!"), string.Join("\n", Lines(_ctx.Board.Content).Where(l => l.Contains("Right:"))));
             Assert.IsFalse(Story.IsOpen(topic.Next));
 
             Go(() => StoryMode.Show(topic));
@@ -347,9 +353,10 @@ namespace FeelTheMath.Tests
                 Call(Page, "Go", i);
                 var q = Get<Question>(items[i], "Question");
                 var view = Get<QuestionView>(Page, "_view");
-                if (q.IsTyped) view.Pad.SetText(i < right ? q.CorrectText : "123456789");
+                if (q.IsTyped) view.Pad.SetText(i < right ? System.Text.RegularExpressions.Regex.Replace(q.CorrectText, @"^.* \((-?inf|DNE)\)$", "$1") : "123456789");   // "infinity (inf)" is typed as inf
                 else Press(_ctx.Board.Content, q.Choices[i < right ? 0 : 1]);
                 Page.Tick(_ctx, 0.02f);
+                Call(Page, "Save");
             }
         }
 
@@ -393,7 +400,7 @@ namespace FeelTheMath.Tests
                 Go(() => StoryMode.Take(topic, exam));
                 Press("Begin");
                 Assert.IsTrue(Page.LocksNavigation);
-                Back();
+                Call(_app, "TryBack");
                 Assert.IsTrue(Page.LocksNavigation, "Back does nothing now");
                 PressButton(exam == StoryExam.Oral ? "Leave" : "Leave the exam");
                 Press(exam == StoryExam.Oral ? "Sure? Again" : "Sure? Press again");
@@ -459,7 +466,7 @@ namespace FeelTheMath.Tests
             var topic = Of("stats").Topics[0];
             var typed = topic.Unit.Sections.SelectMany(s => s.Practice).First(q => q.IsTyped);
             var step = Open(new StoryPracticeStep(topic, 0, typed, true));
-            Call(step, "Typed", "no idea");
+            Call(step, "Typed", "3 + (");
             Call(step, "Typed", "123456789");
             Call(step, "Typed", "123456789");
             Assert.IsFalse(Reads("The answer is"), "a typo is no try");
@@ -701,13 +708,11 @@ namespace FeelTheMath.Tests
             foreach (var topic in AllTopics) Pass(topic);
             Go(StoryMode.ShowMap);
             for (int i = 0; i < 100; i++) Page.Tick(_ctx, 0.05f);
-            var bench = _ctx.StepRoot.Find("Bench");
-            foreach (var course in StoryBook.Courses)
+            foreach (var (course, i) in StoryBook.Courses.Select((c, i) => (c, i)))
+            foreach (var part in Skin(i))
             {
-                var part = bench.Find(course.Part);
-                Assert.IsNotEmpty(part.GetComponentsInChildren<MeshRenderer>(), course.Part);
-                InTheWindow(part, course.Part);
-                foreach (var corner in Boxes(part))
+                InTheWindow(part.transform, course.Part);
+                foreach (var corner in Boxes(part.transform))
                 {
                     // Where the line from the eye over this corner meets the board.
                     Vector3 eye = _ctx.Head.position, to = corner - eye;
@@ -717,12 +722,21 @@ namespace FeelTheMath.Tests
             }
         }
 
+        /// <summary>What a course repairs, on the model that the page shows.</summary>
+        private List<Renderer> Skin(int course)
+        {
+            var part = Get<Array>(Get<object>(Page, "_model"), "_parts").GetValue(course);
+            var skin = Get<List<(Renderer renderer, Color color)>>(part, "Skin").Select(s => s.renderer).ToList();
+            Assert.IsNotEmpty(skin);
+            return skin;
+        }
+
         [Test]
         public void EveryCourseRepairsItsPart()
         {
             BuildRoom();
             var courses = StoryBook.Courses.ToList();
-            float Light(int i) => _ctx.StepRoot.Find("Bench/" + courses[i].Part).GetComponentsInChildren<MeshRenderer>().Average(r => r.sharedMaterial.color.maxColorComponent);
+            float Light(int i) => Skin(i).Average(r => r.sharedMaterial.color.maxColorComponent);
             for (int i = 0; i < courses.Count; i++)
             {
                 NewStory();

@@ -269,8 +269,12 @@ namespace FeelTheMath.Tests.EditMode
             clock.StartBreak();
             clock.Doodle(1);
             clock.EndBreak();
+            Assert.AreEqual(2999, clock.StudyLeft, 1e-9, "a short look at the doodle board is no break");
+            clock.StartBreak();
+            for (int i = 0; i < 60; i++) clock.Doodle(1);
+            clock.EndBreak();
+            Assert.AreEqual(3000, clock.StudyLeft, 1e-9, "a minute is one");
             Assert.AreEqual(0, clock.Rounds, "only a full break counts as a round");
-            Assert.AreEqual(3000, clock.StudyLeft, 1e-9);
         }
 
         [Test]

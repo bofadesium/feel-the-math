@@ -54,9 +54,9 @@ namespace FeelTheMath.Lessons.Story
             var c = ctx.Board.Content;
             int grade = topic.Level.Grade;
             if (r.CourseDone) StoryMode.JustRepaired = topic.Course;
-            Draw.Text(c, $"{r.Percent}%", At(Left, 0.53f), 0.13f, r.Passed ? Palette.Area : Palette.Slope, TextAnchor.MiddleLeft);
-            Draw.Text(c, r.Passed ? "Passed!" : "Not yet.", At(Left + 0.46f, 0.565f), 0.05f, r.Passed ? Palette.Area : Palette.Slope, TextAnchor.MiddleLeft);
-            Draw.Text(c, $"{r.Right} of {r.Total}  ·  you need {grade}%", At(Left + 0.46f, 0.49f), 0.028f, Palette.Muted, TextAnchor.MiddleLeft);
+            Draw.Text(c, $"{r.Percent}%", At(Left, 0.53f), 0.12f, r.Passed ? Palette.Area : Palette.Slope, TextAnchor.MiddleLeft);
+            Draw.Text(c, r.Passed ? "Passed!" : "Not yet.", At(Left + 0.5f, 0.565f), 0.05f, r.Passed ? Palette.Area : Palette.Slope, TextAnchor.MiddleLeft);
+            Draw.Text(c, $"{r.Right} of {r.Total}  ·  you need {grade}%", At(Left + 0.5f, 0.49f), 0.028f, Palette.Muted, TextAnchor.MiddleLeft);
             float y = 0.41f;
             void Say(string text, float height, Color color)
             {
