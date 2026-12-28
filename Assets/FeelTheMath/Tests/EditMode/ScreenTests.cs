@@ -799,8 +799,8 @@ namespace FeelTheMath.Tests
                             .Where(l => l != "Delete" && l != "Clear" && l != "Speak" && l != "Submit").OrderByDescending(l => l.Length).ToList();
             var problems = new List<string>();
             int count = 0;
-            foreach (var course in Courses())
-                foreach (var q in course.Content.AllQuestions.Where(q => q.IsTyped))
+            foreach (var unit in Courses().SelectMany(c => c.Content.Units).Concat(AllTopics.Select(t => t.Unit)).Distinct())
+                foreach (var q in unit.AllQuestions.Where(q => q.IsTyped))
                 {
                     count++;
                     Press(pad, "Clear");
@@ -819,7 +819,7 @@ namespace FeelTheMath.Tests
                     if (left.Length > 0) problems.Add($"{q.Id}: no key for \"{left}\" in {q.Answer.Display}");
                     else if (!q.Answer.Check(pad.Text).Correct) problems.Add($"{q.Id}: {q.Answer.Display} typed as {pad.Text} is marked wrong");
                 }
-            Assert.Greater(count, 200);
+            Assert.Greater(count, 1000);
             Assert.IsEmpty(problems, string.Join("\n", problems));
             pad.Dispose();
         }
