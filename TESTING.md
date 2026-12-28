@@ -199,7 +199,7 @@ This hasn't been tried on a real headset yet.
 dotnet test "Tools~/MathsTests"
 ```
 
-Expected: 442 tests pass. They cover the math (derivatives, Riemann sums, Simpson's rule, volumes of revolution,
+Expected: 655 tests pass. They cover the math (derivatives, Riemann sums, Simpson's rule, volumes of revolution,
 speed and acceleration from samples, the real-world situations, the slope ride), the 3D graph reader, its surfaces and how you walk and balls roll on them, the answer checker (typed and spoken maths), how the app hands sound to its speech recognizer and unpacks
 its model, the mastery rules, and every question in all three courses. Each typed answer key is checked against its own answer, and over 80 answers in each
 calculus course and 33 in Pre-calculus are verified numerically. The student-model
@@ -207,7 +207,7 @@ tests check that the C# model gives the same numbers as the Python one it was tr
 an estimate and wrong ones lower it, that saved answers rebuild the same estimates, and that smart practice goes for
 your weakest section.
 
-75 more tests need Unity 6000.3.30f1 (**Window > General > Test Runner > EditMode**). They open every step
+99 more tests need Unity 6000.3.30f1 (**Window > General > Test Runner > EditMode**). They open every step
 of every lesson and check that text stays on its panel and clear of other text, that curves face you, and that the
 keypad can type each kind of graph and every answer. Thirteen of them check the lecture hall: that desks and boards stand
 outside the area you can walk in, that the light turns with the room, that writing stands out from the board, that the

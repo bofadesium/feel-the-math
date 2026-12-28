@@ -607,3 +607,8 @@ doodling, unlimited time to study, and three exams: multiple choice, short answe
    twice, and "Right!" followed by "Correct!".
 6. Wrote tests that play the story through its buttons and open every question of every course on the board. They found results of long
    verbal exams that ran into the buttons below them. That is fixed.
+7. Played it in the PICO Emulator with the pointer: a lesson, practice, a hint, a failed exam, a multiple-choice exam passed with 10 of
+   10, a question of the verbal exam answered out loud by a computer voice, a drawing, the break after 50 minutes (the clock was moved
+   forward), and an observatory with all nine parts repaired. It ran at 50 to 60 frames per second.
+8. Made a vertical demo video from those recordings.
+9. Not tested: a real headset, real voices, and learners. Nobody has played a whole course from start to end.
