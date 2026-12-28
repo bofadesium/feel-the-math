@@ -7,7 +7,6 @@ namespace FeelTheMath.Learning.Precalc
     /// Pre-calculus with one goal: be ready for Calculus 1. Each unit builds the skill a Calc 1 unit leans on
     /// (lines and rates for derivatives, functions for limits and the chain rule, and so on). Same structure as
     /// Calculus 1: sections, quizzes, a mastery unit test, and a typed final exam, here called the readiness check.
-    /// Unit 1 is built; the rest are planned (see <see cref="PlannedUnits"/>).
     /// </summary>
     public static partial class PrecalcCourse
     {
@@ -18,18 +17,8 @@ namespace FeelTheMath.Learning.Precalc
 
         public static Course Build() => new Course(Id, "Pre-calculus", new[]
         {
-            Unit1(),
+            Unit1(), Unit2(), Unit3(), Unit4(), Unit5(), Unit6(),
         });
-
-        /// <summary>The units still to build, in order, with the Calc 1 idea each one prepares for.</summary>
-        public static readonly string[] PlannedUnits =
-        {
-            "Functions and graphs (for limits and the chain rule)",
-            "Algebra for calculus (for limits and derivative rules)",
-            "Polynomial and rational functions (for limits and graph analysis)",
-            "Exponentials and logs (for derivatives and growth equations)",
-            "Trig and the unit circle (for trig derivatives and integrals)",
-        };
 
         // ------------------------------------------------------------------ helpers for answer checks
 

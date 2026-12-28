@@ -41,6 +41,8 @@ namespace FeelTheMath.Core
         private readonly int[] _order;               // display slot -> choice index
         private readonly List<WorldButton> _buttons = new List<WorldButton>();
         private readonly TextMesh _feedback, _help;
+        private readonly Palette _palette;
+        private Transform _mark;
         private bool _choicesLocked;
 
         public static int CharsFor(float width, float height) => Mathf.Max(20, Mathf.FloorToInt(width / (CharFactor * height)));
@@ -49,6 +51,7 @@ namespace FeelTheMath.Core
         {
             Question = question;
             _layout = layout;
+            _palette = ctx.Palette;
             var parent = ctx.Board.Content;
             float y = layout.Top;
             if (!string.IsNullOrEmpty(header))
@@ -121,6 +124,24 @@ namespace FeelTheMath.Core
             else if (kb.digit3Key.wasPressedThisFrame || kb.numpad3Key.wasPressedThisFrame) Pick(2);
             else if (kb.digit4Key.wasPressedThisFrame || kb.numpad4Key.wasPressedThisFrame) Pick(3);
 #endif
+        }
+
+        /// <summary>Puts a frame around the picked choice, for exams that mark nothing until the end. -1 takes it away.</summary>
+        public void MarkChoice(int choiceIndex)
+        {
+            int slot = Array.IndexOf(_order, choiceIndex);
+            if (_mark) _mark.gameObject.SetActive(slot >= 0);
+            if (slot < 0) return;
+            var button = _buttons[slot].transform;
+            if (!_mark) _mark = Draw.Shape(PrimitiveType.Quad, button.parent, Vector3.zero, new Vector3(button.localScale.x + 0.02f, button.localScale.y + 0.016f, 1), _palette.Unlit(Palette.Highlight)).transform;
+            _mark.localPosition = button.localPosition + new Vector3(0, 0, 0.012f);
+        }
+
+        /// <summary>One of the wrong choices that can still be picked, for a hint that crosses it out. -1 when none is left.</summary>
+        public int WrongChoice(System.Random rng)
+        {
+            var wrong = Enumerable.Range(0, _order.Length).Where(slot => _order[slot] != 0 && _buttons[slot].Interactable).Select(slot => _order[slot]).ToList();
+            return wrong.Count == 0 ? -1 : wrong[rng.Next(wrong.Count)];
         }
 
         /// <summary>Greys out one wrong choice so it can't be picked again (practice).</summary>

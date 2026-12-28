@@ -8,6 +8,7 @@ using FeelTheMath.Learning.Graphing;
 using FeelTheMath.Lessons.Calc1;
 using FeelTheMath.Lessons.Graphing;
 using FeelTheMath.Lessons.RealWorld;
+using FeelTheMath.Lessons.Story;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -35,6 +36,7 @@ namespace FeelTheMath.Tests
             _app = new GameObject("App").AddComponent<FeelTheMathApp>();
             Call(_app, "Awake");
             _ctx = Get<LessonContext>(_app, "_ctx");
+            NewStory();
             _problems.Clear();
         }
 
@@ -42,6 +44,7 @@ namespace FeelTheMath.Tests
         public void ClearRoom()
         {
             PlayerInput.TextEntryActive = false;
+            StoryMode.Progress = null;   // the learner's own again
             Object.DestroyImmediate(_app.gameObject);
             Object.DestroyImmediate(_ctx.Head.root.gameObject);
         }

@@ -19,9 +19,6 @@ namespace FeelTheMath.Lessons.Precalc
         public override string Tagline => "Get ready for Calculus 1, one skill at a time.";
         public override int Order => 0;
         public override string ChallengeName => "Calc 1 readiness check";
-        public override IReadOnlyList<string> PlannedUnits => PrecalcCourse.PlannedUnits;
-        // While Unit 1 is the only unit, the readiness check uses its whole exam pool (6 questions) rather than 3.
-        public override int ExamQuestionsPerUnit => UnitCount == 1 ? 6 : base.ExamQuestionsPerUnit;
 
         /// <summary>Hands-on steps after a section's idea, keyed by (unit, section index).</summary>
         private static readonly Dictionary<(int unit, int section), Func<LessonStep[]>> Activities = new Dictionary<(int, int), Func<LessonStep[]>>

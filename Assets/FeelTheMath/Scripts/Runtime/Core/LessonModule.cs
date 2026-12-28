@@ -24,6 +24,12 @@ namespace FeelTheMath.Core
         IReadOnlyList<LessonStep> CreateSteps();
     }
 
+    /// <summary>A lesson that was opened from another page: Back on its first step, and Finish on its last one, lead there and not to the menu.</summary>
+    public interface ILeadsBack
+    {
+        void Leave();
+    }
+
     /// <summary>Marks a playable module so the catalog discovers it.</summary>
     [AttributeUsage(AttributeTargets.Class, Inherited = false)]
     public sealed class LessonModuleAttribute : Attribute { }

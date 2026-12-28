@@ -130,8 +130,10 @@ namespace FeelTheMath.Learning.Calc1
             examPool: new[]
             {
                 Q.Expr("Differentiate f(x) = 3x^5 - 4x + 1/x.", "15x^4 - 4 - 1/x^2", "Power rule: 15x^4 - 4 - x^(-2).")
+                    .WithHint("Write 1/x as x^(-1). Then use the power rule on every term.")
                     .Verify(Deriv(x => 3 * Math.Pow(x, 5) - 4 * x + 1 / x)),
                 Q.Expr("Differentiate y = x^2 cos(x).", "2x cos(x) - x^2 sin(x)", "Product rule: 2x cos x + x^2(-sin x).")
+                    .WithHint("Product rule with u = x^2 and v = cos x: u' v + u v'.")
                     .Verify(Deriv(x => x * x * Math.Cos(x))),
                 Q.Expr("Differentiate y = (x^2 + 1)/x.", "1 - 1/x^2", "Split it first: x + 1/x, so y' = 1 - 1/x^2.")
                     .Verify(Deriv(x => (x * x + 1) / x)),
@@ -139,6 +141,7 @@ namespace FeelTheMath.Learning.Calc1
                 Q.Num("lim h->0 ( sqrt(9 + h) - 3 )/h", "1/6", "This is the derivative of sqrt(x) at x = 9: 1/(2 sqrt(9)) = 1/6.")
                     .Verify(() => D(Math.Sqrt, 9)),
                 Q.Expr("Differentiate y = e^x sin(x).", "e^x sin(x) + e^x cos(x)", "Product rule: e^x sin x + e^x cos x.")
+                    .WithHint("Product rule with u = e^x and v = sin x: u' v + u v'.")
                     .Verify(Deriv(x => Math.Exp(x) * Math.Sin(x))),
             });
     }

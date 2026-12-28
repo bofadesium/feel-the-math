@@ -76,6 +76,7 @@ namespace FeelTheMath.Learning.Calc1
                         .WithHint("Use a log rule before differentiating.")
                         .Verify(Deriv(x => Math.Log(Math.Pow(x, 5))))),
                     Q.Expr("Differentiate y = x sin(3x).", "sin(3x) + 3x cos(3x)", "Product rule: sin(3x) + x * 3cos(3x).")
+                        .WithHint("Product rule with u = x and v = sin(3x): u' v + u v'. The chain rule gives v'.")
                         .Verify(Deriv(x => x * Math.Sin(3 * x))),
                     Q.Expr("Differentiate y = e^(cos(x)).", "-sin(x) e^(cos(x))", "e^(cos x) times the inside's derivative -sin x.")
                         .Verify(Deriv(x => Math.Exp(Math.Cos(x)))),

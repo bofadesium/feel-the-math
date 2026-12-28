@@ -32,8 +32,10 @@ namespace FeelTheMath.Learning
 
         /// <summary>Optional independent computation of the answer, checked by the unit tests.</summary>
         public Func<double> VerifyValue { get; private set; }
-        /// <summary>Optional independent computation of an expression answer in x, checked by the unit tests.</summary>
+        /// <summary>Optional independent computation of an expression answer in one variable, checked by the unit tests.</summary>
         public Func<double, double> VerifyFunction { get; private set; }
+        /// <summary>The same for an answer in x and y.</summary>
+        public Func<double, double, double> VerifySurface { get; private set; }
 
         private Question(string prompt, IReadOnlyList<string> choices, AnswerKey answer, string explanation)
         {
@@ -55,6 +57,7 @@ namespace FeelTheMath.Learning
         public Question WithHint(string hint) { Hint = hint; return this; }
         public Question Verify(Func<double> value) { VerifyValue = value; return this; }
         public Question Verify(Func<double, double> function) { VerifyFunction = function; return this; }
+        public Question Verify(Func<double, double, double> function) { VerifySurface = function; return this; }
 
         /// <summary>Checks a typed or spoken answer. Multiple-choice questions are graded by the choice index instead.</summary>
         public AnswerResult Check(string text) => IsTyped ? Answer.Check(text) : AnswerResult.Unreadable("This is a multiple-choice question.");
