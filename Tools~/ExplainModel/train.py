@@ -36,6 +36,7 @@ import torch.nn.functional as F
 from torch import nn
 
 from concepts import CONCEPTS, FILLER, JARGON
+from textbook import TEXTBOOK
 from explain import FORMAT, HERE, SHIPPED, ExplainModel, clean, letter_groups, pack
 
 DATA = os.path.join(HERE, "data")
@@ -50,6 +51,7 @@ ASK_DROP = 0.1                 # how often the network has to find out from the 
 TRUST = 0.8                    # with --teachers: how much what they think counts, against the labels
 SURE = 6.0                     # how much more a mistake counts that also comes turned round, and the other way
 ASKED_LIMIT = 0.2              # so sure the model must be to hear the point that was asked about; for the others it is 0.5
+TEXTBOOK_SHARE = 0.08          # how many of the practice explanations are made from textbook.py
 TRIES = 1500   # explanations made from sentences kept out of training, to test on
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
@@ -88,7 +90,7 @@ def words_of(text: str) -> str:
     return " ".join(clean(text)[0])
 
 
-TESTED = {words_of(e["text"]) for name in ("handwritten.json", "handwritten-replies.json", "blind-test.json") for e in read(name)}
+TESTED = {words_of(e["text"]) for name in ("handwritten.json", "handwritten-replies.json", "blind-test.json", "textbook-test.json") for e in read(name)}
 
 
 class Piece:
@@ -171,6 +173,8 @@ def sentences() -> tuple[list[Piece], list[Piece]]:
         for q, about in [(c["question"], "")] + [(p["ask"], p["id"] if p in c["wrong"] else "") for p in c["ideas"] + c["wrong"]]:
             for pieces in (train, kept):
                 pieces.append(Piece(q, c["id"], "question", {i: -1 if i == about else 0 for i in ids}))
+        for s, makes in TEXTBOOK[c["id"]]:   # the teachers have never seen these, so the label counts
+            train.append(Piece(s, c["id"], "textbook", {i: 2 if i in makes.split() else -2 for i in ids}))
     for s in FILLER + GIVES_NO_REASON + phrases.get("filler", []):
         (kept if held_out(s) else train).append(Piece(s, None, "filler", {}))
     seeds = {words_of(s) for c in CONCEPTS for p in c["ideas"] + c["wrong"] for s in p["say"] + [p["card"], p["review"]]}   # these are always trained on
@@ -247,6 +251,13 @@ class Mixer:
         c = r.choice(CONCEPTS)
         points = c["ideas"] + c["wrong"]
         asked, out = c["question"], []
+        if r.random() < TEXTBOOK_SHARE:   # the way a textbook says it, alone or among other things
+            out += r.sample(self.by_kind[c["id"], "textbook"], r.choice([1, 1, 1, 2, 3])) if self.by_kind.get((c["id"], "textbook")) else []
+            if r.random() < 0.3:
+                out.insert(r.randint(0, len(out)), self.pick(c["id"], r.choice(c["ideas"])["id"]))
+            if r.random() < 0.2:
+                out.insert(0, self.pick(None, "filler"))
+            return c["id"], r.choice([asked] * 3 + [p["ask"] for p in points]), [p for p in out if p]
         answered = [p for p in points if self.answers.get((c["id"], p["id"]))]
         if answered and what < 0.43:   # a short answer to a student, sometimes with more around it
             p = r.choice(answered)
@@ -568,6 +579,23 @@ def on_blind(model: ExplainModel, which: str, by_ear: bool | str = False) -> dic
     return {**{k: score(v) for k, v in out.items()}, "accepted": count(accepted), "refused": count(refused), "errors": errors}
 
 
+def on_textbook(model: ExplainModel) -> tuple[dict, list[str]]:
+    """Sentences as in a textbook (textbook-test.json): every point, ideas and mistakes together."""
+    pairs, errors = [], []
+    for e in read("textbook-test.json"):
+        c = next(c for c in CONCEPTS if c["id"] == e["concept"])
+        heard = model.hear(c["id"], e["text"], c["question"])
+        bad = []
+        for p in c["ideas"] + c["wrong"]:
+            sure, truth = heard[p["id"]][0], p["id"] in e["has"]
+            pairs.append((sure, truth))
+            if truth != (sure >= 0.5):
+                bad.append(f"{'missed' if truth else 'imagined'} {p['id']} ({sure:.0%})")
+        if bad:
+            errors.append(f"{c['id']}: {', '.join(bad)}: {e['text']}")
+    return score(pairs), errors
+
+
 def on_mixed(model: ExplainModel, tests) -> tuple[dict, dict, dict, dict]:
     ideas, wrong, right, each = [], [], [], collections.defaultdict(list)
     for c, question, words, _, marks in tests:
@@ -713,6 +741,7 @@ def learn(texts: Texts, a: argparse.Namespace) -> dict:
                 (di, dw, _), (ri, rw, rs, _) = on_handwritten(model, "dev", ear), on_replies(model, "dev", ear)
                 print(f"      dev, {'heard' if ear else 'typed'}: explanations ideas P {di['precision']:.2f} R {di['recall']:.2f} F1 {di['f1']:.3f}, mistakes F1 {dw['f1']:.3f}; "
                       f"answers ideas P {ri['precision']:.2f} R {ri['recall']:.2f} F1 {ri['f1']:.3f}, mistakes F1 {rw['f1']:.3f}, nothing said {rs['silent']}/{rs['n']}", flush=True)
+            print("      textbook: P {precision:.2f} R {recall:.2f} F1 {f1:.3f}".format(**on_textbook(model)[0]), flush=True)
             running = []
     return {**export(net, words, len(common)), "training": {"steps": a.steps, "batch": a.batch, "spoken": a.spoken, "seed": a.seed, "teachers": len(teachers)}}
 
@@ -760,18 +789,22 @@ def report(model: ExplainModel, texts: Texts, how: dict) -> str:
     turned = sum(p.kind.endswith("!") and 2 in p.marks.values() for p in texts.sentences)
     points = [p for c in CONCEPTS for p in c["ideas"] + c["wrong"]]
     own = {words_of(s) for s in [c["question"] for c in CONCEPTS] + FILLER + GIVES_NO_REASON + [s for p in points for s in p["say"] + [p["card"], p["review"], p["ask"]]]}
+    own |= {words_of(s) for some in TEXTBOOK.values() for s, _ in some}
     ours = sum(" ".join(p.words) in own for p in texts.sentences)
     cells = lambda s: f"{s['precision']:.1%} | {s['recall']:.1%} | {s['f1']:.3f}"
     out = ["# The explanation model: test results", "", f"Written by `train.py`. A point counts as heard when the model is at least 50% sure, or {ASKED_LIMIT:.0%} for the one a student has just asked about.", "",
-           f"Trained on {len(texts.sentences) - ours - turned} sentences, {sum(map(len, texts.answers.values()))} short answers and {len(texts.wholes)} whole explanations written by a local language model, on {ours} texts from `concepts.py` "
+           f"Trained on {len(texts.sentences) - ours - turned} sentences, {sum(map(len, texts.answers.values()))} short answers and {len(texts.wholes)} whole explanations written by a local language model, on {ours} texts from `concepts.py`, `textbook.py` "
            f"and `train.py`, and on {turned} sentences that say the opposite of a misunderstanding because `train.py` took a \"not\" out of it or put one in: {how['steps']} steps of {how['batch']} explanations. "
-           + (f"What it aimed at was {TRUST:.0%} what {how['teachers']} models trained before thought on average, and {1 - TRUST:.0%} the labels. " if how["teachers"] else "")
+           + (f"What it aimed at was {TRUST:.0%} what {'the model shipped before' if how['teachers'] == 1 else str(how['teachers']) + ' models trained before'} thought{'' if how['teachers'] == 1 else ' on average'}, and {1 - TRUST:.0%} the labels. " if how["teachers"] else "")
            + f"The file is {os.path.getsize(SHIPPED) / 1e6:.2f} MB.", "",
            "\"Typed\" is the text as it was written. \"Heard\" is what Windows' own speech recognizer wrote down when a computer voice read the same text out, with all its mistakes.", "",
            "| Tested on | Typed: precision | recall | F1 | Heard: precision | recall | F1 | Decisions |", "|---|---|---|---|---|---|---|---|"]
     out += [f"| {name} | {cells(typed)} | {cells(heard)} | {typed['n']} |" for name, (typed, heard) in rows.items()]
     out += ["", "Short answers that say nothing (\"I'd have to look that up\"), and it heard nothing: " +
             "; ".join(f"{t['silent']} of {t['n']} typed and {h['silent']} of {h['n']} heard ({which} half)" for which, (t, h) in silent.items()) + "."]
+    book = on_textbook(model)[0]
+    out += ["", f"The way a textbook says it (`data/textbook-test.json`, {len(read('textbook-test.json'))} sentences, typed, every point counted): precision {book['precision']:.1%}, recall {book['recall']:.1%}, F1 {book['f1']:.3f}. "
+            "The agent that wrote `textbook.py` wrote these too, so some are close to what the model practised on."]
     (ta, tr), (ha, hr) = gaps
     of = lambda count: "{} of {}".format(*count)
     blind = read("blind-test.json")

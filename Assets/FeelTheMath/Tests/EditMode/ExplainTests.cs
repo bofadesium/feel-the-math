@@ -52,6 +52,24 @@ namespace FeelTheMath.Tests
             }
         }
 
+        /// <summary>The class prefers plain words, but the way a textbook says it is right, too.</summary>
+        [TestCase("chain", "You take the derivative of the outside times the derivative of the inside.", "multiply")]
+        [TestCase("chain", "It is how you find the derivative of a composite function.", "nested")]
+        [TestCase("usub", "You set u equal to the inside function and replace dx with du.", "rename convert")]
+        [TestCase("implicit", "You differentiate both sides with respect to x and solve for dy/dx.", "bothsides solve")]
+        [TestCase("extrema", "Set the derivative equal to zero and solve, then check the endpoints.", "flat ends")]
+        [TestCase("limit", "It's the number f(x) approaches as x approaches c.", "approach")]
+        [TestCase("chain", "It's one of the differentiation rules.", "")]
+        public void ItHearsTheTextbookToo(string id, string text, string ideas)
+        {
+            var concept = Model.Concept(id);
+            var heard = Model.Hear(concept, text, concept.Question);
+            var said = concept.Points.Where((p, i) => heard[i].Yes).Select(p => p.Id).ToList();
+            foreach (var idea in ideas.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries)) CollectionAssert.Contains(said, idea);
+            if (ideas.Length == 0) Assert.IsEmpty(said);
+            Assert.IsFalse(concept.Mistakes.Any(m => said.Contains(m.Id)));
+        }
+
         // The right-hand sides are what explain.py's clean() returns.
         [TestCase("It's how FAST you're going right now", "it is how fast you are going right now", "0 0 1 2 3 3 4 5 6")]
         [TestCase("you can\u2019t divide by zero, cannot!", "you can not divide by zero can not", "0 1 1 2 3 4 5 5")]

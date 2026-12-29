@@ -175,6 +175,29 @@ namespace FeelTheMath.Tests
             NoProblems();
         });
 
+        /// <summary>The space bar is B in the PICO Emulator, and people press it while they type.</summary>
+        [Test]
+        public void BKeepsTheExplanation() => ForgetfulTutor(() =>
+        {
+            BuildRoom();
+            var step = Teach("derivative");
+            Assert.IsFalse(step.OnBackPressed(), "nothing said yet: B is Back");
+            Type("it is how steep the curve is");
+            Assert.IsTrue(step.OnBackPressed());
+            Assert.IsTrue(Lines("Console").Contains("To leave, press End here."));
+            Wait(step, 1);
+            Assert.IsTrue(Lines("Console").Contains("To leave, press End here."), "it stays long enough to read");
+            Assert.AreEqual("it is how steep the curve is", Get<string>(step, "_text").TrimEnd());
+            PressButton("I'm done");
+            Assert.IsTrue(step.OnBackPressed(), "a student is waiting for an answer");
+            PressButton("Back to the source");
+            Assert.IsTrue(step.OnBackPressed(), "from the source, B leads back to the class");
+            Assert.AreEqual("Question", Get<object>(step, "_part").ToString());
+            PressButton("End here");
+            Assert.IsFalse(step.OnBackPressed(), "with the results on the board, B is Back");
+            NoProblems();
+        });
+
         /// <summary>At the source the lectern stands behind the learner. Whoever turns round to it and stops there sees the results in front of them.</summary>
         [Test]
         public void TheResultsAreWhereTheLearnerLooks() => ForgetfulTutor(() =>

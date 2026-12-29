@@ -24,7 +24,9 @@ doesn't hear the mix-up in it. After "no, that's wrong", which gives no reason, 
 the code (`says_no`); the network didn't learn it.
 
 Several small models know more together than each of them alone, but the headset only has time for one. So the shipped one
-learned from six others: 80% of what it aimed at is what they thought on average, 20% the labels of the texts.
+learned from three others: 80% of what it aimed at is what they thought on average, 20% the labels of the texts. One of the
+three is the model shipped with 0.7.0, which had learned from six in the same way. The other two learned from that one and
+from `textbook.py`.
 
 `explain.py` is the reference. `Assets/FeelTheMath/Scripts/Learning/ExplainModel.cs` is the same computation in C#, and
 `ExplainTests.ItHearsExactlyWhatThePythonOriginalHears` checks them against each other to 1e-4.
@@ -35,6 +37,9 @@ Nobody's real explanations were available, so the model learns from text written
 
 - `concepts.py`: the ideas, mix-ups, questions and source texts, with a few example sentences for each, written by the
   AI agent that builds this project.
+- `textbook.py`: how a textbook says the ideas ("the derivative of the outside times the derivative of the inside"), written
+  by an AI agent. The other texts are in everyday words, and the model of 0.7.0 heard only 48% of the points in sentences
+  like these. About 8% of the practice explanations are made from them, and their labels count more than the teachers.
 - `data/phrases.json`, `data/explanations.json`, `data/replies.json`: sentences, whole explanations and short answers,
   written by a small language model on the PC, Nemotron 3.5 Bolt e4b (OpenMDW-1.1), with `generate.py` through Ollama.
 - `data/checked.json`: a second look by the same language model at which ideas each text really contains. Where the two
@@ -55,7 +60,7 @@ Nobody's real explanations were available, so the model learns from text written
 
 ## Tests
 
-None of these are trained on. Each is scored twice: as typed, and as Windows' speech recognizer heard it. The blind test is
+None of these are trained on. All but the last are scored twice: as typed, and as Windows' speech recognizer heard it. The blind test is
 scored a third time, as the app's own recognizer heard it from the same computer voices (`data/blind-test-heard.json`). The
 results are in [report.md](report.md).
 
@@ -64,6 +69,9 @@ results are in [report.md](report.md).
   them again and came to the same result, but for a few doubtful marks that don't count. They are all the same AI model,
   so this shows that the labels follow the definitions, not that people would judge the same.
 - `data/handwritten.json` and `data/handwritten-replies.json`: written by the agent that builds this project.
+- `data/textbook-test.json`: 43 sentences as in a textbook, typed only. It hears 98% of their points (48% before), and 90% of
+  what it hears is right. The agent that wrote `textbook.py` wrote these too, so some are close to what it practised on, and
+  they were looked at while choosing between four trained models.
 
 Half of each (dev) was used to choose settings, the other half (test) only for the report. The blind test was split like
 that after its first use: an earlier model had accepted only 50 of the 96 typed answers that close the gap (40 of them as
@@ -73,9 +81,9 @@ don't close it. The shipped one:
 
 | Blind test, short answers | Typed | Heard by the app | Heard by Windows |
 |---|---|---|---|
-| About a missing idea: explain it, and are accepted | 28 of 32 | 28 of 32 | 26 of 32 |
-| About a mix-up: put it right, and are accepted | 13 of 16 | 12 of 16 | 3 of 16 |
-| Don't, and are refused | 42 of 48 | 41 of 48 | 46 of 48 |
+| About a missing idea: explain it, and are accepted | 28 of 32 | 27 of 32 | 27 of 32 |
+| About a mix-up: put it right, and are accepted | 12 of 16 | 12 of 16 | 2 of 16 |
+| Don't, and are refused | 46 of 48 | 46 of 48 | 43 of 48 |
 
 This half was looked at once more on the way, and that showed that answers about a mix-up were the weak spot: 4 of 16
 accepted, 2 as heard. Because of that, two questions were reworded, a no with a reason came to count, and the sentences
@@ -103,11 +111,13 @@ dotnet test "../MathsTests"       # from Tools~/ExplainModel: checks the C# mode
 python explain.py derivative "it is how fast you go right now"
 ```
 
-This gives a similar model, not the same one: the six that the shipped one learned from came out of trial versions of
-`train.py`, with other settings and an earlier table of word meanings.
+This gives a similar model, not the same one: the six behind the model of 0.7.0 came out of trial versions of
+`train.py`, with other settings and an earlier table of word meanings. The shipped one is
+`train.py --seed 6 --teachers` with that model and two that learned from it, with 12% and 6% textbook sentences
+(`TEXTBOOK_SHARE`). Without a graphics card each took about 40 minutes on two processor cores.
 
 `data/rates.json` says how often the model hears what was said, and what wasn't, in the dev half of the blind test, typed
 and as Windows heard it. The simulated learners that train the student model are heard by a listener that is wrong just as
-often. The app hears better than that now, so the student model trusts a spoken explanation a little less than it could.
+often; the student model was trained with the rates of the model before this one, which are close. The app hears better than that now, so the student model trusts a spoken explanation a little less than it could.
 `data/blind-test-heard.json` was written by a small program that hands the recordings to the app's recognizer in the same
 way as the app does; it isn't part of this folder.

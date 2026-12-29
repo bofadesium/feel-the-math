@@ -58,8 +58,8 @@ one hears which key ideas your words contain ([Tools~/ExplainModel](Tools~/Expla
 below counts each idea as an answer.
 
 The class doesn't follow every wording. In a test with 96 answers that AI agents had written and it had never seen, it
-accepted 41 of the 48 right ones when typed and 40 when a computer voice spoke them, and 6 and 7 of the 48 that miss the
-point. "Hmm, I'm still not sure" can therefore also mean: say it another way.
+accepted 40 of the 48 right ones when typed and 39 when a computer voice spoke them, and 2 of the 48 that miss the
+point either way. "Hmm, I'm still not sure" can therefore also mean: say it another way.
 
 The students' questions are read out if the device has a voice, and always stand in a speech bubble; the PICO Emulator has no
 voice. No real learner and no real headset has tried this lesson yet.
@@ -200,6 +200,7 @@ See **[TESTING.md](TESTING.md)** for step-by-step testing instructions. Short ve
    adb install -r FeelTheMath.apk
    ```
 3. Launch **Feel the Math** from the emulator's app library (package `com.bofadesium.feelthemath`).
+4. To see any lesson right away, press **Open every unit** at the bottom left of the menu.
 
 ## Controls
 
@@ -237,10 +238,10 @@ In the Editor, run **Feel the Math > Set Up Project** once (makes the scene, mat
 unity build . --target Android --execute-method FeelTheMath.EditorTools.FeelTheMathBuilder.BuildApk --output Builds/FeelTheMath.apk --android-export-type apk
 ```
 
-Math, course, model, speech, ride and graphing tests (442) run without Unity (`dotnet test "Tools~/MathsTests"`) and as Unity EditMode
-tests (`FeelTheMath.Tests.EditMode`). There, 75 more open every screen of every lesson and check the text, the lines, the keypad,
-the lecture hall, the ride, walking on a graph and long speech. To try later units without mastering earlier ones, tick **Unlock All Units** on the
-`FeelTheMathApp` object in the scene.
+Math, course, model, speech, ride and graphing tests (449) run without Unity (`dotnet test "Tools~/MathsTests"`) and as Unity EditMode
+tests (`FeelTheMath.Tests.EditMode`). There, 78 more open every screen of every lesson and check the text, the lines, the keypad,
+the lecture hall, the ride, walking on a graph and long speech. To try later units without mastering earlier ones, press
+**Open every unit** on the menu.
 
 ## How it's built
 

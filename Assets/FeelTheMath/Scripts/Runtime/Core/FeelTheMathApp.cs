@@ -80,7 +80,7 @@ namespace FeelTheMath.Core
                 Panel = new InstructionPanel(stage, new Vector3(-1.4f, 1.45f, 1.75f), new Vector3(0, 1.6f, 0), palette, TryNext, TryBack),
             };
             _ctx.Pages = SlidingBoards.Build(stage, _ctx.Board, palette, input.transform, stepRoot);
-            foreach (var course in ModuleCatalog.Courses) course.Progress.UnlockAll = unlockAllUnits;
+            foreach (var course in ModuleCatalog.Courses) course.Progress.UnlockAll = unlockAllUnits || EverythingOpen;
         }
 
         private System.Collections.IEnumerator Start()
@@ -149,6 +149,23 @@ namespace FeelTheMath.Core
 
         private bool _confirmReset;
 
+        /// <summary>
+        /// "Open every unit" on the menu, for whoever wants to look around without passing the unit tests first. Scores and
+        /// mastered units stay as they are, and the choice survives a restart.
+        /// </summary>
+        private const string OpenKey = "FeelTheMath.everythingOpen";
+        private static bool EverythingOpen
+        {
+            get => PlayerPrefs.GetInt(OpenKey, 0) == 1;
+            set
+            {
+                PlayerPrefs.SetInt(OpenKey, value ? 1 : 0);
+                PlayerPrefs.Save();
+                foreach (var course in ModuleCatalog.Courses) course.Progress.UnlockAll = value;
+                Debug.Log($"[FeelTheMath] Every unit open: {value}");
+            }
+        }
+
         /// <summary>The course on the course map (Pre-calculus, Calculus 1, ...). Kept while the app runs; -1 until the menu has picked one.</summary>
         private static int _courseIndex = -1;
 
@@ -215,7 +232,15 @@ namespace FeelTheMath.Core
             foreach (var r in ModuleCatalog.Roadmap) subjects.Add(r.Subject);
             Draw.Text(_menuRoot, Draw.Wrap(string.Join(", ", subjects), 52), new Vector3(lx, y - 0.035f, -0.01f), 0.026f, Palette.Text, TextAnchor.UpperLeft);
 
-            if (course != null) DrawCourseMap(course, p);
+            if (course == null) return;
+            DrawCourseMap(course, p);
+            bool open = course.Progress.UnlockAll;
+            WorldButton.Create(_menuRoot, open ? "Lock units again" : "Open every unit", new Vector3(lx + 0.23f, -0.62f, -0.02f), new Vector2(0.46f, 0.07f), p, () =>
+            {
+                EverythingOpen = !open;
+                ShowMenu();
+            }, 0.026f);
+            Draw.Text(_menuRoot, open ? "Every unit and final exam is open." : "To look around: no tests needed.", new Vector3(lx + 0.49f, -0.62f, -0.01f), 0.022f, Palette.Muted, TextAnchor.MiddleLeft);
         }
 
         /// <summary>The course map: a tab for each course, then one row per unit (locked, new, in progress, mastered) and the final exam.</summary>
@@ -298,7 +323,7 @@ namespace FeelTheMath.Core
             var exam = WorldButton.Create(_menuRoot, $"{MasteryCourse.Capital(course.ChallengeName)}: final exam", new Vector3(x0 + 0.48f, y, -0.02f), new Vector2(0.96f, 0.1f), p,
                 () => StartModule(course.CreateChallenge()), 0.03f);
             exam.Interactable = examOpen;
-            exam.Ready = examOpen;
+            exam.Ready = prog.MasteredCount == course.UnitCount;   // green when it is earned, not when every unit was opened
             string examText = !examOpen ? $"Master every unit to unlock. Typed or spoken answers, {Learning.Course.ExamMinutes} minutes."
                 : prog.BestExamPercent >= 0 ? $"Best score {prog.BestExamPercent}%. Typed or spoken answers, {Learning.Course.ExamMinutes} minutes."
                 : $"Covers every unit. Typed or spoken answers, {Learning.Course.ExamMinutes} minutes.";
