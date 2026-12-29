@@ -1,8 +1,69 @@
 # Feel the Math
 
-**Learn calculus with your body before you see a formula.** Feel the Math is a series of short VR lessons for PICO
-headsets, built in Unity. In **Calculus in your body** (about 6 minutes) you do four things, and after each one a quick
-**check-yourself question** (pick an answer, or point at the curve) gives instant feedback and lets you retry:
+**Learn calculus with your body before you see a formula.** Feel the Math is a VR math app for PICO headsets, built in
+Unity. You walk a graph, ride a slope, stack blocks into an integral and explain ideas to a class, and the formulas come second.
+
+Built for the [Build with AI – PICO Space Program](https://picospaceprogram.devpost.com/) hackathon, **Unity track**. It runs
+in the official **PICO Emulator**; no headset needed. **Judges:** go to [Install and run](#install-and-run-judges-start-here).
+
+| On the menu | What you do |
+| --- | --- |
+| [Lines in your hands](#pre-calculus-lines-in-your-hands) | Tilt a ramp, ride a slope, match lines, and stand inside a graph |
+| [Calculus in your body](#calculus-in-your-body) | Walk, drag, stack and spin your way to the four big ideas, in about 6 minutes. **New here? Start with this one** |
+| [Real-world math](#real-world-math) | Change the numbers of a walk, a braking car, a box, a tank and a medicine |
+| [Teach the class](#teach-the-class) | Explain a concept to fifteen students, who ask about what you left out |
+| [3D graphing calculator](#3d-graphing-calculator) | Type or say a graph, turn it in your hand, then step inside it |
+| Three courses | [Pre-calculus](#pre-calculus-lines-in-your-hands) (Unit 1 of 6), [Calculus 1](#the-full-calculus-1-course) (8 units) and [Calculus 2](#the-calculus-2-course) (6 units), with practice, quizzes, unit tests and final exams |
+
+Two small AI models run on the device, offline: [one estimates what you know](#a-trained-student-model-that-adapts-to-you) and
+one hears which ideas are in your explanation.
+
+## Install and run (judges start here)
+
+See **[TESTING.md](TESTING.md)** for step-by-step testing instructions. Short version:
+
+1. Download `FeelTheMath.apk` from the latest [GitHub release](../../releases).
+2. Start the PICO Emulator and install it:
+   ```
+   adb install -r FeelTheMath.apk
+   ```
+3. Launch **Feel the Math** from the emulator's app library (package `com.bofadesium.feelthemath`).
+4. Start with **Calculus in your body**. To see any unit, unit test or final exam right away, press **Open every unit** at the
+   bottom left of the menu.
+
+> **The latest release is still 0.4.0.** It has Calculus in your body, Calculus 1 and 2, the student model and the 3D graphing
+> calculator. The lecture hall, Pre-calculus, Real-world math, Teach the class, Step inside, offline speech and
+> **Open every unit** are newer: until the next release, [build from source](#build-from-source) to try them. The
+> [changelog](CHANGELOG.md) has the details.
+
+## Controls
+
+| Action | PICO controller | PICO Emulator | Unity Editor |
+| --- | --- | --- | --- |
+| Point | Aim the controller ray | Mouse | Mouse |
+| Press a button / grab and drag | Trigger | Left click / hold | Left click / hold, or T |
+| Next step | A | Delete | Space or Enter |
+| Back | B | Space | Backspace |
+| Walk | Left stick | W A S D | W A S D |
+| Turn your head | Move your head | Right-drag | - |
+| Nudge the current lesson's value | Right stick | Drag with the mouse instead | Arrow keys |
+| Twist (spin step) | Roll your wrist while holding the trigger | Drag up / down instead | Q / E |
+| Type an answer | Point at the keypad and pull the trigger, or press **Speak** | Click the keypad | Type; Enter submits; Tab presses the pointed button |
+| Exam: next / previous question | Buttons on the board | Buttons on the board | Page Down / Page Up |
+
+The emulator turns the PC's mouse and keys into a controller, so typing on the PC keyboard never reaches the app there.
+While you type an answer, take a quiz or test, or explain something to the class, **B** (Space in the emulator) doesn't leave,
+so no work gets lost. Point at **Back** on the panel instead, or at **End here** in Teach the class.
+
+[TESTING.md](TESTING.md) shows the two view settings that make clicks land where the mouse points. Without a
+controller, the app points with your gaze and takes the Editor's keys from a connected keyboard.
+
+## What you can do
+
+### Calculus in your body
+
+You do four things, and after each one a quick **check-yourself question** (pick an answer, or point at the curve) gives
+instant feedback and lets you retry:
 
 1. **Walk** toward and away from a board while your distance-over-time graph draws itself live. The orange tangent
    at the newest point is your speed, and a second graph plots it: *speed is the slope of position*.
@@ -57,9 +118,10 @@ almost from 50%, and never yes while an idea is missing or a mix-up stands. Two 
 one hears which key ideas your words contain ([Tools~/ExplainModel](Tools~/ExplainModel/README.md)), and the student model
 below counts each idea as an answer.
 
-The class doesn't follow every wording. In a test with 96 answers that AI agents had written and it had never seen, it
-accepted 40 of the 48 right ones when typed and 39 when a computer voice spoke them, and 2 of the 48 that miss the
-point either way. "Hmm, I'm still not sure" can therefore also mean: say it another way.
+Plain words work best, but the class also follows the way a textbook says it, such as "the derivative of the outside
+times the derivative of the inside". It doesn't follow every wording. In a test with 96 answers that AI agents had
+written and it had never seen, it accepted 40 of the 48 right ones when typed and 39 when a computer voice spoke them,
+and 2 of the 48 that miss the point either way. "Hmm, I'm still not sure" can therefore also mean: say it another way.
 
 The students' questions are read out if the device has a voice, and always stand in a speech bubble; the PICO Emulator has no
 voice. No real learner and no real headset has tried this lesson yet.
@@ -115,7 +177,7 @@ The right side of the menu has a tab for each course. **Calculus 1** is a course
 | 8 | Applications of integrals | Spin a curve into a solid; stop a car |
 
 - **Mastery gates progress:** a unit opens only when you have mastered the one before it, which means 80% or more on
-  its unit test.
+  its unit test. **Open every unit** on the menu lifts that, for looking around; scores stay as they are.
 - **Inside a unit:** an overview; for each section, the idea plus a worked example, then a practice question you must
   get right to go on; short scored quizzes along the way; then the unit test. A **Test** button lets you test out of
   a unit you already know.
@@ -186,40 +248,6 @@ buttons and a typed final exam (18 questions, 3 per unit). It doesn't need Calcu
 | 4 | Applications of integrals | Walk your own position graph; spin a curve into a solid |
 | 5 | Parametric equations, polar coordinates, and vector-valued functions | **Throw a ball into a basket** along x(t), y(t) |
 | 6 | Series | **Add up a series term by term**; time the doses of a medicine; **build sin x from Taylor polynomials** |
-
-Built for the [Build with AI – PICO Space Program](https://picospaceprogram.devpost.com/) hackathon, **Unity track**.
-It runs in the official **PICO Emulator**; no headset needed.
-
-## Install and run (judges start here)
-
-See **[TESTING.md](TESTING.md)** for step-by-step testing instructions. Short version:
-
-1. Download `FeelTheMath.apk` from the latest [GitHub release](../../releases).
-2. Start the PICO Emulator and install it:
-   ```
-   adb install -r FeelTheMath.apk
-   ```
-3. Launch **Feel the Math** from the emulator's app library (package `com.bofadesium.feelthemath`).
-4. To see any lesson right away, press **Open every unit** at the bottom left of the menu.
-
-## Controls
-
-| Action | PICO controller | PICO Emulator | Unity Editor |
-| --- | --- | --- | --- |
-| Point | Aim the controller ray | Mouse | Mouse |
-| Press a button / grab and drag | Trigger | Left click / hold | Left click / hold, or T |
-| Next step | A | Delete | Space or Enter |
-| Back | B | Space | Backspace |
-| Walk | Left stick | W A S D | W A S D |
-| Turn your head | Move your head | Right-drag | - |
-| Nudge the current lesson's value | Right stick | Drag with the mouse instead | Arrow keys |
-| Twist (spin step) | Roll your wrist while holding the trigger | Drag up / down instead | Q / E |
-| Type an answer | Point at the keypad and pull the trigger, or press **Speak** | Click the keypad | Type; Enter submits; Tab presses the pointed button |
-| Exam: next / previous question | Buttons on the board | Buttons on the board | Page Down / Page Up |
-
-The emulator turns the PC's mouse and keys into a controller, so typing on the PC keyboard never reaches the app there.
-[TESTING.md](TESTING.md) shows the two view settings that make clicks land where the mouse points. Without a
-controller, the app points with your gaze and takes the Editor's keys from a connected keyboard.
 
 ## Build from source
 
@@ -297,17 +325,6 @@ The project started from PICO's official Unity XR template (`pico-cli project cr
 Everything in the room (board, graphs, blocks, the swept solid) is generated at runtime from code, so a lesson is
 just C#.
 
-### Sunny Backyard prototype (additive, separate build)
-
-A second, playable VR experience lives in `Assets/SunnyBackyard/`: a cozy trash-sorting yard with 15 items,
-three bins, XR direct hand grab/carry, world-space UI, procedural audio/haptics, a built-in QA auto-run,
-and EditMode/PlayMode tests. It is additive and builds as a separate APK
-(`com.bofadesium.sunnybackyard`, `0.1.0`) so the Feel the Math app and its APK are untouched.
-
-See [Assets/SunnyBackyard/README.md](Assets/SunnyBackyard/README.md) for the loop, build command,
-latest APK hash, test commands and the AC-01–AC-15 QA status. Latest result: EditMode 203/203,
-PlayMode 4/4, APK build succeeded with 0 errors.
-
 ### Adding a lesson module
 
 A module is a class that implements `ILessonModule` and is marked `[LessonModule]`. It returns a list of
@@ -351,6 +368,11 @@ This project is built with an AI coding agent (Claude Code) driving the PICO CLI
 Unity template, PICO knowledge-base lookups, builds and emulator tests. See **[AI_LOG.md](AI_LOG.md)** for the tools,
 the prompts and what the agent did at each step. On the Pre-calculus branch, a second agent (Codex) did research and wrote two
 of the lesson parts.
+
+## Also in this repository
+
+[Sunny Backyard](Assets/SunnyBackyard/README.md) is a separate prototype, a small trash-sorting game. It builds as its own
+APK and isn't part of Feel the Math.
 
 ## License
 
