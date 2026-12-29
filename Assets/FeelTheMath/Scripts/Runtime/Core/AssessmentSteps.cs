@@ -125,6 +125,10 @@ namespace FeelTheMath.Core
             return true;
         }
 
+        private readonly BackGuard _guard = new BackGuard();
+        public override bool OnBackPressed() => _guard.Holds(!_finished);
+        public override string Hint => _finished ? null : _guard.Hint("this score");
+
         public override void Tick(LessonContext ctx, float dt) => _view?.Tick();
 
         public override void Exit(LessonContext ctx)
@@ -180,6 +184,10 @@ namespace FeelTheMath.Core
             if (_tries >= 3) msg += $"\n\nThe answer is {_q.CorrectText}. {_q.Explanation}\nType it in to continue.";
             _view.ShowFeedback(msg, Palette.Slope);
         }
+
+        private readonly BackGuard _guard = new BackGuard();
+        public override bool OnBackPressed() => _guard.Holds(!Completed && !string.IsNullOrWhiteSpace(_view?.Pad?.Text));
+        public override string Hint => Completed ? null : _guard.Hint("your answer");
 
         public override void Tick(LessonContext ctx, float dt) => _view?.Tick();
         public override void Exit(LessonContext ctx) { _view?.Dispose(); _view = null; }

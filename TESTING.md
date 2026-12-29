@@ -22,7 +22,7 @@ ignore the Space bar.
 | Point | Move the mouse |
 | Pull the trigger (press a button, grab, drag) | Left click; hold it to grab and drag |
 | **A** = Next | **Delete** key |
-| **B** = Back | **Space** bar |
+| **B** = Back | **Space** bar. While you type an answer or take a test, it doesn't leave: point at **Back** on the panel instead (**End here** in **Teach the class**) |
 | Walk | **W A S D** |
 | Turn your head | Drag with the right mouse button |
 | Type maths | Click the keys of the on-screen keypad. The emulator doesn't pass typing on your PC keyboard to the app |
@@ -92,11 +92,11 @@ others show a lock until the unit before them is mastered (80% or more on its un
 | Hands-on step | In Unit 1, drag toward x = 1 from both sides | The limit (3) is read off while the dot at x = 1 sits elsewhere |
 | Quiz | Answer the 3–4 questions | A score with a **Retake with new questions** button. Quizzes don't affect mastery |
 | Unit test | Finish the unit, or press **Test** on the course map to test out | Score out of at least 8. At 80% or more the unit is mastered and the next unit unlocks |
-| Course challenge | After all 8 units are mastered, press **Course challenge: final exam** | 24 typed questions, a 45-minute timer, a question grid to move around (green = answered). Submit shows the score by unit and lets you review missed questions. 70% passes |
+| Course challenge | After all 8 units are mastered (or with **Open every unit** pressed), press **Course challenge: final exam** | 24 typed questions, a 45-minute timer, a question grid to move around (green = answered). Submit shows the score by unit and lets you review missed questions. 70% passes |
 | Reset | Press **Reset Calculus 1** twice | Every unit of that course goes back to locked except Unit 1 |
 
-**To skip the locks while testing:** in the Unity scene, select `FeelTheMathApp` and tick **Unlock All Units**.
-Every unit and the final exam of every course then open right away.
+**To skip the locks:** press **Open every unit** at the bottom left of the menu. Every unit, unit test and final exam of
+every course, and every topic of story mode, then opens right away, without passing a test first. **Lock units again** undoes it; scores and mastered units stay.
 
 **Speaking** works in the emulator, too: it passes your PC's microphone on. The first time, a window asks whether the app may
 use the microphone; press **Allow**. The recognizer is part of the app and works without a network. It is tested with
@@ -117,7 +117,7 @@ Series. It works like Calculus 1, and Unit 1 is open without finishing Calculus 
 | Throw it: a parametric path | Unit 5, section 1 | Point on the board to aim (direction = angle, distance = speed) or use the right stick, then pull the trigger | The ball flies along its path with the orange velocity arrow; the readout shows x, y, dx/dt, dy/dt and dy/dx. A note says where it landed and where dy/dt = 0. Next turns green after a basket at x = 9 m, or after 3 throws |
 | Add it up: partial sums | Unit 6, section 1 | Pull the trigger (or right stick up) to add terms; stick down removes one | The unit square fills by halves (green); the partial sums of 1/2 + 1/4 + ... close in on 1 while 1 + 1/2 + 1/3 + ... keeps climbing. Done at 12 terms |
 | Build sin x from polynomials | Unit 6, section 7 | Pull the trigger (or right stick up) to add a term; point at the graph (or push the right stick left / right) to move the probe | The orange polynomial matches the blue sine curve over a wider stretch each time; the readout compares sin x and P(x) at the probe. Done at 5 terms (degree 9) |
-| Course challenge | After all 6 units are mastered | As in Calculus 1 | 18 typed questions, 3 per unit, 45 minutes, 70% passes |
+| Course challenge | After all 6 units are mastered, or with **Open every unit** pressed | As in Calculus 1 | 18 typed questions, 3 per unit, 45 minutes, 70% passes |
 
 The other hands-on steps in Calculus 2 (blocks, slope field, walking, spinning a solid) are the Calculus 1 ones. *Time the doses*, in
 Unit 6, section 2, is the one from **Real-world math**.
@@ -199,7 +199,7 @@ This hasn't been tried on a real headset yet.
 dotnet test "Tools~/MathsTests"
 ```
 
-Expected: 655 tests pass. They cover the math (derivatives, Riemann sums, Simpson's rule, volumes of revolution,
+Expected: 662 tests pass. They cover the math (derivatives, Riemann sums, Simpson's rule, volumes of revolution,
 speed and acceleration from samples, the real-world situations, the slope ride), the 3D graph reader, its surfaces and how you walk and balls roll on them, the answer checker (typed and spoken maths), how the app hands sound to its speech recognizer and unpacks
 its model, the mastery rules, and every question in all three courses. Each typed answer key is checked against its own answer, and over 80 answers in each
 calculus course and 33 in Pre-calculus are verified numerically. The student-model
@@ -207,7 +207,7 @@ tests check that the C# model gives the same numbers as the Python one it was tr
 an estimate and wrong ones lower it, that saved answers rebuild the same estimates, and that smart practice goes for
 your weakest section.
 
-99 more tests need Unity 6000.3.30f1 (**Window > General > Test Runner > EditMode**). They open every step
+102 more tests need Unity 6000.3.30f1 (**Window > General > Test Runner > EditMode**). They open every step
 of every lesson and check that text stays on its panel and clear of other text, that curves face you, and that the
 keypad can type each kind of graph and every answer. Thirteen of them check the lecture hall: that desks and boards stand
 outside the area you can walk in, that the light turns with the room, that writing stands out from the board, that the

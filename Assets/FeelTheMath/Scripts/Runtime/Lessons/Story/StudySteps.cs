@@ -54,7 +54,9 @@ namespace FeelTheMath.Lessons.Story
         public override string Title => _page.Title;
         public override string Instructions => _page.Instructions;
         public override string Readout => _page.Readout.Length == 0 ? StoryMode.Status : $"{_page.Readout}     ·     {StoryMode.Status}";
-        public override string Hint => Clock.BreakDue ? $"{StoryRules.StudyMinutes} minutes are up. Next: time to doodle." : _page.Hint ?? "Next goes on, Back goes to the page before.";
+        public override bool OnBackPressed() => _page.OnBackPressed();
+        /// <summary>What B would lose comes first, even when it is time for a break.</summary>
+        public override string Hint => (_page as StoryPracticeStep)?.HoldHint ?? (Clock.BreakDue ? $"{StoryRules.StudyMinutes} minutes are up. Next: time to doodle." : _page.Hint ?? "Next goes on, Back goes to the page before.");
 
         public override void Enter(LessonContext ctx)
         {
@@ -113,7 +115,11 @@ namespace FeelTheMath.Lessons.Story
         public override string Instructions =>
             (_given != null && _given.IsTyped ? "Answer the question on the board: type it with the keypad, or press Speak and say it." : "Answer the question on the board: point at an answer and pull the trigger.") +
             $"\n\nA right answer earns {StoryRules.CreditsPerAnswer} credits, however many tries it takes.\n\nStuck? A hint costs {StoryRules.HintPrice} credits. After {Tries} wrong tries you see the answer. Or press Next to skip the question.";
-        public override string Hint => _over ? "Press Next to go on." : null;
+        public override string Hint => _over ? "Press Next to go on." : HoldHint;
+
+        private readonly BackGuard _guard = new BackGuard();
+        public override bool OnBackPressed() => _guard.Holds(!_over && !string.IsNullOrWhiteSpace(_view?.Pad?.Text));
+        internal string HoldHint => _over ? null : _guard.Hint("your answer");
 
         public override void Enter(LessonContext ctx)
         {

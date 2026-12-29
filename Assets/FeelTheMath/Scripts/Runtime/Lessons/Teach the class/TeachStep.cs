@@ -29,6 +29,7 @@ namespace FeelTheMath.Lessons.Teaching
         private static readonly string[] Empty = { "It is one of the most important ideas in all of calculus.", "There is a formula for it, and you just have to learn that by heart." };
         /// <summary>An answer made only of these gives no reason.</summary>
         private static readonly HashSet<string> BareWords = new HashSet<string>("yes yeah yep yup no nope nah okay ok sure right true false maybe correct wrong um uh so well".Split(' '));
+        private const string HowToLeave = "To leave, press End here.";
         private static readonly string[] FirstWords = { "it", "the", "you", "a", "is" };
 
         private readonly ExplainConcept _concept;
@@ -55,7 +56,7 @@ namespace FeelTheMath.Lessons.Teaching
         private Task<(Heard[] heard, List<string> technical)> _hearing;
         private Then _then;
         private double _before;
-        private float _nextHear;
+        private float _nextHear, _hintUntil;
         private bool _dirty, _caret, _wasListening, _micReady, _readySentencesOnly;
         private bool _spoken;   // the last word on the lectern was spoken, not typed
 
@@ -527,7 +528,7 @@ namespace FeelTheMath.Lessons.Teaching
             if (_lectern.Current == Lectern.Way.Keys) _lectern.Suggest(Suggestions());
             if (_part == Part.Thanks) return;
             bool enough = TooShort() == null;
-            if (enough && _then == Then.Nothing) _lectern.Hint = "";
+            if (enough && _then == Then.Nothing && _ctx.Time >= _hintUntil) _lectern.Hint = "";
             _lectern.Done(BigButton, enough || _speech.Listening || _text.Trim().Length > 0, enough);
         }
 
@@ -542,6 +543,18 @@ namespace FeelTheMath.Lessons.Teaching
                 case Part.Source: BackToTheClass(); return true;
                 default: Finished(); return true;
             }
+        }
+
+        /// <summary>B leaves only while there is nothing to lose. From the source it leads back to the class.</summary>
+        public override bool OnBackPressed()
+        {
+            if (_part == Part.Source) { BackToTheClass(); return true; }
+            bool talking = _part == Part.Question || _part == Part.Explain &&
+                (_text.Trim().Length > 0 || _picked.Count > 0 || _speech.Listening || _lectern.Current == Lectern.Way.Keys);   // whoever has the keyboard open is typing
+            if (!talking) return false;
+            _lectern.Hint = HowToLeave;   // the panel with the Back button is behind the learner now
+            _hintUntil = _ctx.Time + BackGuard.Seconds;
+            return true;
         }
 
         public override void Exit(LessonContext ctx)

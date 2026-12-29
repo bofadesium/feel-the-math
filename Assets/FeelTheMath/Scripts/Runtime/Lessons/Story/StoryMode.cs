@@ -16,7 +16,7 @@ namespace FeelTheMath.Lessons.Story
         /// <summary>Kept on the device, apart from the progress in the free courses. The tests bring their own.</summary>
         public static StoryProgress Progress
         {
-            get => _progress ??= new StoryProgress(new PlayerPrefsProgressStore()) { UnlockAll = App != null && App.unlockAllUnits };
+            get => _progress ??= new StoryProgress(new PlayerPrefsProgressStore()) { UnlockAll = App != null && App.EveryUnitOpen };
             set => _progress = value;
         }
 

@@ -61,7 +61,10 @@ namespace FeelTheMath.Core
         /// <summary>The step may use the A button / Enter itself (for example "next question"). Return true if it did.</summary>
         public virtual bool OnNextPressed() => false;
 
-        /// <summary>B or Back pressed: return true if the step used it (for example, to stop a ride).</summary>
+        /// <summary>
+        /// B pressed: return true if the step used it (for example, to stop a ride). In the PICO Emulator the PC's space bar
+        /// is B, so a step that would lose the learner's work keeps B to itself and says how to leave (<see cref="BackGuard"/>).
+        /// </summary>
         public virtual bool OnBackPressed() => false;
 
         /// <summary>A hint above the panel's buttons while this step is on, or null for the usual one.</summary>
@@ -73,6 +76,26 @@ namespace FeelTheMath.Core
         public virtual void Enter(LessonContext ctx) { }
         public virtual void Tick(LessonContext ctx, float dt) { }
         public virtual void Exit(LessonContext ctx) { }
+    }
+
+    /// <summary>
+    /// Keeps B from throwing work away. The space bar is B in the PICO Emulator, and whoever types an answer there presses it
+    /// after every word. B then only says how to leave; the Back button on the panel still leaves at once.
+    /// </summary>
+    public sealed class BackGuard
+    {
+        public const float Seconds = 6;
+        private float _until = -1;
+
+        /// <summary>Call it from <see cref="LessonStep.OnBackPressed"/>, with whether there is anything to lose.</summary>
+        public bool Holds(bool somethingToLose)
+        {
+            _until = somethingToLose ? Time.time + Seconds : -1;
+            return somethingToLose;
+        }
+
+        /// <summary>For <see cref="LessonStep.Hint"/>: what to say for a few seconds after B, else null.</summary>
+        public string Hint(string whatIsLost) => Time.time < _until ? $"Leaving loses {whatIsLost}. Point at Back to leave." : null;
     }
 
     /// <summary>A step that only shows text (intro, recap).</summary>

@@ -2,7 +2,7 @@
 
 Newest first.
 
-## Unreleased: Story mode
+## Unreleased: Story mode, and fixes for judges
 
 ### The Dark Observatory
 
@@ -24,6 +24,16 @@ Newest first.
 - **Statistics, Calculus 3, Linear Algebra 1 and 2, Differential Equations and Applied Electromagnetism**, in story mode.
 - `x^2y` is now read as x² times y.
 - Not tried yet: a real headset, and real learners.
+
+### Fixes
+
+- **B no longer throws work away.** In the PICO Emulator the space bar is B. It could leave **Teach the class** in the middle
+  of an explanation, or a quiz or unit test before the score. Now B says how to leave instead, and the **Back** button on
+  the panel (**End here** in Teach the class) still does.
+- **Open every unit**, a new button at the bottom left of the menu, opens every unit, unit test, final exam and story topic without
+  passing the tests before them. Pressing it again locks them. Scores stay as they are.
+- **The class understands textbook answers.** "The derivative of the outside times the derivative of the inside" used to get no
+  idea across. The model that listens was trained again with sentences like that (`Tools~/ExplainModel/textbook.py`).
 
 ## 0.7.0 — 2026-12-26: Pre-calculus, a lecture hall, real-world math and teach the class
 

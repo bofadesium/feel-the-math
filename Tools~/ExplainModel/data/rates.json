@@ -1,18 +1,18 @@
 {
  "explanation": {
-  "idea imagined": 0.1623,
+  "idea imagined": 0.1061,
   "idea": 0.7222,
-  "mistake imagined": 0.0849,
-  "mistake": 0.6429
+  "mistake imagined": 0.0472,
+  "mistake": 0.7
  },
  "answer": {
-  "idea": 0.7615,
-  "other idea imagined": 0.022,
-  "mistake imagined": 0.0129,
-  "idea imagined": 0.2385,
-  "mistake": 0.3378,
-  "correction": 0.5606,
-  "idea in a correction": 0.3947,
+  "idea": 0.7462,
+  "other idea imagined": 0.0203,
+  "mistake imagined": 0.01,
+  "idea imagined": 0.1615,
+  "mistake": 0.3108,
+  "correction": 0.5909,
+  "idea in a correction": 0.375,
   "correction imagined": 0.0152
  }
 }

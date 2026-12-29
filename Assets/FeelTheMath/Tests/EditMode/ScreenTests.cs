@@ -131,6 +131,72 @@ namespace FeelTheMath.Tests
             NoProblems();
         }
 
+        // ------------------------------------------------------------------ B, and opening every unit
+
+        /// <summary>The space bar is B in the PICO Emulator: it must not throw away a test or an answer.</summary>
+        [Test]
+        public void BKeepsATestAndATypedAnswer()
+        {
+            BuildRoom();
+            var question = Courses().SelectMany(c => c.Content.AllQuestions).First(q => q.IsTyped);
+            var quiz = Open(new ScoredQuizStep("Unit test", "", (_, _) => new List<Question> { question }));
+            Assert.IsNull(quiz.Hint);
+            Assert.IsTrue(quiz.OnBackPressed(), "a running test stays");
+            StringAssert.Contains("Point at Back", quiz.Hint);
+            _ctx.Panel.Hint = quiz.Hint;
+            CheckSurface("Unit test after B", "side panel", _ctx.Panel.Root, overlaps: true);
+            Set(quiz, "_finished", true);
+            Assert.IsFalse(quiz.OnBackPressed(), "with the score on the board, B is Back");
+            Assert.IsNull(quiz.Hint);
+
+            var practice = Open(PracticeStep.For(question));
+            Assert.IsFalse(practice.OnBackPressed(), "nothing typed yet");
+            Get<QuestionView>(practice, "_view").Pad.SetText("2");
+            Assert.IsTrue(practice.OnBackPressed());
+
+            // Story mode wraps its pages, so go there the way a learner does.
+            var topic = AllTopics.First(t => t.Unit.Sections[0].Practice[0].IsTyped);
+            Go(() => StoryMode.Study(topic, 1));
+            var page = Page;
+            var inner = Get<LessonStep>(page, "_page");
+            Assert.IsInstanceOf<StoryPracticeStep>(inner);
+            Assert.IsFalse(page.OnBackPressed(), "nothing typed yet in story mode");
+            Get<QuestionView>(inner, "_view").Pad.SetText("2");
+            Assert.IsTrue(page.OnBackPressed(), "story mode keeps a typed answer");
+            StringAssert.Contains("Point at Back", page.Hint);
+            NoProblems();
+        }
+
+        [Test]
+        public void TheMenuOpensEveryUnit()
+        {
+            BuildRoom();
+            const string key = "FeelTheMath.everythingOpen";
+            int saved = PlayerPrefs.GetInt(key, 0);
+            WorldButton Button(string label) => _ctx.Board.Content.GetComponentsInChildren<WorldButton>().SingleOrDefault(b => b.Label == label);
+            try
+            {
+                foreach (var course in ModuleCatalog.Courses) course.Progress.UnlockAll = false;
+                Wipe();
+                _app.ShowMenu();
+                var press = Button("Open every unit").OnPress;
+                Wipe();   // the menu draws itself again
+                press();
+                Assert.IsTrue(ModuleCatalog.Courses.All(c => c.Progress.IsUnlocked(c.UnitCount) && c.Progress.IsExamUnlocked));
+                Assert.IsTrue(AllTopics.All(StoryMode.Progress.IsOpen), "story mode, too");
+                press = Button("Lock units again").OnPress;
+                Wipe();
+                press();
+                Assert.IsTrue(ModuleCatalog.Courses.All(c => !c.Progress.UnlockAll) && !StoryMode.Progress.UnlockAll);
+                Assert.IsNotNull(Button("Open every unit"));
+            }
+            finally
+            {
+                PlayerPrefs.SetInt(key, saved);
+                foreach (var course in ModuleCatalog.Courses) course.Progress.UnlockAll = false;
+            }
+        }
+
         // ------------------------------------------------------------------ real-world scenarios
 
         /// <summary>Every number at both ends and in between, so no message runs off the board or into another.</summary>
