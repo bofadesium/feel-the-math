@@ -4,18 +4,29 @@ using System.Linq;
 using FeelTheMath.Learning;
 using FeelTheMath.Learning.Calc1;
 using FeelTheMath.Learning.Calc2;
+using FeelTheMath.Learning.Calc3;
+using FeelTheMath.Learning.Electromagnetism;
+using FeelTheMath.Learning.LinearAlgebra;
+using FeelTheMath.Learning.Odes;
 using FeelTheMath.Learning.Precalc;
+using FeelTheMath.Learning.Statistics;
 using NUnit.Framework;
 
 namespace FeelTheMath.Tests
 {
     /// <summary>
     /// Checks every question in each course: well-formed, answerable, and (where possible) independently computed.
-    /// Runs once for Pre-calculus, once for Calculus 1 and once for Calculus 2.
+    /// Runs once for each of the nine courses.
     /// </summary>
     [TestFixture(PrecalcCourse.Id)]
+    [TestFixture(StatisticsCourse.Id)]
     [TestFixture(Calc1Course.Id)]
     [TestFixture(Calc2Course.Id)]
+    [TestFixture(Calc3Course.Id)]
+    [TestFixture(LinearAlgebra1Course.Id)]
+    [TestFixture(LinearAlgebra2Course.Id)]
+    [TestFixture(OdeCourse.Id)]
+    [TestFixture(ElectromagnetismCourse.Id)]
     public class CourseContentTests
     {
         private readonly Course Course;
@@ -29,8 +40,9 @@ namespace FeelTheMath.Tests
             {
                 case PrecalcCourse.Id:
                     Course = PrecalcCourse.Build();
-                    _unitTitles = new[] { "Lines and rate of change" };
-                    _minVerified = 30;
+                    _unitTitles = new[] { "Lines and rate of change", "Functions and graphs", "Algebra for calculus", "Polynomials and rational functions",
+                                          "Exponentials and logs", "Trig and the unit circle" };
+                    _minVerified = 110;
                     break;
                 case Calc1Course.Id:
                     Course = Calc1Course.Build();
@@ -43,6 +55,40 @@ namespace FeelTheMath.Tests
                     _unitTitles = new[] { "Integrals review", "Integration techniques", "Differential equations", "Applications of integrals",
                                           "Parametric equations, polar coordinates, and vector-valued functions", "Series" };
                     _minVerified = 80;
+                    break;
+                case StatisticsCourse.Id:
+                    Course = StatisticsCourse.Build();
+                    _unitTitles = new[] { "Describing data", "Two variables", "Probability", "Random variables and distributions",
+                                          "Sampling and confidence intervals", "Hypothesis tests" };
+                    _minVerified = 120;
+                    break;
+                case Calc3Course.Id:
+                    Course = Calc3Course.Build();
+                    _unitTitles = new[] { "Vectors and space", "Curves and motion in space", "Partial derivatives and the gradient", "Highs, lows and constraints",
+                                          "Multiple integrals", "Vector fields and the big theorems" };
+                    _minVerified = 120;
+                    break;
+                case LinearAlgebra1Course.Id:
+                    Course = LinearAlgebra1Course.Build();
+                    _unitTitles = new[] { "Systems of linear equations", "Vectors, span and independence", "Matrices as transformations", "Determinants",
+                                          "Subspaces, basis and rank" };
+                    _minVerified = 100;
+                    break;
+                case LinearAlgebra2Course.Id:
+                    Course = LinearAlgebra2Course.Build();
+                    _unitTitles = new[] { "Eigenvalues and eigenvectors", "Diagonalization and powers", "Orthogonality", "Least squares", "Symmetric matrices and the SVD" };
+                    _minVerified = 100;
+                    break;
+                case OdeCourse.Id:
+                    Course = OdeCourse.Build();
+                    _unitTitles = new[] { "First-order equations", "Modelling with equations", "Second-order linear equations", "Oscillation and resonance",
+                                          "The Laplace transform", "Systems of equations" };
+                    _minVerified = 120;
+                    break;
+                case ElectromagnetismCourse.Id:
+                    Course = ElectromagnetismCourse.Build();
+                    _unitTitles = new[] { "Charge, force and field", "Gauss, potential and capacitors", "Circuits", "Magnetism", "Induction", "Maxwell's equations and waves" };
+                    _minVerified = 120;
                     break;
                 default: throw new ArgumentException(courseId);
             }
@@ -141,12 +187,23 @@ namespace FeelTheMath.Tests
                     int compared = 0;
                     for (double x = 0.11; x < 2.6; x += 0.13)
                     {
-                        double expected = q.VerifyFunction(x), got = e.Evaluate(x);
+                        double expected = q.VerifyFunction(x), got = e.Evaluate(new Dictionary<string, double> { [e.Variables.Contains("t") ? "t" : "x"] = x });
                         if (double.IsNaN(expected) || double.IsNaN(got) || Math.Abs(expected) > 1e6) continue;
                         Assert.AreEqual(expected, got, 2e-3 * Math.Max(1, Math.Abs(expected)), $"{Where(q)} at x = {x}");
                         compared++;
                     }
                     Assert.GreaterOrEqual(compared, 6, Where(q));
+                    checkedFunctions++;
+                }
+                if (q.VerifySurface != null)
+                {
+                    Assert.AreEqual(AnswerKind.Expression, q.Answer.Kind, Where(q));
+                    for (double x = 0.3; x < 2.5; x += 0.45)
+                        for (double y = 0.2; y < 2.5; y += 0.55)
+                        {
+                            double expected = q.VerifySurface(x, y), got = q.Answer.Expected.Evaluate(new Dictionary<string, double> { ["x"] = x, ["y"] = y });
+                            Assert.AreEqual(expected, got, 2e-3 * Math.Max(1, Math.Abs(expected)), $"{Where(q)} at x = {x}, y = {y}");
+                        }
                     checkedFunctions++;
                 }
             }

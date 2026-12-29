@@ -80,7 +80,8 @@ namespace FeelTheMath.Core
                 Panel = new InstructionPanel(stage, new Vector3(-1.4f, 1.45f, 1.75f), new Vector3(0, 1.6f, 0), palette, TryNext, TryBack),
             };
             _ctx.Pages = SlidingBoards.Build(stage, _ctx.Board, palette, input.transform, stepRoot);
-            foreach (var course in ModuleCatalog.Courses) course.Progress.UnlockAll = unlockAllUnits || EverythingOpen;
+            foreach (var course in ModuleCatalog.Courses) course.Progress.UnlockAll = EveryUnitOpen;
+            Lessons.Story.StoryMode.Progress.UnlockAll = EveryUnitOpen;
         }
 
         private System.Collections.IEnumerator Start()
@@ -150,8 +151,8 @@ namespace FeelTheMath.Core
         private bool _confirmReset;
 
         /// <summary>
-        /// "Open every unit" on the menu, for whoever wants to look around without passing the unit tests first. Scores and
-        /// mastered units stay as they are, and the choice survives a restart.
+        /// "Open every unit" on the menu, for whoever wants to look around without passing the unit tests first. It opens the
+        /// topics of story mode, too. Scores and mastered units stay as they are, and the choice survives a restart.
         /// </summary>
         private const string OpenKey = "FeelTheMath.everythingOpen";
         private static bool EverythingOpen
@@ -162,9 +163,13 @@ namespace FeelTheMath.Core
                 PlayerPrefs.SetInt(OpenKey, value ? 1 : 0);
                 PlayerPrefs.Save();
                 foreach (var course in ModuleCatalog.Courses) course.Progress.UnlockAll = value;
+                Lessons.Story.StoryMode.Progress.UnlockAll = value;
                 Debug.Log($"[FeelTheMath] Every unit open: {value}");
             }
         }
+
+        /// <summary>No locks: from the menu, or from the scene in a testing build.</summary>
+        public bool EveryUnitOpen => unlockAllUnits || EverythingOpen;
 
         /// <summary>The course on the course map (Pre-calculus, Calculus 1, ...). Kept while the app runs; -1 until the menu has picked one.</summary>
         private static int _courseIndex = -1;
@@ -227,7 +232,7 @@ namespace FeelTheMath.Core
                 Draw.Fit(summary, module.Summary, tileWidth, 0.025f, 0.022f, maxLines: 4);
             }
             y -= (modules.Count + 1) / 2 * tileHeight;
-            Draw.Text(_menuRoot, "Coming next", new Vector3(lx, y, -0.01f), 0.028f, Palette.Muted, TextAnchor.MiddleLeft);
+            Draw.Text(_menuRoot, "3D lessons coming next", new Vector3(lx, y, -0.01f), 0.028f, Palette.Muted, TextAnchor.MiddleLeft);
             var subjects = new List<string>();
             foreach (var r in ModuleCatalog.Roadmap) subjects.Add(r.Subject);
             Draw.Text(_menuRoot, Draw.Wrap(string.Join(", ", subjects), 52), new Vector3(lx, y - 0.035f, -0.01f), 0.026f, Palette.Text, TextAnchor.UpperLeft);
@@ -342,7 +347,8 @@ namespace FeelTheMath.Core
 
         // ---------------------------------------------------------------- lesson flow
 
-        public void StartModule(ILessonModule module)
+        /// <param name="step">Where to begin, for a lesson the learner comes back to.</param>
+        public void StartModule(ILessonModule module, int step = 0)
         {
             Debug.Log($"[FeelTheMath] Starting module {module.Id}");
             KeepPage();
@@ -351,7 +357,13 @@ namespace FeelTheMath.Core
             _module = module;
             _steps = module.CreateSteps();
             _index = -1;
-            GoTo(0);
+            GoTo(Mathf.Clamp(step, 0, _steps.Count - 1));
+        }
+
+        /// <summary>Out of the lesson, to the page it was opened from.</summary>
+        private void Leave()
+        {
+            if (_module is ILeadsBack page) page.Leave(); else ShowMenu();
         }
 
         private LessonStep Current => _steps != null && _index >= 0 && _index < _steps.Count ? _steps[_index] : null;
@@ -371,7 +383,7 @@ namespace FeelTheMath.Core
             if (step == null) return;
             if (step.OnNextPressed()) return;
             if (!CanGoForward(step)) return;
-            if (_index >= _steps.Count - 1) { ShowMenu(); return; }
+            if (_index >= _steps.Count - 1) { Leave(); return; }
             GoTo(_index + 1);
         }
 
@@ -379,7 +391,7 @@ namespace FeelTheMath.Core
         {
             var step = Current;
             if (step == null || step.LocksNavigation) return;
-            if (_index <= 0) { ShowMenu(); return; }
+            if (_index <= 0) { Leave(); return; }
             GoTo(step.BackTo >= 0 ? step.BackTo : _index - 1);
         }
 

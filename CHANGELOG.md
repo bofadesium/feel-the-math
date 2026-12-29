@@ -2,12 +2,35 @@
 
 Newest first.
 
-## Unreleased
+## Unreleased: Story mode, and fixes for judges
+
+### The Dark Observatory
+
+- **Story mode**, first on the menu, has nine courses in three difficulties. **Easy** needs 70% on every exam and gives 5 passes
+  per topic: Pre-calculus, Statistics, Calculus 1. **Medium** needs 80% and gives 4: Calculus 2, Calculus 3, Linear Algebra 1.
+  **Hard** needs 90% and gives 3: Linear Algebra 2, Differential Equations, Applied Electromagnetism.
+- **Three exams per topic**, taken whenever you like: 10 multiple-choice questions, 10 short answers, and a verbal exam before the
+  class. Pass all three and the next topic opens. A new try asks other questions.
+- **Passes:** a failed exam uses one up. Without one left, the topic starts over with new ones.
+- **Credits:** 10 for every right answer, in practice and in exams. A hint costs 30.
+- **50 minutes of studying, 10 minutes of doodling:** a clock runs while you study. When it is up, **Next** leads to the doodle
+  board, with six chalks, an eraser, mirrors and undo.
+- **A 3D observatory** on the bench shows your progress: each finished course repairs one of its nine parts.
+
+### New courses
+
+- **Pre-calculus is complete:** units 2 to 6 are functions and graphs, algebra, polynomials and rationals, exponentials and logs,
+  and trig. The Calc 1 readiness check now has 18 questions, and it opens when all six units are mastered.
+- **Statistics, Calculus 3, Linear Algebra 1 and 2, Differential Equations and Applied Electromagnetism**, in story mode.
+- `x^2y` is now read as x² times y.
+- Not tried yet: a real headset, and real learners.
+
+### Fixes
 
 - **B no longer throws work away.** In the PICO Emulator the space bar is B. It could leave **Teach the class** in the middle
   of an explanation, or a quiz or unit test before the score. Now B says how to leave instead, and the **Back** button on
   the panel (**End here** in Teach the class) still does.
-- **Open every unit**, a new button at the bottom left of the menu, opens every unit, unit test and final exam without
+- **Open every unit**, a new button at the bottom left of the menu, opens every unit, unit test, final exam and story topic without
   passing the tests before them. Pressing it again locks them. Scores stay as they are.
 - **The class understands textbook answers.** "The derivative of the outside times the derivative of the inside" used to get no
   idea across. The model that listens was trained again with sentences like that (`Tools~/ExplainModel/textbook.py`).

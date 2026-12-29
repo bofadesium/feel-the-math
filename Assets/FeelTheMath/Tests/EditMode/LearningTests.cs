@@ -48,6 +48,20 @@ namespace FeelTheMath.Tests
             Assert.AreEqual(Math.Exp(-2 * x), Eval("e^(-2x)", x), 1e-12);
             Assert.AreEqual(x * x * Math.Exp(x), Eval("x^2e^x", x), 1e-12, "x^2e^x is x^2 * e^x");
             Assert.AreEqual(3 * Math.Exp(3 * x), Eval("3e^(3x)", x), 1e-12);
+            Assert.AreEqual(Math.Pow(x, 2 * x), Eval("x^2x", x), 1e-12, "the same variable stays in the exponent");
+        }
+
+        [Test]
+        public void AnotherVariableAfterAPowerIsANewFactor()
+        {
+            var at = new Dictionary<string, double> { ["x"] = 0.4, ["y"] = 1.7, ["t"] = 2.5 };
+            double x = 0.4, y = 1.7, t = 2.5;
+            Assert.AreEqual(x * x * y, MathExpression.Parse("x^2y").Evaluate(at), 1e-12);
+            Assert.AreEqual(3 * x * x * y * y, MathExpression.Parse("3x^2y^2").Evaluate(at), 1e-12);
+            Assert.AreEqual(3 * x * x * y * y, MathExpression.Parse("3x^2 y^2").Evaluate(at), 1e-12);
+            Assert.AreEqual(y / x, MathExpression.Parse("x^-1y").Evaluate(at), 1e-12);
+            Assert.AreEqual((x + y) * (x + y) * t, MathExpression.Parse("(x+y)^2t").Evaluate(at), 1e-12);
+            Assert.AreEqual(Math.Pow(2, 3 * t), MathExpression.Parse("2^3t").Evaluate(at), 1e-12, "a number has no variable of its own");
         }
 
         [Test]

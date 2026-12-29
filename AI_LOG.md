@@ -585,3 +585,30 @@ merge the teammate's branch into `main`.
 7. Took the README's pictures again, in the emulator. The old ones showed the room from before the lecture hall.
 8. Tests: 521 of 521 pass in the Unity Editor, and 442 of them also run without Unity.
 9. Not tested: a real headset, so nobody knows yet how the ride feels.
+
+## Session — 2026-12-27: story mode
+
+**Developer prompt:** "Let us gamify the experience. Make a story mode with an easy, medium, and hard difficulty, and each difficulty
+depends on the grade that you must reach to go to the next level. Easy is a 70, Medium is an 80, and Hard is 90. ..." The prompt goes
+on to name the courses of each difficulty, 5, 4 and 3 passes for failed exams, credits that buy hints, 50 minutes of studying and 10 of
+doodling, unlimited time to study, and three exams: multiple choice, short answers, and a verbal one.
+
+**What the agent did:**
+
+1. Filled the gaps in the rules, each with a default that is easy to change: every exam needs the grade on its own; passes belong to a
+   topic and are shared by its three exams; without one left, the topic starts over; a right answer earns 10 credits and a hint costs
+   30; the three difficulties are open from the start, and the topics inside a course open one by one.
+2. Wrote 39 topics: units 2 to 6 of Pre-calculus, and Statistics, Calculus 3, Linear Algebra 1 and 2, Differential Equations and
+   Applied Electromagnetism. A second calculation in the tests checks the answers.
+3. Wrote a scene, a page of words and the verbal questions for all 54 topics, and a listener that finds key ideas by their words. It was
+   tuned and tested with answers that the agent had written itself, which says little about real learners.
+4. Built the screens: the map with a 3D observatory, a page per course and per topic, the lessons, the three exams and the doodle board.
+5. Let Unity draw 50 of those screens and looked at them. That showed a grade that touched the word beside it, a definition given
+   twice, and "Right!" followed by "Correct!".
+6. Wrote tests that play the story through its buttons and open every question of every course on the board. They found results of long
+   verbal exams that ran into the buttons below them. That is fixed.
+7. Played it in the PICO Emulator with the pointer: a lesson, practice, a hint, a failed exam, a multiple-choice exam passed with 10 of
+   10, a question of the verbal exam answered out loud by a computer voice, a drawing, the break after 50 minutes (the clock was moved
+   forward), and an observatory with all nine parts repaired. It ran at 50 to 60 frames per second.
+8. Made a vertical demo video from those recordings.
+9. Not tested: a real headset, real voices, and learners. Nobody has played a whole course from start to end.

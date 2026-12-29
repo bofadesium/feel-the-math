@@ -33,7 +33,7 @@ namespace FeelTheMath.Lessons.Teaching
         public Action<int> OnCard;
 
         private readonly Transform _stand, _box, _keys, _cards;
-        private readonly TextMesh _words, _prompt, _status, _hint, _understood, _understoodTitle, _plain;
+        private readonly TextMesh _heading, _words, _prompt, _status, _hint, _understood, _understoodTitle, _plain;
         private readonly WorldButton _speak, _type, _pick, _source, _done, _end;
         private readonly WorldButton[] _suggested = new WorldButton[5], _sentences = new WorldButton[MaxCards];
         private readonly Transform _boxBack;
@@ -45,7 +45,9 @@ namespace FeelTheMath.Lessons.Teaching
         /// <param name="parent">The step's own root.</param>
         /// <param name="place">Where the learner stands and which way they look, in the parent's space.</param>
         /// <param name="eyes">How high their eyes are.</param>
-        public Lectern(LessonContext ctx, Transform parent, Pose place, float eyes, string title)
+        /// <param name="help">The button for help: back to the source, or a hint.</param>
+        /// <param name="sentences">False leaves out the ready sentences.</param>
+        public Lectern(LessonContext ctx, Transform parent, Pose place, float eyes, string title, string help = "Back to the source", bool sentences = true)
         {
             var palette = ctx.Palette;
             Root = new GameObject("Console").transform;
@@ -62,8 +64,8 @@ namespace FeelTheMath.Lessons.Teaching
             float top = height - 0.12f;
             Draw.Boxes(_stand, palette.Lit(Palette.Wood), (new Vector3(0, top / 2, 0), new Vector3(0.42f, top, 0.16f)), (new Vector3(0, 0.02f, 0), new Vector3(0.6f, 0.04f, 0.34f)));
 
-            var heading = Draw.Text(Root, "", new Vector3(LeftX, 0.224f, -0.004f), 0.028f, Palette.Highlight, TextAnchor.MiddleLeft);
-            Draw.Fit(heading, title, 1.4f, 0.028f, 0.02f, maxLines: 1);
+            _heading = Draw.Text(Root, "", new Vector3(LeftX, 0.224f, -0.004f), 0.028f, Palette.Highlight, TextAnchor.MiddleLeft);
+            Heading = title;
             _end = WorldButton.Create(Root, "End here", new Vector3(0.735f, 0.222f, -0.008f), new Vector2(0.19f, 0.042f), palette, () => OnEnd?.Invoke(), 0.018f);
 
             WorldButton Left(string label, float y, float h, Action press) =>
@@ -71,7 +73,8 @@ namespace FeelTheMath.Lessons.Teaching
             _speak = Left("Speak", 0.158f, 0.066f, () => OnWay?.Invoke(Way.Speak));
             _type = Left("Keyboard", 0.082f, 0.066f, () => OnWay?.Invoke(Way.Keys));
             _pick = Left("Ready sentences", 0.006f, 0.066f, () => OnWay?.Invoke(Way.Cards));
-            _source = Left("Back to the source", -0.092f, 0.066f, () => OnSource?.Invoke());
+            _pick.SetVisible(sentences);
+            _source = Left(help, -0.092f, 0.066f, () => OnSource?.Invoke());
             _done = Left("I'm done", -0.195f, 0.085f, () => OnDone?.Invoke());
 
             _hint = Draw.Text(Root, "", new Vector3(LeftX, -0.1385f, -0.003f), 0.0155f, Palette.Highlight, TextAnchor.MiddleLeft);
@@ -141,6 +144,8 @@ namespace FeelTheMath.Lessons.Teaching
             _status.gameObject.SetActive(way != Way.Keys);
             Label();
         }
+
+        public string Heading { set => Draw.Fit(_heading, value, 1.4f, 0.028f, 0.02f, maxLines: 1); }
 
         public bool Listening { set { _listening = value; Label(); } }
 
@@ -212,6 +217,15 @@ namespace FeelTheMath.Lessons.Teaching
             Draw.Fit(_plain, string.Join("\n", technical.Take(2).Select(t => $"New to \"{t.word}\"? Say \"{t.plain}\".")), RightWidth, SmallLetters, 0.013f, maxTall: y - tall - 0.018f - BoxBottom);
         }
 
+        /// <summary>The same column in an exam, which doesn't say how it is going: a title, and anything the learner may know.</summary>
+        public void Aside(string title, string text, Color color)
+        {
+            _understoodTitle.text = title;
+            _plain.text = "";
+            _understood.color = color;
+            Draw.Fit(_understood, text, RightWidth, SmallLetters, 0.013f, maxTall: BoxTop - 0.045f - BoxBottom);
+        }
+
         /// <summary>The sentences to pick from; the picked ones are green, numbered in the order they were picked.</summary>
         public void Sentences(IReadOnlyList<string> cards, IReadOnlyList<int> picked)
         {
@@ -239,7 +253,10 @@ namespace FeelTheMath.Lessons.Teaching
         public void Done(string label, bool usable, bool enough) { _done.Label = label; _done.Interactable = usable; _done.Ready = enough; }
 
         /// <summary>Shows the way back to the source; green when that would help now.</summary>
-        public void Source(bool visible, bool helps) { _source.SetVisible(visible); _source.Ready = helps; }
+        public void Source(bool visible, bool helps, bool usable = true) { _source.SetVisible(visible); _source.Ready = helps; _source.Interactable = usable; }
+
+        /// <summary>What the small button at the top right does.</summary>
+        public string EndLabel { set => _end.Label = value; }
 
         /// <summary>Only the big button stays: the class has no more questions.</summary>
         public void Close(string label)

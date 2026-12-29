@@ -219,22 +219,30 @@ namespace FeelTheMath.Learning
             private Node ParsePower()
             {
                 var b = ParsePrimary();
-                if (Peek.Is(Kind.Op, "^")) { Next(); return new Binary('^', b, ParseExponent()); }
+                if (Peek.Is(Kind.Op, "^")) { Next(); return new Binary('^', b, ParseExponent(b)); }
                 return b;
             }
 
             // exponent := ('-' | '+') exponent | primary [variable] ('^' exponent)?
             // "e^2x" reads as e^(2x) and "e^-x" as e^(-x), the way people mean them when typing on one line.
-            private Node ParseExponent()
+            // But "x^2y" is x^2 times y: after a power of one variable, another variable starts a new factor.
+            private Node ParseExponent(Node of = null)
             {
-                if (Peek.Is(Kind.Op, "-")) { Next(); return new Negate(ParseExponent()); }
-                if (Peek.Is(Kind.Op, "+")) { Next(); return ParseExponent(); }
+                if (Peek.Is(Kind.Op, "-")) { Next(); return new Negate(ParseExponent(of)); }
+                if (Peek.Is(Kind.Op, "+")) { Next(); return ParseExponent(of); }
                 var first = Peek;
                 var e = ParsePrimary();
-                if (first.Kind == Kind.Number && Peek.Kind == Kind.Variable)
+                if (first.Kind == Kind.Number && Peek.Kind == Kind.Variable && !StartsNewFactor(of, Peek.Text))
                     e = new Binary('*', e, ParsePrimary());
                 if (Peek.Is(Kind.Op, "^")) { Next(); e = new Binary('^', e, ParseExponent()); }
                 return e;
+            }
+
+            private static bool StartsNewFactor(Node of, string variable)
+            {
+                var own = new HashSet<string>();
+                of?.Collect(own);
+                return own.Count > 0 && !own.Contains(variable);
             }
 
             private Node ParsePrimary()

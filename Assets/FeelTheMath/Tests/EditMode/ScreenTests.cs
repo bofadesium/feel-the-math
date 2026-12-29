@@ -8,6 +8,7 @@ using FeelTheMath.Learning.Graphing;
 using FeelTheMath.Lessons.Calc1;
 using FeelTheMath.Lessons.Graphing;
 using FeelTheMath.Lessons.RealWorld;
+using FeelTheMath.Lessons.Story;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -35,6 +36,7 @@ namespace FeelTheMath.Tests
             _app = new GameObject("App").AddComponent<FeelTheMathApp>();
             Call(_app, "Awake");
             _ctx = Get<LessonContext>(_app, "_ctx");
+            NewStory();
             _problems.Clear();
         }
 
@@ -42,6 +44,8 @@ namespace FeelTheMath.Tests
         public void ClearRoom()
         {
             PlayerInput.TextEntryActive = false;
+            StoryMode.Progress = null;   // the learner's own again
+            if (_app == null) return;   // a test without a room
             Object.DestroyImmediate(_app.gameObject);
             Object.DestroyImmediate(_ctx.Head.root.gameObject);
         }
@@ -149,6 +153,17 @@ namespace FeelTheMath.Tests
             Assert.IsFalse(practice.OnBackPressed(), "nothing typed yet");
             Get<QuestionView>(practice, "_view").Pad.SetText("2");
             Assert.IsTrue(practice.OnBackPressed());
+
+            // Story mode wraps its pages, so go there the way a learner does.
+            var topic = AllTopics.First(t => t.Unit.Sections[0].Practice[0].IsTyped);
+            Go(() => StoryMode.Study(topic, 1));
+            var page = Page;
+            var inner = Get<LessonStep>(page, "_page");
+            Assert.IsInstanceOf<StoryPracticeStep>(inner);
+            Assert.IsFalse(page.OnBackPressed(), "nothing typed yet in story mode");
+            Get<QuestionView>(inner, "_view").Pad.SetText("2");
+            Assert.IsTrue(page.OnBackPressed(), "story mode keeps a typed answer");
+            StringAssert.Contains("Point at Back", page.Hint);
             NoProblems();
         }
 
@@ -168,10 +183,11 @@ namespace FeelTheMath.Tests
                 Wipe();   // the menu draws itself again
                 press();
                 Assert.IsTrue(ModuleCatalog.Courses.All(c => c.Progress.IsUnlocked(c.UnitCount) && c.Progress.IsExamUnlocked));
+                Assert.IsTrue(AllTopics.All(StoryMode.Progress.IsOpen), "story mode, too");
                 press = Button("Lock units again").OnPress;
                 Wipe();
                 press();
-                Assert.IsTrue(ModuleCatalog.Courses.All(c => !c.Progress.UnlockAll));
+                Assert.IsTrue(ModuleCatalog.Courses.All(c => !c.Progress.UnlockAll) && !StoryMode.Progress.UnlockAll);
                 Assert.IsNotNull(Button("Open every unit"));
             }
             finally
@@ -849,8 +865,8 @@ namespace FeelTheMath.Tests
                             .Where(l => l != "Delete" && l != "Clear" && l != "Speak" && l != "Submit").OrderByDescending(l => l.Length).ToList();
             var problems = new List<string>();
             int count = 0;
-            foreach (var course in Courses())
-                foreach (var q in course.Content.AllQuestions.Where(q => q.IsTyped))
+            foreach (var unit in Courses().SelectMany(c => c.Content.Units).Concat(AllTopics.Select(t => t.Unit)).Distinct())
+                foreach (var q in unit.AllQuestions.Where(q => q.IsTyped))
                 {
                     count++;
                     Press(pad, "Clear");
@@ -869,7 +885,7 @@ namespace FeelTheMath.Tests
                     if (left.Length > 0) problems.Add($"{q.Id}: no key for \"{left}\" in {q.Answer.Display}");
                     else if (!q.Answer.Check(pad.Text).Correct) problems.Add($"{q.Id}: {q.Answer.Display} typed as {pad.Text} is marked wrong");
                 }
-            Assert.Greater(count, 200);
+            Assert.Greater(count, 1000);
             Assert.IsEmpty(problems, string.Join("\n", problems));
             pad.Dispose();
         }
