@@ -11,6 +11,9 @@ You need Windows, [uv](https://docs.astral.sh/uv/), [Ollama](https://ollama.com)
     .\Tools~\ClassVoice\start.ps1 -Setup     # once
     .\Tools~\ClassVoice\start.ps1            # whenever you play; leave the window open
 
+The setup takes about 1.7 GB on disk, and the first start fetches the recognizer, a voice (about 250 MB) and a small
+model that hears when you talk. Ollama has to be running.
+
 Then open a concept in Teach the class. When the server is there, the class says hello out loud. `-Model`, `-Listener` and
 `-Voice` choose other models and another voice.
 

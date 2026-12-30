@@ -642,4 +642,10 @@ explain a concept to the class."
 3. Tried three language models as the student. The first instructions made the smallest one give the answer away when it should only say hello;
    examples in place of rules, and less randomness, fixed that.
 4. The EditMode tests didn't compile since the last merges. They do again.
-5. Not tested yet: the real speech-to-speech server, the PICO Emulator, a headset, and real voices.
+5. Tested with the real server in the PICO Emulator, with a computer voice as the learner and the PC's microphone off: hello, an
+   explanation, a question about it, a vague answer that the student didn't accept, a good answer, thanks, and the result. The
+   text arrives about 0.7 s after the voice stops, and the student starts to talk about a second after being asked. Without the
+   server the same lesson ran as before.
+6. The real server and model changed three things: the examples became turns of the conversation, `base` replaced `small.en` as the
+   recognizer because it is three times as fast on the CPU, and a student now says thank you with the whole idea, in a sentence.
+7. Not tested yet: a headset, a real voice, and any concept other than derivatives with the real server.

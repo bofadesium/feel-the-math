@@ -139,7 +139,8 @@ namespace FeelTheMath.Lessons.Teaching
                 About("the top number is the slices you eat", "Can the top number be bigger than the bottom one?"), "So the top is what I eat. Can the top number be bigger than the bottom one?",
                 Again("um you just count them", "Why do the slices have to be the same size?"), "Hmm, you said to just count them. But why do the slices have to be the same size?",
                 Aloud("What is a fraction? Please tell us in plain words."), "What is a fraction? Please tell us in plain words.",
-                Clear("the bottom number is how many slices the whole pizza has"), "Oh, how many slices the whole pizza has! Now I get it. Thank you!",
+                Clear("the bottom number is how many slices the whole pizza has"), "Oh, so the bottom number is how many slices the whole pizza has! Now I get it. Thank you!",
+                Clear("you cut both pizzas into the same slices and then you count them"), "Oh, so I cut both pizzas the same way, and then I count! That makes sense. Thank you!",
                 Unclear("you just do it like that"), "I'm still a little lost, but thank you for explaining it to us!",
             };
 
@@ -155,7 +156,7 @@ namespace FeelTheMath.Lessons.Teaching
         private static string About(string said, string question) => $"Teacher said: \"{said}\"\nQuestion to ask: {question}";
         private static string Again(string said, string question) => $"Teacher said: \"{said}\"\nThe student asked this before and is still puzzled. Start with \"Hmm\".\nQuestion to ask: {question}";
         private static string Aloud(string text) => $"Read this out loud, word for word: {text}";
-        private static string Clear(string said) => $"Teacher said: \"{said}\"\nThe student understands it now, says which words of the teacher helped, and says thank you. No question.";
+        private static string Clear(string said) => $"Teacher said: \"{said}\"\nThe student understands it now, repeats the idea in one short sentence, and says thank you. No question.";
         private static string Unclear(string said) => $"Teacher said: \"{said}\"\nThe class is over. Some of it is still not clear to the student, who says so kindly and says thank you. No question.";
 
         /// <summary>Exactly this.</summary>
