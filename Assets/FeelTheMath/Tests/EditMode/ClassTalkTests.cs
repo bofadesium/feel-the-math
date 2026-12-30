@@ -151,10 +151,11 @@ namespace FeelTheMath.Tests
         {
             string words = ""; int done = 0; var sound = new List<float>();
             _server.ReplyWords = w => words += w; _server.ReplyDone = _ => done++; _server.ReplySound = s => sound.AddRange(s);
-            _server.Ask("you", "one \"quoted\"\nline");
+            _server.Ask("you", new[] { "one \"quoted\"\nline" });
             StringAssert.Contains("one \\\"quoted\\\"\\nline", _line.LastAsked);
-            _server.Ask("you", "two");   // before the server has begun the first
+            _server.Ask("you", new[] { "two", "three", "four" });   // before the server has begun the first
             Assert.AreEqual(1, _line.Sent.Count(s => s.Contains("response.cancel")));
+            StringAssert.Contains("{\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"three\"}]}", _line.LastAsked);
             _line.Begins("a"); _line.Speaks("a", "old"); _line.Ends("a", "cancelled");
             _line.Answers("b", "new");
             _server.Tick();

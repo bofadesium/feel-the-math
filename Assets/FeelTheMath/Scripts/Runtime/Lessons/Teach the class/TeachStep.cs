@@ -23,7 +23,7 @@ namespace FeelTheMath.Lessons.Teaching
         private enum Then { Nothing, Grade, End }
 
         /// <summary>In a conversation, a pause this long (seconds) ends an answer. An explanation may have longer ones.</summary>
-        private const float AnswerPause = 1.8f;
+        private const float AnswerPause = 1.2f;   // after the server has written it down, which takes about 0.7 s
         private const string OneMoment = "One moment...";
 
         private const string NewHere = "Please explain it in plain words. None of us has had calculus.";

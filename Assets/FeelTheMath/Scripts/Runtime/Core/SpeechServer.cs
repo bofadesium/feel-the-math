@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Concurrent;
+using System.Collections.Generic;
 using System.IO;
 using System.Net.WebSockets;
 using System.Text;
@@ -81,14 +82,17 @@ namespace FeelTheMath.Core
 
         /// <summary>Has the language model say something out loud, in place of what it is saying now.</summary>
         /// <param name="who">Who it is, and how it speaks.</param>
-        /// <param name="what">What has been said, and what to say now. It knows nothing else: every reply starts afresh.</param>
-        public void Ask(string who, string what)
+        /// <param name="turns">A conversation to go on with, in turns: somebody else's words, its own, somebody else's... It knows nothing else: every reply starts afresh.</param>
+        public void Ask(string who, IReadOnlyList<string> turns)
         {
             Hush();
             _waiting++;
             _wanted = true;
-            _line.Send("{\"type\":\"response.create\",\"response\":{\"conversation\":\"none\",\"instructions\":" + Quote(who) +
-                       ",\"input\":[{\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":" + Quote(what) + "}]}]}}");
+            var b = new StringBuilder("{\"type\":\"response.create\",\"response\":{\"conversation\":\"none\",\"instructions\":").Append(Quote(who)).Append(",\"input\":[");
+            for (int i = 0; i < turns.Count; i++)
+                b.Append(i == 0 ? "" : ",").Append("{\"type\":\"message\",\"role\":\"").Append(i % 2 == 0 ? "user" : "assistant")
+                 .Append("\",\"content\":[{\"type\":\"").Append(i % 2 == 0 ? "input_text" : "output_text").Append("\",\"text\":").Append(Quote(turns[i])).Append("}]}");
+            _line.Send(b.Append("]}}").ToString());
         }
 
         /// <summary>Drops the reply that is on its way. <see cref="ReplyDone"/> isn't called for it.</summary>

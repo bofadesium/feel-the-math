@@ -61,7 +61,7 @@ namespace FeelTheMath.Lessons.Teaching
             _waited = _lasts = 0;
             _voice.Begin(from, pitch);
             _show("...");
-            _server.Ask(prompt.Who, prompt.What);
+            _server.Ask(Student, prompt.Turns);
         }
 
         /// <summary>The student stops talking. The bubble gets the plain words when theirs weren't complete.</summary>
@@ -122,37 +122,47 @@ namespace FeelTheMath.Lessons.Teaching
 
         // ---------------------------------------------------------------- what the language model is told
 
-        // Written for a small model (Nemotron 3 Nano 4B): it follows examples better than rules, and loses the question when it has to
-        // keep many things in mind.
-
-        /// <summary>Who speaks and how, and what about.</summary>
-        public readonly struct Prompt
-        {
-            public readonly string Who, What;
-            public Prompt(string who, string what) { Who = who; What = what; }
-        }
+        // Written for a small model (Nemotron 3 Nano 4B). The server puts some 400 words of its own rules around the instructions, and a
+        // small model then forgets most of them. What it does follow is how the conversation went so far, so the examples are turns of it.
 
         private const string Student =
             "You play a friendly sixteen-year-old student who is talking to the person teaching the class. You write only the words the student says out loud: " +
-            "plain everyday English, at most thirty words. You always speak to the teacher as \"you\". You have never had calculus, so you never explain anything and never answer a question yourself.\n\n" +
-            "Example 1\nTeacher said: \"a fraction is like cutting a pizza into equal slices\"\nQuestion to ask: What does the bottom number tell me?\n" +
-            "Student: Pizza slices, that helps! But what does the bottom number tell me?\n\n" +
-            "Example 2\nTeacher said: \"um you just count them\"\nQuestion to ask: Why do the slices have to be the same size?\n" +
-            "Student: You said to just count them, hmm. Why do the slices have to be the same size, though?";
+            "plain everyday English, at most thirty words. You always speak to the teacher as \"you\". You have never had calculus, so you never explain anything and never answer a question yourself.";
+
+        /// <summary>What a student is to say: the examples, then the task.</summary>
+        public readonly struct Prompt
+        {
+            private static readonly string[] Examples =
+            {
+                About("a fraction is like cutting a pizza into equal slices", "What does the bottom number tell me?"), "Pizza slices, that helps! But what does the bottom number tell me?",
+                About("you share the slices so that everybody gets the same", "What if there are more people than slices?"), "Okay, everybody gets the same! What if there are more people than slices?",
+                About("the top number is the slices you eat", "Can the top number be bigger than the bottom one?"), "So the top is what I eat. Can the top number be bigger than the bottom one?",
+                Again("um you just count them", "Why do the slices have to be the same size?"), "Hmm, you said to just count them. But why do the slices have to be the same size?",
+                Aloud("What is a fraction? Please tell us in plain words."), "What is a fraction? Please tell us in plain words.",
+                Clear("the bottom number is how many slices the whole pizza has"), "Oh, how many slices the whole pizza has! Now I get it. Thank you!",
+                Unclear("you just do it like that"), "I'm still a little lost, but thank you for explaining it to us!",
+            };
+
+            public readonly string[] Turns;
+            public Prompt(string task)
+            {
+                Turns = new string[Examples.Length + 1];
+                Examples.CopyTo(Turns, 0);
+                Turns[Examples.Length] = task;
+            }
+        }
+
+        private static string About(string said, string question) => $"Teacher said: \"{said}\"\nQuestion to ask: {question}";
+        private static string Again(string said, string question) => $"Teacher said: \"{said}\"\nThe student asked this before and is still puzzled. Start with \"Hmm\".\nQuestion to ask: {question}";
+        private static string Aloud(string text) => $"Read this out loud, word for word: {text}";
+        private static string Clear(string said) => $"Teacher said: \"{said}\"\nThe student understands it now, says which words of the teacher helped, and says thank you. No question.";
+        private static string Unclear(string said) => $"Teacher said: \"{said}\"\nThe class is over. Some of it is still not clear to the student, who says so kindly and says thank you. No question.";
 
         /// <summary>Exactly this.</summary>
-        public static Prompt Read(string text) => new Prompt("You read text out loud. Answer with exactly the text you are given, word for word, and nothing else.", text);
-
-        public static Prompt AskAbout(string said, string question) =>
-            new Prompt(Student, $"Teacher said: \"{said}\"\nQuestion to ask: {question}\nStudent:");
-
-        public static Prompt AskAgain(string said, string question) =>
-            new Prompt(Student, "The student has asked this before and is still puzzled by what the teacher said, so they start with \"Hmm\" and ask again.\n" +
-                                $"Teacher said: \"{said}\"\nQuestion to ask: {question}\nStudent:");
-
-        public static Prompt Thank(string said, bool all) =>
-            new Prompt(Student, $"Teacher said: \"{said}\"\n" + (all ? "The student understands it now, says which words of the teacher helped, and says thank you."
-                : "The class is over. Some of it is still not clear to the student, who says so kindly and says thank you.") + " No question.\nStudent:");
+        public static Prompt Read(string text) => new Prompt(Aloud(text));
+        public static Prompt AskAbout(string said, string question) => new Prompt(About(said, question));
+        public static Prompt AskAgain(string said, string question) => new Prompt(Again(said, question));
+        public static Prompt Thank(string said, bool all) => new Prompt(all ? Clear(said) : Unclear(said));
 
         public void Dispose()
         {
