@@ -74,8 +74,9 @@ namespace FeelTheMath.Tests
 
         private static void Soon(Func<bool> what, string message)
         {
-            for (int i = 0; i < 500 && !what(); i++) Thread.Sleep(10);
-            Assert.IsTrue(what(), message);
+            bool so = what();   // asked again, it could be different: the other thread goes on
+            for (int i = 0; i < 500 && !so; i++) { Thread.Sleep(10); so = what(); }
+            Assert.IsTrue(so, message);
         }
 
         [Test]

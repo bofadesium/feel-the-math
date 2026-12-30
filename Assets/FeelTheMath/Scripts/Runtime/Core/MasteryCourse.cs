@@ -69,15 +69,17 @@ namespace FeelTheMath.Core
 
         private string UnitTestMessage(Unit unit, int correct, int total)
         {
-            bool wasMastered = Progress.IsMastered(unit.Number);
+            bool wasMastered = Progress.IsMastered(unit.Number), last = unit.Number == UnitCount;
+            bool nextWasOpen = !last && Progress.IsUnlocked(unit.Number + 1), examWasOpen = Progress.IsExamUnlocked;   // both open with "Open every unit"
             var r = Progress.RecordUnitTest(unit.Number, correct, total);
             int needed = (int)Math.Ceiling(CourseProgress.MasteryPercent / 100.0 * total - 1e-9);
+            if (r.Passed && !wasMastered && Progress.MasteredCount == UnitCount) return $"Unit mastered! That's every unit, so the {ChallengeName} (final exam) is {(examWasOpen ? "next" : "now unlocked")}.";
+            if (r.Passed && !wasMastered && (last || nextWasOpen)) return $"Unit {unit.Number} mastered! That makes {Progress.MasteredCount} of {UnitCount} units.";
             if (r.Passed && r.UnlockedNext) return $"Unit {unit.Number} mastered! Unit {unit.Number + 1}: {UnitLabel(unit.Number + 1)} is now unlocked.";
-            if (r.Passed && !wasMastered && unit.Number == UnitCount) return $"Unit mastered! That's every unit, so the {ChallengeName} (final exam) is now unlocked.";
             if (r.Passed) return $"Mastered again{(r.NewBest ? ", with a new best score" : "")}.";
             if (wasMastered) return $"You've already mastered this unit (best {Progress.BestTestPercent(unit.Number)}%), so it stays unlocked. This attempt: {r.Percent}%.";
             return $"Mastery needs {needed} of {total} ({CourseProgress.MasteryPercent}%). Review the sections you missed, then retake: each retake draws new questions." +
-                   (unit.Number < UnitCount ? $" Unit {unit.Number + 1} stays locked until then." : "");
+                   (!last && !nextWasOpen ? $" Unit {unit.Number + 1} stays locked until then." : "");
         }
 
         private sealed class UnitModule : ILessonModule
@@ -145,7 +147,7 @@ namespace FeelTheMath.Core
                         : $"You haven't taken the Unit {n} test yet. It needs {CourseProgress.MasteryPercent}% to master the unit.";
                 string next = p.IsMastered(n)
                     ? (n < _owner.UnitCount ? $"\n\nUp next: Unit {n + 1}, {_owner.UnitLabel(n + 1)}." :
-                        p.IsExamUnlocked ? $"\n\nEvery unit mastered: the {_owner.ChallengeName} is open on the menu." : "")
+                        p.MasteredCount == _owner.UnitCount ? $"\n\nEvery unit mastered: the {_owner.ChallengeName} is open on the menu." : "")
                     : "";
                 return status + next + _owner.ModelSummary(_unit) + $"\n\n{_owner.Title} progress: {p.MasteredCount} of {_owner.UnitCount} units mastered.\n\nPress Finish to go back to the menu.";
             }

@@ -42,6 +42,7 @@ namespace FeelTheMath.Lessons.Story
         private QuestionView _view;
         private readonly List<WorldButton> _grid = new List<WorldButton>();
         private WorldButton _next, _handIn, _leave, _buy;
+        private TextMesh _credits;
         private float _confirmUntil;
         private bool _sureToHandIn, _sureToLeave;
         private StoryResult _result;
@@ -134,12 +135,13 @@ namespace FeelTheMath.Lessons.Story
             _next.Interactable = _index < _items.Count - 1;
             _handIn = WorldButton.Create(c, HandInLabel, new Vector3(mid, y - 0.125f, -0.02f), new Vector2(0.46f, 0.105f), _ctx.Palette, HandIn, 0.03f);
             _buy = WorldButton.Create(c, $"Hint: {StoryRules.HintPrice} credits", new Vector3(mid, y - 0.28f, -0.02f), new Vector2(0.46f, 0.105f), _ctx.Palette, BuyHint, 0.03f);
-            Draw.Text(c, $"You have {StoryMode.Progress.Credits}.", new Vector3(mid, y - 0.36f, -0.01f), 0.025f, Palette.Muted);
+            _credits = Draw.Text(c, CreditsText, new Vector3(mid, y - 0.36f, -0.01f), 0.025f, Palette.Muted);
             _leave = WorldButton.Create(c, LeaveLabel, new Vector3(mid, y - 0.5f, -0.02f), new Vector2(0.46f, 0.085f), _ctx.Palette, LeaveExam, 0.026f);
             _sureToHandIn = _sureToLeave = false;
             Light();
         }
 
+        private static string CreditsText => $"You have {StoryMode.Progress.Credits}.";
         private const string HandInLabel = "Hand in", LeaveLabel = "Leave the exam";
 
         /// <summary>Which buttons are green, and whether a hint can be bought.</summary>
@@ -187,7 +189,16 @@ namespace FeelTheMath.Lessons.Story
                 item.CrossedOut.Add(wrong);
                 if (item.Picked == wrong) item.Picked = -1;
             }
-            Leave(() => Go(_index));   // draws the hint
+            // Finishing to listen would keep the page until the learner has checked the words, and the hint is paid for.
+            if (_view.Pad != null && _view.Pad.Listening)
+            {
+                _view.ShowFeedback("Hint: " + item.Hint, Palette.Highlight);
+                _credits.text = CreditsText;
+                Light();
+                return;
+            }
+            Save();
+            Go(_index);   // draws the hint
         }
 
         private void HandIn()

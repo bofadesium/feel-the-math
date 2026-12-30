@@ -380,6 +380,89 @@ namespace FeelTheMath.Tests
         }
         private const double TangentStep_A = 0, TangentStep_B = 6.2;
 
+        private void PushStick(LessonStep step, Vector2 stick, float seconds)
+        {
+            typeof(PlayerInput).GetProperty("Stick").SetValue(_ctx.Input, stick);
+            for (float t = 0; t < seconds; t += 1 / 72f) step.Tick(_ctx, 1 / 72f);
+            typeof(PlayerInput).GetProperty("Stick").SetValue(_ctx.Input, Vector2.zero);
+        }
+
+        [Test]
+        public void TheStickReachesTheLimitFromBothSides()
+        {
+            BuildRoom();
+            var step = Open(new LimitApproachStep());
+            PushStick(step, new Vector2(1, 0), 20);
+            Assert.IsTrue(step.Completed, step.Readout);
+            step = Open(new LimitApproachStep());
+            Set(step, "_x", 1.5);
+            PushStick(step, new Vector2(-1, 0), 20);
+            Assert.IsTrue(step.Completed, step.Readout);
+        }
+
+        [Test]
+        public void ATangentStepOpenedAgainStartsAgain()
+        {
+            BuildRoom();
+            var step = Open(new TangentStep());
+            PushStick(step, new Vector2(-1, 0), 1);
+            PushStick(step, new Vector2(1, 0), 5);
+            Assert.IsTrue(step.Completed);
+            Open(step);
+            PushStick(step, Vector2.zero, 0.1f);
+            Assert.IsFalse(step.Completed);
+        }
+
+        [Test]
+        public void HoldingTheStickKeepsTheListOfBlocks()
+        {
+            BuildRoom();
+            var step = Open(new IntegralStep());
+            PushStick(step, new Vector2(0, 1), 12);
+            Assert.IsTrue(step.Completed);
+            Assert.AreEqual(6, Get<List<string>>(step, "_history").Count, "2, 4, 8, 16, 32 and 64 blocks");
+        }
+
+        [Test]
+        public void TheSecantStaysOnTheGraphAtItsEnd()
+        {
+            BuildRoom();
+            var step = Open(new Lessons.Precalc.SecantStep(squeeze: false));
+            Set(step, "_p", Lessons.Precalc.SecantStep.XMax);
+            Set(step, "_q", Lessons.Precalc.SecantStep.XMax);
+            step.Tick(_ctx, 1 / 72f);
+            Assert.That(Get<double>(step, "_q"), Is.InRange(Lessons.Precalc.SecantStep.XMin, Lessons.Precalc.SecantStep.XMax - 0.04));
+        }
+
+        [Test]
+        public void TheMenuHasNoFinishButton()
+        {
+            BuildRoom();
+            _ctx.Panel.Next.Label = "Finish";
+            _app.ShowMenu();
+            Assert.AreEqual("Next >", _ctx.Panel.Next.Label);
+        }
+
+        [Test]
+        public void MasteringUnitsOutOfOrder()
+        {
+            var course = Courses().First();   // every unit is open
+            string Finish(int unit, int right) => (string)typeof(MasteryCourse).GetMethod("UnitTestMessage", Hidden).Invoke(course, new object[] { course.Content.Unit(unit), right, 10 });
+            int last = course.UnitCount;
+            StringAssert.DoesNotContain("every unit", Finish(last, 10));
+            StringAssert.DoesNotContain("locked", Finish(1, 0));
+            StringAssert.DoesNotContain("unlocked", Finish(1, 10));
+            for (int u = 2; u < last - 1; u++) Finish(u, 10);
+            StringAssert.Contains("every unit", Finish(last - 1, 10));
+
+            course = Courses().First();
+            course.Progress.UnlockAll = false;
+            StringAssert.Contains("Unit 2 stays locked", Finish(1, 0));
+            StringAssert.Contains("is now unlocked", Finish(1, 10));
+            for (int u = 2; u < last; u++) Finish(u, 10);
+            StringAssert.Contains("is now unlocked", Finish(last, 10));
+        }
+
         [Test]
         public void LongPanelTextShrinksToStayAboveTheButtons()
         {

@@ -22,7 +22,7 @@ namespace FeelTheMath.Lessons.Calc1
         private const float RiseLabelWidth = 0.15f;
         private double _x = 1.0, _m;
         private readonly SortedDictionary<int, double> _traced = new SortedDictionary<int, double>();
-        private readonly CoverageTracker _coverage = new CoverageTracker(A, B, 20);
+        private CoverageTracker _coverage = new CoverageTracker(A, B, 20);
         private bool _revealed;
 
         public override string Title => "The slope at a point";
@@ -44,6 +44,7 @@ namespace FeelTheMath.Lessons.Calc1
         {
             Completed = false; _revealed = false;
             _traced.Clear();
+            _coverage = new CoverageTracker(A, B, 20);
             _top = ctx.Board.AddPlot("Function", new Rect(0.07f, 0.5f, 0.86f, 0.46f), new Rect((float)A, -1.5f, (float)(B - A), 3.5f));
             _top.Axes("x", "f(x)", 1, 1);
             _top.Curve(F, Palette.Curve, 0.012f);

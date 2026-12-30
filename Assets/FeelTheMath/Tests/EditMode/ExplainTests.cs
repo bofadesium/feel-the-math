@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using FeelTheMath.Learning;
+using FeelTheMath.Learning.Story;
 using NUnit.Framework;
 
 namespace FeelTheMath.Tests
@@ -28,6 +29,19 @@ namespace FeelTheMath.Tests
         private static ExplainModel Model => _model ??= new ExplainModel(Json);
 
         // ---------------------------------------------------------------- the model
+
+        /// <summary>The verbal exam sells a hint about these ideas, too, so it must not give the whole sentence away.</summary>
+        [Test]
+        public void AHintAboutATrainedIdeaHasGaps()
+        {
+            foreach (var concept in Model.Concepts)
+            foreach (var idea in new TrainedPrompt(Model, concept).Ideas)
+            {
+                var words = idea.WithGaps.Split(' ');
+                int gaps = words.Count(w => w.StartsWith("____", StringComparison.Ordinal));
+                Assert.That(gaps * 10, Is.InRange(1, words.Length * 6), $"{concept.Id}: {idea.WithGaps}");
+            }
+        }
 
         [Test]
         public void ItHearsExactlyWhatThePythonOriginalHears()

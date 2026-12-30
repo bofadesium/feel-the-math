@@ -106,7 +106,7 @@ namespace FeelTheMath.Lessons.Precalc
                 if (_dragging == 0 && onPlot) _p = Snap(at.x);
                 if (_dragging == 1 && onPlot) _q = Snap(at.x);
                 _q = Math.Min(Math.Max(_q + input.Stick.x * 1.2 * dt, XMin), XMax);
-                if (Math.Abs(_q - _p) < 0.05) _q = _p + (_q >= _p ? 0.05 : -0.05);
+                if (Math.Abs(_q - _p) < 0.05) _q = _p + (_q >= _p && _p + 0.05 <= XMax || _p - 0.05 < XMin ? 0.05 : -0.05);
                 if (!Completed && Math.Abs(AverageRate) < 0.03 && Math.Abs(Gap) > 1) Completed = true;
             }
             Refresh(ctx);

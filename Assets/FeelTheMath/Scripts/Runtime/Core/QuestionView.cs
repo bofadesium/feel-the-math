@@ -67,7 +67,9 @@ namespace FeelTheMath.Core
             if (question.IsTyped)
             {
                 _order = Array.Empty<int>();
-                Pad = new AnswerPad(parent, new Vector3(layout.Left, y, -0.01f), ctx.Palette, submitLabel);
+                // "1,250" is one number, except where the answer is a list of them.
+                Func<string, string> preview = question.Answer.Kind == AnswerKind.NumberList ? null : text => AnswerPad.DefaultPreview(AnswerKey.WithoutThousands(text));
+                Pad = new AnswerPad(parent, new Vector3(layout.Left, y, -0.01f), ctx.Palette, submitLabel, preview);
                 Pad.Submitted += text => TextSubmitted?.Invoke(text);
                 if (layout.SideWidth > 0.2f)
                 {

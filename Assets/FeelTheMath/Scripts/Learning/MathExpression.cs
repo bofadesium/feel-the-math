@@ -61,8 +61,10 @@ namespace FeelTheMath.Learning
             public readonly Kind Kind;
             public readonly string Text;
             public readonly double Value;
-            public Token(Kind kind, string text, double value = 0) { Kind = kind; Text = text; Value = value; }
+            public Token(Kind kind, string text, double value = 0, bool spaced = false) { Kind = kind; Text = text; Value = value; Spaced = spaced; }
             public bool Is(Kind k, string text) => Kind == k && Text == text;
+            /// <summary>There was a space in front of it.</summary>
+            public readonly bool Spaced;
         }
 
         /// <summary>Function names, longest first so "arcsin" wins over "sin".</summary>
@@ -89,6 +91,7 @@ namespace FeelTheMath.Learning
                         if (s[i] == '.') dot = true;
                         i++;
                     }
+                    if (dot && i < s.Length && s[i] == '.') throw new FormatException("There is a number with two decimal points.");
                     var numText = s.Substring(start, i - start);
                     list.Add(new Token(Kind.Number, numText, double.Parse(numText, CultureInfo.InvariantCulture)));
                     continue;
@@ -97,12 +100,12 @@ namespace FeelTheMath.Learning
                 {
                     int start = i;
                     while (i < s.Length && char.IsLetter(s[i])) i++;
-                    SplitWord(s.Substring(start, i - start), list);
+                    SplitWord(s.Substring(start, i - start), list, start > 0 && char.IsWhiteSpace(s[start - 1]));
                     continue;
                 }
                 switch (c)
                 {
-                    case '+': case '-': case '*': case '/': case '^':
+                    case '+': case '-': case '*': case '/': case '^': case '!':
                         list.Add(new Token(Kind.Op, c.ToString())); break;
                     case '(': case '[': case '{':
                         list.Add(new Token(Kind.LParen, "(")); break;
@@ -139,7 +142,7 @@ namespace FeelTheMath.Learning
         }
 
         /// <summary>Splits a run of letters such as "xsinx" or "pie" into functions, constants and variables.</summary>
-        private static void SplitWord(string word, List<Token> list)
+        private static void SplitWord(string word, List<Token> list, bool spaced)
         {
             int i = 0;
             while (i < word.Length)
@@ -155,7 +158,7 @@ namespace FeelTheMath.Learning
                 if (c == 'e') { list.Add(new Token(Kind.Constant, "e", Math.E)); i++; continue; }
                 // Single letters are variables; C and c both mean the constant of integration.
                 string v = c == 'c' || c == 'C' ? "C" : c.ToString();
-                list.Add(new Token(Kind.Variable, v));
+                list.Add(new Token(Kind.Variable, v, spaced: spaced && i == 0));
                 i++;
             }
         }
@@ -218,34 +221,44 @@ namespace FeelTheMath.Learning
             // power := primary ('^' exponent)?      (right-associative)
             private Node ParsePower()
             {
+                bool bracket = Peek.Kind == Kind.LParen || Peek.Kind == Kind.Function;
                 var b = ParsePrimary();
-                if (Peek.Is(Kind.Op, "^")) { Next(); return new Binary('^', b, ParseExponent(b)); }
+                if (Peek.Is(Kind.Op, "^")) { Next(); return new Binary('^', b, ParseExponent(b, bracket)); }
                 return b;
             }
 
             // exponent := ('-' | '+') exponent | primary [variable] ('^' exponent)?
             // "e^2x" reads as e^(2x) and "e^-x" as e^(-x), the way people mean them when typing on one line.
-            // But "x^2y" is x^2 times y: after a power of one variable, another variable starts a new factor.
-            private Node ParseExponent(Node of = null)
+            // But "x^2y" is x^2 times y: after a power of one variable, another variable starts a new factor. So does any
+            // variable after a space, "e^2 x", or after the power of a bracket with a variable in it, "(x^2+1)^2x".
+            private Node ParseExponent(Node of = null, bool bracket = false)
             {
-                if (Peek.Is(Kind.Op, "-")) { Next(); return new Negate(ParseExponent(of)); }
-                if (Peek.Is(Kind.Op, "+")) { Next(); return ParseExponent(of); }
+                if (Peek.Is(Kind.Op, "-")) { Next(); return new Negate(ParseExponent(of, bracket)); }
+                if (Peek.Is(Kind.Op, "+")) { Next(); return ParseExponent(of, bracket); }
                 var first = Peek;
                 var e = ParsePrimary();
-                if (first.Kind == Kind.Number && Peek.Kind == Kind.Variable && !StartsNewFactor(of, Peek.Text))
+                if (first.Kind == Kind.Number && Peek.Kind == Kind.Variable && !Peek.Spaced && !StartsNewFactor(of, bracket, Peek.Text))
                     e = new Binary('*', e, ParsePrimary());
                 if (Peek.Is(Kind.Op, "^")) { Next(); e = new Binary('^', e, ParseExponent()); }
                 return e;
             }
 
-            private static bool StartsNewFactor(Node of, string variable)
+            private static bool StartsNewFactor(Node of, bool bracket, string variable)
             {
                 var own = new HashSet<string>();
                 of?.Collect(own);
-                return own.Count > 0 && !own.Contains(variable);
+                return own.Count > 0 && (bracket || !own.Contains(variable));
             }
 
+            // "3!" as in the terms of a Taylor series.
             private Node ParsePrimary()
+            {
+                var e = ParseAtom();
+                while (Peek.Is(Kind.Op, "!")) { Next(); e = new Factorial(e); }
+                return e;
+            }
+
+            private Node ParseAtom()
             {
                 var t = Peek;
                 switch (t.Kind)
@@ -297,6 +310,8 @@ namespace FeelTheMath.Learning
                     while (StartsPrimary(Peek) && Peek.Kind != Kind.Function && Peek.Kind != Kind.LParen)
                         arg = new Binary('*', arg, ParsePower());
                 }
+                // "sin^-1" is the inverse function, not one over the sine.
+                if (power != null && power.IsMinusOne && (name == "sin" || name == "cos" || name == "tan")) return new Function("arc" + name, arg);
                 Node f = new Function(name, arg);
                 return power != null ? new Binary('^', f, power) : f;
             }
@@ -309,6 +324,7 @@ namespace FeelTheMath.Learning
             public abstract double Eval(IReadOnlyDictionary<string, double> v);
             public abstract void Collect(HashSet<string> vars);
             public abstract string Print();
+            public virtual bool IsMinusOne => false;
             /// <summary>Binding strength for printing: higher binds tighter.</summary>
             public virtual int Precedence => 10;
             protected string Wrap(Node child, int minPrecedence) => child.Precedence < minPrecedence ? "(" + child.Print() + ")" : child.Print();
@@ -340,6 +356,24 @@ namespace FeelTheMath.Learning
             public override void Collect(HashSet<string> vars) => _a.Collect(vars);
             public override int Precedence => 3;
             public override string Print() => "-" + Wrap(_a, 4);
+            public override bool IsMinusOne => _a is Number && _a.Eval(Empty) == 1;
+        }
+
+        private sealed class Factorial : Node
+        {
+            private readonly Node _a;
+            public Factorial(Node a) { _a = a; }
+            public override double Eval(IReadOnlyDictionary<string, double> v)
+            {
+                double n = _a.Eval(v);
+                if (!(n >= 0 && n <= 170) || n != Math.Floor(n)) return double.NaN;
+                double product = 1;
+                for (int k = 2; k <= n; k++) product *= k;
+                return product;
+            }
+            public override void Collect(HashSet<string> vars) => _a.Collect(vars);
+            public override int Precedence => 9;
+            public override string Print() => Wrap(_a, 9) + "!";
         }
 
         private sealed class Binary : Node

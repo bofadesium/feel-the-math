@@ -732,6 +732,47 @@ namespace FeelTheMath.Tests
         }
 
         [Test]
+        public void TheLastTopicFirst()
+        {
+            BuildRoom();
+            Story.UnlockAll = true;
+            var course = Of("precalc");
+            var topic = course.Topics.Last();
+            Story.Record(topic, StoryExam.Choice, 10, 10);
+            Story.Record(topic, StoryExam.Short, 10, 10);
+            var result = Story.Record(topic, StoryExam.Oral, 10, 10);
+            Wipe();
+            ExamPages.Outcome(_ctx, topic, StoryExam.Oral, result, () => { });
+            Assert.IsTrue(Reads(course.Topics[0].Title), "what is next is the first topic");
+            Press("Next topic >");
+            StringAssert.Contains(course.Topics[0].Title, Page.Title);
+
+            result = Story.Record(topic, StoryExam.Oral, 10, 10);
+            Wipe();
+            ExamPages.Outcome(_ctx, topic, StoryExam.Oral, result, () => { });
+            Assert.IsFalse(Reads("Pass the other exams"), "the topic is done");
+        }
+
+        [Test]
+        public void AHintBoughtWhileSpeakingIsShown()
+        {
+            BuildRoom();
+            Story.Earn(100);
+            var topic = Of("calc1").Topics[0];
+            var step = Open(new WrittenExamStep(topic, StoryExam.Short));
+            Call(step, "Begin");
+            var pad = Get<QuestionView>(step, "_view").Pad;
+            Set(pad, "_listening", true);
+            int before = Story.Credits;
+            Call(step, "BuyHint");
+            Assert.AreEqual(before - StoryRules.HintPrice, Story.Credits);
+            Assert.IsTrue(Reads("Hint: "), "it is paid for");
+            Assert.IsTrue(Reads($"You have {Story.Credits}."));
+            Assert.IsTrue(pad.Listening, "and the learner can go on speaking");
+            Set(pad, "_listening", false);
+        }
+
+        [Test]
         public void EveryCourseRepairsItsPart()
         {
             BuildRoom();

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Globalization;
 using UnityEngine;
 
 namespace FeelTheMath.Core
@@ -43,6 +44,9 @@ namespace FeelTheMath.Core
             cam.nearClipPlane = 0.03f;
             _camera = cam;
             _seen = cam.cullingMask;
+
+            // The lessons write numbers with a point, whatever the headset's language: the answers are typed that way, too.
+            CultureInfo.CurrentCulture = CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
 
             var palette = new Palette();
             Draw.Palette = palette;
@@ -208,6 +212,7 @@ namespace FeelTheMath.Core
                 "Menu");
             _ctx.Panel.Next.Interactable = false; _ctx.Panel.Back.Interactable = false;
             _ctx.Panel.Next.Ready = false;
+            _ctx.Panel.Next.Label = "Next >";   // not the "Finish" of the lesson before
             _ctx.Panel.Hint = "";
             _confirmReset = false;
 

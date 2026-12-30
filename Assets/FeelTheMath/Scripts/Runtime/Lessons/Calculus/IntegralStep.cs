@@ -49,12 +49,14 @@ namespace FeelTheMath.Lessons.Calc1
             _plot.Curve(G, Palette.Curve, 0.012f).transform.localPosition = new Vector3(0, 0, -0.06f);
             Draw.Text(ctx.Board.Content, "total block area", new Vector3(ctx.Board.Size.x * 0.27f, ctx.Board.Size.y * 0.4f, -0.01f), 0.03f, Palette.Muted, TextAnchor.MiddleLeft);
             _historyText = Draw.Text(ctx.Board.Content, "", new Vector3(ctx.Board.Size.x * 0.27f, ctx.Board.Size.y * 0.34f, -0.01f), 0.027f, Palette.Text, TextAnchor.UpperLeft);
+            _n = 0;
             SetBlocks(2);
         }
 
         private void SetBlocks(int n)
         {
             n = Mathf.Clamp(n, 1, MaxBlocks);
+            if (n == _n) return;   // the stick is held at the most or the fewest
             _n = n;
             double dx = (B - A) / n;
             _sum = Calculus.RiemannSum(G, A, B, n, RiemannRule.Midpoint);
