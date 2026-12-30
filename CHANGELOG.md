@@ -17,6 +17,13 @@ Newest first.
   board, with six chalks, an eraser, mirrors and undo.
 - **A 3D observatory** on the bench shows your progress: each finished course repairs one of its nine parts.
 
+### Talking with the class
+
+- In **Teach the class**, a student can answer out loud to what you just said, and hear your answer without a button. This uses
+  Hugging Face's speech-to-speech on your PC; `Tools~/ClassVoice` starts it. Without it, the lesson works as before.
+- The app's own models still find the gaps and grade the answers.
+- The app now has the internet permission, for the connection to your PC.
+
 ### New courses
 
 - **Pre-calculus is complete:** units 2 to 6 are functions and graphs, algebra, polynomials and rationals, exponentials and logs,

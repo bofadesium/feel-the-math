@@ -191,6 +191,10 @@ On the menu, press **Teach the class**, then **Derivatives**. The room turns, an
 | A mix-up | In **Limits**, pick `A limit is the highest value the function can reach, like a speed limit.`, press **I'm done**, then type `no, it can go past it` and press **Answer** | The student asks whether the graph has to stay below it. Your answer puts it right, and the next question is about an idea |
 | The verdict | Go on until nobody asks and press **See how you did >**, or press **End here** | What came across, in your words, and the model's answer to "Do you understand it?", with its estimate before and after |
 
+Optional, with the PC as the students' voice: start `Tools~/ClassVoice/start.ps1` ([how to set it up](Tools~/ClassVoice/README.md)),
+then open **Derivatives** again. The class says hello out loud. Press **Speak**, explain, and press **I'm done**: a student
+answers to what you said, and the microphone opens for your answer by itself. Stop talking, and the class replies.
+
 This hasn't been tried on a real headset yet.
 
 ## 11. Optional: run the tests
