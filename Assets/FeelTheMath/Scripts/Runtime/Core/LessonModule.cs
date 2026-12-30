@@ -73,6 +73,15 @@ namespace FeelTheMath.Core
         /// <summary>The step that Back leads to, for lessons whose steps are picked from a list; -1 for the one before.</summary>
         public virtual int BackTo => -1;
 
+        /// <summary>What the round stick does on a phone, which has no other. Most steps need none.</summary>
+        public virtual Thumbstick Thumbstick => Thumbstick.None;
+
+        /// <summary>
+        /// On a phone the camera frames the board and every 3D object of the step by itself. A step that knows better adds the
+        /// world points that must stay in the picture beside the board, and returns true.
+        /// </summary>
+        public virtual bool PhonePoints(LessonContext ctx, List<Vector3> points) => false;
+
         public virtual void Enter(LessonContext ctx) { }
         public virtual void Tick(LessonContext ctx, float dt) { }
         public virtual void Exit(LessonContext ctx) { }
@@ -119,6 +128,8 @@ namespace FeelTheMath.Core
         public Transform StepRoot;
         public Transform Head;
         public float Time;
+        /// <summary>The phone's screen, or null in the headset.</summary>
+        public PhoneView Phone;
         /// <summary>The room's lamps, or null when the room could not be drawn.</summary>
         public RoomLights Room;
         /// <summary>Turns the room round the learner: true to look at the class from in front of it, false for the board. Leaving a step turns it back.</summary>

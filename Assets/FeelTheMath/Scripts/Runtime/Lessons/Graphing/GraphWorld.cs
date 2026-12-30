@@ -188,7 +188,7 @@ namespace FeelTheMath.Lessons.Graphing
             double fx = _faceX, fy = _faceY;
             if (fx * fx + fy * fy < 1e-9) { fx = gx; fy = gy; }
             if (fx * fx + fy * fy < 1e-9) { fx = 0; fy = 1; }
-            _ctx.Input.CarryTo(_space.ToWorld(_x, _y, H(_x, _y)), _space.Pivot.TransformDirection(new Vector3((float)fx, 0, (float)fy)));
+            _ctx.Input.CarryTo(_space.ToWorld(_x, _y, H(_x, _y)), _space.Pivot.TransformDirection(new Vector3((float)fx, 0, (float)fy)), lookDown: 14);
         }
 
         // ------------------------------------------------------------------ every frame

@@ -22,6 +22,7 @@ namespace FeelTheMath.Lessons.Calc1
         private TextMesh _table, _verdict;
         private double _x = 0.2, _left = double.MaxValue, _right = double.MaxValue, _fLeft = double.NaN, _fRight = double.NaN;
 
+        public override Thumbstick Thumbstick => Thumbstick.Adjust;
         public override string Title => "Sneak up on a limit";
         public override string Instructions =>
             "The curve is f(x) = (x^3 - 1)/(x - 1). At x = 1 it has a hole, and someone defined f(1) = 1: the orange dot.\n\n" +

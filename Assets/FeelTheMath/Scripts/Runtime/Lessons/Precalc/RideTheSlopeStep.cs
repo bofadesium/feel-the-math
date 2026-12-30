@@ -150,7 +150,7 @@ namespace FeelTheMath.Lessons.Precalc
                 case Stage.Countdown:
                     _comfort.SetFade(1 - _clock / FadeTime);
                     int left = Mathf.CeilToInt(CountdownTime - _clock);
-                    _dash.text = $"slope {Slopes[_ride].name}\n\n{(_watch ? "watch the car and the ball" : _slope == 0 ? "flat track" : "look down to see the track")}\nstarting in {left}\nB stops the ride";
+                    _dash.text = Draw.Words($"slope {Slopes[_ride].name}\n\n{(_watch ? "watch the car and the ball" : _slope == 0 ? "flat track" : "look down to see the track")}\nstarting in {left}\nB stops the ride");
                     if (_clock >= CountdownTime) Next(Stage.Moving);
                     break;
                 case Stage.Moving:
@@ -359,8 +359,8 @@ namespace FeelTheMath.Lessons.Precalc
         {
             // Riding: stand in the car facing down the track. Watching: stand on the ground beside the track's
             // middle, facing it, so the whole slope and the triangle are in view.
-            if (_watch) _ctx.Input.CarryTo(_world.TransformPoint(new Vector3(WatchFrom * Side, 0, (float)SlopeRide.Run(_slope) / 2)), -_world.right * Side);
-            else _ctx.Input.CarryTo(_car.position, _world.forward);
+            if (_watch) _ctx.Input.CarryTo(_world.TransformPoint(new Vector3(WatchFrom * Side, 0, (float)SlopeRide.Run(_slope) / 2)), -_world.right * Side, lookDown: -4);
+            else _ctx.Input.CarryTo(_car.position, _world.forward, lookDown: 8 + 0.55f * (float)SlopeRide.Angle(_slope) * Mathf.Rad2Deg);   // a steep track runs down past your toes
             _lastCarWorld = _car.position;
         }
 

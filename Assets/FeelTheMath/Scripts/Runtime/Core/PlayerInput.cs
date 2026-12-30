@@ -11,12 +11,13 @@ namespace FeelTheMath.Core
     /// One small input surface for every lesson: a piece of chalk to point with, a trigger, Next / Back, a stick and a wrist twist.
     /// Reads PICO controllers through Unity XR input devices; in the PICO Emulator the PC's mouse and keys drive a
     /// controller too. Falls back to mouse + keyboard (Editor) and finally to head gaze, so every lesson can be
-    /// finished with any of them. It runs before the scripts that use it.
+    /// finished with any of them. On a phone (<see cref="PhoneView"/>) a finger is the pointer and the trigger. It runs
+    /// before the scripts that use it.
     /// </summary>
     [DefaultExecutionOrder(-50)]
     public sealed class PlayerInput : MonoBehaviour
     {
-        public enum Source { Controller, Mouse, Gaze }
+        public enum Source { Controller, Mouse, Gaze, Touch }
 
         [Tooltip("Metres per second for stick / WASD walking.")]
         public float moveSpeed = 1.2f;
@@ -51,6 +52,20 @@ namespace FeelTheMath.Core
         public bool TriggerConsumed { get; set; }
 
         /// <summary>
+        /// The moment to do what a press on the board is for, in a step where pointing means something, too. A controller does
+        /// it as the trigger is pulled. A finger can only point by touching, so it is done as a short touch ends.
+        /// </summary>
+        public bool Clicked { get; private set; }
+        /// <summary>As <see cref="Clicked"/>, but a finger may have moved first: aim, then let go.</summary>
+        public bool LetGo { get; private set; }
+
+        /// <summary>The phone's screen, or null in the headset.</summary>
+        public PhoneView Phone { get; set; }
+        /// <summary>The ray that buttons go by: the pointer, or a finger in the phone's side column.</summary>
+        public Ray ButtonRay { get; private set; }
+        private bool _pressTaken;
+
+        /// <summary>
         /// True while an answer box is taking typing. Keyboard shortcuts (Space, Backspace, T, WASD...) then type
         /// instead of acting; Tab presses the button you are pointing or looking at.
         /// </summary>
@@ -68,6 +83,7 @@ namespace FeelTheMath.Core
             Head = head;
             TrackingSpace = head.parent != null ? head.parent : head;
             Rig = TrackingSpace.parent != null ? TrackingSpace.parent : TrackingSpace;
+            if (PhoneMode.On) return;   // a finger needs no chalk and no ray
 
             var rayGo = new GameObject("PointerRay");
             rayGo.transform.SetParent(transform, false);
@@ -113,6 +129,7 @@ namespace FeelTheMath.Core
         private void Update()
         {
             if (Head == null) return;
+            if (Phone != null) { ReadPhone(); return; }
             TriggerConsumed = false;
 
             bool trigger = false, a = false, b = false;
@@ -142,7 +159,7 @@ namespace FeelTheMath.Core
 
             ReadKeyboardAndMouse(ref trigger, ref a, ref b, ref stick, ref moveStick, out float keyRoll);
 
-            PointerRay = ray;
+            PointerRay = ButtonRay = ray;
             PointerPose = pose;
             TriggerDown = trigger && !_prevTrigger;
             TriggerUp = !trigger && _prevTrigger;
@@ -169,6 +186,7 @@ namespace FeelTheMath.Core
             }
 #endif
             Stick = Vector2.ClampMagnitude(stick, 1f);
+            Clicked = LetGo = TriggerDown;
 
             float roll = pose.rotation.eulerAngles.z;
             float yaw = Quaternion.LookRotation(ray.direction).eulerAngles.y;
@@ -180,6 +198,43 @@ namespace FeelTheMath.Core
             Move = moveStick;
             if (!Riding) Walk(moveStick);
             UpdateVisuals(haveController);
+        }
+
+        /// <summary>
+        /// A finger in place of everything else. The pointer stays where the last touch was, but nothing is under it once the
+        /// finger is up (<see cref="RaycastPlane"/>). A touch in the side column only reaches the buttons there.
+        /// </summary>
+        private void ReadPhone()
+        {
+            _pressTaken |= TriggerConsumed;
+            Phone.ReadTouches(Time.deltaTime);
+            bool held = Phone.Held, side = Phone.InSide;
+            PointerSource = Source.Touch;
+            TriggerDown = held && !_prevTrigger;
+            TriggerUp = !held && _prevTrigger;
+            TriggerHeld = held;
+            _prevTrigger = held;
+            if (TriggerDown) _pressTaken = side;
+            LetGo = Phone.Released && !_pressTaken;
+            Clicked = Phone.Tapped && !_pressTaken;
+            TriggerConsumed = held && side;
+            if (held)
+            {
+                ButtonRay = Phone.Ray();
+                if (!side) { PointerRay = ButtonRay; PointerPose = new Pose(ButtonRay.origin, Quaternion.LookRotation(ButtonRay.direction)); }
+            }
+            else if (PointerRay.direction == Vector3.zero) PointerRay = ButtonRay = new Ray(Head.position, Vector3.up);   // nothing was touched yet
+
+            NextDown = false;
+            BackDown = Phone.TakeBack();
+#if ENABLE_INPUT_SYSTEM
+            // Android's own Back, a swipe from the edge or a button, arrives as Escape.
+            if (Keyboard.current != null) BackDown |= Keyboard.current.escapeKey.wasPressedThisFrame;
+#endif
+            RollDelta = KeyRollDelta = YawDelta = 0;
+            Stick = Phone.StickUse == Thumbstick.Adjust ? Phone.Stick : Vector2.zero;
+            Move = Phone.StickUse == Thumbstick.Walk ? Phone.Stick : Vector2.zero;
+            if (!Riding) Walk(Move);
         }
 
         private bool TryReadController(XRNode node, ref Pose pose, ref bool trigger, ref bool a, ref bool b, ref Vector2 stick)
@@ -246,7 +301,7 @@ namespace FeelTheMath.Core
         private void Walk(Vector2 move)
         {
             if (move.sqrMagnitude < 0.04f || Rig == null) return;
-            Vector3 fwd = Vector3.ProjectOnPlane(Head.forward, Vector3.up).normalized;
+            Vector3 fwd = Phone != null ? Phone.Ahead : Vector3.ProjectOnPlane(Head.forward, Vector3.up).normalized;
             Vector3 right = Vector3.Cross(Vector3.up, fwd);
             Rig.position += (fwd * move.y + right * move.x) * (moveSpeed * Time.deltaTime);
             KeepInPlayArea();
@@ -257,7 +312,8 @@ namespace FeelTheMath.Core
         private Vector3 _homeFeet, _homeFacing;
 
         /// <summary>Takes the learner to another place (the slope ride, Graph world), standing on a spot and facing a direction.</summary>
-        public void CarryTo(Vector3 feet, Vector3 facing)
+        /// <param name="lookDown">How far down there is something to see, degrees. Only a phone's camera uses it; a head does that by itself.</param>
+        public void CarryTo(Vector3 feet, Vector3 facing, float lookDown = 10)
         {
             if (!Riding)
             {
@@ -266,6 +322,7 @@ namespace FeelTheMath.Core
             }
             Riding = true;
             Stand(feet, facing);
+            Phone?.Carried(lookDown);
         }
 
         /// <summary>Puts the learner back where they stood before the trip, facing the same way, however far they walked during it.</summary>
@@ -350,6 +407,7 @@ namespace FeelTheMath.Core
         public bool RaycastPlane(Plane plane, out Vector3 point)
         {
             point = default;
+            if (PointerSource == Source.Touch && (!TriggerHeld || Phone.InSide)) return false;   // no finger, no pointer
             if (!plane.Raycast(PointerRay, out float d) || d < 0) return false;
             point = PointerRay.GetPoint(d);
             return true;

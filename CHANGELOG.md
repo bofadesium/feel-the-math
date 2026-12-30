@@ -4,6 +4,17 @@ Newest first.
 
 ## Unreleased: Story mode, and fixes for judges
 
+### On a phone
+
+- **Feel the Math > Build Phone APK** makes an app for ordinary Android phones (Android 10 or newer), without a headset. The lesson's
+  text is a column on the left, and a camera frames the board and the 3D objects beside it.
+- One finger taps, drags and turns 3D graphs. Two fingers zoom and look around. **Zoom to keys** brings the keypad close, and a round
+  stick appears in the lessons where you walk.
+- The 3D graphing calculator has an upright layout for the phone, with the keypad, your graphs and the sliders in the left column.
+- Every instruction that names a trigger, a stick or a button of the controller asks for a tap, a finger or the round stick there.
+- The PICO app is built as before. The phone app has its own id, so both can be installed.
+- Not tried yet: a real phone.
+
 ### The Dark Observatory
 
 - **Story mode**, first on the menu, has nine courses in three difficulties. **Easy** needs 70% on every exam and gives 5 passes
@@ -27,6 +38,7 @@ Newest first.
 
 ### Fixes
 
+- **The Unity tests compile again.** Some of them look at internal parts of the app, which the app hadn't opened to them.
 - **B no longer throws work away.** In the PICO Emulator the space bar is B. It could leave **Teach the class** in the middle
   of an explanation, or a quiz or unit test before the score. Now B says how to leave instead, and the **Back** button on
   the panel (**End here** in Teach the class) still does.

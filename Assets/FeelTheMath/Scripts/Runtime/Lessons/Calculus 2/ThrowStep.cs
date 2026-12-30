@@ -104,7 +104,7 @@ namespace FeelTheMath.Lessons.Calc2
                 _stickHold = 1.5f;
             }
             UpdateAim();
-            if (input.TriggerDown && !input.TriggerConsumed) Throw();
+            if (input.LetGo && !input.TriggerConsumed) Throw();
         }
 
         private static double Clamp(double v, double lo, double hi) => v < lo ? lo : v > hi ? hi : v;

@@ -44,6 +44,7 @@ namespace FeelTheMath.Tests
         public void ClearRoom()
         {
             PlayerInput.TextEntryActive = false;
+            PhoneMode.On = false;
             StoryMode.Progress = null;   // the learner's own again
             if (_app == null) return;   // a test without a room
             Object.DestroyImmediate(_app.gameObject);

@@ -66,6 +66,7 @@ namespace FeelTheMath.Lessons.Teaching
         public override string Instructions =>
             $"{_concept.Question}\n\nTurn to the class and explain it as if nobody there has had calculus: everyday examples, no formulas.\n\n" +
             "The students nod when an idea comes across. When you're done, someone asks about what is missing. If you don't know, go back to the source and explain it again.";
+        public override bool PhonePoints(LessonContext ctx, List<Vector3> points) => _lectern != null && _lectern.PhonePoints(_bubble, points);
         /// <summary>Back leads to the list of concepts.</summary>
         public override int BackTo => 0;
 
@@ -305,6 +306,7 @@ namespace FeelTheMath.Lessons.Teaching
             Vector3 speaker = _students == null ? new Vector3(0, 1.8f, 4) : _side.InverseTransformPoint(_ctx.StepRoot.TransformPoint(_students.Asker));
             if (eye.z > speaker.z - 1) eye = new Vector3(0, eye.y, 0);
             _bubble.Show(text, eye, speaker);
+            _ctx.Phone?.Reframe(false);   // away from the keyboard: the question is above it
             TextToSpeech.Say(text, _students == null ? 1 : _students.Voice);
         }
 

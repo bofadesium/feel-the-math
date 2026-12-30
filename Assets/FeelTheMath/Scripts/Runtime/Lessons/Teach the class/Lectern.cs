@@ -117,7 +117,20 @@ namespace FeelTheMath.Lessons.Teaching
                 int n = i;
                 _sentences[i] = WorldButton.Create(_cards, "", new Vector3(MiddleX + wide / 2, BoxTop - 0.0225f - i * 0.049f, -0.008f), new Vector2(wide, 0.043f), palette, () => OnCard?.Invoke(n), 0.017f);
             }
+            // On a phone, whoever takes the keyboard gets it in large.
+            PhoneCloseUp.Mark(_keys, new Rect(MiddleX - 0.01f, BoxBottom - 0.01f, MiddleWidth + 0.02f, BoxTop - BoxBottom + 0.02f), atOnce: true);
+            PhoneCloseUp.Mark(_cards, new Rect(MiddleX - 0.01f, BoxBottom - 0.01f, wide + 0.02f, BoxTop - BoxBottom + 0.02f), atOnce: true);
             Show(Way.Speak);
+        }
+
+        /// <summary>For the phone's camera: this screen, and the place for what the class says above the students' heads.</summary>
+        public bool PhonePoints(SpeechBubble bubble, List<Vector3> points)
+        {
+            if (!FeelTheMathApp.FacingClass) return false;   // the learner has turned to the board
+            foreach (float x in new[] { -Width / 2, Width / 2 })
+            foreach (float y in new[] { -Height / 2, Height / 2 }) points.Add(Root.TransformPoint(new Vector3(x, y, 0)));
+            foreach (float x in new[] { -1.3f, 1.3f }) points.Add(bubble.Root.TransformPoint(new Vector3(x, 0.55f, 0)));
+            return true;
         }
 
         private Transform Group(string name)

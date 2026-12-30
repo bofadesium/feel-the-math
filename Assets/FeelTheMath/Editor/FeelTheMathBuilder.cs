@@ -39,9 +39,9 @@ namespace FeelTheMath.EditorTools
         public static void BuildApkMenu() => Build(DefaultApk, exitOnFinish: false);
 
         /// <summary>Batch-mode entry point. Output path: -output / --output / -customBuildPath arg, FTM_APK_PATH, or Builds/FeelTheMath.apk.</summary>
-        public static void BuildApk() => Build(ResolveOutput(), exitOnFinish: Application.isBatchMode);
+        public static void BuildApk() => Build(ResolveOutput(DefaultApk), exitOnFinish: Application.isBatchMode);
 
-        private static string ResolveOutput()
+        internal static string ResolveOutput(string otherwise)
         {
             var args = Environment.GetCommandLineArgs();
             for (int i = 0; i < args.Length - 1; i++)
@@ -50,19 +50,12 @@ namespace FeelTheMath.EditorTools
                 if (a == "-output" || a == "--output" || a == "-custombuildpath" || a == "-buildpath") return args[i + 1];
             }
             var env = Environment.GetEnvironmentVariable("FTM_APK_PATH");
-            return string.IsNullOrEmpty(env) ? DefaultApk : env;
+            return string.IsNullOrEmpty(env) ? otherwise : env;
         }
 
         private static void Build(string apkPath, bool exitOnFinish)
         {
-            SetUpProject();
-            if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android)
-                EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android, BuildTarget.Android);
-            EditorUserBuildSettings.buildAppBundle = false;
-
-            var dir = Path.GetDirectoryName(Path.GetFullPath(apkPath));
-            if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
-
+            Prepare(apkPath);
             var options = new BuildPlayerOptions
             {
                 scenes = new[] { ScenePath },
@@ -73,6 +66,23 @@ namespace FeelTheMath.EditorTools
             };
             Debug.Log("[FeelTheMath] Building " + Path.GetFullPath(apkPath));
             BuildReport report = BuildPipeline.BuildPlayer(options);
+            Finish(report, exitOnFinish);
+        }
+
+        /// <summary>Sets the project up, switches the Editor to Android and makes the folder for the APK.</summary>
+        internal static void Prepare(string apkPath)
+        {
+            SetUpProject();
+            if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android)
+                EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android, BuildTarget.Android);
+            EditorUserBuildSettings.buildAppBundle = false;
+
+            var dir = Path.GetDirectoryName(Path.GetFullPath(apkPath));
+            if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+        }
+
+        internal static void Finish(BuildReport report, bool exitOnFinish)
+        {
             var s = report.summary;
             Debug.Log($"[FeelTheMath] Build {s.result}: {s.outputPath} ({s.totalSize / (1024 * 1024)} MB, {s.totalErrors} errors, {s.totalTime})");
             if (exitOnFinish) EditorApplication.Exit(s.result == BuildResult.Succeeded ? 0 : 1);

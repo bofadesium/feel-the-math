@@ -68,7 +68,7 @@ namespace FeelTheMath.Lessons.Calc2
         {
             var input = ctx.Input;
             _stickCooldown -= dt;
-            if (input.TriggerDown && !input.TriggerConsumed) SetTerms(_terms >= MaxTerms ? 1 : _terms + 1);
+            if (input.Clicked && !input.TriggerConsumed) SetTerms(_terms >= MaxTerms ? 1 : _terms + 1);
             else if (_stickCooldown <= 0 && input.Stick.y > 0.6f) { SetTerms(_terms + 1); _stickCooldown = 0.35f; }
             else if (_stickCooldown <= 0 && input.Stick.y < -0.6f) { SetTerms(_terms - 1); _stickCooldown = 0.35f; }
 

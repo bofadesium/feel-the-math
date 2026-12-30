@@ -628,3 +628,22 @@ session a thorough bug hunt.
 4. Tests: 682 of 682 pass without Unity. There was no Unity on that machine, so the screen tests ran against a small stand-in for it:
    95 of 95 pass. 11 more need Unity's real meshes or pictures and were left out.
 5. Not tested: the Unity Editor, a build of the app, the PICO Emulator, a headset, and real voices.
+
+## Session — 2026-12-30: a version for Android phones
+
+**Developer prompt:** "Can you make the Feel the Math work on my phone?", then "send an apk version as well".
+
+**What the agent did:**
+
+1. Read this as: the same app on an ordinary Android phone, with fingers and without a headset, as a second APK that leaves the PICO
+   build alone.
+2. Kept the lessons as they are. They read one pointer with a trigger, so the phone gives them one: a finger. A new view splits the
+   screen into the lesson's text and the room, and frames the board and the 3D objects by itself. The 3D grapher got an upright console.
+3. Put the phone's rules (what fingers mean, framing, other words for "trigger" and "B") into plain C# with 16 tests. One of them reads
+   the text in the app's source and fails when a lesson asks a phone for a controller.
+4. Added **Build Phone APK**. It starts no XR loader, builds a temporary copy of the scene without the XR rig, uses its own app id, and
+   puts the project's settings back.
+5. Found that the Unity tests on main could not compile, because some of them use internal parts of the app. Opened those to the tests.
+6. Tests: 698 of 698 pass without Unity. All scripts, the build scripts and the Unity tests were type-checked, some of it against
+   stand-ins for Unity's own code.
+7. Not tested yet: the Unity Editor, the phone build itself, an emulator, and a phone.

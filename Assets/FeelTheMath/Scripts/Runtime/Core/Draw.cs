@@ -10,6 +10,9 @@ namespace FeelTheMath.Core
     {
         public static Palette Palette;
 
+        /// <summary>Text as the learner has to read it: on a phone, "pull the trigger" becomes "tap" (<see cref="Learning.Phone.PhoneWords"/>).</summary>
+        public static string Words(string text) => PhoneMode.On ? Learning.Phone.PhoneWords.For(text) : text;
+
         /// <summary>World-space text. <paramref name="height"/> is the capital-letter height in metres.</summary>
         public static TextMesh Text(Transform parent, string text, Vector3 localPos, float height, Color color,
                                     TextAnchor anchor = TextAnchor.MiddleCenter)
@@ -25,7 +28,7 @@ namespace FeelTheMath.Core
                 ? TextAlignment.Left : (anchor == TextAnchor.MiddleRight || anchor == TextAnchor.UpperRight || anchor == TextAnchor.LowerRight
                     ? TextAlignment.Right : TextAlignment.Center);
             tm.color = color;
-            tm.text = text;
+            tm.text = Words(text);
             go.GetComponent<MeshRenderer>().sharedMaterial = Palette.TextMaterial;
             return tm;
         }
@@ -166,6 +169,7 @@ namespace FeelTheMath.Core
         private static string Wrap(string text, Func<string, bool> fits)
         {
             if (string.IsNullOrEmpty(text)) return string.Empty;
+            text = Words(text);   // before the lines are broken: a sentence is found only in one piece
             var sb = new StringBuilder();
             foreach (var paragraph in text.Split('\n'))
             {
