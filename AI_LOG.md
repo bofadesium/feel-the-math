@@ -628,3 +628,18 @@ session a thorough bug hunt.
 4. Tests: 682 of 682 pass without Unity. There was no Unity on that machine, so the screen tests ran against a small stand-in for it:
    95 of 95 pass. 11 more need Unity's real meshes or pictures and were left out.
 5. Not tested: the Unity Editor, a build of the app, the PICO Emulator, a headset, and real voices.
+
+## Session — 2026-12-30: talking with the class
+
+**Developer prompt:** "https://github.com/huggingface/speech-to-speech incorporate this into the Feymann's Technique, where you have to
+explain a concept to the class."
+
+**What the agent did:**
+
+1. Read speech-to-speech's README, protocol and server code. It is too big for a headset, so it runs on the learner's PC and the app connects to it.
+2. Wrote the connection, a listener that falls back to the app's own recognizer, the student's voice in the room, and the conversation in
+   Teach the class. The app's own models still find the gaps and grade the answers.
+3. Tried three language models as the student. The first instructions made the smallest one give the answer away when it should only say hello;
+   examples in place of rules, and less randomness, fixed that.
+4. The EditMode tests didn't compile since the last merges. They do again.
+5. Not tested yet: the real speech-to-speech server, the PICO Emulator, a headset, and real voices.

@@ -168,6 +168,7 @@ namespace FeelTheMath.Tests
         public void TheBubbleShowsOnlyWhatFits()
         {
             Assert.AreEqual("Wow, that's neat.", ClassTalk.Tidy(" *Wow*, that\u2019s neat. \U0001F600"));
+            Assert.AreEqual("You haven't moved. It isn't far.", ClassTalk.Tidy("You haven' t moved. It isn'nt far."));
             string last = "So what happens if the hill gets steeper?";
             string tidy = ClassTalk.Tidy(string.Concat(Enumerable.Repeat("I really like the example with the car. ", 6)) + last);
             Assert.LessOrEqual(tidy.Length, 190);

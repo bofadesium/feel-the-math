@@ -30,6 +30,14 @@ if (-not (Test-Path $server)) { throw "speech-to-speech is not in $Folder yet. R
 try { $models = (Invoke-RestMethod "$ModelServer/models" -TimeoutSec 5).data.id } catch { throw "No language model server at $ModelServer. Start Ollama first." }
 if ($models -notcontains $Model) { throw "$ModelServer doesn't have $Model. It has: $($models -join ', '). Choose one with -Model." }
 
+# The same model with less chance in it: with Ollama's own setting a small model strays from the question. Nothing is downloaded.
+if (Get-Command ollama -ErrorAction SilentlyContinue) {
+    $recipe = Join-Path $Folder 'Modelfile'
+    Set-Content $recipe "FROM $Model`nPARAMETER temperature 0.2" -Encoding ascii
+    ollama create feel-the-math-student -f $recipe
+    if ($LASTEXITCODE -eq 0) { $Model = 'feel-the-math-student' }
+}
+
 $adb = (Get-Command adb -ErrorAction SilentlyContinue).Source
 if (-not $adb) { $adb = @("$env:ANDROID_HOME\platform-tools\adb.exe", "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1 }
 if (-not $adb) { Write-Warning 'adb is missing, so only the Unity Editor on this PC can reach the server.' }

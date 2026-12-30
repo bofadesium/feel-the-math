@@ -229,7 +229,11 @@ namespace FeelTheMath.Core
                     await await Task.WhenAny(Receive(socket), Transmit(socket));
                 }
             }
-            catch (Exception e) when (!(e is OutOfMemoryException)) { /* no server, or it went away: the class goes on without it */ }
+            catch (Exception e)
+            {
+                // No server, or it went away: the class goes on without it.
+                if (!_end.IsCancellationRequested) Debug.Log($"[FeelTheMath] No speech server ({(_open ? "lost" : "not reached")}): {e.GetBaseException().Message}");
+            }
             finally { _connecting = _open = false; }
         }
 

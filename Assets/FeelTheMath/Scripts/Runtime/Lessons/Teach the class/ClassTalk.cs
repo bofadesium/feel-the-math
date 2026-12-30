@@ -1,7 +1,7 @@
 using System;
 using System.Text;
+using System.Text.RegularExpressions;
 using FeelTheMath.Core;
-using FeelTheMath.Learning;
 using UnityEngine;
 
 namespace FeelTheMath.Lessons.Teaching
@@ -51,7 +51,7 @@ namespace FeelTheMath.Lessons.Teaching
         /// <summary>Has a student speak. Should that fail, they say <paramref name="plain"/> the way they do without a server.</summary>
         /// <param name="show">Gets the words so far, each time there are more.</param>
         /// <param name="then">Called when the student has finished; not when something went wrong or the learner cut in.</param>
-        public void Say(string who, string what, string plain, Vector3 from, float pitch, Action<string> show, Action then)
+        public void Say(Prompt prompt, string plain, Vector3 from, float pitch, Action<string> show, Action then)
         {
             Hush();
             _plain = plain; _show = show; _then = then;
@@ -61,7 +61,7 @@ namespace FeelTheMath.Lessons.Teaching
             _waited = _lasts = 0;
             _voice.Begin(from, pitch);
             _show("...");
-            _server.Ask(who, what);
+            _server.Ask(prompt.Who, prompt.What);
         }
 
         /// <summary>The student stops talking. The bubble gets the plain words when theirs weren't complete.</summary>
@@ -110,7 +110,7 @@ namespace FeelTheMath.Lessons.Teaching
             var b = new StringBuilder();
             foreach (char c in text)
                 if (!char.IsSurrogate(c) && c != '*' && c != '#' && c != '_' && c != '\uFE0F') b.Append(char.IsWhiteSpace(c) ? ' ' : c == '\u2019' ? '\'' : c);
-            text = b.ToString().Trim();
+            text = Regex.Replace(b.ToString().Trim(), "n' ?n?t\\b", "n't");   // the small model stumbles over "haven't"
             while (text.Length > MostLetters)
             {
                 int end = text.IndexOfAny(new[] { '.', '!', '?' });
@@ -122,22 +122,37 @@ namespace FeelTheMath.Lessons.Teaching
 
         // ---------------------------------------------------------------- what the language model is told
 
-        public static string Who(ExplainConcept concept) =>
-            $"You are a student in a class, about sixteen, curious and friendly. You have never had calculus. Somebody in front of the class is explaining this to you: {concept.Question} " +
-            "Your words are spoken out loud, so say one or two short sentences, at most thirty words in all, in plain everyday English. No lists, no symbols, no stage directions. " +
-            "You are not the teacher: never explain the idea yourself, never give the answer to a question, and never say whether something is correct.";
+        // Written for a small model (Nemotron 3 Nano 4B): it follows examples better than rules, and loses the question when it has to
+        // keep many things in mind.
 
-        public static string Greet(string text) => $"The class is about to begin. Say exactly this, and nothing else: {text}";
+        /// <summary>Who speaks and how, and what about.</summary>
+        public readonly struct Prompt
+        {
+            public readonly string Who, What;
+            public Prompt(string who, string what) { Who = who; What = what; }
+        }
 
-        public static string AskAbout(string said, string question) =>
-            $"The teacher has just said:\n\"{said}\"\n\nFirst react in a few words to something the teacher really said. Then ask this question, without answering it: {question}";
+        private const string Student =
+            "You play a friendly sixteen-year-old student who is talking to the person teaching the class. You write only the words the student says out loud: " +
+            "plain everyday English, at most thirty words. You always speak to the teacher as \"you\". You have never had calculus, so you never explain anything and never answer a question yourself.\n\n" +
+            "Example 1\nTeacher said: \"a fraction is like cutting a pizza into equal slices\"\nQuestion to ask: What does the bottom number tell me?\n" +
+            "Student: Pizza slices, that helps! But what does the bottom number tell me?\n\n" +
+            "Example 2\nTeacher said: \"um you just count them\"\nQuestion to ask: Why do the slices have to be the same size?\n" +
+            "Student: You said to just count them, hmm. Why do the slices have to be the same size, though?";
 
-        public static string AskAgain(string said, string question) =>
-            $"You asked the teacher: {question}\nThe teacher answered:\n\"{said}\"\n\nThat didn't make it clear to you. Say in a few words what still puzzles you about that answer. Then ask the same question again in other words, without answering it.";
+        /// <summary>Exactly this.</summary>
+        public static Prompt Read(string text) => new Prompt("You read text out loud. Answer with exactly the text you are given, word for word, and nothing else.", text);
 
-        public static string Thank(string said, bool all) =>
-            $"The teacher has just said:\n\"{said}\"\n\n" + (all ? "Now you get it. Say so, name one thing the teacher said that helped you, and thank them."
-                : "Some of it still isn't clear to you, but the class is over. Say so kindly and thank them.") + " Don't ask anything.";
+        public static Prompt AskAbout(string said, string question) =>
+            new Prompt(Student, $"Teacher said: \"{said}\"\nQuestion to ask: {question}\nStudent:");
+
+        public static Prompt AskAgain(string said, string question) =>
+            new Prompt(Student, "The student has asked this before and is still puzzled by what the teacher said, so they start with \"Hmm\" and ask again.\n" +
+                                $"Teacher said: \"{said}\"\nQuestion to ask: {question}\nStudent:");
+
+        public static Prompt Thank(string said, bool all) =>
+            new Prompt(Student, $"Teacher said: \"{said}\"\n" + (all ? "The student understands it now, says which words of the teacher helped, and says thank you."
+                : "The class is over. Some of it is still not clear to the student, who says so kindly and says thank you.") + " No question.\nStudent:");
 
         public void Dispose()
         {

@@ -308,7 +308,7 @@ namespace FeelTheMath.Lessons.Teaching
             _lectern.Source(true, false);
             ChooseWay(_lectern.Current, speakNow: false);
             _students?.AskAgain();
-            Say(_talk.Asked.Info.Ask, ClassTalk.Greet(_talk.Asked.Info.Ask));
+            Say(_talk.Asked.Info.Ask, ClassTalk.Read(_talk.Asked.Info.Ask));
         }
 
         /// <param name="heard">What the answers go by, or null when the learner gave none.</param>
@@ -327,11 +327,11 @@ namespace FeelTheMath.Lessons.Teaching
         // ---------------------------------------------------------------- what the class does
 
         /// <param name="prompt">What a student is to say when the class can really talk, or null for just the text.</param>
-        private void Say(string text, string prompt = null)
+        private void Say(string text, ClassTalk.Prompt? prompt = null)
         {
             if (!Live || prompt == null) { _class?.Hush(); Show(text); TextToSpeech.Say(text, _students == null ? 1 : _students.Voice); return; }
             TextToSpeech.Hush();
-            _class.Say(ClassTalk.Who(_concept), prompt, text, _students == null ? new Vector3(0, 1.6f, -4) : _students.Asker, _students == null ? 1 : _students.Voice, Show, YourTurn);
+            _class.Say(prompt.Value, text, _students == null ? new Vector3(0, 1.6f, -4) : _students.Asker, _students == null ? 1 : _students.Voice, Show, YourTurn);
         }
 
         private void Hush()
@@ -357,7 +357,7 @@ namespace FeelTheMath.Lessons.Teaching
             if (!_greeted)
             {
                 _greeted = true;
-                if (_part == Part.Explain && !_speech.Listening && _text.Length == 0 && _picked.Count == 0) Say(Opening, ClassTalk.Greet(Opening));
+                if (_part == Part.Explain && !_speech.Listening && _text.Length == 0 && _picked.Count == 0) Say(Opening, ClassTalk.Read(Opening));
             }
             if (_part != Part.Question || !_speech.Listening || _speech.Finishing || _then != Then.Nothing || _class.Quiet < AnswerPause || _speech.Text.Length == 0) return;
             _text = _speech.Text;
