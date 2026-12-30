@@ -294,7 +294,7 @@ unity build . --target Android --execute-method FeelTheMath.EditorTools.FeelTheM
 ```
 
 Math, course, model, speech, ride and graphing tests (682) run without Unity (`dotnet test "Tools~/MathsTests"`) and as Unity EditMode
-tests (`FeelTheMath.Tests.EditMode`). There, 110 more open every screen of every lesson and check the text, the lines, the keypad,
+tests (`FeelTheMath.Tests.EditMode`). There, 106 more open every screen of every lesson and check the text, the lines, the keypad,
 the lecture hall, the ride, walking on a graph and long speech. To try later units without mastering earlier ones, press
 **Open every unit** on the menu.
 

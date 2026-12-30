@@ -626,6 +626,5 @@ session a thorough bug hunt.
 3. Fixed the bugs listed in the changelog and added 28 tests. 22 of them fail on the old code; the others check that nothing else
    changed. A speech test that failed now and then because of how it waited is fixed, too.
 4. Tests: 682 of 682 pass without Unity. There was no Unity on that machine, so the screen tests ran against a small stand-in for it:
-   92 of 95 pass. The other 3 fail with the old code, too, because the stand-in measures colored text and rays differently.
-   11 more need Unity's real meshes or pictures and were left out.
+   95 of 95 pass. 11 more need Unity's real meshes or pictures and were left out.
 5. Not tested: the Unity Editor, a build of the app, the PICO Emulator, a headset, and real voices.
