@@ -34,8 +34,9 @@ Newest first.
   passing the tests before them. Pressing it again locks them. Scores stay as they are.
 - **The class understands textbook answers.** "The derivative of the outside times the derivative of the inside" used to get no
   idea across. The model that listens was trained again with sentences like that (`Tools~/ExplainModel/textbook.py`).
-- **Story mode no longer crashes** when you pass the last topic of a course before the others, as **Open every unit** allows. Now it
-  leads to the next topic that isn't passed. Taking an exam of a finished topic again says that it was practice.
+- **Story mode's results page is complete again** when you pass the last topic of a course before the others, as **Open every unit**
+  allows. An error cut it short, without the review and the buttons to go on. Now it leads to the next topic that isn't passed.
+  Taking an exam of a finished topic again says that it was practice.
 - **A near miss no longer counts as right.** Rounding is for decimals: 0.06 is fine for 1/17, but 3/52 isn't, and neither is 16201 for
   16200.
 - **More ways to write an answer are read right:** `1,250`, `3!`, `sin^-1(x)`, and a factor after a power, as in `6(x^2+1)^2 x`.
