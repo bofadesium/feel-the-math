@@ -612,3 +612,19 @@ doodling, unlimited time to study, and three exams: multiple choice, short answe
    forward), and an observatory with all nine parts repaired. It ran at 50 to 60 frames per second.
 8. Made a vertical demo video from those recordings.
 9. Not tested: a real headset, real voices, and learners. Nobody has played a whole course from start to end.
+
+## Session — 2026-12-30: bug hunt
+
+**Developer prompt:** "max out my usage". The agent that coordinates the project read this as asking for useful work, and gave this
+session a thorough bug hunt.
+
+**What the agent did:**
+
+1. Read the code of the lessons, the answers, the speech, story mode and the 3D grapher, and looked for things that can go wrong.
+2. Read all 1,970 questions with their answers and explanations, every section's text, and the words and model answers of the verbal exams.
+   No wrong answer key turned up. One definition was not exact: the ratio of a geometric series.
+3. Fixed the bugs listed in the changelog and added 28 tests. 22 of them fail on the old code; the others check that nothing else
+   changed. A speech test that failed now and then because of how it waited is fixed, too.
+4. Tests: 682 of 682 pass without Unity. There was no Unity on that machine, so the screen tests ran against a small stand-in for it:
+   95 of 95 pass. 11 more need Unity's real meshes or pictures and were left out.
+5. Not tested: the Unity Editor, a build of the app, the PICO Emulator, a headset, and real voices.

@@ -37,7 +37,8 @@ namespace FeelTheMath.Learning.Story
             get
             {
                 var words = ExplainModel.Split(Idea);
-                var gaps = _listener.WordsOf(Idea);
+                var gaps = _listener.WordsOf(Idea).ToList();
+                if (gaps.Count == 0) gaps = LongWords(words);   // the trained model listens, so there are no key words
                 for (int i = 0; i < words.Length; i++)
                 {
                     if (!gaps.Contains(i)) continue;
@@ -46,6 +47,21 @@ namespace FeelTheMath.Learning.Story
                 }
                 return string.Join(" ", words);
             }
+        }
+
+        private static readonly HashSet<string> SmallWords = new HashSet<string>
+        {
+            "about", "after", "again", "along", "always", "because", "before", "doesn't", "easily", "every", "exactly", "first", "going", "isn't",
+            "otherwise", "second", "still", "their", "there", "these", "thing", "things", "those", "three", "under", "where", "which", "while", "whose",
+        };
+
+        /// <summary>The words that carry a sentence, as far as one can tell without knowing what it is about.</summary>
+        private static List<int> LongWords(string[] words)
+        {
+            var all = Enumerable.Range(0, words.Length).ToList();
+            string Plain(int i) => words[i].Trim('.', ',', ':', ';', '?', '!').ToLowerInvariant();
+            var picked = all.Where(i => Plain(i).Length >= 5 && !SmallWords.Contains(Plain(i))).ToList();
+            return picked.OrderByDescending(i => Plain(i).Length).Take(Math.Max(1, words.Length / 3)).ToList();
         }
     }
 

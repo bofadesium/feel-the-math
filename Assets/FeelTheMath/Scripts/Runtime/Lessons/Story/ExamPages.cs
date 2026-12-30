@@ -67,13 +67,20 @@ namespace FeelTheMath.Lessons.Story
             foreach (var line in News(topic, r)) Say(line, 0.034f, Palette.Text);
 
             var (label, go) = r.StoryDone || r.CourseDone ? ("To the map >", (Action)StoryMode.ShowMap)
-                : r.TopicDone ? ("Next topic >", () => StoryMode.Show(topic.Next))
+                : r.TopicDone ? ("Next topic >", () => StoryMode.Show(Following(topic)))
                 : r.Passed ? ("Back to the topic >", () => StoryMode.Show(topic)) : ("Study some more >", () => StoryMode.Show(topic));
             WorldButton.Create(c, label, new Vector3(Left + 0.27f, -0.59f, -0.02f), new Vector2(0.54f, 0.1f), ctx.Palette, go, 0.032f).Ready = true;
             WorldButton.Create(c, r.Passed ? "Once more" : "Try again", new Vector3(Left + 0.78f, -0.59f, -0.02f), new Vector2(0.4f, 0.1f), ctx.Palette, again, 0.032f);
             ctx.Panel.Next.Label = "Go on >";
             return go;
         }
+
+        /// <summary>
+        /// The next topic to pass. With every unit open the learner may have begun anywhere, so after the last topic of a
+        /// course there can still be earlier ones.
+        /// </summary>
+        private static StoryTopic Following(StoryTopic topic) =>
+            topic.Next != null && !StoryMode.Progress.IsPassed(topic.Next) ? topic.Next : StoryMode.Progress.UpNext(topic.Course);
 
         /// <summary>What changed, in the words of the story.</summary>
         private static IEnumerable<string> News(StoryTopic topic, StoryResult r)
@@ -85,7 +92,8 @@ namespace FeelTheMath.Lessons.Story
                 yield return r.LevelDone ? $"That was the last course of {topic.Level.Name}." : $"{topic.Course.Title} is done.";
                 yield break;
             }
-            if (r.TopicDone) { yield return $"All three exams passed: topic {topic.Number} is done. Next comes \"{topic.Next.Title}\"."; yield break; }
+            if (r.TopicDone) { yield return $"All three exams passed: topic {topic.Number} is done. Next comes \"{Following(topic).Title}\"."; yield break; }
+            if (r.Passed && StoryMode.Progress.IsPassed(topic)) { yield return "This topic is done already, so that was practice."; yield break; }
             if (r.Passed) { yield return "Pass the other exams of this topic, too, and it is done."; yield break; }
             if (r.StartedOver) yield return $"There was no pass left, so the topic starts over: its three exams are open again, and you have {topic.Level.Passes} new passes. Your credits stay.";
             else if (r.UsedPass) yield return $"That used up a pass. {(r.PassesLeft == 0 ? "It was the last one" : r.PassesLeft == 1 ? "1 is left" : $"{r.PassesLeft} are left")} for this topic.";

@@ -24,6 +24,8 @@ namespace FeelTheMath.Core
         public string Text => _text.ToString();
         /// <summary>Called with the text when the learner submits (Enter or the submit key).</summary>
         public event Action<string> Submitted;
+        /// <summary>The learner is speaking right now.</summary>
+        public bool Listening => _listening;
         /// <summary>When true the pad shows its text but takes no input (after an answer is graded).</summary>
         public bool Locked { get => _locked; set { _locked = value; RefreshActive(); } }
 
@@ -339,7 +341,7 @@ namespace FeelTheMath.Core
             }
         }
 
-        private static string DefaultPreview(string text)
+        internal static string DefaultPreview(string text)
         {
             var s = SpokenMath.Normalize(text);
             if (s.Length == 0) return "";

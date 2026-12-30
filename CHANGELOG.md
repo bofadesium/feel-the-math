@@ -34,6 +34,20 @@ Newest first.
   passing the tests before them. Pressing it again locks them. Scores stay as they are.
 - **The class understands textbook answers.** "The derivative of the outside times the derivative of the inside" used to get no
   idea across. The model that listens was trained again with sentences like that (`Tools~/ExplainModel/textbook.py`).
+- **Story mode's results page is complete again** when you pass the last topic of a course before the others, as **Open every unit**
+  allows. An error cut it short, without the review and the buttons to go on. Now it leads to the next topic that isn't passed.
+  Taking an exam of a finished topic again says that it was practice.
+- **A near miss no longer counts as right.** Rounding is for decimals: 0.06 is fine for 1/17, but 3/52 isn't, and neither is 16201 for
+  16200.
+- **More ways to write an answer are read right:** `1,250`, `3!`, `sin^-1(x)`, and a factor after a power, as in `6(x^2+1)^2 x`.
+  `1.2.3` is called a typo.
+- **Hints you pay for:** one bought while you speak shows at once, and in the verbal exams of Calculus 1 a hint has gaps
+  again. It used to show the whole sentence.
+- **Mastering units out of order** no longer says "That's every unit", or that an open unit "stays locked".
+- **In the lessons:** the stick can push the point across the hole in **limits**, the **tangent** step starts afresh when you open
+  it again, holding the stick no longer fills the list of blocks in **integrals**, and Q stays on the hill in **Secant on a hill**.
+- Numbers have a decimal point on headsets in every language, and the menu's button no longer says "Finish".
+- A geometric series converges if its ratio is between -1 and 1. The page of words said "less than 1".
 
 ## 0.7.0 — 2026-12-26: Pre-calculus, a lecture hall, real-world math and teach the class
 

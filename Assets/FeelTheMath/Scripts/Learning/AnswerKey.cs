@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Text.RegularExpressions;
 
 namespace FeelTheMath.Learning
 {
@@ -50,10 +51,13 @@ namespace FeelTheMath.Learning
         /// <summary>Rounding allowed on number answers: correct to 2 decimal places, or 0.1% for big numbers.</summary>
         public const double AbsoluteTolerance = 0.0051, RelativeTolerance = 0.001;
 
+        /// <summary>Whether each number is written without a decimal point, so only that very number is right.</summary>
+        private readonly bool[] _exact;
+
         private AnswerKey(AnswerKind kind, string display, double value = 0, IReadOnlyList<double> values = null,
-                          AnswerWord word = default, MathExpression expected = null, bool upToConstant = false)
+                          AnswerWord word = default, MathExpression expected = null, bool upToConstant = false, bool[] exact = null)
         {
-            Kind = kind; Display = display; Value = value; Values = values; Word = word; _expected = expected; UpToConstant = upToConstant;
+            Kind = kind; Display = display; Value = value; Values = values; Word = word; _expected = expected; UpToConstant = upToConstant; _exact = exact;
         }
 
         /// <summary>A number, written exactly, such as "1/4", "8pi", "e - 1" or "sqrt(3)".</summary>
@@ -61,7 +65,7 @@ namespace FeelTheMath.Learning
         {
             var e = MathExpression.Parse(exact);
             if (e.Variables.Count > 0) throw new ArgumentException($"Number answer \"{exact}\" has a variable.");
-            return new AnswerKey(AnswerKind.Number, exact, value: e.Evaluate());
+            return new AnswerKey(AnswerKind.Number, exact, value: e.Evaluate(), exact: new[] { IsExact(exact) });
         }
 
         /// <summary>An expression such as "2x + 3" or "-y/x". With <paramref name="upToConstant"/>, any antiderivative counts.</summary>
@@ -74,8 +78,8 @@ namespace FeelTheMath.Learning
         /// <summary>Several numbers in any order, such as the critical points "-2, 2".</summary>
         public static AnswerKey NumberList(params string[] exact)
         {
-            var values = exact.Select(s => MathExpression.Parse(s).Evaluate()).OrderBy(v => v).ToArray();
-            return new AnswerKey(AnswerKind.NumberList, string.Join(", ", exact), values: values);
+            var sorted = exact.Select(s => (value: MathExpression.Parse(s).Evaluate(), exact: IsExact(s))).OrderBy(v => v.value).ToArray();
+            return new AnswerKey(AnswerKind.NumberList, string.Join(", ", exact), values: sorted.Select(v => v.value).ToArray(), exact: sorted.Select(v => v.exact).ToArray());
         }
 
         public static AnswerKey Keyword(AnswerWord word) => new AnswerKey(AnswerKind.Keyword, WordText(word), word: word);
@@ -91,7 +95,7 @@ namespace FeelTheMath.Learning
 
             if (Kind == AnswerKind.NumberList) return CheckList(s);
 
-            var rhs = RightHandSide(s);
+            var rhs = WithoutThousands(RightHandSide(s));
             var word = ReadWord(rhs);
             if (Kind == AnswerKind.Keyword)
             {
@@ -110,7 +114,7 @@ namespace FeelTheMath.Learning
                     return new AnswerResult(false, true, readAs, $"The answer is a number, but yours contains {string.Join(", ", user.Variables)}.");
                 double v = user.Evaluate();
                 if (double.IsNaN(v) || double.IsInfinity(v)) return new AnswerResult(false, true, readAs, "That value isn't a real number.");
-                return new AnswerResult(Close(v, Value), true, readAs, null);
+                return new AnswerResult(Matches(v, rhs, Value, _exact[0]), true, readAs, null);
             }
 
             // Expression.
@@ -125,21 +129,39 @@ namespace FeelTheMath.Learning
             var parts = s.Split(new[] { ',', ';' }, StringSplitOptions.RemoveEmptyEntries)
                          .Select(p => RightHandSide(p.Trim())).Where(p => p.Length > 0).ToList();
             if (parts.Count == 0) return AnswerResult.Unreadable("Enter the numbers separated by commas.");
-            var got = new List<double>();
+            var got = new List<(double value, string typed)>();
             var shown = new List<string>();
             foreach (var p in parts)
             {
                 if (!MathExpression.TryParse(p, out var e, out var error)) return AnswerResult.Unreadable(error);
                 if (e.Variables.Count > 0) return AnswerResult.Unreadable("Enter numbers only, separated by commas, like: -2, 2");
-                got.Add(e.Evaluate());
+                got.Add((e.Evaluate(), p));
                 shown.Add(e.ToString());
             }
-            got.Sort();
+            got.Sort((a, b) => a.value.CompareTo(b.value));
             bool ok = got.Count == Values.Count;
-            for (int i = 0; ok && i < got.Count; i++) ok = Close(got[i], Values[i]);
+            for (int i = 0; ok && i < got.Count; i++) ok = Matches(got[i].value, got[i].typed, Values[i], _exact[i]);
             string note = !ok && got.Count != Values.Count ? $"There {(Values.Count == 1 ? "is 1 value" : $"are {Values.Count} values")} in the answer." : null;
             return new AnswerResult(ok, true, string.Join(", ", shown), note);
         }
+
+        private static bool IsExact(string typed) => typed.IndexOf('.') < 0;
+
+        /// <summary>
+        /// Rounding is for decimals: "0.06" is fine for 1/17, but "3/52" is another number, and so is 16201 for 16200.
+        /// A whole number may stand for a big answer that isn't one, such as 1097 for e^7.
+        /// </summary>
+        private static bool Matches(double got, string typed, double expected, bool exactKey)
+        {
+            bool exact = exactKey && IsExact(typed) && (!IsWhole(got) || IsWhole(expected));
+            return exact ? Math.Abs(got - expected) <= 1e-9 * Math.Max(1, Math.Abs(expected)) : Close(got, expected);
+        }
+
+        private static bool IsWhole(double v) => Math.Abs(v - Math.Round(v)) < 1e-9;
+
+        /// <summary>"1,250" as 1250. Not for lists of numbers, where a comma stands between two answers.</summary>
+        public static string WithoutThousands(string s) =>
+            Regex.Replace(s, @"(?<![\d.,])\d{1,3}(,\d{3})+(?![\d,])", m => m.Value.Replace(",", ""));
 
         public static bool Close(double got, double expected) =>
             Math.Abs(got - expected) <= Math.Max(AbsoluteTolerance, RelativeTolerance * Math.Abs(expected));

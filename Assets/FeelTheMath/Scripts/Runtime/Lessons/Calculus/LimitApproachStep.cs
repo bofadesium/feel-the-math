@@ -69,7 +69,9 @@ namespace FeelTheMath.Lessons.Calc1
             double speed = Math.Max(0.002, Math.Abs(_x - A)) * 1.5;
             _x += input.Stick.x * speed * dt;
             _x = Calculus.Clamp(_x, XMin, XMax);
-            if (Math.Abs(_x - A) < 1e-4) _x = A + (before < A ? -1e-4 : 1e-4);   // never land on the hole itself
+            // Never land on the hole itself, but let the stick push the point across it.
+            double push = Math.Abs(input.Stick.x) > 0.1f ? input.Stick.x : before - A;
+            if (Math.Abs(_x - A) < 1e-4) _x = A + (push < 0 ? -1e-4 : 1e-4);
             Refresh();
         }
 

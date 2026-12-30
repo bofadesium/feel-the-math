@@ -360,6 +360,58 @@ namespace FeelTheMath.Tests
             Assert.IsTrue(AnswerKey.Number("500e^(0.3)").Check("675").Correct, "big numbers allow 0.1%");
         }
 
+        [TestCase("1/17", "0.06", true)]
+        [TestCase("1/17", "1/17", true)]
+        [TestCase("1/17", "3/52", false)]    // the usual mistake, and only 0.001 off
+        [TestCase("16200", "16201", false)]
+        [TestCase("16200", "16200.0", true)]
+        [TestCase("e^7", "1097", true)]      // rounded to a whole number
+        [TestCase("pi", "22/7", false)]
+        public void RoundingIsForDecimals(string key, string typed, bool right) => Assert.AreEqual(right, AnswerKey.Number(key).Check(typed).Correct);
+
+        [Test]
+        public void RoundingInAListIsForDecimals()
+        {
+            Assert.IsTrue(AnswerKey.NumberList("1/6", "2").Check("2, 0.17").Correct);
+            Assert.IsFalse(AnswerKey.NumberList("1/6", "200").Check("200, 17/100").Correct);
+        }
+
+        [Test]
+        public void ThousandsMayHaveACommaInANumber()
+        {
+            Assert.IsTrue(AnswerKey.Number("16200").Check("16,200").Correct);
+            Assert.IsTrue(AnswerKey.Number("1250000").Check("x = 1,250,000").Correct);
+            Assert.IsFalse(AnswerKey.Number("1250").Check("1,25").Understood);
+            Assert.IsTrue(AnswerKey.NumberList("1", "250").Check("1,250").Correct, "two answers in a list");
+        }
+
+        [Test]
+        public void AFactorialIsNotAnExclamation()
+        {
+            Assert.IsTrue(AnswerKey.Number("1/24").Check("1/4!").Correct);
+            Assert.IsFalse(AnswerKey.Number("1/4").Check("1/4!").Correct);
+            Assert.IsTrue(AnswerKey.Expression("x^3/6").Check("x^3/3!").Correct);
+            Assert.IsTrue(AnswerKey.Number("120").Check("(2+3)!").Correct);
+            Assert.IsTrue(AnswerKey.Keyword(AnswerWord.DoesNotExist).Check("DNE!").Correct);
+        }
+
+        [TestCase("6x(x^2+1)^2", "6(x^2+1)^2 x")]
+        [TestCase("6x(x^2+1)^2", "6(x^2+1)^2x")]   // the keypad has no space key
+        [TestCase("x*sin(x)^2", "sin(x)^2x")]
+        [TestCase("e^2*x", "e^2 x")]
+        [TestCase("e^(2x)", "e^2x")]
+        [TestCase("arcsin(x)", "sin^-1(x)")]
+        [TestCase("arctan(2x)", "tan^(-1) 2x")]
+        [TestCase("1/sin(x)", "sin(x)^-1")]
+        public void ExpressionsAreReadTheWayTheyAreWritten(string key, string typed)
+        {
+            var r = AnswerKey.Expression(key).Check(typed);
+            Assert.IsTrue(r.Correct, "read as " + r.ReadAs);
+        }
+
+        [Test]
+        public void ANumberWithTwoPointsIsATypo() => Assert.IsFalse(AnswerKey.Number("0.36").Check("1.2.3").Understood);
+
         [Test]
         public void NumberAnswersExplainAnExpression()
         {

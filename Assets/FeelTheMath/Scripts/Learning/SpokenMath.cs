@@ -121,7 +121,7 @@ namespace FeelTheMath.Learning
         public static string Normalize(string input, bool heard = false)
         {
             if (string.IsNullOrWhiteSpace(input)) return string.Empty;
-            var words = Split(input.Trim().TrimEnd('.', '!', '?').ToLowerInvariant());
+            var words = Split(WithoutEnd(input.Trim()).ToLowerInvariant());
             if (heard) HeardWords.PutRight(words);
             var output = new List<string>();
             int power = -1;   // the length of the output after an exponent that was said to be complete, such as "squared" or "to the fourth"
@@ -274,6 +274,14 @@ namespace FeelTheMath.Learning
 
         private static bool IsNumber(string s) => double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out _);
 
+        /// <summary>Without the point at the end of a sentence. "DNE!" is cheerful, but "3!" is a factorial.</summary>
+        private static string WithoutEnd(string s)
+        {
+            int end = s.Length;
+            while (end > 0 && (s[end - 1] == '.' || s[end - 1] == '?' || s[end - 1] == '!' && !(end > 1 && (char.IsDigit(s[end - 2]) || s[end - 2] == ')')))) end--;
+            return s.Substring(0, end);
+        }
+
         /// <summary>Splits on spaces, and also separates symbols that speech engines glue to words ("x+3" stays one token for typed input).</summary>
         private static List<string> Split(string s)
         {
@@ -286,6 +294,16 @@ namespace FeelTheMath.Learning
                 if (raw.Length > w.Length) list.Add(",");
             }
             return list;
+        }
+
+        /// <summary>"x^2" or "(x+1)^-3" in one piece, so what follows it came after a space.</summary>
+        private static bool EndsInPower(string typed)
+        {
+            int i = typed.Length;
+            while (i > 0 && (char.IsDigit(typed[i - 1]) || typed[i - 1] == '.')) i--;
+            if (i == typed.Length) return false;
+            if (i > 0 && typed[i - 1] == '-') i--;
+            return i > 1 && typed[i - 1] == '^';
         }
 
         private static string Join(List<string> parts)
@@ -304,6 +322,8 @@ namespace FeelTheMath.Learning
                     else if (char.IsDigit(sb[sb.Length - 1]) && char.IsDigit(p[0])) sb.Append(' ');
                     else if (prev != null && IsWord(prev) && p[0] != '^' && p[0] != '/' && p[0] != '(' && p != ")") sb.Append(' ');
                     else if (Functions.Contains(p) && EndsAFactor(sb)) sb.Append(' ');
+                    // Typed with a space after the power: "e^2 x" is e^2 times x, and "e^2x" is not.
+                    else if (char.IsLetter(p[0]) && EndsInPower(prev)) sb.Append(' ');
                 }
                 sb.Append(p);
                 prev = p;
