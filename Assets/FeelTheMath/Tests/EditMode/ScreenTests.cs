@@ -647,7 +647,7 @@ namespace FeelTheMath.Tests
 
         private void Point(Ray ray, bool held, PlayerInput.Source source = PlayerInput.Source.Controller)
         {
-            foreach (var (name, value) in new (string, object)[] { ("PointerRay", ray), ("TriggerHeld", held), ("PointerSource", source) })
+            foreach (var (name, value) in new (string, object)[] { ("PointerRay", ray), ("ButtonRay", ray), ("TriggerHeld", held), ("PointerSource", source) })
                 typeof(PlayerInput).GetProperty(name).SetValue(_ctx.Input, value);
             Call(_ctx.Input, "UpdateVisuals", source == PlayerInput.Source.Controller);
         }
