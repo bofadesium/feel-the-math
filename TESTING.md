@@ -191,6 +191,10 @@ On the menu, press **Teach the class**, then **Derivatives**. The room turns, an
 | A mix-up | In **Limits**, pick `A limit is the highest value the function can reach, like a speed limit.`, press **I'm done**, then type `no, it can go past it` and press **Answer** | The student asks whether the graph has to stay below it. Your answer puts it right, and the next question is about an idea |
 | The verdict | Go on until nobody asks and press **See how you did >**, or press **End here** | What came across, in your words, and the model's answer to "Do you understand it?", with its estimate before and after |
 
+Optional, with the PC as the students' voice: start `Tools~/ClassVoice/start.ps1` ([how to set it up](Tools~/ClassVoice/README.md)),
+then open **Derivatives** again. The class says hello out loud. Press **Speak**, explain, and press **I'm done**: a student
+answers to what you said, and the microphone opens for your answer by itself. Stop talking, and the class replies.
+
 This hasn't been tried on a real headset yet.
 
 ## 11. Optional: run the tests
@@ -207,8 +211,8 @@ tests check that the C# model gives the same numbers as the Python one it was tr
 an estimate and wrong ones lower it, that saved answers rebuild the same estimates, and that smart practice goes for
 your weakest section.
 
-106 more tests need Unity 6000.3.30f1 (**Window > General > Test Runner > EditMode**, which also lists 4 of Sunny
-Backyard, the other game in this repository: 792 in all). They open every step
+117 more tests need Unity 6000.3.30f1 (**Window > General > Test Runner > EditMode**, which also lists 4 of Sunny
+Backyard, the other game in this repository: 803 in all). They open every step
 of every lesson and check that text stays on its panel and clear of other text, that curves face you, and that the
 keypad can type each kind of graph and every answer. Thirteen of them check the lecture hall: that desks and boards stand
 outside the area you can walk in, that the light turns with the room, that writing stands out from the board, that the
