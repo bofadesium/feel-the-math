@@ -22,6 +22,8 @@ namespace FeelTheMath.Lessons.Teaching
         /// <summary>What happens once the last spoken words are in.</summary>
         private enum Then { Nothing, Grade, End }
 
+        /// <summary>In a conversation, a pause this long (seconds) ends an answer. An explanation may have longer ones.</summary>
+        private const float AnswerPause = 1.2f;   // after the server has written it down, which takes about 0.7 s
         private const string OneMoment = "One moment...";
 
         private const string NewHere = "Please explain it in plain words. None of us has had calculus.";
@@ -34,7 +36,7 @@ namespace FeelTheMath.Lessons.Teaching
 
         private readonly ExplainConcept _concept;
         private readonly System.Random _rng = new System.Random();
-        private readonly LongSpeech _speech = new LongSpeech();
+        private LongSpeech _speech = new LongSpeech();
         private readonly List<string> _cards = new List<string>();
         private readonly List<int> _picked = new List<int>();
         private readonly HashSet<string> _reacted = new HashSet<string>();
@@ -49,8 +51,10 @@ namespace FeelTheMath.Lessons.Teaching
         private Lectern _lectern;
         private SpeechBubble _bubble;
         private SourcePicture _picture;
+        private ClassTalk _class;   // the spoken conversation; null in the tests, not live without the server on the PC
         private TypedText _typed;
         private string _text = "", _heardText = "", _hearingText;
+        private string _lastSaid = "";   // what the class goes by: the explanation, or the last answer
         private Heard[] _live;
         private List<string> _technical = new List<string>();   // in the words on the lectern
         private Task<(Heard[] heard, List<string> technical)> _hearing;
@@ -58,6 +62,7 @@ namespace FeelTheMath.Lessons.Teaching
         private double _before;
         private float _nextHear, _hintUntil;
         private bool _dirty, _caret, _wasListening, _micReady, _readySentencesOnly;
+        private bool _greeted, _conversation;   // the class has said hello out loud; the learner has spoken to it
         private bool _spoken;   // the last word on the lectern was spoken, not typed
 
         public TeachStep(ExplainConcept concept) { _concept = concept; }
@@ -94,8 +99,23 @@ namespace FeelTheMath.Lessons.Teaching
                 OnWay = PickWay, OnDone = Finished, OnSource = GoToSource, OnEnd = StopHere, OnKey = PressKey, OnWord = PressWord, OnCard = PickCard
             };
             SpeechToText.Prepare();   // most will want to speak
+            if (Application.isPlaying)
+            {
+                var server = new SpeechServer();
+                Join(new ClassTalk(server, new ServerEar(server), StudentVoice.Create(ctx.StepRoot)));
+            }
             Begin();
         }
+
+        /// <summary>From now on the learner and the class talk through this, whenever its server is there.</summary>
+        private void Join(ClassTalk talk)
+        {
+            _class = talk;
+            _speech = new LongSpeech(talk.Ear);
+            _greeted = _conversation = false;
+        }
+
+        private bool Live => _class != null && _class.Live;
 
         private void Begin()
         {
@@ -111,9 +131,12 @@ namespace FeelTheMath.Lessons.Teaching
             _part = Part.Explain;
             _students?.Ask();
             Listen(FirstPrompt);
-            Say($"{_concept.Question} {NewHere}");
+            _lectern.Heading = _concept.Question;
+            Say(Opening);
             _lectern.Source(false, false);
         }
+
+        private string Opening => $"{_concept.Question} {NewHere}";
 
         /// <summary>Clears the lectern for the next thing the learner says.</summary>
         private void Listen(string prompt)
@@ -175,7 +198,7 @@ namespace FeelTheMath.Lessons.Teaching
             Listen("Try other words, or pick a ready sentence. Not sure yourself? Go back to the source: that is how you close a gap.");
             _lectern.Source(true, true);
             _students?.AskAgain();
-            Say("Hmm, I'm still not sure. " + _talk.Asked.Info.Ask);
+            Say("Hmm, I'm still not sure. " + _talk.Asked.Info.Ask, ClassTalk.AskAgain(_lastSaid, _talk.Asked.Info.Ask));
         }
 
         /// <summary>The recognizer may still be working on the last words. <see cref="Tick"/> goes on once they are in.</summary>
@@ -206,6 +229,7 @@ namespace FeelTheMath.Lessons.Teaching
         private Heard[] HearEverything(out string text)
         {
             text = Everything(out var sentences);
+            _lastSaid = text;
             string own = _text;
             _readySentencesOnly = own.Trim().Length == 0;
             bool heardAlready = _live != null && _hearing == null && _heardText == own;
@@ -245,14 +269,17 @@ namespace FeelTheMath.Lessons.Teaching
                 PlayerInput.TextEntryActive = false;
                 _lectern.Close("See how you did >");
                 if (_talk.Complete) _students?.Nod();
-                Say(!_talk.Complete ? "Thank you! Some of it isn't clear to me yet, but that's all we wanted to ask."
-                    : _talk.Points.All(p => p.Info.IsMistake ? !p.Said : p.State == IdeaState.OnTheirOwn) ? "That makes sense! I have no questions left." : "Now I get it. Thank you!");
+                _lectern.Heading = _concept.Question;
+                string thanks = !_talk.Complete ? "Thank you! Some of it isn't clear to me yet, but that's all we wanted to ask."
+                    : _talk.Points.All(p => p.Info.IsMistake ? !p.Said : p.State == IdeaState.OnTheirOwn) ? "That makes sense! I have no questions left." : "Now I get it. Thank you!";
+                Say(thanks, ClassTalk.Thank(_lastSaid, _talk.Complete));
                 return;
             }
             _part = Part.Question;
             Listen("Answer in your own words. Not sure? Go back to the source.");
             _lectern.Source(true, false);
-            Say(first + _talk.Asked.Info.Ask);
+            _lectern.Heading = Live ? _talk.Asked.Info.Ask : _concept.Question;   // a student who talks freely may put it in other words
+            Say(first + _talk.Asked.Info.Ask, ClassTalk.AskAbout(_lastSaid, _talk.Asked.Info.Ask));
             Debug.Log($"[FeelTheMath] The class asks about {_concept.Id}.{_talk.Asked.Info.Id}");
         }
 
@@ -263,7 +290,7 @@ namespace FeelTheMath.Lessons.Teaching
             Record(_talk.Review(), null);
             Listen("");
             _part = Part.Source;
-            TextToSpeech.Hush();
+            Hush();
             PlayerInput.TextEntryActive = false;
             DrawSource(_talk.Asked.Info);
             _ctx.FaceClass(false);
@@ -282,7 +309,7 @@ namespace FeelTheMath.Lessons.Teaching
             _lectern.Source(true, false);
             ChooseWay(_lectern.Current, speakNow: false);
             _students?.AskAgain();
-            Say(_talk.Asked.Info.Ask);
+            Say(_talk.Asked.Info.Ask, ClassTalk.Read(_talk.Asked.Info.Ask));
         }
 
         /// <param name="heard">What the answers go by, or null when the learner gave none.</param>
@@ -300,14 +327,52 @@ namespace FeelTheMath.Lessons.Teaching
 
         // ---------------------------------------------------------------- what the class does
 
-        private void Say(string text)
+        /// <param name="prompt">What a student is to say when the class can really talk, or null for just the text.</param>
+        private void Say(string text, ClassTalk.Prompt? prompt = null)
+        {
+            _ctx.Phone?.Reframe(false);   // away from the keyboard: the question is above it
+            if (!Live || prompt == null) { _class?.Hush(); Show(text); TextToSpeech.Say(text, _students == null ? 1 : _students.Voice); return; }
+            TextToSpeech.Hush();
+            _class.Say(prompt.Value, text, _students == null ? new Vector3(0, 1.6f, -4) : _students.Asker, _students == null ? 1 : _students.Voice, Show, YourTurn);
+        }
+
+        private void Hush()
+        {
+            TextToSpeech.Hush();
+            _class?.Hush();
+        }
+
+        /// <summary>The student has finished. Whoever has been speaking to the class can just answer.</summary>
+        private void YourTurn()
+        {
+            if (_part != Part.Question || !_conversation || !Live || _lectern.Current != Lectern.Way.Speak || _speech.Listening || _text.Length > 0) return;
+            Started();
+            StartSpeech();
+        }
+
+        /// <summary>The conversation, every frame: the class says hello once the server is there, and an answer ends with a pause.</summary>
+        private void Converse(float dt)
+        {
+            if (_class == null) return;
+            _class.Tick(dt);
+            if (!Live) return;
+            if (!_greeted)
+            {
+                _greeted = true;
+                if (_part == Part.Explain && !_speech.Listening && _text.Length == 0 && _picked.Count == 0) Say(Opening, ClassTalk.Read(Opening));
+            }
+            if (_part != Part.Question || !_speech.Listening || _speech.Finishing || _then != Then.Nothing || _class.Quiet < AnswerPause || _speech.Text.Length == 0) return;
+            _text = _speech.Text;
+            string why = TooShort();
+            if (why == null) Finished(); else _lectern.Hint = why;
+        }
+
+        private void Show(string text)
         {
             Vector3 eye = _side.InverseTransformPoint(_ctx.Head.position);
             Vector3 speaker = _students == null ? new Vector3(0, 1.8f, 4) : _side.InverseTransformPoint(_ctx.StepRoot.TransformPoint(_students.Asker));
             if (eye.z > speaker.z - 1) eye = new Vector3(0, eye.y, 0);
             _bubble.Show(text, eye, speaker);
-            _ctx.Phone?.Reframe(false);   // away from the keyboard: the question is above it
-            TextToSpeech.Say(text, _students == null ? 1 : _students.Voice);
         }
 
         /// <summary>The class reacts as soon as an idea, or a mistake, comes across.</summary>
@@ -359,7 +424,8 @@ namespace FeelTheMath.Lessons.Teaching
 
         private void StartSpeech()
         {
-            TextToSpeech.Hush();   // or the microphone hears the student's question
+            Hush();   // or the microphone hears the student's question
+            _conversation = true;
             _speech.Start(_text);
             _lectern.Listening = _wasListening = true;
             _micReady = false;
@@ -441,6 +507,7 @@ namespace FeelTheMath.Lessons.Teaching
             _picture?.Tick(ctx.Time);
             if (_part == Part.Source || _part == Part.Results) return;
             _students?.Tick(ctx.Head, dt);
+            Converse(dt);
             if (_part == Part.Thanks) return;
 
             _speech.Tick(dt);
@@ -452,7 +519,8 @@ namespace FeelTheMath.Lessons.Teaching
                 else if (!_speech.Finishing && _speech.Ready != _micReady)
                 {
                     _micReady = _speech.Ready;
-                    _lectern.Status = _micReady ? $"Listening. Pauses are fine. Press Stop to fix something, or {BigButton}." : OneMoment;
+                    _lectern.Status = !_micReady ? OneMoment : _part == Part.Question && Live ? "Listening. Just answer: when you stop talking, the class replies."
+                        : $"Listening. Pauses are fine. Press Stop to fix something, or {BigButton}.";
                 }
             }
             bool typing = _lectern.Current == Lectern.Way.Keys;
@@ -562,7 +630,9 @@ namespace FeelTheMath.Lessons.Teaching
         public override void Exit(LessonContext ctx)
         {
             StopSpeech();
-            TextToSpeech.Hush();
+            Hush();
+            _class?.Dispose();
+            _class = null;
             _typed.Dispose();
             _bubble.Dispose();
             _hearing = null;
@@ -622,7 +692,7 @@ namespace FeelTheMath.Lessons.Teaching
         {
             _talk.DropNamed();
             StopSpeech();
-            TextToSpeech.Hush();
+            Hush();
             PlayerInput.TextEntryActive = false;
             _part = Part.Results;
             _picture = null;

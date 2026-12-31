@@ -29,10 +29,12 @@ namespace FeelTheMath.EditorTools
             var ns = new XmlNamespaceManager(doc.NameTable);
             ns.AddNamespace("android", AndroidNs);
 
-            if (manifest.SelectSingleNode("uses-permission[@android:name='android.permission.RECORD_AUDIO']", ns) == null)
+            // INTERNET is for the line to the speech server on the learner's own PC, which adb passes on.
+            foreach (var name in new[] { "android.permission.RECORD_AUDIO", "android.permission.INTERNET" })
             {
+                if (manifest.SelectSingleNode($"uses-permission[@android:name='{name}']", ns) != null) continue;
                 var perm = doc.CreateElement("uses-permission");
-                perm.SetAttribute("name", AndroidNs, "android.permission.RECORD_AUDIO");
+                perm.SetAttribute("name", AndroidNs, name);
                 manifest.PrependChild(perm);
             }
 
@@ -53,7 +55,7 @@ namespace FeelTheMath.EditorTools
             }
 
             doc.Save(path);
-            Debug.Log("[FeelTheMath] Manifest: added RECORD_AUDIO and the queries for the speech services (speech-to-text and text-to-speech).");
+            Debug.Log("[FeelTheMath] Manifest: added RECORD_AUDIO, INTERNET and the queries for the speech services (speech-to-text and text-to-speech).");
         }
     }
 }

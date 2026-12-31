@@ -152,10 +152,16 @@ and 2 of the 48 that miss the point either way. "Hmm, I'm still not sure" can th
 The students' questions are read out if the device has a voice, and always stand in a speech bubble; the PICO Emulator has no
 voice. No real learner and no real headset has tried this lesson yet.
 
+**Talking with the class.** With Hugging Face's [speech-to-speech](https://github.com/huggingface/speech-to-speech) running on
+your PC, a student answers out loud to what you just said, and you simply answer back: a pause ends your answer. The app's own
+models still decide which ideas came across and what is asked next, so the lesson and your result are the same without it.
+[Tools~/ClassVoice](Tools~/ClassVoice/README.md) has the start script. While it runs, what you say to the class goes to your PC,
+over the emulator's own connection or a USB cable, and nowhere else.
+
 ### Speak instead of typing
 
 The app brings its own speech recognizer, [Vosk](https://github.com/alphacep/vosk-api) with a small model for American
-English. It runs on the headset, without a network, and no sound is stored or sent. You can use it to explain a concept to
+English. It runs on the headset, without a network, and no sound is stored or sent (only [talking with the class](#teach-the-class) uses your PC, if you set that up). You can use it to explain a concept to
 the class, to answer a question, and to say what the graphing calculator should draw. The first time, Android asks whether
 the app may use the microphone. **Speak also works in the PICO Emulator,** which passes the PC's microphone on.
 
@@ -294,7 +300,7 @@ unity build . --target Android --execute-method FeelTheMath.EditorTools.FeelTheM
 ```
 
 Math, course, model, speech, ride, graphing and phone tests (698) run without Unity (`dotnet test "Tools~/MathsTests"`) and as Unity EditMode
-tests (`FeelTheMath.Tests.EditMode`). There, 108 more open every screen of every lesson and check the text, the lines, the keypad,
+tests (`FeelTheMath.Tests.EditMode`). There, 119 more open every screen of every lesson and check the text, the lines, the keypad,
 the lecture hall, the ride, walking on a graph and long speech. To try later units without mastering earlier ones, press
 **Open every unit** on the menu.
 

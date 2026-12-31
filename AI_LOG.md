@@ -629,6 +629,27 @@ session a thorough bug hunt.
    95 of 95 pass. 11 more need Unity's real meshes or pictures and were left out.
 5. Not tested: the Unity Editor, a build of the app, the PICO Emulator, a headset, and real voices.
 
+## Session — 2026-12-30: talking with the class
+
+**Developer prompt:** "https://github.com/huggingface/speech-to-speech incorporate this into the Feymann's Technique, where you have to
+explain a concept to the class."
+
+**What the agent did:**
+
+1. Read speech-to-speech's README, protocol and server code. It is too big for a headset, so it runs on the learner's PC and the app connects to it.
+2. Wrote the connection, a listener that falls back to the app's own recognizer, the student's voice in the room, and the conversation in
+   Teach the class. The app's own models still find the gaps and grade the answers.
+3. Tried three language models as the student. The first instructions made the smallest one give the answer away when it should only say hello;
+   examples in place of rules, and less randomness, fixed that.
+4. The EditMode tests didn't compile since the last merges. They do again.
+5. Tested with the real server in the PICO Emulator, with a computer voice as the learner and the PC's microphone off: hello, an
+   explanation, a question about it, a vague answer that the student didn't accept, a good answer, thanks, and the result. The
+   text arrives about 0.7 s after the voice stops, and the student starts to talk about a second after being asked. Without the
+   server the same lesson ran as before.
+6. The real server and model changed three things: the examples became turns of the conversation, `base` replaced `small.en` as the
+   recognizer because it is three times as fast on the CPU, and a student now says thank you with the whole idea, in a sentence.
+7. Not tested yet: a headset, a real voice, and any concept other than derivatives with the real server.
+
 ## Session — 2026-12-30: a version for Android phones
 
 **Developer prompt:** "Can you make the Feel the Math work on my phone?", then "send an apk version as well".
@@ -643,7 +664,7 @@ session a thorough bug hunt.
    the text in the app's source and fails when a lesson asks a phone for a controller.
 4. Added **Build Phone APK**. It starts no XR loader, builds a temporary copy of the scene without the XR rig, uses its own app id, and
    puts the project's settings back.
-5. Found that the Unity tests on main could not compile, because some of them use internal parts of the app. Opened those to the tests.
+5. Merged the conversation with the class into it when that reached main. On a phone, the camera goes back to the bubble when a student speaks.
 6. Tests: 698 of 698 pass without Unity. All scripts, the build scripts and the Unity tests were type-checked, some of it against
    stand-ins for Unity's own code.
 7. Not tested yet: the Unity Editor, the phone build itself, an emulator, and a phone.

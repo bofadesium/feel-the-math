@@ -1,4 +1,4 @@
 using System.Runtime.CompilerServices;
 
-// The screen tests look at a few parts that no other code should touch.
+// The tests look at a few things that are nobody else's business.
 [assembly: InternalsVisibleTo("FeelTheMath.Tests.EditMode")]
