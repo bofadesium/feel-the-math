@@ -49,15 +49,15 @@ After the placement, a skill it didn't ask about gets a level: one less than the
 
 Correlation with hidden knowledge: 0.37 for the rules, **0.65 for the model**.
 
-## Quill with and without the model: 1200 new learners, each studied every way from the same start
+## Quill with and without the model: 3200 new learners, each studied every way from the same start
 
 Per topic studied with Quill. A final is Quill's last questions (one typed question per skill and one about all of them, 70% to pass); the written exams of the topic come after it either way. Hidden knowledge is the mean chance on a fresh typed question of the topic's skills.
 
 | Quill | Topics | First final passed | Finals per topic | Answers until the final is passed | Hidden knowledge at the first final |
 | --- | --- | --- | --- | --- | --- |
-| Quill by the rules alone | 2948 | 39% | 2.87 | 186 | 0.639 |
-| **Quill with the model (the app)** | 2710 | 46% | 2.30 | 217 | 0.673 |
-| only: unasked skills placed by the model | 2899 | 39% | 2.77 | 181 | 0.643 |
-| only: the review the model rates lowest | 2891 | 40% | 2.80 | 187 | 0.641 |
-| only: a 4 waits for the model | 2712 | 46% | 2.29 | 203 | 0.676 |
-| only: once more before an unlikely final | 2844 | 40% | 2.71 | 187 | 0.645 |
+| Quill by the rules alone | 7796 | 40% | 2.76 | 181 | 0.641 |
+| **Quill with the model (the app)** | 7312 | 44% | 2.39 | 203 | 0.662 |
+| only: unasked skills placed by the model | 7689 | 40% | 2.76 | 181 | 0.640 |
+| only: the review the model rates lowest | 7762 | 41% | 2.76 | 183 | 0.644 |
+| only: a 4 waits for the model | 7602 | 44% | 2.42 | 193 | 0.661 |
+| only: once more before an unlikely final | 7724 | 41% | 2.68 | 185 | 0.646 |
