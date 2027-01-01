@@ -175,6 +175,19 @@ Almost all of the gain comes from the 4 that waits for the model. Every extra qu
 before the next topic. Holding a 4 back twice passed 5% fewer topics than the rules, once only 2%, so the app holds it once.
 The placement and the reviews from the model change little there, though the placement is far closer to what learners know.
 
+With the simulator's rates set against real answers (see [Real students' answers](#real-students-answers)), on 3,200 new
+learners ([report-tutor.md](report-tutor.md)):
+
+| Quill | Topics with a final | First final passed | Finals per topic | Knowledge at the first final |
+| --- | --- | --- | --- | --- |
+| By the rules alone | 7,646 | 43% | 2.66 | 0.652 |
+| **With the model, the rules pick the reviews (the app)** | 7,187 | 47% | 2.26 | 0.675 |
+| The same, and the model picks the reviews (early too) | 6,505 | 51% | 2.03 | 0.693 |
+
+On these learners the model's reviews go deeper, but learners give up sooner: about 9% fewer topics reached a final, and
+8% fewer units were passed (6,054 against 6,590). So the rules pick the reviews again (`TutorSession.ModelPicksReviews`,
+off). The tables above and below are from the simulator's first rates.
+
 Choosing which skill to review changed little, but choosing when did: reviewing early when a skill from before drops under
 45% passed about 1.3 points more first finals, with about 0.1 fewer finals per topic and as many topics passed, on two
 separate sets of 3,200 learners. Early at 55% went deeper but cost topics; skipping a review when everything is above 70%
