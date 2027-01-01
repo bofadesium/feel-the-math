@@ -204,7 +204,7 @@ namespace FeelTheMath.Core
                 int up = course.Progress.UpNext;
                 string next = up > 0 ? $"\n\n{course.Title}, up next: Unit {up}, {course.UnitLabel(up)}." : course.Progress.IsExamUnlocked ? $"\n\nEvery unit mastered. The {course.ChallengeName} is open!" : "";
                 about = next + "\n\nKnow a unit already? Press Test to skip ahead." +
-                        (course.HasStudentModel && Tutor.Learner != null && Tutor.Learner.Answers.Count > 0 ? "\n\n\"Pass\" is your estimated chance on each unit test." : "");
+                        (course.HasStudentModel && Tutor.For(course.Id).Answers.Count > 0 ? "\n\n\"Pass\" is your estimated chance on each unit test." : "");
             }
             _ctx.Panel.Show("Choose a lesson",
                 "Learn the idea with your body first, formulas second." + about +
@@ -284,7 +284,7 @@ namespace FeelTheMath.Core
             {
                 var smart = WorldButton.Create(_menuRoot, "Smart practice", new Vector3(x0 + 0.98f, y, -0.02f), new Vector2(0.26f, 0.07f), p,
                     () => StartModule(course.CreateSmartPractice()), 0.024f);
-                smart.Ready = Tutor.Learner.Answers.Count >= 10;
+                smart.Ready = Tutor.For(course.Id).Answers.Count >= 10;
             }
             y -= 0.12f;
             float rowStep = courses.Count > 1 ? 0.1f : 0.107f;

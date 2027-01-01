@@ -146,7 +146,7 @@ right after an explanation too much (0.62 after a right retest, against 0.51 hid
 Quill teaches all nine courses of story mode, so each of the other eight has a model of its own:
 `Resources/StudentModel/<id>-student-model.json` (precalc, stats, calc2, calc3, linalg1, linalg2, ode, em). The app loads one
 when a course first needs it, saves its answers apart from Calculus 1's, and Quill reads it as above. The course map's pass
-chances and smart practice still use Calculus 1's model only.
+chances and smart practice use it too.
 
 Each is trained the same way, on that course: `FTM_COURSE=<id>` makes the simulators and the trainer use
 `data/<id>/course.json` (exported with `dotnet run --project "Tools~/CourseExport" -- <path> <id>`), its units, and its grade in

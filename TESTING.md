@@ -124,8 +124,8 @@ Unit 6, section 2, is the one from **Real-world math**.
 
 ## 7. The student model and smart practice
 
-The model covers Calculus 1 (it was trained on that course), so pass chances and **Smart practice** appear on the
-Calculus 1 course map only. It starts knowing nothing about you. Answer some questions first (for example, work through part of Unit 1, or
+Every course has a model of its own (Calculus 1's is the best tested), so pass chances and **Smart practice** appear on
+each course map. A model starts knowing nothing about you. Answer some questions first (for example, work through part of Unit 1, or
 press **Test** on Unit 1).
 
 | What to try | What to do | What you should see |

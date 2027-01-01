@@ -38,7 +38,7 @@ Newest first.
   takes the skill it rates lowest, a 4 waits until it agrees (at most one more answer), and before an unlikely final it
   offers the weakest skill once more. The skill map shows each estimate, and each answer shows how it moved.
 - Every course of story mode has a student model of its own now, trained the same way on that course, so Quill reads along in
-  all nine. The course map's pass chances and smart practice are still for Calculus 1 only.
+  all nine. The course map's pass chances and **Smart practice** now appear for every course that has a model, too.
 
 ### Talking with the class
 

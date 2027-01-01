@@ -29,7 +29,7 @@ namespace FeelTheMath.Core
 
         public override void Enter(LessonContext ctx)
         {
-            var learner = Tutor.Learner;
+            var learner = Tutor.For(_course.Id);
             var c = ctx.Board.Content;
             float left = -ctx.Board.Size.x / 2 + 0.08f;
             if (learner == null)
@@ -90,7 +90,10 @@ namespace FeelTheMath.Core
         private int _index, _correct, _answered;
         private bool _showingFeedback, _finished, _reviewing;
 
-        public SmartPracticeStep(Func<List<(Unit unit, int section)>> open) { _open = open; }
+        private readonly string _courseId;
+        private Learner Learner => Tutor.For(_courseId);
+
+        public SmartPracticeStep(Func<List<(Unit unit, int section)>> open, string courseId = Unit.Calc1Key) { _open = open; _courseId = courseId; }
 
         public override string Title => "Smart practice";
         public override string Instructions => "The model picks each question from the section it rates lowest. One try per question.";
@@ -103,7 +106,7 @@ namespace FeelTheMath.Core
             _ctx = ctx;
             _index = 0; _correct = 0; _answered = 0; _finished = false; _reviewing = false; Completed = false;
             _skills.Clear(); _recent.Clear(); _changes.Clear();
-            if (Tutor.Learner == null)
+            if (Learner == null)
             {
                 Completed = true; _finished = true;
                 Draw.Text(ctx.Board.Content, "The student model isn't available in this build.", new Vector3(0, 0.1f, -0.01f), 0.04f, Palette.Muted);
@@ -120,7 +123,7 @@ namespace FeelTheMath.Core
             _view?.Dispose(); _view = null;
             _ctx.Board.ClearContent();
             _showingFeedback = false;
-            _pick = SmartPractice.Next(Tutor.Learner, _open(), _skills, _recent, _rng);
+            _pick = SmartPractice.Next(Learner, _open(), _skills, _recent, _rng);
             var q = _pick.Question;
             _skills.Add(q.SkillKey);
             _recent.Add(q.Id);
@@ -173,7 +176,7 @@ namespace FeelTheMath.Core
             _answered++;
             if (correct) _correct++;
             Tutor.RecordAnswer(q, correct, AnswerSource.SmartPractice);
-            double after = Tutor.Learner.Mastery(q.SkillKey);
+            double after = Learner.Mastery(q.SkillKey);
             if (_changes.TryGetValue(q.SkillKey, out var ch)) _changes[q.SkillKey] = (ch.title, ch.start, after);
             else _changes[q.SkillKey] = ($"Unit {q.Unit}: {q.Skill}", _pick.Mastery, after);
 
