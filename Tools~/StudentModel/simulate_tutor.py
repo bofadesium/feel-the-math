@@ -441,6 +441,8 @@ class ModelPolicy:
         if not self.use["place"]:
             return None
         m = self.mastery(quill.skill_of(section))
+        if self.PLACE_THREE is not None and m >= self.PLACE_THREE:   # an experiment, off in the app
+            return 3
         return 2 if m >= self.PLACE_TWO else 1 if m >= self.PLACE_ONE else 0
 
     def review(self, quill: Quill, cands: list[int]):
@@ -449,6 +451,7 @@ class ModelPolicy:
         fresh = [i for i in cands if quill.count - quill.seen.get(i, -100) >= 2 * REVIEW_EVERY] or cands
         return min(fresh, key=lambda i: (self.mastery(quill.skill_of(i)), quill.seen.get(i, 0)))
 
+    PLACE_THREE = None   # an experiment: an unasked skill starts at 3 from this estimate on
     FAST_AT = None   # an experiment: from this estimate on, one right answer from memory raises a level like two
     # Skip a review that is due when every skill from before is at least SKIP_REVIEW_AT (an experiment, off), and review
     # early (at least 2 questions after the last one) when one of them falls under EARLY_REVIEW_AT (as the app does).

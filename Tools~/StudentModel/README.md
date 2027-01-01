@@ -139,6 +139,9 @@ Choosing which skill to review changed little, but choosing when did: reviewing 
 separate sets of 3,200 learners. Early at 55% went deeper but cost topics; skipping a review when everything is above 70%
 or 80% changed nothing.
 
+Letting the model start a skill the placement didn't ask about at 3, from 70% or 80%, changed nothing beyond the noise
+(`ModelPolicy.PLACE_THREE`, off): only topics with more than five lessons have such skills.
+
 A fast track didn't help either: letting one right answer from memory raise a level where the model is at least 65%, 70%,
 75%, 80%, 85% or 90% sure changed nothing beyond the noise (`ModelPolicy.FAST_AT`, off).
 
