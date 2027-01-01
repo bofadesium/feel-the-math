@@ -27,7 +27,7 @@ namespace FeelTheMath.Tests
 
         /// <summary>Words that make no sense without a headset and its controllers.</summary>
         internal static readonly Regex HeadsetOnly = new Regex(
-            @"\btrigger|\b(right|left) stick|(?<!round )[Ss]tick (up|down|left|right)|[Ee]mulator|[Cc]ontroller|[Hh]eadset|W A S D|W and S|[Pp]oint (anywhere |on |at (a|an|the|it|one|Back)\b)|\(B\)|[Pp]ress [AB]\b|\bB (stops|puts|leaves|goes)|\b[AB] = [Nnb]|[Ww]rist");
+            @"\btrigger|\b(right|left) stick|(?<!round )[Ss]tick (up|down|left|right)|[Ee]mulator|[Cc]ontroller|[Hh]eadset|W A S D|W and S|[Pp]oint (anywhere |on |at (a|an|the|it|one|Back)\b)|\(B\)|[Pp]ress [AB]\b|\bB (stops|puts|leaves|goes)|\b[AB] = [Nnb]|[Ww]rist|[Tt]urn to the class|turn round|class behind you");
 
         [Test]
         public void NoLessonAsksAPhoneForATrigger()
@@ -70,6 +70,8 @@ namespace FeelTheMath.Tests
             Assert.AreEqual("Tap the board to add the next term. After the last one it starts over.\n\nLeft:",
                 PhoneWords.For("Pull the trigger (or push the right stick up) to add the next term. Stick down takes one away.\n\nLeft:"));
             Assert.AreEqual("Riding. Tap Back to stop.", PhoneWords.For("Riding. Press B to stop."));
+            Assert.AreEqual("Explain it as if nobody in the class has had calculus.", PhoneWords.For("Turn to the class and explain it as if nobody there has had calculus."));
+            Assert.AreEqual("Then press Explain it again and say it simpler than before.", PhoneWords.For("Then turn round, or press Explain it again, and say it simpler than before."));
         }
 
         // ------------------------------------------------------------------ fingers

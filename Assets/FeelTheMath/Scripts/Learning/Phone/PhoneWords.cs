@@ -78,6 +78,12 @@ namespace FeelTheMath.Learning.Phone
             ("Walk: left stick or W A S D\nDrop a ball: point, pull the trigger", "Walk: the round stick   Look: drag\nDrop a ball: tap the hill"),
             ("Back (B)", "Back"),
 
+            // Teaching the class: on a phone the room turns by itself.
+            ("Turn to the class and explain it as if nobody there", "Explain it as if nobody in the class"),
+            ("Then turn round, or press Explain it again, and", "Then press Explain it again and"),
+            ("press Begin and turn to the class.", "press Begin: the class is waiting."),
+            ("To the class behind you, without", "To the class, without"),
+
             // Speech.
             ("free space on the headset", "free space on the phone"),
             ("This headset", "This phone"),
@@ -99,7 +105,7 @@ namespace FeelTheMath.Learning.Phone
         public static IEnumerable<string> Sentences => Pairs.Take(Pairs.Length - Leftovers).Select(p => p.headset);
 
         /// <summary>One of these is in every sentence that needs other words. Most text on a board has none, and is left alone at once.</summary>
-        private static readonly string[] Signs = { "rigger", "tick", "PICO", "eadset", "oint at ", "oint on ", " A ", "press B", "Press B", "B stops", "(B)", "look down" };
+        private static readonly string[] Signs = { "rigger", "tick", "PICO", "eadset", "oint at ", "oint on ", " A ", "press B", "Press B", "B stops", "(B)", "look down", "urn to the class", "turn round", "class behind you" };
 
         /// <summary>The same text for someone with a phone in their hands.</summary>
         public static string For(string text)
