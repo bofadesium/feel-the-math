@@ -438,6 +438,20 @@ namespace FeelTheMath.Core
             if (_ctx == null) return;
             Draw.Clear(_ctx.StepRoot);
             FaceClass(false);
+            BackToTheMiddle();
+        }
+
+        /// <summary>
+        /// Who walked in a step on a phone is still standing there, and has no legs to walk back with: the next page would be
+        /// seen from the side. The room comes to them instead. In the headset people choose themselves where they stand.
+        /// </summary>
+        private void BackToTheMiddle()
+        {
+            if (_phone == null) return;
+            var at = _ctx.Stage.InverseTransformPoint(_ctx.Head.position);
+            if (new Vector2(at.x, at.z).magnitude < 0.01f) return;
+            Recenter();
+            _phone.Reframe(true);
         }
 
         private void Update()

@@ -39,11 +39,26 @@ namespace FeelTheMath.Core
             return mark;
         }
 
-        /// <summary>The newest keyboard on the screen that is not part of <paramref name="not"/>, or null.</summary>
-        public static PhoneCloseUp Current(Transform not)
+        /// <summary>
+        /// The newest keyboard in front of the learner that is not part of <paramref name="not"/>, or null. Someone who looks at
+        /// the board has the lectern and its keys behind them.
+        /// </summary>
+        public static PhoneCloseUp Current(Transform not, Vector3 eyes)
         {
             for (int i = All.Count - 1; i >= 0; i--)
-                if (All[i] != null && (not == null || !All[i].transform.IsChildOf(not))) return All[i];
+            {
+                var mark = All[i];
+                if (mark == null || (not != null && mark.transform.IsChildOf(not))) continue;
+                if (mark.transform.TransformPoint(mark.Area.center).z - eyes.z > 0.1f) return mark;   // ahead is always +z on a phone
+            }
+            return null;
+        }
+
+        /// <summary>The newest keyboard in <paramref name="tool"/>, or null.</summary>
+        public static PhoneCloseUp In(Transform tool)
+        {
+            for (int i = All.Count - 1; i >= 0; i--)
+                if (All[i] != null && All[i].transform.IsChildOf(tool)) return All[i];
             return null;
         }
     }

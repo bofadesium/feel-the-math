@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using FeelTheMath.Learning.Phone;
 using UnityEngine;
 #if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.EnhancedTouch;
 using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 #endif
@@ -45,6 +46,7 @@ namespace FeelTheMath.Core
         private PhoneFrame _free = PhoneFrame.Whole;
         private bool _manual, _close, _snap = true, _wasRiding;
         private PhoneCloseUp _keyboard;
+        private bool _keysInColumn;   // it is the calculator's: the column shows it, not the camera in the room
         private float _walkFov;
         private LessonStep _framed;
         private Vector3 _framedFrom;
@@ -86,6 +88,8 @@ namespace FeelTheMath.Core
         {
 #if ENABLE_INPUT_SYSTEM
             EnhancedTouchSupport.Enable();
+            InputSystem.onDeviceChange += WatchBack;
+            foreach (var device in InputSystem.devices) WatchBack(device, InputDeviceChange.Added);
 #if UNITY_EDITOR
             TouchSimulation.Enable();   // the mouse is a finger
 #endif
@@ -99,9 +103,21 @@ namespace FeelTheMath.Core
 #if UNITY_EDITOR
             TouchSimulation.Disable();
 #endif
+            InputSystem.onDeviceChange -= WatchBack;
             EnhancedTouchSupport.Disable();
 #endif
         }
+
+#if ENABLE_INPUT_SYSTEM
+        /// <summary>
+        /// Android's Back is a key of a keyboard that only appears when Back is used for the first time. The Input System
+        /// counts short presses of a key after it was asked about it once, so it is asked at once: else the first Back is lost.
+        /// </summary>
+        private static void WatchBack(InputDevice device, InputDeviceChange change)
+        {
+            if (change == InputDeviceChange.Added && device is Keyboard keys) _ = keys.escapeKey.wasPressedThisFrame;
+        }
+#endif
 
         private void OnApplicationFocus(bool focus) { if (!focus) _touch.Reset(); }
 
@@ -114,6 +130,8 @@ namespace FeelTheMath.Core
         /// <param name="open">Show it right away; otherwise the learner opens it with its button.</param>
         public void SetTool(Transform root, Vector2 size, string label, bool open)
         {
+            // The side camera hangs on the page it shows, and this one is about to be destroyed: take the camera back first.
+            if (root != _tool && _side.transform.parent != transform) _side.transform.SetParent(transform, false);
             _tool = root;
             _toolSize = size;
             _toolName = label;
@@ -285,19 +303,33 @@ namespace FeelTheMath.Core
             if (safe.width < 1 || safe.height < 1) safe = new Rect(0, 0, w, h);
             var showing = Showing;
 
-            // The column is as tall as the screen and as wide as its page needs, at most 42% of the screen.
+            // The newest keyboard. The calculator has one of its own, in the column.
+            _keyboard = showing == Show.Tool ? PhoneCloseUp.In(_tool) : null;
+            _keysInColumn = _keyboard != null;
+            if (_keyboard == null) _keyboard = PhoneCloseUp.Current(_tool, _ctx.Head.position);
+            if (riding || _keyboard == null) _close = false;
+            else if (_keyboard.TakeWish()) { _close = true; _manual = false; }
+
+            // The column is as tall as the screen and as wide as its page needs, at most 42% of the screen, or 60% to type.
             _side.enabled = showing != Show.Nothing;
             _column = 0;
             if (showing != Show.Nothing)
             {
                 var root = showing == Show.Tool ? _tool : _ctx.Panel.Root;
                 var size = showing == Show.Tool ? _toolSize : InstructionPanel.Outside;
-                _column = Mathf.Round(Mathf.Min(0.42f * w, safe.xMin + safe.height * size.x / size.y));
+                var middle = Vector2.zero;
+                bool typing = _close && _keysInColumn;
+                if (typing)
+                {
+                    middle = root.InverseTransformPoint(_keyboard.transform.TransformPoint(_keyboard.Area.center));
+                    size = _keyboard.Area.size;
+                }
+                _column = Mathf.Round(Mathf.Min((typing ? 0.6f : 0.42f) * w, safe.xMin + safe.height * size.x / size.y));
                 _panelArea = new Rect(safe.xMin, safe.yMin, Mathf.Max(1, _column - safe.xMin), safe.height);
                 float metre = Mathf.Min(_panelArea.width / size.x, _panelArea.height / size.y);   // pixels
                 if (_side.transform.parent != root) _side.transform.SetParent(root, false);
                 _side.transform.localRotation = Quaternion.identity;
-                _side.transform.localPosition = new Vector3((_column / 2 - _panelArea.center.x) / metre, (h / 2 - _panelArea.center.y) / metre, -0.2f);
+                _side.transform.localPosition = new Vector3(middle.x + (_column / 2 - _panelArea.center.x) / metre, middle.y + (h / 2 - _panelArea.center.y) / metre, -0.2f);
                 _side.orthographicSize = h / 2 / metre;
                 _side.rect = new Rect(0, 0, _column / w, 1);
             }
@@ -316,14 +348,12 @@ namespace FeelTheMath.Core
                 if (row) x += bw + gap; else y -= bh + gap;
             }
             if (riding) Add(Act.Back, "Back", false);
+            else if (_close && _keysInColumn) Add(Act.Keys, "Whole view", false);   // there is no room for more beside the wide column
             else
             {
                 if (lesson) Add(Act.Lesson, "Lesson", showing != Show.Lesson && _ctx.Panel.Next.Ready && _ctx.Panel.Next.Interactable);
                 if (_tool != null && _tool.gameObject.activeInHierarchy) Add(Act.Tool, _toolName, false);
-                _keyboard = PhoneCloseUp.Current(_tool);
-                if (_keyboard == null) _close = false;
-                else if (_keyboard.TakeWish()) { _close = true; _manual = false; }
-                if (_keyboard != null) Add(Act.Keys, _close ? "Whole view" : "Zoom to keys", false);
+                if (_keyboard != null && !(_keysInColumn && _manual)) Add(Act.Keys, _close ? "Whole view" : "Zoom to keys", false);   // beside the calculator there is room for three
                 if (_manual) Add(Act.Fit, "Fit", false);
             }
 
@@ -349,7 +379,7 @@ namespace FeelTheMath.Core
             if (riding || _manual) { _snap = false; return; }
             float aspect = Mathf.Max(0.2f, (Screen.width - _column) / Mathf.Max(1, Screen.height));
             PhoneLook goal;
-            if (_close && _keyboard != null)
+            if (_close && _keyboard != null && !_keysInColumn)
             {
                 _points.Clear();
                 AddRect(_keyboard.transform, _keyboard.Area);
