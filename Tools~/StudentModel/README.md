@@ -150,20 +150,21 @@ chances and smart practice use it too.
 
 Each is trained the same way, on that course: `FTM_COURSE=<id>` makes the simulators and the trainer use
 `data/<id>/course.json` (exported with `dotnet run --project "Tools~/CourseExport" -- <path> <id>`), its units, and its grade in
-story mode (70%, 80% or 90%). In those courses each unit builds on the one before, and no section counts as hands-on. 24,000
-learners take the course and 12,000 study it with Quill; nobody explains to the class there yet. On held-out learners of Quill's, against Quill's rules for
+story mode (70%, 80% or 90%). In those courses each unit builds on the one before, and no section counts as hands-on. 48,000
+learners take the course and 24,000 study it with Quill (half as many gave every course a slightly worse model, by about
+0.002 AUC and 0.002 error); nobody explains to the class there yet. On held-out learners of Quill's, against Quill's rules for
 the skills the placement didn't ask about:
 
 | Course | Next-answer AUC, first tries | Error against hidden knowledge | Placement: unasked skills against hidden knowledge |
 | --- | --- | --- | --- |
-| Calculus 2 (`calc2`) | 0.681 | 0.091 | 0.68 (0.35 by the rules) |
-| Pre-calculus (`precalc`) | 0.684 | 0.095 | 0.62 (0.37 by the rules) |
-| Statistics (`stats`) | 0.677 | 0.097 | asks about every skill |
-| Calculus 3 (`calc3`) | 0.679 | 0.090 | asks about every skill |
-| Linear Algebra 1 (`linalg1`) | 0.680 | 0.091 | asks about every skill |
-| Linear Algebra 2 (`linalg2`) | 0.688 | 0.082 | asks about every skill |
-| Differential Equations (`ode`) | 0.692 | 0.083 | asks about every skill |
-| Applied Electromagnetism (`em`) | 0.692 | 0.083 | asks about every skill |
+| Calculus 2 (`calc2`) | 0.683 | 0.090 | 0.68 (0.35 by the rules) |
+| Pre-calculus (`precalc`) | 0.687 | 0.093 | 0.62 (0.37 by the rules) |
+| Statistics (`stats`) | 0.679 | 0.095 | asks about every skill |
+| Calculus 3 (`calc3`) | 0.681 | 0.088 | asks about every skill |
+| Linear Algebra 1 (`linalg1`) | 0.682 | 0.089 | asks about every skill |
+| Linear Algebra 2 (`linalg2`) | 0.690 | 0.080 | asks about every skill |
+| Differential Equations (`ode`) | 0.694 | 0.081 | asks about every skill |
+| Applied Electromagnetism (`em`) | 0.694 | 0.081 | asks about every skill |
 
 Topics with five lessons get a placement question about every skill, so there the model doesn't place anything. The
 simulation knows only how a course is built (units, lessons, how many questions and of which kind), not what the questions
