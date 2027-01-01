@@ -365,7 +365,8 @@ namespace FeelTheMath.Lessons.Story
             if (_session.Ask == TutorAsk.Review)
                 text += $"\n\nThat one was to see if \"{NameOf(s)}\" is still there." + (_session.EarlyReview ? " It came early: the student model thought it was slipping." : _session.ReviewByModel ? " The student model rated it lowest of your skills from before." : "");
             if (_session.Held)
-                text += $"\n\nThe student model isn't sure yet that you can do it on your own: {Percent(_session.Estimate(s))}. " +
+                // Rounded down, so an estimate just under the bar never reads as the bar itself.
+                text += $"\n\nThe student model isn't sure yet that you can do it on your own: {Math.Floor(100 * _session.Estimate(s)):0}%, and a 4 takes {Percent(TutorSession.FourAt)}. " +
                         (_session.FourNext ? "One more right answer without help, and it is a 4." : "One more right answer without help, and it looks again.");
             if (_session.UsesModel && !double.IsNaN(_modelBefore))
                 text += $"\n\nStudent model, \"{NameOf(s)}\": {Percent(_modelBefore)} to {Percent(_modelAfter)}." +
