@@ -10,6 +10,8 @@ on the headset, offline, for:
 - **What the model thinks you know**: a block per section, orange to green, at the start of smart practice.
 - **Where you are** at the end of a unit: pass chance and the two weakest sections.
 - **Teach the class**: the answer to "Do you understand it?" after you have explained a concept to the class.
+- **Learn with Quill** (story mode, Calculus 1): where to start the skills the placement didn't ask about, which skill comes back
+  for a review, whether a 4 is earned yet, and the chance of passing the final. The skill map shows each estimate.
 
 ## The model
 
@@ -17,8 +19,11 @@ Deep knowledge tracing (Piech et al., 2015) with a GRU of 64 units, plus per-sec
 answers (as in performance factors analysis, so one weak section stands out in a strong record) and the DKT+
 regularisers (Yeung and Yeung, 2018) that keep a wrong answer from raising an estimate. Inputs per answer: skill,
 right or wrong, multiple choice or typed, days since the last answer (for forgetting), and the kind of answer: practice,
-quiz, unit test, exam, smart practice, an idea explained to the class, or one explained again after a first try or a look at
-the source. The output adds each question's difficulty and a bonus for guessable multiple choice. About 40,000 numbers, 400 KB of JSON, and well
+quiz, unit test, exam, smart practice, an idea explained to the class, one explained again after a first try or a look at
+the source, and the eight kinds of Professor Quill's (below). The output adds each question's difficulty, a bonus for
+guessable multiple choice, and how much easier an answer of that kind is (with a hint, say). The mastery estimate leaves
+that last term out, so help doesn't pass for knowledge. What one right or wrong answer adds to the counts also depends on
+its kind. About 40,000 numbers, 400 KB of JSON, and well
 under a millisecond per answer in C#.
 
 `model.py` is the reference forward pass. `Assets/FeelTheMath/Scripts/Learning/StudentModel.cs` is the same
@@ -76,6 +81,51 @@ never explain anything the model is as good as before: 0.105 on every section th
 How well somebody explains is a guess of this simulation: nobody has measured it yet. Real explanations may say more or
 less about what a learner can do.
 
+## Lessons with Professor Quill
+
+**Learn with Quill** in story mode asks one question at a time (the Socratic tutor skill, `Learning/Story/TutorSession.cs`).
+Until now the model heard only its first tries, as smart practice. Now every answer reaches it with its kind: the placement,
+a question about the skill in focus, the **retest** right after an explanation, a **review** without warning, the **simpler
+question**, the **second try** after it or with a hint, the answer kept or changed when Quill **doubts** it, and the
+**final**.
+
+`simulate_tutor.py` has 24,000 learners study Calculus 1 in story mode with Quill's rules, ported from the app
+(`--self-test` checks the port against the cases of `TutorTests.cs`). What they do follows what the method rests on: right
+after an explanation they can often repeat it, whether they keep it or not (a lift that fades within the hour, which isn't
+knowledge); a hint makes the next try easier; whoever guessed often gives in to a doubt, whoever knew doesn't; and they say
+"I don't know" when they can't. Some read the lesson first, some go straight to Quill, some use Quill for some topics only,
+and the written exams of each topic follow. `train_tutor.py` (JAX, on the CPU) trains on them and on the 96,000 learners
+from before.
+
+Quill reads the model back where it covers the course (`ModelPolicy` in `simulate_tutor.py` has the same rules as the app):
+
+- A skill the placement didn't ask about starts where the model puts it (2 from 60%, 1 from 35%, else 0), from all
+  answers so far, rather than one under the lower of its neighbours.
+- A review takes the skill from before that the model rates lowest, rather than the one that waited longest.
+- A 4 ("on your own") also needs an estimate of 60%: if not, one more right answer, at most twice.
+- When every skill is at the goal, the model gives the chance of passing the final. Under 50%, it offers one more question
+  about the weakest skill first.
+
+[report-tutor.md](report-tutor.md) compares the model before (told about tutor answers as the app told it until now: first
+tries only, as smart practice) with the new one on 1,500 held-out learners of Quill's, and Quill with and without the model
+on 1,200 new learners who study every way from the same start:
+
+| | Model before | New model |
+| --- | --- | --- |
+| Next-answer AUC, first tries | 0.661 | 0.682 |
+| Error against hidden knowledge, every skill practised | 0.108 | 0.098 |
+| Skills the placement didn't ask about: start level against hidden knowledge (correlation) | 0.37 (the rules) | 0.65 |
+
+The error right after every kind of tutor answer is lower than before, and after a right answer the estimate is within 0.04
+of the hidden knowledge for every kind. With the model, 46% pass Quill's first final instead of 39%, with 2.3 finals per topic
+instead of 2.9, and know more at their first final (0.67 against 0.64). Almost all of that comes from the 4 that waits for the
+model; it costs about 30 more answers until the final is passed, and about 8% fewer topics are reached with Quill before
+learners give up. The placement and the reviews from the model change little there, though the placement is far closer to
+what learners know.
+
+The first round of training, without the count weights and without a loss on the skill being asked, trusted a right answer
+right after an explanation too much (0.62 after a right retest, against 0.51 hidden knowledge) and wasn't shipped.
+
 ## How it's trained, and what was tried
 
 This is about the model before **Teach the class**. The present one uses the same settings, and is also told the kind of
@@ -114,6 +164,9 @@ cp ../../Assets/FeelTheMath/Resources/StudentModel/calc1-student-model.json data
 python3 train_torch.py --compare-only data/before.json data/explain-student-model.json   # writes report-explain.md
 cp data/explain-student-model.json ../../Assets/FeelTheMath/Resources/StudentModel/calc1-student-model.json   # when it is better
 python3 evaluate_policy.py     # compares ways of picking practice questions; writes policy-report.md
+python3 simulate_tutor.py      # 24,000 learners who study with Quill, 4 processes, about 20 minutes (data/sim_tutor.npz, 290 MB)
+python3 train_tutor.py         # all three groups, with JAX on the CPU, about 45 minutes; writes data/tutor-student-model.json
+python3 evaluate_tutor.py data/before.json data/tutor-student-model.json   # writes report-tutor.md
 dotnet test "../MathsTests"    # checks that the C# model matches and behaves sensibly
 ```
 

@@ -666,3 +666,23 @@ a skill map from 0 to 5, one question at a time, spaced review and a final asses
 5. Tests: 701 of 701 pass without Unity, and 826 of 826 in Unity, 23 of them new. One opens every page of the tutor with every question.
 6. Played one topic in the PICO Emulator, from the first question to the final. Not tested yet: a headset, and the class part with a
    real voice.
+
+## Session — 2027-01-01: the student model learns from Quill
+
+**Developer prompt:** "train the knowledge-tracing model and incorporate the skill into it too", and later "do not stop until i say stop".
+
+**What the agent did:**
+
+1. Read the tutor skill again as a description of evidence: a placement, narrower questions, hints, reviews without warning, and
+   levels that need answers from memory. Until then the student model heard only Quill's first tries, as smart practice.
+2. Gave the model eight new kinds of answer, one for each of those moments, and had the app send every answer with its kind.
+3. Ported Quill's rules to Python line by line and checked the port against the app's own tutor tests, then simulated 24,000
+   learners who study Calculus 1 with Quill. Right after an explanation a learner can often repeat it without knowing it; the
+   simulation has that, because it is what makes a right answer there worth less.
+4. torch could not be installed in the cloud machine, so it wrote the trainer again with JAX, and trained on 120,000 learners.
+5. The first round trusted a right answer right after an explanation too much, and three new tests caught it. The second round
+   gave each kind of answer its own weight in the counts and a loss on the skill being asked; it is closer to what learners know
+   after every kind of answer than the model before, and all 710 tests pass.
+6. Had Quill read the model in Calculus 1: where unasked skills start, which skill a review takes, whether a 4 is earned yet, and the
+   chance of passing the final.
+
