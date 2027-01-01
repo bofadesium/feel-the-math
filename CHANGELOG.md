@@ -17,6 +17,16 @@ Newest first.
   board, with six chalks, an eraser, mirrors and undo.
 - **A 3D observatory** on the bench shows your progress: each finished course repairs one of its nine parts.
 
+### Learn with Quill, a tutor in story mode
+
+- Every topic has a second way to study: Professor Quill asks one question at a time. A few questions find out where you
+  stand, and a **skill map** with levels from 0 to 5 shows how far each skill is, on the board and as towers on the bench.
+- A wrong answer leads to a simpler question and then to a hint with gaps. The solution comes last, with another question about the
+  same idea behind it.
+- The tutor doubts answers, brings skills back without warning, and raises a level only after two right answers. For a 5 you explain
+  the skill to the class.
+- Final questions about all skills close the lesson. The three exams still open the next topic.
+
 ### Talking with the class
 
 - In **Teach the class**, a student can answer out loud to what you just said, and hear your answer without a button. This uses

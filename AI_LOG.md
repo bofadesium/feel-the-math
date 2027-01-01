@@ -649,3 +649,18 @@ explain a concept to the class."
 6. The real server and model changed three things: the examples became turns of the conversation, `base` replaced `small.en` as the
    recognizer because it is three times as fast on the CPU, and a student now says thank you with the whole idea, in a sentence.
 7. Not tested yet: a headset, a real voice, and any concept other than derivatives with the real server.
+
+## Session — 2026-12-31: a tutor in story mode
+
+**Developer prompt:** "Incorporate this skill as a story/career mode option", with a file that describes a Socratic tutor: placement,
+a skill map from 0 to 5, one question at a time, spaced review and a final assessment.
+
+**What the agent did:**
+
+1. Read the file as a description of a game mode, and built it into every topic of story mode as **Learn with Quill**.
+2. The skills are the lessons of a topic, and the questions are the ones the app already has, so it works offline and without a
+   language model. What a tutor would make up on the spot became rules: a simpler question from the same lesson, the explanation with
+   gaps, another answer held against the learner's.
+3. Every wrong pick is doubted, so about half of the right ones are, too. Otherwise the doubt would give the answer away.
+4. Chose, for each of the 295 skills, the word or question that the learner explains to the class for a 5.
+5. Tests: 701 of 701 pass without Unity, and 826 of 826 in Unity, 23 of them new. One opens every page of the tutor with every question.

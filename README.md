@@ -109,6 +109,19 @@ years, and each course you finish repairs one part of it, on a small 3D model in
 - **A right answer earns 10 credits, a hint costs 30.** A hint crosses out a wrong choice, shows how a question is done with
   the answer left out, or gives you a missing idea with gaps in it.
 
+**Learn with Quill**, on every topic's page, is another way to study: a tutor who asks instead of explaining.
+
+- **First, 3 to 5 questions from easy to hard** find out where you stand. Then you get a **skill map**: one skill for each lesson
+  of the topic, each from 0 ("new") to 5 ("could teach it"). You choose the skill, the pace and the goal, 4 or 5.
+- **A wrong answer leads to a simpler question,** then to a hint with gaps, and only after that to the solution. Another question
+  about the same idea follows right away. **Just tell me** explains at once and leaves your level as it is.
+- **Professor Quill doubts answers, right or wrong:** "Are you sure? Somebody else says something different." Stay with yours, or change it.
+- **Levels are earned:** two right answers, at least one from memory. For a 4, both without help. For a 5, you keep an answer that
+  was doubted, and then explain the skill to the class. Skills from before come back without warning, and a miss lowers them.
+- **When every skill is at the goal, final questions** cover all of it. They don't replace the three exams.
+
+Everything is saved after each answer. The tutor is made of rules and the questions of the lessons; no language model is needed.
+
 The verbal exam listens for key ideas by their words; eight Calculus 1 concepts also use the trained model of **Teach the
 class**. It can miss a good answer in unusual words. It was only tried with answers written for the tests, not with
 learners. All the numbers are in [StoryRules.cs](Assets/FeelTheMath/Scripts/Learning/Story/StoryRules.cs) and
@@ -299,7 +312,7 @@ In the Editor, run **Feel the Math > Set Up Project** once (makes the scene, mat
 unity build . --target Android --execute-method FeelTheMath.EditorTools.FeelTheMathBuilder.BuildApk --output Builds/FeelTheMath.apk --android-export-type apk
 ```
 
-Math, course, model, speech, ride and graphing tests (682) run without Unity (`dotnet test "Tools~/MathsTests"`) and as Unity EditMode
+Math, course, model, speech, ride and graphing tests (701) run without Unity (`dotnet test "Tools~/MathsTests"`) and as Unity EditMode
 tests (`FeelTheMath.Tests.EditMode`). There, 117 more open every screen of every lesson and check the text, the lines, the keypad,
 the lecture hall, the ride, walking on a graph and long speech. To try later units without mastering earlier ones, press
 **Open every unit** on the menu.
@@ -316,8 +329,8 @@ Assets/FeelTheMath/
                         Calculus 2/ (the 6 units' content and LESSON_PLAN.md),
                         Precalc/ (the 6 units' content, the lessons' graphs, and SlopeRide: the numbers of the ride).
                         Statistics/, Calc3/, LinearAlgebra/, Odes/, Electromagnetism/ (the courses of story mode).
-                        Story/ (story mode's rules, progress, study clock, exams, hints, and Talk/: scenes, words and
-                        verbal questions of every topic).
+                        Story/ (story mode's rules, progress, study clock, exams, hints, the tutor (TutorSession), and Talk/:
+                        scenes, words and verbal questions of every topic).
                         StudentModel (the trained knowledge-tracing model, its saved answer history, smart practice).
                         ExplainModel (hears the ideas in an explanation), Explanation (what the class asks, and what counts).
                         Graphing/GraphEntry (reads a graph line: surface, curve, space curve or point, with sliders),
@@ -339,8 +352,8 @@ Assets/FeelTheMath/
     Lessons/Calculus 2/ Calc2CourseModules, ThrowStep, PartialSumsStep, TaylorStep.
     Lessons/Real world/ RealWorldModule (the list), WalkStep, StopTheCarStep, FoldABoxStep, FillATankStep, TimeTheDosesStep.
     Lessons/Teach the class/ TeachStep (the lesson), Lectern, Students, SourcePicture (a moving picture per concept).
-    Lessons/Story/    Story mode: the map, a topic's desk, the study pages, the three exams, the doodle board and the
-                      observatory.
+    Lessons/Story/    Story mode: the map, a topic's desk, the study pages, the lesson with the tutor, the three exams, the
+                      doodle board and the observatory.
     Lessons/Precalc/  Lines in your hands and the course: SlopeRampStep, RideTheSlopeStep, LineMatchStep, WalkTheGraphStep,
                       SecantStep.
     Lessons/Graphing/ The 3D graphing calculator: GrapherStep (board, keypad, sliders), GraphSpace (the 3D cube),

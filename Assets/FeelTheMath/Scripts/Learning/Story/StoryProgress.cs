@@ -170,12 +170,16 @@ namespace FeelTheMath.Learning.Story
             {
                 StartOver(t);
                 _store.SetInt(Key(t, "done"), 0);
+                TutorRecord.Forget(_store, Key(t, "tutor"), t.Unit.Sections.Count);
             }
             foreach (var what in new[] { "credits", "hints", "clock.study", "clock.doodle", "clock.break", "clock.rounds" }) _store.SetInt(Prefix + what, 0);
             _store.SetInt(Prefix + "latest", -1);
             _store.Save();
             _clock = null;
         }
+
+        /// <summary>What the tutor knows about the learner in this topic.</summary>
+        public TutorRecord Tutored(StoryTopic t) => new TutorRecord(_store, Key(t, "tutor"), t.Unit.Sections.Count);
 
         private StudyClock _clock;
         public StudyClock Clock => _clock ??= new StudyClock(_store, Prefix + "clock.");

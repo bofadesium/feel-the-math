@@ -17,6 +17,7 @@
     <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/StoryTests.cs" />
     <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/StoryTalkTests.cs" />
     <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/StoryAnswerTests.cs" />
+    <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/TutorTests.cs" />
     <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/StudentModelTests.cs" />
     <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/ExplainTests.cs" />
     <Compile Include="../../Assets/FeelTheMath/Tests/EditMode/GraphingTests.cs" />

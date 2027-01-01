@@ -203,7 +203,7 @@ This hasn't been tried on a real headset yet.
 dotnet test "Tools~/MathsTests"
 ```
 
-Expected: 682 tests pass. They cover the math (derivatives, Riemann sums, Simpson's rule, volumes of revolution,
+Expected: 701 tests pass. They cover the math (derivatives, Riemann sums, Simpson's rule, volumes of revolution,
 speed and acceleration from samples, the real-world situations, the slope ride), the 3D graph reader, its surfaces and how you walk and balls roll on them, the answer checker (typed and spoken maths), how the app hands sound to its speech recognizer and unpacks
 its model, the mastery rules, and every question in all three courses. Each typed answer key is checked against its own answer, and over 80 answers in each
 calculus course and 33 in Pre-calculus are verified numerically. The student-model
@@ -211,8 +211,8 @@ tests check that the C# model gives the same numbers as the Python one it was tr
 an estimate and wrong ones lower it, that saved answers rebuild the same estimates, and that smart practice goes for
 your weakest section.
 
-117 more tests need Unity 6000.3.30f1 (**Window > General > Test Runner > EditMode**, which also lists 4 of Sunny
-Backyard, the other game in this repository: 803 in all). They open every step
+121 more tests need Unity 6000.3.30f1 (**Window > General > Test Runner > EditMode**, which also lists 4 of Sunny
+Backyard, the other game in this repository: 826 in all). They open every step
 of every lesson and check that text stays on its panel and clear of other text, that curves face you, and that the
 keypad can type each kind of graph and every answer. Thirteen of them check the lecture hall: that desks and boards stand
 outside the area you can walk in, that the light turns with the room, that writing stands out from the board, that the
@@ -238,6 +238,10 @@ the bench below it.
 | Verbal exam | Press **Verbal exam**, then **Begin** | The room turns, and the class asks. Press **Speak**, or **Keyboard** and type, then **Answer**. The class asks once about what is missing |
 | Next topic | Pass all three | Topic 2 opens. With the last topic of a course, its part of the observatory lights up |
 | Doodle | Press **Doodle board** on the map, or **Doodle break** on a topic's page; hold the trigger and draw | A line under the chalk. Try **Mirror** twice for a snowflake |
+| Learn with Quill | On a topic's page, press **Learn with Quill**, then **Teach me properly** | 5 questions, one at a time. Then a skill map with a level from 0 to 5 for each skill, and towers on the bench |
+| A wrong answer there | Press **Go on** and answer wrong | "Are you sure?" with another answer, or a simpler question. The solution comes only after that, and then another question about the same idea |
+| A level | Answer two questions about one skill right, without help | The level goes up, and a block grows on that skill's tower |
+| Leave and come back | Press **Back**, then **Learn with Quill** again | Your skill map, as you left it |
 | After 50 minutes | Keep studying, then press **Next** | The doodle board. **Go on >** leads to the page after the one you were on |
 | Start again | Press **Start the story over** twice | Credits, grades and passes are as in the beginning. The free courses keep their progress |
 
