@@ -664,3 +664,5 @@ a skill map from 0 to 5, one question at a time, spaced review and a final asses
 3. Every wrong pick is doubted, so about half of the right ones are, too. Otherwise the doubt would give the answer away.
 4. Chose, for each of the 295 skills, the word or question that the learner explains to the class for a 5.
 5. Tests: 701 of 701 pass without Unity, and 826 of 826 in Unity, 23 of them new. One opens every page of the tutor with every question.
+6. Played one topic in the PICO Emulator, from the first question to the final. Not tested yet: a headset, and the class part with a
+   real voice.
