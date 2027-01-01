@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using FeelTheMath.Core;
 using UnityEditor;
 using UnityEditor.Android;
@@ -9,6 +10,7 @@ using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
 using UnityEditor.XR.Management;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.XR.Management;
 
 namespace FeelTheMath.EditorTools
@@ -41,8 +43,37 @@ namespace FeelTheMath.EditorTools
 
         private static void Build(string apkPath, bool exitOnFinish)
         {
-            FeelTheMathBuilder.Prepare(apkPath);
+            // The scene list and the render settings as they are in the project: the preparation changes the one, the build the other.
+            var scenes = EditorBuildSettings.scenes;
+            var files = new Dictionary<string, byte[]>();
+            foreach (var pipeline in GraphicsSettings.allConfiguredRenderPipelines)
+            {
+                string file = AssetDatabase.GetAssetPath(pipeline);
+                if (!string.IsNullOrEmpty(file) && File.Exists(file)) files[file] = File.ReadAllBytes(file);
+            }
+            BuildReport report;
+            try
+            {
+                FeelTheMathBuilder.Prepare(apkPath);
+                report = BuildPhone(apkPath);
+            }
+            finally
+            {
+                EditorBuildSettings.scenes = scenes;
+                AssetDatabase.SaveAssets();
+                foreach (var file in files)
+                {
+                    if (File.ReadAllBytes(file.Key).SequenceEqual(file.Value)) continue;
+                    File.WriteAllBytes(file.Key, file.Value);
+                    AssetDatabase.ImportAsset(file.Key, ImportAssetOptions.ForceUpdate);
+                }
+            }
+            FeelTheMathBuilder.Finish(report, exitOnFinish);
+        }
 
+        /// <summary>Builds with the phone's scene, name and screen direction and without an XR loader, and puts those back.</summary>
+        private static BuildReport BuildPhone(string apkPath)
+        {
             var android = NamedBuildTarget.Android;
             string id = PlayerSettings.GetApplicationIdentifier(android);
             var orientation = PlayerSettings.defaultInterfaceOrientation;
@@ -52,7 +83,6 @@ namespace FeelTheMath.EditorTools
             _xr = general != null ? general.AssignedSettings : null;
             var loaders = _xr != null ? new List<XRLoader>(_xr.activeLoaders) : null;
 
-            BuildReport report;
             Building = true;
             try
             {
@@ -64,7 +94,7 @@ namespace FeelTheMath.EditorTools
                 if (_xr != null) _xr.TrySetLoaders(new List<XRLoader>());
 
                 Debug.Log("[FeelTheMath] Building the phone app " + Path.GetFullPath(apkPath));
-                report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+                return BuildPipeline.BuildPlayer(new BuildPlayerOptions
                 {
                     scenes = new[] { PhoneScenePath },
                     locationPathName = apkPath,
@@ -89,7 +119,6 @@ namespace FeelTheMath.EditorTools
                 AssetDatabase.SaveAssets();
                 Building = false;
             }
-            FeelTheMathBuilder.Finish(report, exitOnFinish);
         }
 
         /// <summary>
