@@ -226,7 +226,11 @@ class Quill:
 
     @property
     def suggested(self) -> int:
-        return next((i for i, s in enumerate(self.skills) if s.level < self.rec.goal), 0)
+        below = [i for i, s in enumerate(self.skills) if s.level < self.rec.goal]
+        if self.policy is not None and below and self.policy.SUGGEST is not None:   # an experiment, off in the app
+            est = {i: self.policy.mastery(self.skill_of(i)) for i in below}
+            return max(below, key=est.get) if self.policy.SUGGEST == "high" else min(below, key=est.get)
+        return below[0] if below else 0
 
     def focus_on(self, skill: int) -> None:
         self.rec.focus = skill
@@ -451,6 +455,7 @@ class ModelPolicy:
         fresh = [i for i in cands if quill.count - quill.seen.get(i, -100) >= 2 * REVIEW_EVERY] or cands
         return min(fresh, key=lambda i: (self.mastery(quill.skill_of(i)), quill.seen.get(i, 0)))
 
+    SUGGEST = None   # an experiment: the next skill in focus is the one the model rates highest ("high") or lowest ("low")
     PLACE_THREE = None   # an experiment: an unasked skill starts at 3 from this estimate on
     FAST_AT = None   # an experiment: from this estimate on, one right answer from memory raises a level like two
     # Skip a review that is due when every skill from before is at least SKIP_REVIEW_AT (an experiment, off), and review

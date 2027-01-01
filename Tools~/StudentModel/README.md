@@ -142,6 +142,15 @@ or 80% changed nothing.
 Letting the model start a skill the placement didn't ask about at 3, from 70% or 80%, changed nothing beyond the noise
 (`ModelPolicy.PLACE_THREE`, off): only topics with more than five lessons have such skills.
 
+Suggesting the next skill by the model, the one it rates highest or lowest, instead of the first below the goal in lesson
+order, changed nothing beyond the noise (`ModelPolicy.SUGGEST`, off).
+
+The same settings in harder courses, on 3,200 learners each: in Differential Equations (90% to pass) the model is better on
+everything, topics passed too (1.10 against 1.08 per learner; first finals passed 16% against 13%). In Calculus 2 (80%) it
+makes learners know more at the first final (0.68 against 0.66) with fewer finals (3.7 against 4.3 per topic), but 3 to 5%
+fewer topics are passed, in two sets of learners. A lower bar for the 4 there (50%) halves both the gain and the cost, so the
+app keeps one bar for every course.
+
 A fast track didn't help either: letting one right answer from memory raise a level where the model is at least 65%, 70%,
 75%, 80%, 85% or 90% sure changed nothing beyond the noise (`ModelPolicy.FAST_AT`, off).
 
