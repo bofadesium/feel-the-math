@@ -122,7 +122,7 @@ years, and each course you finish repairs one part of it, on a small 3D model in
 
 Everything is saved after each answer. The tutor is made of rules and the questions of the lessons; no language model is needed.
 The [student model](#a-trained-student-model-that-adapts-to-you) reads along, in every course (each has a model of its own): the skills the placement didn't
-ask about start where it puts them, a review takes the skill it rates lowest, a 4 waits until it agrees, and before the final
+ask about start where it puts them, a review takes the skill it rates lowest and comes early when one slips, a 4 waits until it agrees, and before the final
 it gives your chance to pass and can offer your weakest skill once more. The skill map shows its estimate beside each level.
 
 The verbal exam listens for key ideas by their words; eight Calculus 1 concepts also use the trained model of **Teach the

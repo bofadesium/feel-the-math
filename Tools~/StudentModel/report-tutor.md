@@ -56,8 +56,8 @@ Per topic studied with Quill. A final is Quill's last questions (one typed quest
 | Quill | Topics | First final passed | Finals per topic | Answers until the final is passed | Hidden knowledge at the first final |
 | --- | --- | --- | --- | --- | --- |
 | Quill by the rules alone | 7796 | 40% | 2.76 | 181 | 0.641 |
-| **Quill with the model (the app)** | 7312 | 44% | 2.39 | 203 | 0.662 |
+| **Quill with the model (the app)** | 7285 | 45% | 2.36 | 206 | 0.670 |
 | only: unasked skills placed by the model | 7689 | 40% | 2.76 | 181 | 0.640 |
-| only: the review the model rates lowest | 7762 | 41% | 2.76 | 183 | 0.644 |
+| only: the review the model rates lowest | 7583 | 43% | 2.52 | 184 | 0.656 |
 | only: a 4 waits for the model | 7602 | 44% | 2.42 | 193 | 0.661 |
 | only: once more before an unlikely final | 7724 | 41% | 2.68 | 185 | 0.646 |

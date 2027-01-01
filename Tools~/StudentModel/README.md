@@ -101,7 +101,8 @@ Quill reads the model back where it covers the course (`ModelPolicy` in `simulat
 
 - A skill the placement didn't ask about starts where the model puts it (2 from 60%, 1 from 35%, else 0), from all
   answers so far, rather than one under the lower of its neighbours.
-- A review takes the skill from before that the model rates lowest, rather than the one that waited longest.
+- A review takes the skill from before that the model rates lowest, rather than the one that waited longest, and it comes
+  early, without waiting for every fourth question, when one of them drops under 45%.
 - A 4 ("on your own") also needs an estimate of 60%: if not, one more right answer first, once.
 - When every skill is at the goal, the model gives the chance of passing the final. Under 50%, it offers one more question
   about the weakest skill first.
@@ -126,11 +127,17 @@ Quill with the model, on 3,200 new learners who study every way from the same st
 | --- | --- | --- | --- | --- |
 | By the rules alone | 40% | 2.73 | 0.642 | 2.19 |
 | With the model, a 4 held back up to twice | 47% | 2.24 | 0.674 | 2.08 |
-| **With the model, a 4 held back once (the app)** | 44% | 2.42 | 0.661 | 2.14 |
+| With the model, a 4 held back once | 44% | 2.42 | 0.661 | 2.14 |
+| **The same, and early reviews (the app)** | 45% | 2.32 | 0.668 | 2.15 |
 
 Almost all of the gain comes from the 4 that waits for the model. Every extra question costs, though: some learners give up
 before the next topic. Holding a 4 back twice passed 5% fewer topics than the rules, once only 2%, so the app holds it once.
 The placement and the reviews from the model change little there, though the placement is far closer to what learners know.
+
+Choosing which skill to review changed little, but choosing when did: reviewing early when a skill from before drops under
+45% passed about 1.3 points more first finals, with about 0.1 fewer finals per topic and as many topics passed, on two
+separate sets of 3,200 learners. Early at 55% went deeper but cost topics; skipping a review when everything is above 70%
+or 80% changed nothing.
 
 A fast track didn't help either: letting one right answer from memory raise a level where the model is at least 65%, 70%,
 75%, 80%, 85% or 90% sure changed nothing beyond the noise (`ModelPolicy.FAST_AT`, off).

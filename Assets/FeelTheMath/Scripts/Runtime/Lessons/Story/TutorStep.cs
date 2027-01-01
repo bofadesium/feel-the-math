@@ -363,7 +363,7 @@ namespace FeelTheMath.Lessons.Story
             int s = _session.Section, before = _session.LevelBefore, now = Record.Skills[s].Level;
             string text = (_heard.Length > 0 ? _heard + "\n" : "") + $"Answer: {q.CorrectText}\n\n{q.Explanation}";
             if (_session.Ask == TutorAsk.Review)
-                text += $"\n\nThat one was to see if \"{NameOf(s)}\" is still there." + (_session.ReviewByModel ? " The student model rated it lowest of your skills from before." : "");
+                text += $"\n\nThat one was to see if \"{NameOf(s)}\" is still there." + (_session.EarlyReview ? " It came early: the student model thought it was slipping." : _session.ReviewByModel ? " The student model rated it lowest of your skills from before." : "");
             if (_session.Held)
                 text += $"\n\nThe student model isn't sure yet that you can do it on your own: {Percent(_session.Estimate(s))}. " +
                         (_session.FourNext ? "One more right answer without help, and it is a 4." : "One more right answer without help, and it looks again.");

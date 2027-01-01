@@ -62,6 +62,8 @@ namespace FeelTheMath.Learning.Story
         public const int PlacementQuestions = 5, ReviewEvery = 4;
         /// <summary>With the model: an unasked skill starts at 1 from PlaceOne and at 2 from PlaceTwo; a 4 takes an estimate of FourAt; under FinalBelow, a review comes before the final.</summary>
         public const double PlaceOne = 0.35, PlaceTwo = 0.6, FourAt = 0.6, FinalBelow = 0.5;
+        /// <summary>With the model: a skill from before under this estimate is reviewed now, without waiting for every fourth question.</summary>
+        public const double EarlyReviewBelow = 0.45;
         public const int HoldAtMost = 1;
 
         private readonly StoryTopic _topic;
@@ -75,7 +77,7 @@ namespace FeelTheMath.Learning.Story
         private readonly HashSet<int> _introduced = new HashSet<int>();
         private Question _main;      // the question that a step back leads away from
         private TutorAsk _mainAsk;
-        private int _wrong, _count, _explainedAt = -10, _explained = -1, _reviewFirst = -1;
+        private int _wrong, _count, _explainedAt = -10, _explained = -1, _reviewFirst = -1, _lastReview = -100;
         private bool _retest, _excused;   // excused: the learner asked for the answer
         private bool _again;              // another try at a question, after the simpler one
 
@@ -124,6 +126,8 @@ namespace FeelTheMath.Learning.Story
         public bool PlacedByModel { get; private set; }
         /// <summary>The model chose this review: the skill from before that it rates lowest.</summary>
         public bool ReviewByModel { get; private set; }
+        /// <summary>This review came early: the model thought a skill from before was slipping.</summary>
+        public bool EarlyReview { get; private set; }
         /// <summary>The last answer would have made a 4, but the model isn't sure yet: one more.</summary>
         public bool Held { get; private set; }
         /// <summary>After a hold: the next right answer without help makes the 4, whatever the model says then.</summary>
@@ -244,14 +248,18 @@ namespace FeelTheMath.Learning.Story
         {
             _count++;
             _wrong = 0;
-            _excused = _again = Held = ReviewByModel = false;
+            _excused = _again = Held = ReviewByModel = EarlyReview = false;
             Hint = null;
             _main = null;
             var before = Question;
             if (_retest) { _retest = false; Ask = TutorAsk.Retest; }   // the same skill, from another side
             else
             {
-                int review = _reviewFirst >= 0 ? _reviewFirst : _count % ReviewEvery == 0 ? ToReview() : -1;
+                bool due = _count % ReviewEvery == 0;
+                if (!due && _reviewFirst < 0 && SlippingBefore()) due = EarlyReview = true;
+                int review = _reviewFirst >= 0 ? _reviewFirst : due ? ToReview() : -1;
+                if (review < 0) EarlyReview = false;
+                else _lastReview = _count;
                 _reviewFirst = -1;
                 Ask = review >= 0 ? TutorAsk.Review : TutorAsk.Focus;
                 if (Skills[Record.Focus].Level >= Record.Goal) Record.Focus = Suggested;
@@ -282,6 +290,14 @@ namespace FeelTheMath.Learning.Story
             var fresh = before.Where(i => _count - Seen(i, -100) >= 2 * ReviewEvery).ToList();
             ReviewByModel = true;
             return (fresh.Count > 0 ? fresh : before).OrderBy(Estimate).ThenBy(i => Seen(i, 0)).First();
+        }
+
+        /// <summary>With the model, at least two questions after the last review: a skill from before is under <see cref="EarlyReviewBelow"/>.</summary>
+        private bool SlippingBefore()
+        {
+            if (_model == null || _count - _lastReview < 2) return false;
+            var before = Enumerable.Range(0, Skills.Count).Where(i => i != Record.Focus && Skills[i].Level >= 3).ToList();
+            return before.Count > 0 && before.Min(Estimate) < EarlyReviewBelow;
         }
 
         private int Seen(int skill, int otherwise) => _seen.TryGetValue(skill, out int at) ? at : otherwise;

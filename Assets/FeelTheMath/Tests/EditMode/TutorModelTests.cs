@@ -208,7 +208,7 @@ namespace FeelTheMath.Tests.EditMode
                 Assert.Less(i, 40);
                 s.Next();
                 Answer(s, true);
-                if (s.Held) { held++; Assert.Less(s.Estimate(4), TutorSession.FourAt); }
+                if (s.Held && s.Section == 4) { held++; Assert.Less(s.Estimate(4), TutorSession.FourAt); }
             }
             Assert.That(held, Is.InRange(1, TutorSession.HoldAtMost), "the model wanted more, but only so much");
 
@@ -251,6 +251,31 @@ namespace FeelTheMath.Tests.EditMode
             }
             Assert.AreEqual(4, review, "the rules take the first of those that waited longest");
             Assert.IsFalse(rules.ReviewByModel);
+        }
+
+        [Test]
+        public void ASkillThatSlipsComesBackEarly()
+        {
+            var s = Session();
+            Place(s, true);
+            s.Next();
+            Answer(s, true);
+            Assert.AreNotEqual(TutorAsk.Review, s.Ask);
+            Before("calc1.u1", i => false, 5);   // then skill 6 goes wrong everywhere else
+            Before("calc1.u1", i => false, 5);
+            Assert.Less(s.Estimate(5), TutorSession.EarlyReviewBelow);
+            s.Next();
+            Assert.AreEqual(TutorAsk.Review, s.Ask, "the second question, not the fourth");
+            Assert.AreEqual(5, s.Section);
+            Assert.IsTrue(s.EarlyReview);
+
+            NewLearner();
+            var rules = Session(model: false);
+            Place(rules, true);
+            rules.Next(); Answer(rules, true);
+            Before("calc1.u1", i => false, 5);
+            rules.Next();
+            Assert.AreNotEqual(TutorAsk.Review, rules.Ask, "the rules wait for every fourth question");
         }
 
         [Test]

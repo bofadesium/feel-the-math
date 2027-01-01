@@ -252,7 +252,12 @@ class Quill:
         if self.retest:
             self.retest, self.ask = False, RETEST
         else:
-            review = self.review_first if self.review_first >= 0 else self.to_review() if self.count % REVIEW_EVERY == 0 else -1
+            due = self.count % REVIEW_EVERY == 0
+            if self.policy is not None and self.review_first < 0:   # the model can bring a review early (TutorSession.SlippingBefore)
+                due = self.policy.review_due(self, due)
+            review = self.review_first if self.review_first >= 0 else self.to_review() if due else -1
+            if review >= 0:
+                self.last_review = self.count
             self.review_first = -1
             self.ask = REVIEW if review >= 0 else FOCUS
             if self.skills[self.rec.focus].level >= self.rec.goal:
@@ -445,6 +450,22 @@ class ModelPolicy:
         return min(fresh, key=lambda i: (self.mastery(quill.skill_of(i)), quill.seen.get(i, 0)))
 
     FAST_AT = None   # an experiment: from this estimate on, one right answer from memory raises a level like two
+    # Skip a review that is due when every skill from before is at least SKIP_REVIEW_AT (an experiment, off), and review
+    # early (at least 2 questions after the last one) when one of them falls under EARLY_REVIEW_AT (as the app does).
+    SKIP_REVIEW_AT, EARLY_REVIEW_AT = None, 0.45   # the app reviews early (TutorSession.EarlyReviewBelow), skips none
+
+    def review_due(self, quill: Quill, due: bool) -> bool:
+        if not self.use["review"] or self.SKIP_REVIEW_AT is None and self.EARLY_REVIEW_AT is None:
+            return due
+        cands = [i for i in range(len(quill.skills)) if i != quill.rec.focus and quill.skills[i].level >= 3]
+        if not cands:
+            return due
+        low = min(self.mastery(quill.skill_of(i)) for i in cands)
+        if due and self.SKIP_REVIEW_AT is not None and low >= self.SKIP_REVIEW_AT:
+            return False
+        if not due and self.EARLY_REVIEW_AT is not None and low < self.EARLY_REVIEW_AT and quill.count - getattr(quill, "last_review", -100) >= 2:
+            return True
+        return due
 
     def fast(self, quill: Quill, section: int) -> bool:
         return self.FAST_AT is not None and self.mastery(quill.skill_of(section)) >= self.FAST_AT
