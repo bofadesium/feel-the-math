@@ -135,6 +135,9 @@ The placement and the reviews from the model change little there, though the pla
 A fast track didn't help either: letting one right answer from memory raise a level where the model is at least 65%, 70%,
 75%, 80%, 85% or 90% sure changed nothing beyond the noise (`ModelPolicy.FAST_AT`, off).
 
+A model twice as wide (128 units, `--hidden 128`) came out a little better on the same held-out learners (AUC 0.684
+against 0.682, error 0.096 against 0.098), but it is 2.6 times the size and work on the headset, so the 64-unit one ships.
+
 The first round of training, without the count weights and without a loss on the skill being asked, trusted a right answer
 right after an explanation too much (0.62 after a right retest, against 0.51 hidden knowledge) and wasn't shipped.
 
