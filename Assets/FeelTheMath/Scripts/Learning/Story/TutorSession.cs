@@ -62,7 +62,7 @@ namespace FeelTheMath.Learning.Story
         public const int PlacementQuestions = 5, ReviewEvery = 4;
         /// <summary>With the model: an unasked skill starts at 1 from PlaceOne and at 2 from PlaceTwo; a 4 takes an estimate of FourAt; under FinalBelow, a review comes before the final.</summary>
         public const double PlaceOne = 0.35, PlaceTwo = 0.6, FourAt = 0.6, FinalBelow = 0.5;
-        public const int HoldAtMost = 2;
+        public const int HoldAtMost = 1;
 
         private readonly StoryTopic _topic;
         private readonly StoryProgress _progress;

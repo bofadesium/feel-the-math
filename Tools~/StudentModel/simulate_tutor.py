@@ -424,7 +424,7 @@ class ModelPolicy:
       grade). Under FINAL_BELOW, the weakest skill gets one more review first (the learner may say no).
     """
 
-    PLACE_ONE, PLACE_TWO, FOUR_AT, HOLD_AT_MOST, FINAL_BELOW = 0.35, 0.6, 0.6, 2, 0.5
+    PLACE_ONE, PLACE_TWO, FOUR_AT, HOLD_AT_MOST, FINAL_BELOW = 0.35, 0.6, 0.6, 1, 0.5
 
     def __init__(self, mastery, place=True, review=True, four=True, final=True):
         self.mastery, self.use = mastery, {"place": place, "review": review, "four": four, "final": final}

@@ -244,7 +244,7 @@ the bench below it.
 | Leave and come back | Press **Back**, then **Learn with Quill** again | Your skill map, as you left it |
 | Quill with the student model | In **Calculus 1**, open a topic's **Learn with Quill** and finish the 5 questions | The skills that weren't asked about start where the model puts them (the page after the placement says so). The skill map shows **model NN%** beside each level |
 | An estimate moves | Answer a question | The page after it ends with "Student model, "...": 48% to 61%." A right answer right after an explanation moves it less |
-| A 4 held back | Answer right until a skill would reach 4, with wrong answers to it before (in the lesson or the exams) | "The student model isn't sure yet that you can do it on your own", and at most two more questions before the 4 |
+| A 4 held back | Answer right until a skill would reach 4, with wrong answers to it before (in the lesson or the exams) | "The student model isn't sure yet that you can do it on your own", and one more question before the 4 |
 | Before the final | Bring every skill to the goal | The map gives the model's chance to pass the final. Under 50% there is a **Once more first** button, for the weakest skill |
 | After 50 minutes | Keep studying, then press **Next** | The doodle board. **Go on >** leads to the page after the one you were on |
 | Start again | Press **Start the story over** twice | Credits, grades and passes are as in the beginning. The free courses keep their progress |

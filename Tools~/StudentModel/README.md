@@ -102,7 +102,7 @@ Quill reads the model back where it covers the course (`ModelPolicy` in `simulat
 - A skill the placement didn't ask about starts where the model puts it (2 from 60%, 1 from 35%, else 0), from all
   answers so far, rather than one under the lower of its neighbours.
 - A review takes the skill from before that the model rates lowest, rather than the one that waited longest.
-- A 4 ("on your own") also needs an estimate of 60%: if not, one more right answer, at most twice.
+- A 4 ("on your own") also needs an estimate of 60%: if not, one more right answer first, once.
 - When every skill is at the goal, the model gives the chance of passing the final. Under 50%, it offers one more question
   about the weakest skill first.
 
@@ -117,11 +117,20 @@ on 1,200 new learners who study every way from the same start:
 | Skills the placement didn't ask about: start level against hidden knowledge (correlation) | 0.37 (the rules) | 0.65 |
 
 The error right after every kind of tutor answer is lower than before, and after a right answer the estimate is within 0.04
-of the hidden knowledge for every kind. With the model, 46% pass Quill's first final instead of 39%, with 2.3 finals per topic
-instead of 2.9, and know more at their first final (0.67 against 0.64). Almost all of that comes from the 4 that waits for the
-model; it costs about 30 more answers until the final is passed, and about 8% fewer topics are reached with Quill before
-learners give up. The placement and the reviews from the model change little there, though the placement is far closer to
-what learners know.
+of the hidden knowledge for every kind. For learners who never meet Quill the new model is as good as before (on 600 held-out
+learners of each group from before: AUC 0.687 and 0.685 both times, error 0.104 against 0.105 and 0.109 against 0.110).
+
+Quill with the model, on 3,200 new learners who study every way from the same start:
+
+| Quill | First final passed | Finals per topic | Knowledge at the first final | Topics passed per learner |
+| --- | --- | --- | --- | --- |
+| By the rules alone | 40% | 2.73 | 0.642 | 2.19 |
+| With the model, a 4 held back up to twice | 47% | 2.24 | 0.674 | 2.08 |
+| **With the model, a 4 held back once (the app)** | 44% | 2.42 | 0.661 | 2.14 |
+
+Almost all of the gain comes from the 4 that waits for the model. Every extra question costs, though: some learners give up
+before the next topic. Holding a 4 back twice passed 5% fewer topics than the rules, once only 2%, so the app holds it once.
+The placement and the reviews from the model change little there, though the placement is far closer to what learners know.
 
 The first round of training, without the count weights and without a loss on the skill being asked, trusted a right answer
 right after an explanation too much (0.62 after a right retest, against 0.51 hidden knowledge) and wasn't shipped.
