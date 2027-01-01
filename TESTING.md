@@ -203,7 +203,7 @@ This hasn't been tried on a real headset yet.
 dotnet test "Tools~/MathsTests"
 ```
 
-Expected: 701 tests pass. They cover the math (derivatives, Riemann sums, Simpson's rule, volumes of revolution,
+Expected: 710 tests pass. They cover the math (derivatives, Riemann sums, Simpson's rule, volumes of revolution,
 speed and acceleration from samples, the real-world situations, the slope ride), the 3D graph reader, its surfaces and how you walk and balls roll on them, the answer checker (typed and spoken maths), how the app hands sound to its speech recognizer and unpacks
 its model, the mastery rules, and every question in all three courses. Each typed answer key is checked against its own answer, and over 80 answers in each
 calculus course and 33 in Pre-calculus are verified numerically. The student-model
@@ -212,7 +212,7 @@ an estimate and wrong ones lower it, that saved answers rebuild the same estimat
 your weakest section.
 
 121 more tests need Unity 6000.3.30f1 (**Window > General > Test Runner > EditMode**, which also lists 4 of Sunny
-Backyard, the other game in this repository: 826 in all). They open every step
+Backyard, the other game in this repository: 835 in all). They open every step
 of every lesson and check that text stays on its panel and clear of other text, that curves face you, and that the
 keypad can type each kind of graph and every answer. Thirteen of them check the lecture hall: that desks and boards stand
 outside the area you can walk in, that the light turns with the room, that writing stands out from the board, that the
@@ -242,6 +242,10 @@ the bench below it.
 | A wrong answer there | Press **Go on** and answer wrong | "Are you sure?" with another answer, or a simpler question. The solution comes only after that, and then another question about the same idea |
 | A level | Answer two questions about one skill right, without help | The level goes up, and a block grows on that skill's tower |
 | Leave and come back | Press **Back**, then **Learn with Quill** again | Your skill map, as you left it |
+| Quill with the student model | In **Calculus 1**, open a topic's **Learn with Quill** and finish the 5 questions | The skills that weren't asked about start where the model puts them (the page after the placement says so). The skill map shows **model NN%** beside each level |
+| An estimate moves | Answer a question | The page after it ends with "Student model, "...": 48% to 61%." A right answer right after an explanation moves it less |
+| A 4 held back | Answer right until a skill would reach 4, with wrong answers to it before (in the lesson or the exams) | "The student model isn't sure yet that you can do it on your own", and at most two more questions before the 4 |
+| Before the final | Bring every skill to the goal | The map gives the model's chance to pass the final. Under 50% there is a **Once more first** button, for the weakest skill |
 | After 50 minutes | Keep studying, then press **Next** | The doodle board. **Go on >** leads to the page after the one you were on |
 | Start again | Press **Start the story over** twice | Credits, grades and passes are as in the beginning. The free courses keep their progress |
 

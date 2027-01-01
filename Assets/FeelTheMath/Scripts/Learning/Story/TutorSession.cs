@@ -49,32 +49,95 @@ namespace FeelTheMath.Learning.Story
     /// several tries to an explanation, with another question about the same idea right behind it. Levels go up only on
     /// evidence, and skills from before come back without warning. When every skill is at the goal, final questions about
     /// everything close the lesson.
+    /// <para>
+    /// Every answer goes out through <see cref="Answered"/>, with its kind, for the student model. Where the model covers the
+    /// course, the tutor also reads it (as <c>ModelPolicy</c> in <c>Tools~/StudentModel/simulate_tutor.py</c>, which has the
+    /// same rules): a skill the placement didn't ask about starts where the model puts it; a review takes the skill from
+    /// before that the model rates lowest; a 4 waits until the model agrees, for at most <see cref="HoldAtMost"/> more right
+    /// answers; and when the final looks unlikely, the weakest skill can come once more first.
+    /// </para>
     /// </summary>
     public sealed class TutorSession
     {
         public const int PlacementQuestions = 5, ReviewEvery = 4;
+        /// <summary>With the model: an unasked skill starts at 1 from PlaceOne and at 2 from PlaceTwo; a 4 takes an estimate of FourAt; under FinalBelow, a review comes before the final.</summary>
+        public const double PlaceOne = 0.35, PlaceTwo = 0.6, FourAt = 0.6, FinalBelow = 0.5;
+        public const int HoldAtMost = 2;
 
         private readonly StoryTopic _topic;
         private readonly StoryProgress _progress;
         private readonly StoryExams _exams;
         private readonly Random _rng;
+        private readonly Learner _model;   // null: the rules alone
         private readonly List<(int section, Question question)> _list = new List<(int, Question)>();   // placement or final
         private readonly List<bool> _answers = new List<bool>();
         private readonly Dictionary<int, int> _seen = new Dictionary<int, int>();   // when each skill was asked last
         private readonly HashSet<int> _introduced = new HashSet<int>();
         private Question _main;      // the question that a step back leads away from
         private TutorAsk _mainAsk;
-        private int _wrong, _count, _explainedAt = -10, _explained = -1;
+        private int _wrong, _count, _explainedAt = -10, _explained = -1, _reviewFirst = -1;
         private bool _retest, _excused;   // excused: the learner asked for the answer
+        private bool _again;              // another try at a question, after the simpler one
 
         public TutorRecord Record { get; }
         public IReadOnlyList<TutorSkill> Skills => Record.Skills;
 
-        public TutorSession(StoryTopic topic, StoryProgress progress, StoryExams exams, Random rng = null)
+        /// <param name="model">The student model of the learner, or null. It is only read when it covers the topic's course.</param>
+        public TutorSession(StoryTopic topic, StoryProgress progress, StoryExams exams, Random rng = null, Learner model = null)
         {
             _topic = topic; _progress = progress; _exams = exams; _rng = rng ?? new Random();
+            _model = model != null && model.Model.KnowsSkill(topic.Unit.SectionKey(0)) ? model : null;
             Record = progress.Tutored(topic);
         }
+
+        // ---------------------------------------------------------------- the student model
+
+        /// <summary>
+        /// Every answer, for the student model: the question, whether it was right, and its kind. It comes before the tutor
+        /// decides anything about the answer, so that the model already has it then.
+        /// </summary>
+        public event Action<Question, bool, AnswerSource> Answered;
+
+        /// <summary>The tutor reads the student model: it covers this course.</summary>
+        public bool UsesModel => _model != null;
+
+        /// <summary>The model's estimate for a skill of the topic, or for all of them together (-1): the chance on a fresh typed question. NaN without the model.</summary>
+        public double Estimate(int skill) => _model == null ? double.NaN
+            : _model.Mastery(skill < 0 ? Unit.ExamSkillKey(_topic.Unit.Number, _topic.Unit.CourseKey) : _topic.Unit.SectionKey(skill));
+
+        /// <summary>What kind of answer the student model is told about for the question on the board.</summary>
+        public AnswerSource AnswerKind =>
+            Ask == TutorAsk.Placement ? AnswerSource.TutorPlacement
+            : Ask == TutorAsk.Final ? AnswerSource.TutorFinal
+            : Ask == TutorAsk.StepBack ? AnswerSource.TutorStepBack
+            : Hint != null || _again ? AnswerSource.TutorHelped
+            : Ask == TutorAsk.Retest ? AnswerSource.TutorRetest
+            : Ask == TutorAsk.Review ? AnswerSource.TutorReview
+            : AnswerSource.TutorQuestion;
+
+        private void Report(bool right) => Answered?.Invoke(Question, right, AnswerKind);
+
+        /// <summary>Where the model puts a skill that the placement didn't ask about. At most 2: a 3 takes a typed answer.</summary>
+        public static int LevelFor(double estimate) => estimate >= PlaceTwo ? 2 : estimate >= PlaceOne ? 1 : 0;
+
+        /// <summary>The skills the placement didn't ask about started where the model put them.</summary>
+        public bool PlacedByModel { get; private set; }
+        /// <summary>The model chose this review: the skill from before that it rates lowest.</summary>
+        public bool ReviewByModel { get; private set; }
+        /// <summary>The last answer would have made a 4, but the model isn't sure yet: one more.</summary>
+        public bool Held { get; private set; }
+        /// <summary>After a hold: the next right answer without help makes the 4, whatever the model says then.</summary>
+        public bool FourNext => Held && Skills[Section].Own + 1 >= 2 + HoldAtMost;
+
+        /// <summary>The model's chance of passing the final now: one typed question about each skill and one about all of them, at the topic's grade. NaN without the model.</summary>
+        public double FinalChance => _model == null ? double.NaN
+            : StudentModel.ChanceOfAtLeast(Enumerable.Range(0, Skills.Count).Select(Estimate).Append(Estimate(-1)).ToList(), _topic.Level.Grade);
+
+        /// <summary>With the model, when the final looks unlikely: the weakest skill, to see once more first. Else -1.</summary>
+        public int BeforeTheFinal => _model == null || FinalChance >= FinalBelow ? -1 : Enumerable.Range(0, Skills.Count).OrderBy(Estimate).First();
+
+        /// <summary>The next question is about this skill, as a review (before the final).</summary>
+        public void ReviewFirst(int skill) { _reviewFirst = skill; _retest = false; }
 
         // ---------------------------------------------------------------- what is being asked
 
@@ -117,6 +180,7 @@ namespace FeelTheMath.Learning.Story
             _list.AddRange(questions);
             _answers.Clear();
             Ask = ask;
+            _again = false;
             Show(_list[0]);
         }
 
@@ -136,9 +200,12 @@ namespace FeelTheMath.Learning.Story
         private void Place()
         {
             // A skill that wasn't asked about counts as less than the lower one of its neighbours, until it is asked about.
+            // With the model: where it puts the skill, after these answers and all before them.
             var asked = _list.Select(i => i.section).ToArray();
             for (int i = 0; i < Skills.Count; i++)
-                if (!asked.Contains(i)) Skills[i].Level = Math.Max(0, Math.Min(Skills[asked.Last(a => a < i)].Level, Skills[asked.First(a => a > i)].Level) - 1);
+                if (!asked.Contains(i))
+                    Skills[i].Level = _model != null ? LevelFor(Estimate(i)) : Math.Max(0, Math.Min(Skills[asked.Last(a => a < i)].Level, Skills[asked.First(a => a > i)].Level) - 1);
+            PlacedByModel = _model != null && asked.Length < Skills.Count;
             Record.Placed = true;
             Record.Focus = Suggested;
             Record.Save();
@@ -177,14 +244,15 @@ namespace FeelTheMath.Learning.Story
         {
             _count++;
             _wrong = 0;
-            _excused = false;
+            _excused = _again = Held = ReviewByModel = false;
             Hint = null;
             _main = null;
             var before = Question;
             if (_retest) { _retest = false; Ask = TutorAsk.Retest; }   // the same skill, from another side
             else
             {
-                int review = _count % ReviewEvery == 0 ? ToReview() : -1;
+                int review = _reviewFirst >= 0 ? _reviewFirst : _count % ReviewEvery == 0 ? ToReview() : -1;
+                _reviewFirst = -1;
                 Ask = review >= 0 ? TutorAsk.Review : TutorAsk.Focus;
                 if (Skills[Record.Focus].Level >= Record.Goal) Record.Focus = Suggested;
                 Section = review >= 0 ? review : Record.Focus;
@@ -202,14 +270,27 @@ namespace FeelTheMath.Learning.Story
             return Record.Pace == TutorPace.Harder || Record.Pace == TutorPace.Normal && s.Level == 2;
         }
 
-        /// <summary>The skill from before that wasn't asked for the longest time, or -1.</summary>
-        private int ToReview() => Enumerable.Range(0, Skills.Count).Where(i => i != Record.Focus && Skills[i].Level >= 3)
-            .OrderBy(i => _seen.TryGetValue(i, out int at) ? at : 0).DefaultIfEmpty(-1).First();
+        /// <summary>
+        /// The skill from before that wasn't asked for the longest time, or -1. With the model: the one it rates lowest, but
+        /// not the one that was reviewed last time, if there are others.
+        /// </summary>
+        private int ToReview()
+        {
+            var before = Enumerable.Range(0, Skills.Count).Where(i => i != Record.Focus && Skills[i].Level >= 3).ToList();
+            if (before.Count == 0) return -1;
+            if (_model == null) return before.OrderBy(i => Seen(i, 0)).First();
+            var fresh = before.Where(i => _count - Seen(i, -100) >= 2 * ReviewEvery).ToList();
+            ReviewByModel = true;
+            return (fresh.Count > 0 ? fresh : before).OrderBy(Estimate).ThenBy(i => Seen(i, 0)).First();
+        }
+
+        private int Seen(int skill, int otherwise) => _seen.TryGetValue(skill, out int at) ? at : otherwise;
 
         /// <summary>A choice was picked; 0 is the right one.</summary>
         public TutorTurn Pick(int choice)
         {
             bool right = choice == 0;
+            Report(right);
             if (Ask == TutorAsk.Placement || Ask == TutorAsk.Final) return Listed(right);
             if (Ask == TutorAsk.StepBack) return TutorTurn.BackToIt;
             // Every wrong answer is doubted, so a right one has to be doubted now and then as well, or the doubt gives it away.
@@ -224,6 +305,7 @@ namespace FeelTheMath.Learning.Story
         public TutorTurn Decide(bool stay)
         {
             bool wasRight = Mine == 0;
+            Answered?.Invoke(Question, wasRight == stay, AnswerSource.TutorDoubt);   // right: ends up with the right answer
             if (wasRight != stay) return Tell();
             if (wasRight) Skills[Section].Defended = true;
             return Right(own: wasRight);
@@ -232,6 +314,7 @@ namespace FeelTheMath.Learning.Story
         /// <summary>A typed answer that could be read.</summary>
         public TutorTurn Typed(bool right)
         {
+            Report(right);
             if (Ask == TutorAsk.Placement || Ask == TutorAsk.Final) return Listed(right);
             if (right) return Right(own: _wrong == 0);
             return Narrower();
@@ -240,6 +323,7 @@ namespace FeelTheMath.Learning.Story
         /// <summary>"I don't know": for a question with choices the answer is explained, for a typed one comes a narrower question.</summary>
         public TutorTurn DontKnow()
         {
+            Report(false);
             if (Ask == TutorAsk.Placement || Ask == TutorAsk.Final) return Listed(false, known: false);
             if (Ask == TutorAsk.StepBack) return TutorTurn.BackToIt;
             return Question.IsTyped ? Narrower() : Tell();
@@ -266,7 +350,7 @@ namespace FeelTheMath.Learning.Story
         }
 
         /// <summary>Back to the question that went wrong, once the learner has read about the simpler one.</summary>
-        public void BackToIt() { Question = _main; Ask = _mainAsk; _main = null; }
+        public void BackToIt() { Question = _main; Ask = _mainAsk; _main = null; _again = true; }
 
         /// <summary>"Just tell me": explains this answer. The level stays as it is.</summary>
         public TutorTurn JustTellMe()
@@ -310,11 +394,17 @@ namespace FeelTheMath.Learning.Story
             return TutorTurn.Right;
         }
 
-        /// <summary>Two right answers, and one of them from memory. For the 4 both without help, and one of them typed. The 5 takes the class.</summary>
+        /// <summary>Two right answers, and one of them from memory. For the 4 both without help, one of them typed, and the model's agreement where it reads along. The 5 takes the class.</summary>
         private void Raise(TutorSkill s)
         {
             if (s.Level >= TutorRecord.UsualGoal || s.Own + s.Helped < 2 || !s.Recalled) return;
-            if (s.Level == 3) { if (s.Own < 2 || !s.Typed && Has(Section, typed: true)) return; s.Level = 4; }
+            if (s.Level == 3)
+            {
+                if (s.Own < 2 || !s.Typed && Has(Section, typed: true)) return;
+                // With the model, it has to agree that the skill is there; else one more, at most HoldAtMost times.
+                if (_model != null && s.Own < 2 + HoldAtMost && Estimate(Section) < FourAt) { Held = true; return; }
+                s.Level = 4;
+            }
             else s.Level = s.Own >= 2 ? 3 : s.Level + 1;
             s.Clear();
             if (s.Level >= TutorRecord.UsualGoal) _progress.MarkStudied(_topic, Section);

@@ -10,7 +10,9 @@ namespace FeelTheMath.Lessons.Story
     /// <summary>
     /// A lesson with Professor Quill, who asks instead of explaining: first a few questions to find out where to start, then
     /// one question at a time about one skill, with the skill map beside it. <see cref="TutorSession"/> decides what is
-    /// asked and what an answer is worth; this step only shows it. Everything is saved after each answer.
+    /// asked and what an answer is worth; this step only shows it. Everything is saved after each answer, and every answer
+    /// goes to the student model with its kind. Where the model covers the course (Calculus 1), Quill reads it too, and the
+    /// skill map shows its estimates.
     /// </summary>
     public sealed class TutorStep : LessonStep
     {
@@ -35,6 +37,8 @@ namespace FeelTheMath.Lessons.Story
         private bool _returned;       // back at a question after a simpler one
         private bool _stepRight;      // the simpler one was right
         private bool _changedMind;    // the learner gave in to a doubt
+        private double _modelBefore = double.NaN, _modelAfter = double.NaN;   // the model's estimate before and after this question
+        private AnswerSource _kind;   // of the first answer to it
 
         /// <param name="news">What came of explaining a skill to the class, for the learner who comes back from there.</param>
         /// <param name="raised">The skill that went up with it, or -1.</param>
@@ -67,7 +71,8 @@ namespace FeelTheMath.Lessons.Story
         {
             _ctx = ctx;
             StoryMode.Progress.Clock.EndBreak();
-            _session = new TutorSession(_topic, StoryMode.Progress, StoryMode.Exams, _rng);
+            _session = new TutorSession(_topic, StoryMode.Progress, StoryMode.Exams, _rng, Tutor.Covers(_topic.Course.Id) ? Tutor.Learner : null);
+            _session.Answered += Heard;
             if (!Record.Placed) Welcome();
             else if (_news != null) Say("Back from the class", Palette.Highlight, _news, ShowMap, _raised);
             else ShowMap();
@@ -105,6 +110,8 @@ namespace FeelTheMath.Lessons.Story
             WorldButton.Create(Content, label, new Vector3(x + width / 2, y, -0.02f), new Vector2(width, tall), _ctx.Palette, press, 0.03f);
 
         private static void Speak(string text) => TextToSpeech.Say(text, QuillVoice);
+
+        private static string Percent(double p) => $"{Math.Round(100 * p):0}%";
 
         // ---------------------------------------------------------------- hello
 
@@ -152,6 +159,8 @@ namespace FeelTheMath.Lessons.Story
                 SkillMap.Bar(Content, bar, y, 0.5f, 0.045f, level, Record.Goal);
                 Line($"{level}/5  {TutorSkill.Names[level]}", words, focus ? y + 0.019f : y, 0.026f, done ? Palette.Area : Palette.Text);
                 if (focus) Line("working on this", words, y - 0.026f, 0.021f, Palette.Highlight);
+                // The model's estimate: the chance on a fresh typed question, whatever the level says.
+                if (_session.UsesModel) Line($"model {Percent(_session.Estimate(i))}", 1.1f, y, 0.022f, Palette.Muted, TextAnchor.MiddleRight);
                 y -= pitch;
             }
 
@@ -161,9 +170,13 @@ namespace FeelTheMath.Lessons.Story
             string next = ready ? $"Every skill is at {Record.Goal} or more. Now the final: {n + 1} questions about everything. You need {_topic.Level.Grade}%."
                 : teach ? "You can do this one. Now explain it to the class: whoever can teach it has a 5."
                 : $"Next: {NameOf(Record.Focus)}. Or press another skill.";
+            int again = ready ? _session.BeforeTheFinal : -1;
+            if (ready && _session.UsesModel)
+                next += $" The student model gives you {Percent(_session.FinalChance)}" + (again >= 0 ? $", and would look at \"{NameOf(again)}\" once more first." : ".");
             Write(next, Left + 0.62f, -0.43f, 0.95f, 0.028f, Palette.Text, maxTall: 0.2f, smallest: 0.022f);
             _goOn = ready ? Final : teach ? (Action)Teach : NextQuestion;
             Button(ready ? "Final questions" : teach ? "To the class" : "Go on", 0.55f, -0.52f, 0.55f, _goOn, 0.14f).Ready = true;
+            if (again >= 0) Button("Once more first", 0.55f, -0.36f, 0.55f, () => OnceMore(again));
             _towers = new SkillMap(_ctx, Record);
         }
 
@@ -180,8 +193,18 @@ namespace FeelTheMath.Lessons.Story
                 Say($"New to you: {NameOf(Record.Focus)}", Palette.Curve, idea + "\n\nThat is all you get for now. The rest you find out yourself.", NextQuestion);
                 return;
             }
+            _modelBefore = double.NaN;
             _session.Next();
             Ask(_session.Ask == TutorAsk.Retest ? "The same idea, from another side." : null);
+        }
+
+        /// <summary>Before the final: one more question about the skill the model rates lowest.</summary>
+        private void OnceMore(int skill)
+        {
+            _modelBefore = double.NaN;
+            _session.ReviewFirst(skill);
+            _session.Next();
+            Ask("Once more, before the final.");
         }
 
         private void Final()
@@ -227,11 +250,20 @@ namespace FeelTheMath.Lessons.Story
 
         // ---------------------------------------------------------------- the answer
 
-        private void Note(bool right)
+        /// <summary>
+        /// Every answer goes to the student model with its kind, so that one right after an explanation or with a hint
+        /// counts for what it is worth. The session tells before it decides anything, so it can read the model's new estimate.
+        /// </summary>
+        private void Heard(Question q, bool right, AnswerSource kind)
         {
-            // The learner model only counts first tries.
-            if (_session.Hint == null && !_returned) Tutor.RecordAnswer(_session.Question, right, InFinal ? AnswerSource.Exam : AnswerSource.SmartPractice);
-            Debug.Log($"[FeelTheMath] Tutor {_topic.Key}, {_session.Ask}, {_session.Question.Id}: {(right ? "right" : "wrong")}");
+            if (_session.UsesModel && q.SkillKey != null)
+            {
+                if (double.IsNaN(_modelBefore)) { _modelBefore = Tutor.Learner.Mastery(q.SkillKey); _kind = kind; }
+                Tutor.RecordAnswer(q, right, kind);
+                _modelAfter = Tutor.Learner.Mastery(q.SkillKey);
+            }
+            else Tutor.RecordAnswer(q, right, kind);
+            Debug.Log($"[FeelTheMath] Tutor {_topic.Key}, {kind}, {q.Id}: {(right ? "right" : "wrong")}");
         }
 
         private void Typed(string text)
@@ -240,7 +272,6 @@ namespace FeelTheMath.Lessons.Story
             var r = _session.Question.Check(text);
             if (!r.Understood) { _view.Pad.SetStatus(r.Note); return; }   // a typo is no try
             _heard = $"You answered: {r.ReadAs}";
-            Note(r.Correct);
             After(_session.Typed(r.Correct));
         }
 
@@ -249,7 +280,6 @@ namespace FeelTheMath.Lessons.Story
             if (_part != Part.Question) return;
             _heard = $"You said: {_session.Question.Choices[choice]}";
             _stepRight = choice == 0;
-            Note(_stepRight);
             After(_session.Pick(choice));
         }
 
@@ -257,7 +287,6 @@ namespace FeelTheMath.Lessons.Story
         {
             _heard = "";
             _stepRight = false;
-            Note(false);
             After(_session.DontKnow());
         }
 
@@ -311,7 +340,9 @@ namespace FeelTheMath.Lessons.Story
                 case TutorTurn.Hint: _returned = returned; Ask("Still not it. This is the way there."); break;
                 case TutorTurn.Placed:
                     Say("That tells me where to start", Palette.Highlight,
-                        $"This is your skill map: {Record.Percent}% so far. I would begin with \"{NameOf(Record.Focus)}\".\n\nOn the next page you can choose another skill, the pace and the goal.", ShowMap, showMap: true);
+                        $"This is your skill map: {Record.Percent}% so far. I would begin with \"{NameOf(Record.Focus)}\".\n\n" +
+                        (_session.PlacedByModel ? "The skills I didn't ask about start where the student model puts them, from all your answers so far.\n\n" : "") +
+                        "On the next page you can choose another skill, the pace and the goal.", ShowMap, showMap: true);
                     break;
                 case TutorTurn.BackToIt:
                     Say("One step closer", _stepRight ? Palette.Area : Palette.Slope,
@@ -331,7 +362,14 @@ namespace FeelTheMath.Lessons.Story
             var q = _session.Question;
             int s = _session.Section, before = _session.LevelBefore, now = Record.Skills[s].Level;
             string text = (_heard.Length > 0 ? _heard + "\n" : "") + $"Answer: {q.CorrectText}\n\n{q.Explanation}";
-            if (_session.Ask == TutorAsk.Review) text += $"\n\nThat one was to see if \"{NameOf(s)}\" is still there.";
+            if (_session.Ask == TutorAsk.Review)
+                text += $"\n\nThat one was to see if \"{NameOf(s)}\" is still there." + (_session.ReviewByModel ? " The student model rated it lowest of your skills from before." : "");
+            if (_session.Held)
+                text += $"\n\nThe student model isn't sure yet that you can do it on your own: {Percent(_session.Estimate(s))}. " +
+                        (_session.FourNext ? "One more right answer without help, and it is a 4." : "One more right answer without help, and it looks again.");
+            if (_session.UsesModel && !double.IsNaN(_modelBefore))
+                text += $"\n\nStudent model, \"{NameOf(s)}\": {Percent(_modelBefore)} to {Percent(_modelAfter)}." +
+                        (_kind == AnswerSource.TutorRetest && _modelAfter > _modelBefore ? " Right after an explanation, a right answer says less." : "");
             string change = _session.Credits > 0 ? $"+{_session.Credits} credits" : "";
             if (now != before) change += (change.Length > 0 ? "     ·     " : "") + $"{NameOf(s)}: {before} to {now}, \"{TutorSkill.Names[now]}\"";
             Say(heading, color, text, NextQuestion, now > before ? s : -1, q.Prompt, change, showMap: true, changed: s);

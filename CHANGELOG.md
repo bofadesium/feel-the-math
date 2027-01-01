@@ -27,6 +27,18 @@ Newest first.
   the skill to the class.
 - Final questions about all skills close the lesson. The three exams still open the next topic.
 
+### The student model learns from Quill
+
+- Every answer in **Learn with Quill** now reaches the student model with its kind: the placement, a question, the retest
+  right after an explanation, a review, the simpler question, the second try, a doubted answer and the final. Until now it
+  heard first tries only.
+- The model was retrained on 120,000 simulated learners, 24,000 of whom study with Quill, and it has learned what each kind
+  is worth: a right answer with a hint, or right after an explanation, is easier than one from memory and says less.
+- In Calculus 1, Quill reads the model: skills the placement didn't ask about start where the model puts them, a review
+  takes the skill it rates lowest, a 4 waits until it agrees (at most two more answers), and before an unlikely final it
+  offers the weakest skill once more. The skill map shows each estimate, and each answer shows how it moved.
+- Other courses work as before: the model doesn't know them yet.
+
 ### Talking with the class
 
 - In **Teach the class**, a student can answer out loud to what you just said, and hear your answer without a button. This uses

@@ -6,18 +6,37 @@ using System.Text;
 
 namespace FeelTheMath.Learning
 {
-    /// <summary>Where an answer was given (the "kind" of answer). The numbers match <c>KIND_*</c> in <c>Tools~/StudentModel/simulate.py</c>.</summary>
+    /// <summary>
+    /// Where an answer was given (the "kind" of answer). The numbers match <c>KIND_*</c> in <c>Tools~/StudentModel/simulate.py</c>,
+    /// <c>simulate_explain.py</c> and <c>simulate_tutor.py</c>.
+    /// </summary>
     public enum AnswerSource
     {
         Practice = 0, Quiz = 1, UnitTest = 2, Exam = 3, SmartPractice = 4,
         /// <summary>A key idea in an explanation to the class: right when it came out unasked or when a student asked.</summary>
         Explain = 5,
         /// <summary>The same idea again: a gap closed (or not) after the first answer to it.</summary>
-        ExplainAgain = 6
+        ExplainAgain = 6,
+        /// <summary>Professor Quill's placement: one of the first questions, before anything is explained.</summary>
+        TutorPlacement = 7,
+        /// <summary>Quill's question about the skill in focus, first try.</summary>
+        TutorQuestion = 8,
+        /// <summary>The same idea from another side, right after Quill explained it: it says less about what is kept.</summary>
+        TutorRetest = 9,
+        /// <summary>A skill from before, without warning.</summary>
+        TutorReview = 10,
+        /// <summary>The simpler question after a wrong answer.</summary>
+        TutorStepBack = 11,
+        /// <summary>Another try at a question, after the simpler one or with a hint.</summary>
+        TutorHelped = 12,
+        /// <summary>Quill doubted a picked answer: right when the learner ends up with the right one, by staying or changing.</summary>
+        TutorDoubt = 13,
+        /// <summary>Quill's final questions, with nothing explained until the end.</summary>
+        TutorFinal = 14
     }
 
     /// <summary>
-    /// The trained student model: deep knowledge tracing with a GRU, trained by <c>Tools~/StudentModel/train.py</c>
+    /// The trained student model: deep knowledge tracing with a GRU, trained by <c>Tools~/StudentModel/train_tutor.py</c>
     /// and shipped as JSON in <c>Resources/StudentModel</c>. After every answer it updates a short summary of the
     /// learner and estimates, for every section, the chance of getting a fresh typed question right (mastery).
     /// This is the same computation as <c>model.py</c>'s NumpyModel; the tests check them against each other.
@@ -27,7 +46,7 @@ namespace FeelTheMath.Learning
         public const string Format = "feelthemath-dkt-gru-2";
 
         private readonly int _s, _h, _in, _kinds;
-        private readonly double[] _wx, _wh, _bx, _bh, _wo, _bo, _bq, _g, _wr, _ww;
+        private readonly double[] _wx, _wh, _bx, _bh, _wo, _bo, _bq, _g, _wr, _ww, _bk, _countRight, _countWrong;
         private readonly double _cChoice;
         private readonly Dictionary<string, int> _skillIndex = new Dictionary<string, int>();
         private readonly Dictionary<string, int> _questionIndex = new Dictionary<string, int>();
@@ -64,6 +83,11 @@ namespace FeelTheMath.Learning
             _wr = Read(root, "wr", _s);
             _ww = Read(root, "ww", _s);
             _cChoice = (double)root["cChoice"];
+            // How much easier an answer of each kind is, such as one with a hint (models trained by train_tutor.py on).
+            _bk = root.ContainsKey("bk") ? Read(root, "bk", _kinds) : new double[_kinds];
+            // What one right or wrong answer of each kind adds to the counts of its skill: with a hint, say, less than one from memory.
+            _countRight = root.ContainsKey("countRight") ? Read(root, "countRight", _kinds) : null;
+            _countWrong = root.ContainsKey("countWrong") ? Read(root, "countWrong", _kinds) : null;
             var metrics = new Dictionary<string, double>();
             if (root.TryGetValue("metrics", out var m) && m is Dictionary<string, object> md)
                 foreach (var kv in md) if (kv.Value is double d) metrics[kv.Key] = d;
@@ -78,6 +102,8 @@ namespace FeelTheMath.Learning
         }
 
         public bool KnowsSkill(string skillKey) => skillKey != null && _skillIndex.ContainsKey(skillKey);
+        /// <summary>The model was trained with this kind of answer as an input.</summary>
+        public bool KnowsKind(AnswerSource kind) => (int)kind >= 0 && (int)kind < _kinds;
         public bool KnowsQuestion(string id) => id != null && _questionIndex.ContainsKey(id);
         public int SkillIndex(string skillKey) => skillKey != null && _skillIndex.TryGetValue(skillKey, out var i) ? i : -1;
 
@@ -100,7 +126,9 @@ namespace FeelTheMath.Learning
             int s = SkillIndex(skillKey);
             if (s < 0) return;
             var h = state.H;
-            if (correct) state.Right[s]++; else state.Wrong[s]++;
+            var weights = correct ? _countRight : _countWrong;
+            double count = weights != null && KnowsKind(kind) ? weights[(int)kind] : 1;
+            if (correct) state.Right[s] += count; else state.Wrong[s] += count;
             int H = _h, H3 = 3 * H;
             int row = 2 * s + (correct ? 1 : 0);
             double logGap = Math.Log(1 + Math.Max(0, gapDays));
@@ -140,7 +168,8 @@ namespace FeelTheMath.Learning
         }
 
         /// <summary>Chance of a right answer to this particular question, after <paramref name="gapDays"/> days away.</summary>
-        public double PredictCorrect(State h, string skillKey, string questionId, bool isChoice, double gapDays)
+        /// <param name="kind">Where it is asked: with a hint from the tutor, say, it is easier than on its own.</param>
+        public double PredictCorrect(State h, string skillKey, string questionId, bool isChoice, double gapDays, AnswerSource kind = AnswerSource.Quiz)
         {
             int s = SkillIndex(skillKey);
             if (s < 0) return double.NaN;
@@ -148,6 +177,7 @@ namespace FeelTheMath.Learning
             if (questionId != null && _questionIndex.TryGetValue(questionId, out int q)) z += _bq[q];
             if (isChoice) z += _cChoice;
             z += _g[s] * Math.Log(1 + Math.Max(0, gapDays));
+            if (KnowsKind(kind)) z += _bk[(int)kind];
             return Sigmoid(z);
         }
 
@@ -160,6 +190,13 @@ namespace FeelTheMath.Learning
             if (sectionMastery.Count == 0) return 0;
             var ps = new List<double>(sectionMastery);
             for (int i = 0; ps.Count < minimumQuestions; i++) ps.Add(sectionMastery[i % sectionMastery.Count]);
+            return ChanceOfAtLeast(ps, CourseProgress.MasteryPercent);
+        }
+
+        /// <summary>Chance of at least <paramref name="percent"/>% right, with one question for each chance in <paramref name="ps"/>.</summary>
+        public static double ChanceOfAtLeast(IReadOnlyList<double> ps, int percent)
+        {
+            if (ps.Count == 0) return 0;
             var dist = new double[ps.Count + 1];
             dist[0] = 1;
             int n = 0;
@@ -169,7 +206,7 @@ namespace FeelTheMath.Learning
                 for (int k = n; k >= 1; k--) dist[k] = dist[k] * (1 - p) + dist[k - 1] * p;
                 dist[0] *= 1 - p;
             }
-            int need = (int)Math.Ceiling(CourseProgress.MasteryPercent / 100.0 * ps.Count - 1e-9);
+            int need = (int)Math.Ceiling(percent / 100.0 * ps.Count - 1e-9);
             double total = 0;
             for (int k = need; k <= ps.Count; k++) total += dist[k];
             return total;
@@ -248,7 +285,7 @@ namespace FeelTheMath.Learning
 
         public double Mastery(int unit, int section) => Mastery(Unit.SectionSkillKey(unit, section));
 
-        public double PredictCorrect(Question q, long now) => Model.PredictCorrect(_h, q.SkillKey, q.Id, !q.IsTyped, DaysSinceLast(now));
+        public double PredictCorrect(Question q, long now, AnswerSource kind = AnswerSource.Quiz) => Model.PredictCorrect(_h, q.SkillKey, q.Id, !q.IsTyped, DaysSinceLast(now), kind);
 
         /// <summary>How many answers this learner has given on a skill.</summary>
         public int AnswerCount(string skillKey)
@@ -270,7 +307,7 @@ namespace FeelTheMath.Learning
 
         // ---------------------------------------------------------------- saving
 
-        /// <summary>One answer per line: time, skill key, question id, 1 or 0 for right, c or t for choice or typed, and the kind (0-6).</summary>
+        /// <summary>One answer per line: time, skill key, question id, 1 or 0 for right, c or t for choice or typed, and the kind (0-14).</summary>
         public string Save()
         {
             var sb = new StringBuilder();
@@ -293,7 +330,7 @@ namespace FeelTheMath.Learning
                     if (p.Length < 5 || p.Length > 6 || !long.TryParse(p[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out long time)) continue;
                     // Lines saved before the kind was recorded have 5 fields; those count as quiz answers.
                     var kind = AnswerSource.Quiz;
-                    if (p.Length == 6 && int.TryParse(p[5], NumberStyles.Integer, CultureInfo.InvariantCulture, out int k) && k >= 0 && k <= (int)AnswerSource.ExplainAgain) kind = (AnswerSource)k;
+                    if (p.Length == 6 && int.TryParse(p[5], NumberStyles.Integer, CultureInfo.InvariantCulture, out int k) && k >= 0 && k <= (int)AnswerSource.TutorFinal) kind = (AnswerSource)k;
                     _answers.Add(new AnswerRecord(p[1], p[2] == "-" ? null : p[2], p[3] == "1", p[4] == "c", time, kind));
                 }
                 if (_answers.Count > MaxAnswers) _answers.RemoveRange(0, _answers.Count - KeepAnswers);

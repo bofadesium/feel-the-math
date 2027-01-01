@@ -121,6 +121,9 @@ years, and each course you finish repairs one part of it, on a small 3D model in
 - **When every skill is at the goal, final questions** cover all of it. They don't replace the three exams.
 
 Everything is saved after each answer. The tutor is made of rules and the questions of the lessons; no language model is needed.
+In Calculus 1 the [student model](#a-trained-student-model-that-adapts-to-you) reads along: the skills the placement didn't
+ask about start where it puts them, a review takes the skill it rates lowest, a 4 waits until it agrees, and before the final
+it gives your chance to pass and can offer your weakest skill once more. The skill map shows its estimate beside each level.
 
 The verbal exam listens for key ideas by their words; eight Calculus 1 concepts also use the trained model of **Teach the
 class**. It can miss a good answer in unusual words. It was only tried with answers written for the tests, not with
@@ -236,7 +239,7 @@ The right side of the menu has a tab for each course. **Calculus 1** is a course
 ### A trained student model that adapts to you
 
 The course carries a small **AI model trained to make studying easier**. It watches every answer you give (practice,
-quizzes, unit tests, the exam, and each idea you explain to the class) and estimates, for each of the 52 sections, how likely you are to get a fresh
+quizzes, unit tests, the exam, each idea you explain to the class, and every answer to Professor Quill, with its kind) and estimates, for each of the 52 sections, how likely you are to get a fresh
 question right. It runs on the headset, offline, in well under a millisecond per answer, and nothing leaves the
 device.
 

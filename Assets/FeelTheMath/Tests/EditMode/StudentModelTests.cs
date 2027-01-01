@@ -30,7 +30,7 @@ namespace FeelTheMath.Tests
         private static string _json;
         private static string Json => _json ??= File.ReadAllText(ModelPath());
         private static StudentModel _model;
-        private static StudentModel Model => _model ??= new StudentModel(Json);
+        internal static StudentModel Model => _model ??= new StudentModel(Json);
 
         [Test]
         public void ModelCoversEveryQuestionAndSection()
@@ -53,7 +53,7 @@ namespace FeelTheMath.Tests
         [Test]
         public void MatchesThePythonReference()
         {
-            // train.py stores a short answer sequence with the outputs of model.py's NumpyModel.
+            // train_tutor.py stores a short answer sequence with the outputs of model.py's NumpyModel.
             var root = (Dictionary<string, object>)MiniJson.Parse(Json);
             var golden = (Dictionary<string, object>)root["golden"];
             var answers = (List<object>)golden["answers"];
@@ -66,7 +66,7 @@ namespace FeelTheMath.Tests
                 bool correct = (bool)a["correct"], choice = (bool)a["choice"];
                 double gap = (double)a["gapDays"];
                 var kind = a.TryGetValue("kind", out var kv) ? (AnswerSource)Array.IndexOf(kinds, (string)kv) : AnswerSource.Quiz;
-                double p = Model.PredictCorrect(h, skill, question, choice, gap);
+                double p = Model.PredictCorrect(h, skill, question, choice, gap, kind);
                 Assert.AreEqual((double)a["pBefore"], p, 1e-4, $"prediction before {question}");
                 Model.Observe(h, skill, correct, choice, gap, kind);
             }
