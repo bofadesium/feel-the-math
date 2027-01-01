@@ -132,6 +132,9 @@ Almost all of the gain comes from the 4 that waits for the model. Every extra qu
 before the next topic. Holding a 4 back twice passed 5% fewer topics than the rules, once only 2%, so the app holds it once.
 The placement and the reviews from the model change little there, though the placement is far closer to what learners know.
 
+A fast track didn't help either: letting one right answer from memory raise a level where the model is at least 65%, 70%,
+75%, 80%, 85% or 90% sure changed nothing beyond the noise (`ModelPolicy.FAST_AT`, off).
+
 The first round of training, without the count weights and without a loss on the skill being asked, trusted a right answer
 right after an explanation too much (0.62 after a right retest, against 0.51 hidden knowledge) and wasn't shipped.
 

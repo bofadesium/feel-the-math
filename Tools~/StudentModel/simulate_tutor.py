@@ -369,17 +369,20 @@ class Quill:
         return RIGHT
 
     def raise_level(self, s: Skill) -> None:
-        if s.level >= USUAL_GOAL or s.own + s.helped < 2 or not s.recalled:
+        # Experiment (off in the app): where the model is very sure, one right answer from memory counts for two.
+        fast = self.policy is not None and s.own >= 1 and s.recalled and self.policy.fast(self, self.section)
+        need = 1 if fast else 2
+        if s.level >= USUAL_GOAL or s.own + s.helped < need or not s.recalled:
             return
         if s.level == 3:
-            if s.own < 2 or not s.typed and self.has(self.section, typed=True):
+            if s.own < need or not s.typed and self.has(self.section, typed=True):
                 return
             if self.policy and not self.policy.sure(self, self.section, s):
                 self.held = True
                 return
             s.level = 4
         else:
-            s.level = 3 if s.own >= 2 else s.level + 1
+            s.level = 3 if s.own >= need else s.level + 1
         s.clear()
 
     # ------------------------------------------------ the final
@@ -440,6 +443,11 @@ class ModelPolicy:
             return None
         fresh = [i for i in cands if quill.count - quill.seen.get(i, -100) >= 2 * REVIEW_EVERY] or cands
         return min(fresh, key=lambda i: (self.mastery(quill.skill_of(i)), quill.seen.get(i, 0)))
+
+    FAST_AT = None   # an experiment: from this estimate on, one right answer from memory raises a level like two
+
+    def fast(self, quill: Quill, section: int) -> bool:
+        return self.FAST_AT is not None and self.mastery(quill.skill_of(section)) >= self.FAST_AT
 
     def sure(self, quill: Quill, section: int, s: Skill) -> bool:
         return not self.use["four"] or s.own >= 2 + self.HOLD_AT_MOST or self.mastery(quill.skill_of(section)) >= self.FOUR_AT
