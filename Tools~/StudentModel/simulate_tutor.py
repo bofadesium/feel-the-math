@@ -51,7 +51,7 @@ assert len(se.KIND_NAMES) == KIND_PLACEMENT
 
 HABITS = ["Quill, then the exams", "the lesson, then Quill", "Quill for some topics"]
 HABIT_SHARE = [0.45, 0.30, 0.25]
-GRADE = 70              # Calculus 1 is on the easy level of story mode: 70% passes an exam
+GRADE = 70              # Calculus 1 is on the easy level of story mode: 70% passes an exam (Course.grade for others)
 EXAM_QUESTIONS = 10     # StoryRules.ExamQuestions; 4 of the multiple-choice ones are about words, which the model doesn't know
 TERMS_IN_CHOICE = 4
 
@@ -396,7 +396,7 @@ class Quill:
 
     @property
     def final_passed(self) -> bool:
-        return len(self.answers) == len(self.list) and self.final_right * 100 >= GRADE * len(self.list)
+        return len(self.answers) == len(self.list) and self.final_right * 100 >= self.c.grade * len(self.list)
 
     def grade(self) -> None:
         if self.final_passed:
@@ -454,7 +454,7 @@ class ModelPolicy:
 
     def final_chance(self, quill: Quill) -> float:
         ps = [self.mastery(quill.skill_of(i)) for i in range(len(quill.skills))] + [self.mastery(quill.skill_of(-1))]
-        return pass_chance(ps, GRADE)
+        return pass_chance(ps, quill.c.grade)
 
     def before_final(self, quill: Quill) -> int:
         """The skill to see again before the final, or -1."""
@@ -727,7 +727,7 @@ class Pupil(sim.Session):
                 return
             if sections is not None and i not in sections:
                 continue
-            self.study(s, (unit, i) in sim.HANDS_ON)
+            self.study(s, (unit, i) in self.c.hands_on)
             for q in self.c.practice[s]:
                 self.practice_until_right(q)
 
@@ -746,11 +746,11 @@ class Pupil(sim.Session):
                 right += ok
                 if not ok and int(c.q_skill[q]) < c.n_section_skills:
                     missed.add(secs.index(int(c.q_skill[q])))
-            passed &= right * 100 >= GRADE * (len(qs) + words)
+            passed &= right * 100 >= self.c.grade * (len(qs) + words)
         return passed, sorted(missed)
 
     def run(self) -> sim.Log:
-        for unit in range(1, 9):
+        for unit in self.c.units:
             if self.quit:
                 break
             quill = self.habit != 2 or self.rng.random() < 0.5
@@ -814,7 +814,7 @@ def main() -> None:
     ap.add_argument("--truth-students", type=int, default=1500, help="extra held-out learners, for the report")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--seed", type=int, default=7)
-    ap.add_argument("--out", default=os.path.join(HERE, "data", "sim_tutor.npz"))
+    ap.add_argument("--out", default=os.path.join(sim.course_dir(), "sim_tutor.npz"))
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args()
     if a.self_test:
@@ -943,7 +943,7 @@ def self_test() -> None:
     assert r == TOLD and t.skills[skill].level == before - 1 and t.rec.focus == skill
 
     # Every topic can be learned to the end; a failed final brings the missed skills back to 3.
-    for unit in range(1, 9):
+    for unit in c.units:
         t = session(unit)
         place(t, True, False)
         n = until(t, lambda: t.rec.ready)

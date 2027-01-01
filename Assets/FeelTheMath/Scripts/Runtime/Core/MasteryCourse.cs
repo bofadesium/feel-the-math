@@ -44,7 +44,8 @@ namespace FeelTheMath.Core
 
         // ------------------------------------------------------------------ the trained student model (Calculus 1 only so far)
 
-        public bool HasStudentModel => Tutor.Covers(Id);
+        // The course map's pass chances and smart practice use Calculus 1's model; other courses' models serve story mode for now.
+        public bool HasStudentModel => Id == Unit.Calc1Key && Tutor.Covers(Id);
         public ILessonModule CreateSmartPractice() => HasStudentModel ? new SmartPracticeModule(this) : null;
 
         public double UnitPassChance(int unit)

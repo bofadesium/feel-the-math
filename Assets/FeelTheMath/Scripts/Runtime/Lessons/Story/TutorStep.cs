@@ -71,7 +71,7 @@ namespace FeelTheMath.Lessons.Story
         {
             _ctx = ctx;
             StoryMode.Progress.Clock.EndBreak();
-            _session = new TutorSession(_topic, StoryMode.Progress, StoryMode.Exams, _rng, Tutor.Covers(_topic.Course.Id) ? Tutor.Learner : null);
+            _session = new TutorSession(_topic, StoryMode.Progress, StoryMode.Exams, _rng, Tutor.Covers(_topic.Course.Id) ? Tutor.For(_topic.Course.Id) : null);
             _session.Answered += Heard;
             if (!Record.Placed) Welcome();
             else if (_news != null) Say("Back from the class", Palette.Highlight, _news, ShowMap, _raised);
@@ -258,9 +258,9 @@ namespace FeelTheMath.Lessons.Story
         {
             if (_session.UsesModel && q.SkillKey != null)
             {
-                if (double.IsNaN(_modelBefore)) { _modelBefore = Tutor.Learner.Mastery(q.SkillKey); _kind = kind; }
+                if (double.IsNaN(_modelBefore)) { _modelBefore = Tutor.For(_topic.Course.Id).Mastery(q.SkillKey); _kind = kind; }
                 Tutor.RecordAnswer(q, right, kind);
-                _modelAfter = Tutor.Learner.Mastery(q.SkillKey);
+                _modelAfter = Tutor.For(_topic.Course.Id).Mastery(q.SkillKey);
             }
             else Tutor.RecordAnswer(q, right, kind);
             Debug.Log($"[FeelTheMath] Tutor {_topic.Key}, {kind}, {q.Id}: {(right ? "right" : "wrong")}");

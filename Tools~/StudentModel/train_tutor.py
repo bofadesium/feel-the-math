@@ -43,6 +43,11 @@ FIXED_KINDS = stu.KIND_PLACEMENT   # kinds 0-6 have no output term of their own
 KEYS = ["skill", "question", "correct", "kind", "gap", "p_true", "truth", "choice"]
 
 
+def course_for_model():
+    """Calculus 1 with the ideas explained to the class as questions; any other course as it is (FTM_COURSE)."""
+    return se.load_course() if sim.COURSE == "calc1" else sim.load_course()
+
+
 def split(d, course, prefix=""):
     """One dictionary per learner. Only simulate_explain.py's data has 'choice'; elsewhere it follows the question."""
     arrays = {k: d[prefix + k] for k in KEYS if prefix + k in d}
@@ -155,7 +160,7 @@ def numpy_params(p, course) -> dict:
     for k in ("kr", "kw"):
         if k in q:
             q[k] = np.concatenate([np.ones(FIXED_KINDS), np.exp(q[k])])
-    q["bq"][course.n_real:] = 0.0   # ideas of an explanation have no difficulty of their own in the app
+    q["bq"][getattr(course, "n_real", len(course.questions)):] = 0.0   # ideas of an explanation have no difficulty of their own in the app
     return q
 
 
@@ -192,7 +197,7 @@ def export(p, course, H, gold, path, metrics):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--data", nargs="+", default=[os.path.join(HERE, "data", f) for f in ("sim.npz", "sim_explain.npz", "sim_tutor.npz")])
+    ap.add_argument("--data", nargs="+", default=[os.path.join(sim.course_dir(), f) for f in (("sim.npz", "sim_explain.npz", "sim_tutor.npz") if sim.COURSE == "calc1" else ("sim.npz", "sim_tutor.npz"))])
     ap.add_argument("--hidden", type=int, default=64)
     ap.add_argument("--epochs", type=int, default=16)
     ap.add_argument("--batch", type=int, default=128)
@@ -201,10 +206,10 @@ def main() -> None:
     ap.add_argument("--quick", action="store_true", help="3,000 learners of each group")
     ap.add_argument("--plain-counts", action="store_true", help="every answer counts 1 in the right / wrong counts (round 1)")
     ap.add_argument("--focus-weight", type=float, default=1.0, help="hidden knowledge of the skill about to be asked (0 in round 1)")
-    ap.add_argument("--out", default=os.path.join(HERE, "data", "tutor-student-model.json"))
+    ap.add_argument("--out", default=os.path.join(sim.course_dir(), "tutor-student-model.json"))
     a = ap.parse_args()
 
-    course = se.load_course()
+    course = course_for_model()
     S, Q = course.n_skills, len(course.questions)
     rng = np.random.default_rng(a.seed)
     seqs = []

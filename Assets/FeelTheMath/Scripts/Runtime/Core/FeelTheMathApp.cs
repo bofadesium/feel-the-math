@@ -344,7 +344,7 @@ namespace FeelTheMath.Core
             {
                 if (!_confirmReset) { _confirmReset = true; reset.Label = "Sure? Press again"; return; }
                 prog.Reset();
-                if (course.HasStudentModel) Tutor.Reset();   // the model's saved answers are Calculus 1 answers
+                Tutor.Reset(course.Id);   // the saved answers of the course's model, if it has one
                 Debug.Log($"[FeelTheMath] Progress reset: {course.Title}");
                 ShowMenu();
             }, 0.024f);

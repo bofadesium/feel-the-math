@@ -277,15 +277,15 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("old")
     ap.add_argument("new")
-    ap.add_argument("--data", default=os.path.join(HERE, "data", "sim_tutor.npz"))
+    ap.add_argument("--data", default=os.path.join(sim.course_dir(), "sim_tutor.npz"))
     ap.add_argument("--learners", type=int, default=1200, help="new learners for the comparison of Quill with and without the model")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--held-out", type=int, default=1500, help="how many of the held-out learners to follow")
     ap.add_argument("--no-policy", action="store_true", help="only compare the models")
     ap.add_argument("--out", default=os.path.join(HERE, "report-tutor.md"))
     a = ap.parse_args()
-    import simulate_explain as se
-    course = se.load_course()
+    from train_tutor import course_for_model
+    course = course_for_model()
     rows = model_rows(a.old, a.new, a.data, course, a.held_out)
     text = "\n".join(rows)
     print(text, flush=True)
