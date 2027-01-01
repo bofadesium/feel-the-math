@@ -1,0 +1,1387 @@
+{
+  "id": "linalg2",
+  "title": "Linear Algebra 2",
+  "grade": 90,
+  "units": [
+    {
+      "number": 1,
+      "title": "Eigenvalues and eigenvectors",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "linalg2.u1.s0",
+          "title": "Directions that stay",
+          "practice": [
+            {
+              "id": "linalg2.u1.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A sends v = (2, 3) to (10, 15). What is the eigenvalue?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg2.u1.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the rows (1, 5) and (2, 4). What is the eigenvalue for the eigenvector (1, 1)?"
+            },
+            {
+              "id": "linalg2.u1.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the rows (1, 2) and (2, 1). What is the eigenvalue for the eigenvector (1, -1)?"
+            },
+            {
+              "id": "linalg2.u1.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "v = (2, 5) is an eigenvector of A with the eigenvalue 3. What is the second number of Av?"
+            },
+            {
+              "id": "linalg2.u1.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What happens to an eigenvector when its matrix moves it?"
+            },
+            {
+              "id": "linalg2.u1.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "0 is an eigenvalue of A. What does that say?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "linalg2.u1.s1",
+          "title": "Finding eigenvalues",
+          "practice": [
+            {
+              "id": "linalg2.u1.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The eigenvalues of a 2 by 2 matrix are 3 and 4. What is its trace?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg2.u1.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The equation is lambda^2 - 5 lambda \u002B 6 = 0. What are the eigenvalues?"
+            },
+            {
+              "id": "linalg2.u1.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the rows (1, 2) and (2, 1). What are its eigenvalues?"
+            },
+            {
+              "id": "linalg2.u1.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the rows (6, 2) and (1, 5). One eigenvalue is 4. What is the other?"
+            },
+            {
+              "id": "linalg2.u1.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why must det(A - lambda I) be 0 for an eigenvalue?"
+            },
+            {
+              "id": "linalg2.u1.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What is the product of all eigenvalues of a matrix?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "linalg2.u1.s2",
+          "title": "Finding eigenvectors",
+          "practice": [
+            {
+              "id": "linalg2.u1.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "For lambda = 3 the equations say x - 2y = 0, and (k, 1) is an eigenvector. What is k?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg2.u1.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the rows (5, 0) and (1, 2), and lambda = 2. What is the top left number of A - lambda I?"
+            },
+            {
+              "id": "linalg2.u1.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the rows (3, 1) and (0, 2). For lambda = 2, (1, k) is an eigenvector. What is k?"
+            },
+            {
+              "id": "linalg2.u1.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the rows (2, 6) and (1, 3). For lambda = 5, (k, 1) is an eigenvector. What is k?"
+            },
+            {
+              "id": "linalg2.u1.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why does the system for an eigenvector always have a free variable?"
+            },
+            {
+              "id": "linalg2.u1.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A has the rows (7, 0) and (0, 2). Which vector is an eigenvector for 7?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "linalg2.u1.s3",
+          "title": "Shortcuts",
+          "practice": [
+            {
+              "id": "linalg2.u1.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the eigenvalue 3. Which eigenvalue does A^2 have for the same vector?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg2.u1.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the eigenvalues 2 and 5. What is the smaller eigenvalue of A^-1?"
+            },
+            {
+              "id": "linalg2.u1.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The rows are (1, 7, 2), (0, 4, 9), (0, 0, 6). What is the largest eigenvalue?"
+            },
+            {
+              "id": "linalg2.u1.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the eigenvalue 4. You add 10 to every number on its diagonal. Which eigenvalue belongs to the same vector now?"
+            },
+            {
+              "id": "linalg2.u1.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "v is an eigenvector of A with the eigenvalue 2. What happens to v if you apply A ten times?"
+            },
+            {
+              "id": "linalg2.u1.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A has the eigenvalues 3 and 0. Does A have an inverse?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "linalg2.u1.s4",
+          "title": "When nothing stays",
+          "practice": [
+            {
+              "id": "linalg2.u1.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The eigenvalues are 3 \u002B 4i and 3 - 4i. What is their size?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg2.u1.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "One eigenvalue of a real matrix is 2 \u002B 5i. Another is 2 \u002B ki with a different k. What is k?"
+            },
+            {
+              "id": "linalg2.u1.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "lambda^2 - 6 lambda \u002B 25 = 0. What is the real part of the eigenvalues?"
+            },
+            {
+              "id": "linalg2.u1.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The eigenvalues are 2 \u002B 3i and 2 - 3i. What is the determinant of the matrix?"
+            },
+            {
+              "id": "linalg2.u1.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The eigenvalues of a real 2 by 2 matrix are not real. What does the matrix do?"
+            },
+            {
+              "id": "linalg2.u1.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "You apply a matrix again and again, and see a spiral that runs inward. What do you know about its eigenvalues?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "linalg2.u1.exam",
+        "questions": [
+          {
+            "id": "linalg2.u1.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A has the rows (2, 3) and (4, 1). What is the eigenvalue for the eigenvector (1, 1)?"
+          },
+          {
+            "id": "linalg2.u1.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "What are the eigenvalues of the matrix with the rows (5, 1) and (0, 2)?"
+          },
+          {
+            "id": "linalg2.u1.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A 2 by 2 matrix has the trace 9, and one eigenvalue is 2. What is its determinant?"
+          },
+          {
+            "id": "linalg2.u1.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A has the eigenvalue 1/2. Which eigenvalue does A^-1 have for the same vector?"
+          },
+          {
+            "id": "linalg2.u1.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A has the rows (1, 2) and (0, 3). For lambda = 3, (1, k) is an eigenvector. What is k?"
+          },
+          {
+            "id": "linalg2.u1.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "The eigenvalues are 6 \u002B 8i and 6 - 8i. What is their size?"
+          }
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "title": "Diagonalization and powers",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "linalg2.u2.s0",
+          "title": "A better grid",
+          "practice": [
+            {
+              "id": "linalg2.u2.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A = P D P^-1, and D has 3 and 7 on its diagonal. What is the determinant of A?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg2.u2.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the eigenvectors (1, 0) for 2, and (1, 1) for 5. What is the first number of A times (3, 2)?"
+            },
+            {
+              "id": "linalg2.u2.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A is 3 by 3 and can be written as P D P^-1. How many independent eigenvectors does it have?"
+            },
+            {
+              "id": "linalg2.u2.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "u and w are eigenvectors for 4 and 1, and v = 2u \u002B 3w. Then Av = ku \u002B 3w. What is k?"
+            },
+            {
+              "id": "linalg2.u2.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What are the columns of P in A = P D P^-1?"
+            },
+            {
+              "id": "linalg2.u2.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The shear with the rows (1, 1) and (0, 1) has eigenvectors along only one line. What follows?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "linalg2.u2.s1",
+          "title": "Powers of a matrix",
+          "practice": [
+            {
+              "id": "linalg2.u2.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "D has the rows (2, 0) and (0, 3). What is the bottom right number of D^4?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg2.u2.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The start is 5u \u002B w, with the eigenvalues 1 for u and 2 for w. Which number stands before w after 5 steps?"
+            },
+            {
+              "id": "linalg2.u2.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The start is 8u, and u has the eigenvalue 1/2. Which number stands before u after 3 steps?"
+            },
+            {
+              "id": "linalg2.u2.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the rows (2, 1) and (0, 3). What is the top left number of A^5?"
+            },
+            {
+              "id": "linalg2.u2.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The eigenvalues are 0.9 and 0.5. What happens after very many steps?"
+            },
+            {
+              "id": "linalg2.u2.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The eigenvalues are 1.1 and 0.3. What do you see after many steps?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "linalg2.u2.s2",
+          "title": "Chains of chances",
+          "practice": [
+            {
+              "id": "linalg2.u2.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A column of a Markov matrix is (0.7, k). What is k?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg2.u2.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "M has the rows (0.8, 0.4) and (0.2, 0.6). Today\u0027s shares are (0.5, 0.5). What is the first share tomorrow?"
+            },
+            {
+              "id": "linalg2.u2.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "M has the rows (0.9, 0.5) and (0.1, 0.5) for sunny and rainy. Today is sunny. What is the chance of sun in two days?"
+            },
+            {
+              "id": "linalg2.u2.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Each month shop A keeps 90% of its customers, and 20% of shop B\u0027s change to A. A has 600 and B has 400. How many does A have next month?"
+            },
+            {
+              "id": "linalg2.u2.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why does each column of a Markov matrix add up to 1?"
+            },
+            {
+              "id": "linalg2.u2.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What do you need to know to predict tomorrow with a Markov chain?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "linalg2.u2.s3",
+          "title": "The steady state",
+          "practice": [
+            {
+              "id": "linalg2.u2.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "In the steady state, sunny is 3 times as likely as rainy, and both add up to 1. What is the chance of sunny?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg2.u2.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "M has the rows (0.8, 0.4) and (0.2, 0.6). What is the first share of the steady state?"
+            },
+            {
+              "id": "linalg2.u2.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Each step, 10% go from A to B, and 40% go from B to A. Which share is in A in the steady state?"
+            },
+            {
+              "id": "linalg2.u2.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Which eigenvalue belongs to the steady state?"
+            },
+            {
+              "id": "linalg2.u2.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "You start such a chain with other shares. What changes in the long run?"
+            },
+            {
+              "id": "linalg2.u2.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does a steady state mean?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "linalg2.u2.s4",
+          "title": "Growing or dying out",
+          "practice": [
+            {
+              "id": "linalg2.u2.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The largest eigenvalue is 1.05. By how many percent does the population grow per step in the long run?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg2.u2.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the rows (0, 2) and (1, 1). What is its largest eigenvalue?"
+            },
+            {
+              "id": "linalg2.u2.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the rows (0.5, 0) and (0.2, k) with a positive k. From which k on does it no longer die out?"
+            },
+            {
+              "id": "linalg2.u2.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "This year there are 3 young and 5 adult pairs. Next year: young = adult now, and adult = young \u002B adult now. How many adult pairs are there next year?"
+            },
+            {
+              "id": "linalg2.u2.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The largest eigenvalue has the size 0.8. What happens in the long run?"
+            },
+            {
+              "id": "linalg2.u2.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does the eigenvector of the largest eigenvalue tell you?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "linalg2.u2.exam",
+        "questions": [
+          {
+            "id": "linalg2.u2.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "The start is 2u \u002B 3w, with the eigenvalues 3 for u and 1 for w. Which number stands before u after 4 steps?"
+          },
+          {
+            "id": "linalg2.u2.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "M has the rows (0.7, 0.2) and (0.3, 0.8). Today\u0027s shares are (0.5, 0.5). What is the first share tomorrow?"
+          },
+          {
+            "id": "linalg2.u2.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Each step, 20% go from A to B, and 30% go from B to A. Which share is in A in the steady state?"
+          },
+          {
+            "id": "linalg2.u2.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A = P D P^-1, and D has 1, 2 and 5 on its diagonal. What is the determinant of A?"
+          },
+          {
+            "id": "linalg2.u2.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "D has the rows (1/2, 0) and (0, 4). What is the bottom right number of D^3?"
+          },
+          {
+            "id": "linalg2.u2.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A has the rows (1, 4) and (1, 1). What is its largest eigenvalue?"
+          }
+        ]
+      }
+    },
+    {
+      "number": 3,
+      "title": "Orthogonality",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "linalg2.u3.s0",
+          "title": "Right angles in any dimension",
+          "practice": [
+            {
+              "id": "linalg2.u3.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "(1, 2, k) and (3, -1, 1) are orthogonal. What is k?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg2.u3.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the length of (1, 1, 1, 1)?"
+            },
+            {
+              "id": "linalg2.u3.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "v and w are orthogonal, |v| = 3 and |w| = 4. What is |v \u002B w|?"
+            },
+            {
+              "id": "linalg2.u3.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the distance between (1, 0, 2, 5) and (3, 1, 0, 5)?"
+            },
+            {
+              "id": "linalg2.u3.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "How do you check that a vector is orthogonal to a whole plane?"
+            },
+            {
+              "id": "linalg2.u3.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Some vectors, none of them 0, are all orthogonal to each other. What follows?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "linalg2.u3.s1",
+          "title": "Projection",
+          "practice": [
+            {
+              "id": "linalg2.u3.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Project (5, 2) onto (1, 0). What is the first number of the result?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg2.u3.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Project (3, 1) onto (1, 1). What is the first number of the result?"
+            },
+            {
+              "id": "linalg2.u3.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Project (1, 2, 6) onto (1, 1, 1). What is the first number of the result?"
+            },
+            {
+              "id": "linalg2.u3.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "How far is (3, 4) from the line through (1, 0)?"
+            },
+            {
+              "id": "linalg2.u3.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "p is the projection of b onto a line. What is true about b - p?"
+            },
+            {
+              "id": "linalg2.u3.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "When is the projection of b onto a the zero vector?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "linalg2.u3.s2",
+          "title": "Orthonormal bases",
+          "practice": [
+            {
+              "id": "linalg2.u3.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "q = (3/5, 4/5) belongs to an orthonormal basis. What is the coordinate of (10, 5) along q?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg2.u3.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "q1 = (1, 0, 0) and q2 = (0, 0, 1). Project (4, 7, 9) onto their plane. What is the third number of the result?"
+            },
+            {
+              "id": "linalg2.u3.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "In an orthonormal basis, v has the coordinates 2, 3 and 6. What is the length of v?"
+            },
+            {
+              "id": "linalg2.u3.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "(k, 4/5) has the length 1, and k is positive. What is k?"
+            },
+            {
+              "id": "linalg2.u3.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why are orthonormal bases so handy?"
+            },
+            {
+              "id": "linalg2.u3.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which of these is an orthonormal basis of the plane?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "linalg2.u3.s3",
+          "title": "Gram-Schmidt",
+          "practice": [
+            {
+              "id": "linalg2.u3.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "v1 = (1, 0) and v2 = (4, 3). Take the shadow on v1 off v2. What is the second number of what is left?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg2.u3.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "v1 = (1, 1) and v2 = (5, 1). Take the shadow on v1 off v2. What is the first number of what is left?"
+            },
+            {
+              "id": "linalg2.u3.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "v1 = (1, 2) and v2 = (3, 1). Which multiple of v1 must you take off v2?"
+            },
+            {
+              "id": "linalg2.u3.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Gram-Schmidt leaves (0, 6, 8). By which number do you divide it to get the length 1?"
+            },
+            {
+              "id": "linalg2.u3.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does Gram-Schmidt take off each new vector?"
+            },
+            {
+              "id": "linalg2.u3.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "In Gram-Schmidt a vector becomes 0. What does that tell you?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "linalg2.u3.s4",
+          "title": "Matrices that keep lengths",
+          "practice": [
+            {
+              "id": "linalg2.u3.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Q is orthogonal, and v has the length 7. What is the length of Qv?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg2.u3.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Q is orthogonal, and v dot w = 4. What is (Qv) dot (Qw)?"
+            },
+            {
+              "id": "linalg2.u3.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Q has the rows (0, -1) and (1, 0). What is the top right number of its inverse?"
+            },
+            {
+              "id": "linalg2.u3.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A mirror at a line is an orthogonal matrix. What is its determinant?"
+            },
+            {
+              "id": "linalg2.u3.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What is the inverse of an orthogonal matrix Q?"
+            },
+            {
+              "id": "linalg2.u3.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why do computers like orthogonal matrices?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "linalg2.u3.exam",
+        "questions": [
+          {
+            "id": "linalg2.u3.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "(2, k, 1) and (1, 3, 4) are orthogonal. What is k?"
+          },
+          {
+            "id": "linalg2.u3.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "What is the length of (1, 2, 4, 2)?"
+          },
+          {
+            "id": "linalg2.u3.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Project (7, 1) onto (1, 1). What is the first number of the result?"
+          },
+          {
+            "id": "linalg2.u3.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "q = (4/5, 3/5) belongs to an orthonormal basis. What is the coordinate of (10, 5) along q?"
+          },
+          {
+            "id": "linalg2.u3.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "v1 = (1, 1) and v2 = (0, 6). Take the shadow on v1 off v2. What is the second number of what is left?"
+          },
+          {
+            "id": "linalg2.u3.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Q is orthogonal and sends (3, 4) to (k, 0) with a positive k. What is k?"
+          }
+        ]
+      }
+    },
+    {
+      "number": 4,
+      "title": "Least squares",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "linalg2.u4.s0",
+          "title": "When nothing fits",
+          "practice": [
+            {
+              "id": "linalg2.u4.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Three measurements of a length give 4, 5 and 9. What is the least squares answer?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg2.u4.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "b = (2, 5), and the best you can reach is Ax = (3, 3). What is the squared error |b - Ax|^2?"
+            },
+            {
+              "id": "linalg2.u4.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x = 3 and x = 10 can\u0027t both be true. What is the least squares answer?"
+            },
+            {
+              "id": "linalg2.u4.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The error vector is (1, -2, 2). What is its length?"
+            },
+            {
+              "id": "linalg2.u4.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why are the errors squared?"
+            },
+            {
+              "id": "linalg2.u4.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "b can\u0027t be reached. What is the best Ax?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "linalg2.u4.s1",
+          "title": "The normal equations",
+          "practice": [
+            {
+              "id": "linalg2.u4.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the one column (1, 1, 1, 1), and b = (1, 3, 5, 7). A^T A is 4 and A^T b is 16. What is x?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg2.u4.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the one column (3, 4). What is A^T A?"
+            },
+            {
+              "id": "linalg2.u4.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the one column (2, 1), and b = (4, 7). What is the best x?"
+            },
+            {
+              "id": "linalg2.u4.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The normal equations are 4a \u002B 2b = 10 and 2a \u002B 3b = 7. What is b?"
+            },
+            {
+              "id": "linalg2.u4.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What do the normal equations say about the error b - Ax?"
+            },
+            {
+              "id": "linalg2.u4.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "When is there exactly one best x?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "linalg2.u4.s2",
+          "title": "Fitting a line",
+          "practice": [
+            {
+              "id": "linalg2.u4.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The average x is 4, the average y is 10, and the best slope is 2. What is c in y = 2x \u002B c?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg2.u4.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the slope of the best line for (0, 1), (1, 1), (2, 4)?"
+            },
+            {
+              "id": "linalg2.u4.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The best line for (0, 2), (1, 4), (2, 3) has the slope 1/2. What is its c?"
+            },
+            {
+              "id": "linalg2.u4.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "You fit y = mx \u002B c to 50 points. How many columns does A have?"
+            },
+            {
+              "id": "linalg2.u4.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Through which point does the best line always go?"
+            },
+            {
+              "id": "linalg2.u4.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why does A have a column of ones?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "linalg2.u4.s3",
+          "title": "How good is the fit?",
+          "practice": [
+            {
+              "id": "linalg2.u4.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The residuals are 1, -2 and 1. What is the sum of their squares?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg2.u4.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The line is y = 2x \u002B 1, and a point is (3, 9). What is its residual, the real y minus the line?"
+            },
+            {
+              "id": "linalg2.u4.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The best line y = mx \u002B c has the residuals 3, -1 and k. What is k?"
+            },
+            {
+              "id": "linalg2.u4.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Fit A has the residuals 3, 0, -3, and fit B has 2, 1, -3. What is the sum of squares of the better one?"
+            },
+            {
+              "id": "linalg2.u4.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "One point lies far away from all the others. What does it do to the least squares line?"
+            },
+            {
+              "id": "linalg2.u4.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The residuals go minus, plus, minus along the x axis. What does that tell you?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "linalg2.u4.s4",
+          "title": "Beyond lines",
+          "practice": [
+            {
+              "id": "linalg2.u4.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "You fit y = a \u002B bx \u002B cx^2 to 20 points. How many columns does A have?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg2.u4.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "You fit y = a \u002B bx^2. Which number stands in the column for b in the row of the point (3, 7)?"
+            },
+            {
+              "id": "linalg2.u4.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The fit says price = 50 \u002B 2 * size - age. What is the price for the size 100 and the age 10?"
+            },
+            {
+              "id": "linalg2.u4.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "You fit y = bx^2 to (1, 6) and (2, 7). A has the column (1, 4). What is b?"
+            },
+            {
+              "id": "linalg2.u4.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which model can least squares fit directly?"
+            },
+            {
+              "id": "linalg2.u4.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A model with 50 columns fits 50 points perfectly, but fails on new ones. What happened?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "linalg2.u4.exam",
+        "questions": [
+          {
+            "id": "linalg2.u4.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Four measurements give 2, 4, 5 and 9. What is the least squares answer?"
+          },
+          {
+            "id": "linalg2.u4.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A has the one column (1, 3), and b = (5, 5). What is the best x?"
+          },
+          {
+            "id": "linalg2.u4.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "What is the slope of the best line for (0, 3), (1, 4), (2, 8)?"
+          },
+          {
+            "id": "linalg2.u4.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "The average x is 3, the average y is 7, and the best slope is 4. What is c in y = 4x \u002B c?"
+          },
+          {
+            "id": "linalg2.u4.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "The line is y = 3x - 1, and a point is (2, 4). What is its residual, the real y minus the line?"
+          },
+          {
+            "id": "linalg2.u4.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "The error vector is (2, 1, -2). What is the squared error?"
+          }
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "title": "Symmetric matrices and the SVD",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "linalg2.u5.s0",
+          "title": "Symmetric matrices",
+          "practice": [
+            {
+              "id": "linalg2.u5.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A is symmetric. (2, 1) and (k, 4) are eigenvectors for different eigenvalues. What is k?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg2.u5.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The rows (5, 2) and (k, 1) form a symmetric matrix. What is k?"
+            },
+            {
+              "id": "linalg2.u5.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What are the eigenvalues of the matrix with the rows (2, 3) and (3, 2)?"
+            },
+            {
+              "id": "linalg2.u5.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the rows (1, 2) and (2, 4). One eigenvalue is 0. What is the other?"
+            },
+            {
+              "id": "linalg2.u5.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What is special about the eigenvectors of a symmetric matrix?"
+            },
+            {
+              "id": "linalg2.u5.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Can a real symmetric 2 by 2 matrix be a quarter turn?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "linalg2.u5.s1",
+          "title": "Quadratic forms",
+          "practice": [
+            {
+              "id": "linalg2.u5.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x^2 \u002B 6xy \u002B 2y^2 has the rows (1, k) and (k, 2). What is k?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg2.u5.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the rows (2, 1) and (1, 3). What is x^T A x for x = (1, 2)?"
+            },
+            {
+              "id": "linalg2.u5.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the rows (3, 1) and (1, 3). What is the largest value of x^T A x for vectors with the length 1?"
+            },
+            {
+              "id": "linalg2.u5.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the rows (1, 2) and (2, k). From which k on is it no longer a saddle?"
+            },
+            {
+              "id": "linalg2.u5.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The eigenvalues of A are 2 and 5. What does the graph of x^T A x look like?"
+            },
+            {
+              "id": "linalg2.u5.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does positive definite mean?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "linalg2.u5.s2",
+          "title": "Singular values",
+          "practice": [
+            {
+              "id": "linalg2.u5.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A^T A has the eigenvalues 25 and 4. What is the largest singular value of A?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg2.u5.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the rows (0, 6) and (1, 0). What is its largest singular value?"
+            },
+            {
+              "id": "linalg2.u5.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the rows (3, 0) and (4, 0). What is its largest singular value?"
+            },
+            {
+              "id": "linalg2.u5.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The singular values of a 2 by 2 matrix are 4 and 3. By which factor does it stretch areas?"
+            },
+            {
+              "id": "linalg2.u5.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does a 2 by 2 matrix with an inverse turn the unit circle into?"
+            },
+            {
+              "id": "linalg2.u5.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "One singular value of a square matrix is 0. What does that say?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "linalg2.u5.s3",
+          "title": "The SVD",
+          "practice": [
+            {
+              "id": "linalg2.u5.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The singular values of A are 7, 2, 0 and 0. What is the rank of A?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg2.u5.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A stretches the unit vector v by the singular value 6. How long is Av?"
+            },
+            {
+              "id": "linalg2.u5.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A = U S V^T with the singular values 5 and 2, and U and V are turns. What is det A?"
+            },
+            {
+              "id": "linalg2.u5.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A is a turn. What is its largest singular value?"
+            },
+            {
+              "id": "linalg2.u5.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What can the SVD do that eigenvalues can\u0027t?"
+            },
+            {
+              "id": "linalg2.u5.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "In A = U S V^T, what do U and V do?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "linalg2.u5.s4",
+          "title": "Keep what matters",
+          "practice": [
+            {
+              "id": "linalg2.u5.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The squares of the singular values are 90, 9 and 1. Which percentage of their sum does the first piece hold?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg2.u5.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A picture has 100 by 100 numbers. One piece needs 100 \u002B 100 \u002B 1 numbers. How many do 10 pieces need?"
+            },
+            {
+              "id": "linalg2.u5.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The singular values are 4, 2 and 1. You keep only the first piece. What is the largest singular value of what you dropped?"
+            },
+            {
+              "id": "linalg2.u5.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Data varies with the variances 12 and 4 along its two main directions. Which share of the sum does the first one have?"
+            },
+            {
+              "id": "linalg2.u5.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why does a picture made of only the largest pieces still look right?"
+            },
+            {
+              "id": "linalg2.u5.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A cloud of points is long and thin. What is its first main direction?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "linalg2.u5.exam",
+        "questions": [
+          {
+            "id": "linalg2.u5.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "What are the eigenvalues of the matrix with the rows (4, 2) and (2, 4)?"
+          },
+          {
+            "id": "linalg2.u5.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "x^2 \u002B 8xy \u002B 5y^2 has the rows (1, k) and (k, 5). What is k?"
+          },
+          {
+            "id": "linalg2.u5.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A^T A has the eigenvalues 49 and 9. What is the largest singular value of A?"
+          },
+          {
+            "id": "linalg2.u5.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "The singular values of A are 9, 4, 1 and 0. What is the rank of A?"
+          },
+          {
+            "id": "linalg2.u5.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A is symmetric. (3, 1) and (1, k) are eigenvectors for different eigenvalues. What is k?"
+          },
+          {
+            "id": "linalg2.u5.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A has the rows (1, 3) and (3, 1). What is x^T A x for x = (1, 1)?"
+          }
+        ]
+      }
+    }
+  ]
+}

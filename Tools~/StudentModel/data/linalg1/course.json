@@ -1,0 +1,1387 @@
+{
+  "id": "linalg1",
+  "title": "Linear Algebra 1",
+  "grade": 80,
+  "units": [
+    {
+      "number": 1,
+      "title": "Systems of linear equations",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "linalg1.u1.s0",
+          "title": "Where lines meet",
+          "practice": [
+            {
+              "id": "linalg1.u1.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x \u002B y = 7 and x - y = 3. What is x?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg1.u1.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "2x \u002B y = 8 and x \u002B y = 5. What is y?"
+            },
+            {
+              "id": "linalg1.u1.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x \u002B 2y = 10 and x - y = 1. What is y?"
+            },
+            {
+              "id": "linalg1.u1.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "At which x do the lines y = 2x \u002B 1 and y = 5x - 8 meet?"
+            },
+            {
+              "id": "linalg1.u1.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Two lines are parallel, but not the same. How many solutions does the system have?"
+            },
+            {
+              "id": "linalg1.u1.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which picture belongs to a system with infinitely many solutions?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "linalg1.u1.s1",
+          "title": "Row operations",
+          "practice": [
+            {
+              "id": "linalg1.u1.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Take row 2 = (2, 5 | 9) minus 2 times row 1 = (1, 2 | 4). What is the new second number of row 2?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg1.u1.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Row 1 is (1, 3 | 2) and row 2 is (4, 1 | 6). How many times row 1 must you subtract, so that row 2 starts with 0?"
+            },
+            {
+              "id": "linalg1.u1.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Take row 2 = (3, 1 | 7) minus 3 times row 1 = (1, 2 | 4). What is its new right side?"
+            },
+            {
+              "id": "linalg1.u1.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The rows are (1, 2 | 5) and (0, 3 | 6). What is x?"
+            },
+            {
+              "id": "linalg1.u1.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which move can change the solutions?"
+            },
+            {
+              "id": "linalg1.u1.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why may you add one equation to another?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "linalg1.u1.s2",
+          "title": "Staircase form",
+          "practice": [
+            {
+              "id": "linalg1.u1.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The last row is (0, 0, 2 | 10). What is z?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg1.u1.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The rows are (1, 2, 1 | 8), (0, 1, 1 | 5), (0, 0, 1 | 2). What is y?"
+            },
+            {
+              "id": "linalg1.u1.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The rows are (1, 1, 2 | 9), (0, 1, 1 | 4), (0, 0, 1 | 1). What is x?"
+            },
+            {
+              "id": "linalg1.u1.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x \u002B y \u002B z = 6, y \u002B z = 5 and z = 3. What is y?"
+            },
+            {
+              "id": "linalg1.u1.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What is a pivot?"
+            },
+            {
+              "id": "linalg1.u1.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "In which order do you solve a staircase system?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "linalg1.u1.s3",
+          "title": "Free variables",
+          "practice": [
+            {
+              "id": "linalg1.u1.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A system has 5 unknowns, 3 pivots and no impossible row. How many free variables are there?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg1.u1.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x \u002B 3y = 10 with y = t. What is x at t = 2?"
+            },
+            {
+              "id": "linalg1.u1.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x \u002B y \u002B z = 1 is the only equation. How many free variables are there?"
+            },
+            {
+              "id": "linalg1.u1.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x - 2y = 3 with y = t. What is x, in terms of t?"
+            },
+            {
+              "id": "linalg1.u1.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A system has solutions and exactly one free variable. What do all its solutions form?"
+            },
+            {
+              "id": "linalg1.u1.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Can a system with more unknowns than equations have exactly one solution?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "linalg1.u1.s4",
+          "title": "None, one or many",
+          "practice": [
+            {
+              "id": "linalg1.u1.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The last row is (0, 0 | k - 4). For which k does the system have a solution?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg1.u1.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x \u002B 2y = 3 and 2x \u002B 4y = k. For which k are there solutions?"
+            },
+            {
+              "id": "linalg1.u1.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x \u002B 2y = 1 and 3x \u002B ky = 5. For which k is there no solution?"
+            },
+            {
+              "id": "linalg1.u1.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "30 cars per minute reach a corner. 12 turn left, x turn right, and x drive straight on. What is x?"
+            },
+            {
+              "id": "linalg1.u1.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The last row is (0, 0, 0 | 7). What does that mean?"
+            },
+            {
+              "id": "linalg1.u1.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "All right sides are 0. What do you know at once?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "linalg1.u1.exam",
+        "questions": [
+          {
+            "id": "linalg1.u1.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "3x \u002B y = 11 and x \u002B y = 5. What is x?"
+          },
+          {
+            "id": "linalg1.u1.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "2x \u002B 3y = 13 and x - y = -1. What is y?"
+          },
+          {
+            "id": "linalg1.u1.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "The rows are (1, 1, 1 | 10), (0, 1, 2 | 8), (0, 0, 1 | 3). What is x?"
+          },
+          {
+            "id": "linalg1.u1.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A system has 6 unknowns, 4 pivots and no impossible row. How many free variables are there?"
+          },
+          {
+            "id": "linalg1.u1.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "x \u002B y = 3 and 4x \u002B 4y = k. For which k are there solutions?"
+          },
+          {
+            "id": "linalg1.u1.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Adults pay 5 dollars, and children pay 3. Ten people pay 42 dollars. How many adults are there?"
+          }
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "title": "Vectors, span and independence",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "linalg1.u2.s0",
+          "title": "Mixing vectors",
+          "practice": [
+            {
+              "id": "linalg1.u2.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the first number of 3 * (2, 1) \u002B 2 * (1, 5)?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg1.u2.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the second number of 4 * (1, 2) - 1 * (3, 5)?"
+            },
+            {
+              "id": "linalg1.u2.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "c * (1, 1) \u002B d * (1, -1) = (8, 2). What is c?"
+            },
+            {
+              "id": "linalg1.u2.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "c * (1, 0) \u002B d * (3, 1) = (7, 2). What is c?"
+            },
+            {
+              "id": "linalg1.u2.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which of these is a linear combination of v and w?"
+            },
+            {
+              "id": "linalg1.u2.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "How do you find the weights that mix v and w into b?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "linalg1.u2.s1",
+          "title": "Span",
+          "practice": [
+            {
+              "id": "linalg1.u2.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "(3, k) is in the span of (1, 2). What is k?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg1.u2.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "(1, 0, 1) and (0, 1, 1) span a plane, and (2, 3, k) is in it. What is k?"
+            },
+            {
+              "id": "linalg1.u2.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the smallest number of vectors that can span the whole 3D space?"
+            },
+            {
+              "id": "linalg1.u2.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "(6, k) is in the span of (2, -5). What is k?"
+            },
+            {
+              "id": "linalg1.u2.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What do (1, 2) and (2, 4) span?"
+            },
+            {
+              "id": "linalg1.u2.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "In which spans is the zero vector?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "linalg1.u2.s2",
+          "title": "A matrix times a vector",
+          "practice": [
+            {
+              "id": "linalg1.u2.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the rows (2, 1) and (0, 3). What is the first number of A times (4, 5)?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg1.u2.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the rows (1, -1) and (2, 5). What is the second number of A times (3, 2)?"
+            },
+            {
+              "id": "linalg1.u2.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the columns (1, 4) and (2, 0). What is the first number of A times (3, 2)?"
+            },
+            {
+              "id": "linalg1.u2.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the rows (1, 2) and (3, 1), and Ax = (5, 5). What is the first number of x?"
+            },
+            {
+              "id": "linalg1.u2.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What is A times (0, 1)?"
+            },
+            {
+              "id": "linalg1.u2.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "When does Ax = b have a solution?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "linalg1.u2.s3",
+          "title": "Linear independence",
+          "practice": [
+            {
+              "id": "linalg1.u2.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "(2, 3) and (6, k) are dependent. What is k?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg1.u2.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the largest number of independent vectors in the plane?"
+            },
+            {
+              "id": "linalg1.u2.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "(1, 0, 2), (0, 1, 1) and (1, 1, k) are dependent. What is k?"
+            },
+            {
+              "id": "linalg1.u2.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "(k, 2) and (9, 6) are dependent. What is k?"
+            },
+            {
+              "id": "linalg1.u2.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "v and w are independent. Which weights give c v \u002B d w = 0?"
+            },
+            {
+              "id": "linalg1.u2.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "One of the vectors in a set is the zero vector. What is the set?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "linalg1.u2.s4",
+          "title": "All solutions at once",
+          "practice": [
+            {
+              "id": "linalg1.u2.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "All solutions are (3, 1) \u002B t * (2, 5). What is the second number at t = 2?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg1.u2.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The solutions of x \u002B 3y = 6 are (6, 0) \u002B t * (k, 1). What is k?"
+            },
+            {
+              "id": "linalg1.u2.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The solutions of 2x - y = 5 are (k, 1) \u002B t * (1, 2). What is k?"
+            },
+            {
+              "id": "linalg1.u2.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "p and q both solve x \u002B 4y = 9. What does x \u002B 4y give for their difference p - q?"
+            },
+            {
+              "id": "linalg1.u2.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Ax = 0 has only the solution 0, and Ax = b has a solution. How many does it have?"
+            },
+            {
+              "id": "linalg1.u2.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "How do the solutions of Ax = b lie, compared with those of Ax = 0?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "linalg1.u2.exam",
+        "questions": [
+          {
+            "id": "linalg1.u2.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "What is the second number of 2 * (3, 4) - 3 * (1, 2)?"
+          },
+          {
+            "id": "linalg1.u2.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "c * (1, 2) \u002B d * (3, 1) = (5, 5). What is c?"
+          },
+          {
+            "id": "linalg1.u2.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A has the rows (3, 1) and (2, 4). What is the second number of A times (2, 5)?"
+          },
+          {
+            "id": "linalg1.u2.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "(4, 6) and (k, 9) are dependent. What is k?"
+          },
+          {
+            "id": "linalg1.u2.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "(1, 1, 0) and (0, 1, 1) span a plane, and (4, k, 3) is in it. What is k?"
+          },
+          {
+            "id": "linalg1.u2.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "All solutions are (1, 0, 2) \u002B t * (3, 1, -1). What is the third number at t = 4?"
+          }
+        ]
+      }
+    },
+    {
+      "number": 3,
+      "title": "Matrices as transformations",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "linalg1.u3.s0",
+          "title": "Matrices move things",
+          "practice": [
+            {
+              "id": "linalg1.u3.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A sends (1, 0) to (3, 1), and (0, 1) to (2, 5). Where does (1, 1) land? Give its first number."
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg1.u3.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A sends (1, 0) to (2, 1), and (0, 1) to (-1, 4). So (3, 2) lands on (4, k). What is k?"
+            },
+            {
+              "id": "linalg1.u3.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A matrix makes everything 4 times as wide, and leaves all heights alone. What is the top left number of the matrix?"
+            },
+            {
+              "id": "linalg1.u3.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the rows (0, -1) and (1, 0). Where does (5, 2) land? Give its first number."
+            },
+            {
+              "id": "linalg1.u3.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does the second column of a 2 by 2 matrix say?"
+            },
+            {
+              "id": "linalg1.u3.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Where does every matrix send the zero vector?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "linalg1.u3.s1",
+          "title": "Turns, flips and shears",
+          "practice": [
+            {
+              "id": "linalg1.u3.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Turn (3, 0) to the left by 90 degrees. What is the second number of the result?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg1.u3.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Mirror (4, 7) at the x axis. What is its second number now?"
+            },
+            {
+              "id": "linalg1.u3.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A shear sends (x, y) to (x \u002B 2y, y). What is the first number of the image of (1, 3)?"
+            },
+            {
+              "id": "linalg1.u3.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Turn (2, 0) to the left by 60 degrees. What is the first number of the result?"
+            },
+            {
+              "id": "linalg1.u3.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which of these can\u0027t be undone?"
+            },
+            {
+              "id": "linalg1.u3.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does the matrix with the rows (-1, 0) and (0, -1) do?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "linalg1.u3.s2",
+          "title": "One after another",
+          "practice": [
+            {
+              "id": "linalg1.u3.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A\u0027s first row is (2, 3), and B\u0027s first column is (4, 1). What is the top left number of AB?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg1.u3.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the rows (1, 2) and (3, 4). What is the bottom right number of A times A?"
+            },
+            {
+              "id": "linalg1.u3.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has 2 rows and 3 columns, and B has 3 rows and 4 columns. How many columns does AB have?"
+            },
+            {
+              "id": "linalg1.u3.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A turns by 30 degrees, and B turns by 50 degrees. By how many degrees does AB turn?"
+            },
+            {
+              "id": "linalg1.u3.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does ABx mean?"
+            },
+            {
+              "id": "linalg1.u3.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "When can you multiply A times B?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "linalg1.u3.s3",
+          "title": "The inverse",
+          "practice": [
+            {
+              "id": "linalg1.u3.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A makes everything 4 times as large. Its inverse has the rows (k, 0) and (0, k). What is k?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg1.u3.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the rows (3, 2) and (4, 3). What is the top right number of its inverse?"
+            },
+            {
+              "id": "linalg1.u3.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the rows (1, 2) and (3, k). For which k is there no inverse?"
+            },
+            {
+              "id": "linalg1.u3.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the rows (4, 2) and (1, 1). What is the top left number of its inverse?"
+            },
+            {
+              "id": "linalg1.u3.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "How do you undo AB, which does first B and then A?"
+            },
+            {
+              "id": "linalg1.u3.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does the identity matrix do to a vector?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "linalg1.u3.s4",
+          "title": "What linear means",
+          "practice": [
+            {
+              "id": "linalg1.u3.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "T is linear, and T(u) = (2, 3). What is the second number of T(4u)?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg1.u3.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "T is linear, T(1, 0) = (1, 5) and T(0, 1) = (2, -1). What is the second number of T(2, 3)?"
+            },
+            {
+              "id": "linalg1.u3.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the rows (1, 2, 3) and (4, 5, 6). What is the second number in the first row of A^T?"
+            },
+            {
+              "id": "linalg1.u3.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "T is linear, T(u) = (6, 1) and T(v) = (2, 9). What is the first number of T(u - v)?"
+            },
+            {
+              "id": "linalg1.u3.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which of these is linear?"
+            },
+            {
+              "id": "linalg1.u3.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A matrix equals its own transpose. What is it called?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "linalg1.u3.exam",
+        "questions": [
+          {
+            "id": "linalg1.u3.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A sends (1, 0) to (1, 3), and (0, 1) to (4, 2). What is the second number of A times (2, 1)?"
+          },
+          {
+            "id": "linalg1.u3.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A has the rows (2, 0) and (1, 3), and B has the rows (1, 4) and (2, 5). What is the bottom left number of AB?"
+          },
+          {
+            "id": "linalg1.u3.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A has the rows (5, 2) and (2, 1). What is the bottom right number of its inverse?"
+          },
+          {
+            "id": "linalg1.u3.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Turn (0, 4) to the left by 90 degrees. What is the first number of the result?"
+          },
+          {
+            "id": "linalg1.u3.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A has the rows (2, 3) and (k, 6). For which k is there no inverse?"
+          },
+          {
+            "id": "linalg1.u3.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "T is linear, T(u) = (1, 1) and T(v) = (0, 5). What is the second number of T(3u - v)?"
+          }
+        ]
+      }
+    },
+    {
+      "number": 4,
+      "title": "Determinants",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "linalg1.u4.s0",
+          "title": "How much areas grow",
+          "practice": [
+            {
+              "id": "linalg1.u4.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the determinant of the matrix with the rows (4, 1) and (2, 3)?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg1.u4.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the determinant of the matrix with the rows (2, 5) and (1, 2)?"
+            },
+            {
+              "id": "linalg1.u4.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A matrix has the determinant 5. What does an area of 3 become?"
+            },
+            {
+              "id": "linalg1.u4.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the area of the parallelogram spanned by (4, 0) and (1, 3)?"
+            },
+            {
+              "id": "linalg1.u4.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "det A = 0. What does A do to the plane?"
+            },
+            {
+              "id": "linalg1.u4.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "det A = -1. What does that say?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "linalg1.u4.s1",
+          "title": "3 by 3 determinants",
+          "practice": [
+            {
+              "id": "linalg1.u4.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the determinant of the matrix with the rows (1, 0, 0), (0, 2, 3), (0, 1, 4)?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg1.u4.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The rows are (3, 0, 0), (5, 2, 0), (1, 7, 4). What is the determinant?"
+            },
+            {
+              "id": "linalg1.u4.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The rows are (1, 2, 0), (0, 1, 3), (2, 0, 1). What is the determinant?"
+            },
+            {
+              "id": "linalg1.u4.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The rows are (0, 2, 0), (3, 5, 1), (4, 6, 2). What is the determinant?"
+            },
+            {
+              "id": "linalg1.u4.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "All numbers below the diagonal are 0. How do you get the determinant?"
+            },
+            {
+              "id": "linalg1.u4.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which signs belong to the first row when you expand a 3 by 3 determinant?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "linalg1.u4.s2",
+          "title": "Row moves and the determinant",
+          "practice": [
+            {
+              "id": "linalg1.u4.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "det A = 7, and you swap two rows. What is the determinant now?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg1.u4.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "det A = 7, and you multiply one row by 3. What is the determinant now?"
+            },
+            {
+              "id": "linalg1.u4.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "det A = 7, and you add 5 times row 1 to row 2. What is the determinant now?"
+            },
+            {
+              "id": "linalg1.u4.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "After clearing without any swap, the pivots are 2, 3 and 5. What is the determinant?"
+            },
+            {
+              "id": "linalg1.u4.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A matrix has two equal rows. What is its determinant?"
+            },
+            {
+              "id": "linalg1.u4.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which row move leaves the determinant as it is?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "linalg1.u4.s3",
+          "title": "Can you undo it?",
+          "practice": [
+            {
+              "id": "linalg1.u4.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The rows are (k, 2) and (8, 4). For which k is there no inverse?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg1.u4.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The rows are (2, k) and (3, 9). For which k are the columns dependent?"
+            },
+            {
+              "id": "linalg1.u4.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The rows are (1, 0, 2), (0, 1, 1), (1, 1, k). For which k is the determinant 0?"
+            },
+            {
+              "id": "linalg1.u4.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The rows are (k, 1) and (4, k). For which two k is the determinant 0?"
+            },
+            {
+              "id": "linalg1.u4.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "det A = 5. How many solutions does Ax = b have?"
+            },
+            {
+              "id": "linalg1.u4.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which of these says that A has no inverse?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "linalg1.u4.s4",
+          "title": "Rules for determinants",
+          "practice": [
+            {
+              "id": "linalg1.u4.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "det A = 4 and det B = 5. What is det(AB)?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg1.u4.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "det A = 8. What is det(A^-1)?"
+            },
+            {
+              "id": "linalg1.u4.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A is 3 by 3, and det A = 2. What is det(2A)?"
+            },
+            {
+              "id": "linalg1.u4.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the volume of the slanted box spanned by (2, 0, 0), (1, 3, 0) and (4, 5, 1)?"
+            },
+            {
+              "id": "linalg1.u4.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "det A = 3 and det B = -3. What is det(A \u002B B)?"
+            },
+            {
+              "id": "linalg1.u4.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "det A = 1/2. What does A do to areas?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "linalg1.u4.exam",
+        "questions": [
+          {
+            "id": "linalg1.u4.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "What is the determinant of the matrix with the rows (3, 7) and (1, 4)?"
+          },
+          {
+            "id": "linalg1.u4.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "The rows are (2, 0, 0), (1, 3, 1), (4, 1, 2). What is the determinant?"
+          },
+          {
+            "id": "linalg1.u4.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "The rows are (3, k) and (6, 8). For which k is there no inverse?"
+          },
+          {
+            "id": "linalg1.u4.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "det A = 6 and det B = 1/2. What is det(AB)?"
+          },
+          {
+            "id": "linalg1.u4.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "det A = 5. You swap two rows, and then you double one row. What is the determinant now?"
+          },
+          {
+            "id": "linalg1.u4.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "What is the area of the parallelogram spanned by (3, 1) and (1, 4)?"
+          }
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "title": "Subspaces, basis and rank",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "linalg1.u5.s0",
+          "title": "Subspaces",
+          "practice": [
+            {
+              "id": "linalg1.u5.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The line y = 2x \u002B c is a subspace only for one c. For which one?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg1.u5.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "(2, 1, k) is in the subspace x \u002B y - z = 0. What is k?"
+            },
+            {
+              "id": "linalg1.u5.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A subspace contains u = (1, 2, 0) and v = (0, 1, 1), so it contains 2u \u002B 3v. What is the second number of that vector?"
+            },
+            {
+              "id": "linalg1.u5.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A subspace is a line and contains (4, 6). It also contains (2, k). What is k?"
+            },
+            {
+              "id": "linalg1.u5.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which of these is a subspace of the plane?"
+            },
+            {
+              "id": "linalg1.u5.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which vector is in every subspace?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "linalg1.u5.s1",
+          "title": "Basis and dimension",
+          "practice": [
+            {
+              "id": "linalg1.u5.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the dimension of the span of (1, 0, 0) and (0, 0, 1)?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg1.u5.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the dimension of the span of (1, 2), (2, 4) and (3, 6)?"
+            },
+            {
+              "id": "linalg1.u5.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "How many vectors are in every basis of a 5-dimensional space?"
+            },
+            {
+              "id": "linalg1.u5.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The solutions of x \u002B y \u002B z \u002B w = 0 form a space. What is its dimension?"
+            },
+            {
+              "id": "linalg1.u5.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "(1, 0), (0, 1) and (1, 1) span the plane. Why aren\u0027t they a basis?"
+            },
+            {
+              "id": "linalg1.u5.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What must be true for a basis of a space?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "linalg1.u5.s2",
+          "title": "Column space and rank",
+          "practice": [
+            {
+              "id": "linalg1.u5.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "After clearing, a matrix has 3 pivots. What is its rank?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg1.u5.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the rank of the matrix with the rows (1, 2) and (3, 6)?"
+            },
+            {
+              "id": "linalg1.u5.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the rank of the matrix with the rows (1, 0, 1), (0, 1, 1) and (1, 1, 2)?"
+            },
+            {
+              "id": "linalg1.u5.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the largest rank that a matrix with 4 rows and 6 columns can have?"
+            },
+            {
+              "id": "linalg1.u5.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Every column of A is a multiple of its first column, which isn\u0027t 0. What is the rank?"
+            },
+            {
+              "id": "linalg1.u5.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What is the column space of A?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "linalg1.u5.s3",
+          "title": "Null space",
+          "practice": [
+            {
+              "id": "linalg1.u5.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has 5 columns and the rank 3. What is the dimension of its null space?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg1.u5.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the rows (1, 3) and (2, 6), and (k, 1) is in its null space. What is k?"
+            },
+            {
+              "id": "linalg1.u5.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has 7 columns, and its null space has the dimension 4. What is its rank?"
+            },
+            {
+              "id": "linalg1.u5.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A is 3 by 3, and det A = 2. What is the dimension of its null space?"
+            },
+            {
+              "id": "linalg1.u5.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Only the zero vector is in the null space of A. What do you know about its columns?"
+            },
+            {
+              "id": "linalg1.u5.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Ap = b, and x is in the null space of A. What is A(p \u002B x)?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "linalg1.u5.s4",
+          "title": "Another grid",
+          "practice": [
+            {
+              "id": "linalg1.u5.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The basis is (2, 0), (0, 5). What is the first coordinate of (6, 10)?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "linalg1.u5.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The basis is (1, 1), (0, 1). What is the second coordinate of (4, 7)?"
+            },
+            {
+              "id": "linalg1.u5.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The basis is (1, 2), (3, 0), and v has the coordinates (2, 1). What is the first number of v?"
+            },
+            {
+              "id": "linalg1.u5.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The basis is (1, 1), (1, -1). What is the first coordinate of (6, 2)?"
+            },
+            {
+              "id": "linalg1.u5.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "You change to another basis. What happens to the vector itself?"
+            },
+            {
+              "id": "linalg1.u5.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The matrix P turns new coordinates into the usual ones. What are its columns?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "linalg1.u5.exam",
+        "questions": [
+          {
+            "id": "linalg1.u5.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "(3, k, 1) is in the subspace x - y \u002B 2z = 0. What is k?"
+          },
+          {
+            "id": "linalg1.u5.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "What is the rank of the matrix with the rows (1, 2, 3), (0, 1, 4) and (0, 0, 0)?"
+          },
+          {
+            "id": "linalg1.u5.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A has 8 columns and the rank 5. What is the dimension of its null space?"
+          },
+          {
+            "id": "linalg1.u5.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "What is the dimension of the span of (1, 0, 0), (0, 1, 0) and (1, 1, 0)?"
+          },
+          {
+            "id": "linalg1.u5.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "The basis is (1, 0), (1, 1). What is the first coordinate of (5, 2)?"
+          },
+          {
+            "id": "linalg1.u5.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A has the rows (2, -4) and (1, -2), and (k, 3) is in its null space. What is k?"
+          }
+        ]
+      }
+    }
+  ]
+}

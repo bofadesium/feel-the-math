@@ -1,0 +1,1663 @@
+{
+  "id": "em",
+  "title": "Applied Electromagnetism",
+  "grade": 90,
+  "units": [
+    {
+      "number": 1,
+      "title": "Charge, force and field",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "em.u1.s0",
+          "title": "Electric charge",
+          "practice": [
+            {
+              "id": "em.u1.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "An atom has 8 protons and 10 electrons. What is its charge, in units of e?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "em.u1.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Two equal metal balls with \u002B6 and -2 microcoulombs touch and share their charge. How many microcoulombs does each one have then?"
+            },
+            {
+              "id": "em.u1.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A balloon takes 3 nanocoulombs of negative charge from your hair. How many nanocoulombs is the charge of your hair then?"
+            },
+            {
+              "id": "em.u1.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "An object has a charge of \u002B8 * 10^-19 coulombs. How many electrons is it missing?"
+            },
+            {
+              "id": "em.u1.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Two things rub against each other. What happens to their total charge?"
+            },
+            {
+              "id": "em.u1.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why are wires made of copper?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "em.u1.s1",
+          "title": "Coulomb\u0027s law",
+          "practice": [
+            {
+              "id": "em.u1.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Two charges push each other with 8 N. You double their distance. What is the force now, in newtons?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "em.u1.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "2 and 3 microcoulombs are 0.3 m apart. What is the force, in newtons?"
+            },
+            {
+              "id": "em.u1.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Two charges pull each other with 5 N. One of them becomes 4 times as large. What is the force now, in newtons?"
+            },
+            {
+              "id": "em.u1.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The force between two charges is 4 N. You halve their distance. What is it now, in newtons?"
+            },
+            {
+              "id": "em.u1.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A large and a small charge push each other away. Which one feels the larger force?"
+            },
+            {
+              "id": "em.u1.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which other law looks just like Coulomb\u0027s law?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "em.u1.s2",
+          "title": "The electric field",
+          "practice": [
+            {
+              "id": "em.u1.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "E = 200 N/C. What is the force on a charge of 0.01 C, in newtons?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "em.u1.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A charge of 0.02 C feels a force of 6 N. How strong is the field, in N/C?"
+            },
+            {
+              "id": "em.u1.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The field of a point charge is 90 N/C at 1 m. How strong is it at 3 m, in N/C?"
+            },
+            {
+              "id": "em.u1.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A point charge has 2 * 10^-9 C. How strong is its field at 0.3 m, in N/C?"
+            },
+            {
+              "id": "em.u1.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which way does the field of a negative charge point?"
+            },
+            {
+              "id": "em.u1.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "There is a field at a point where no charge sits. What does that mean?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "em.u1.s3",
+          "title": "Adding fields",
+          "practice": [
+            {
+              "id": "em.u1.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Two charges give fields of 30 N/C to the right and 12 N/C to the left. How strong is the total field to the right, in N/C?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "em.u1.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Two charges give the fields (6, 2) and (0, 6) at a point. How strong is the total field?"
+            },
+            {
+              "id": "em.u1.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Two equal positive charges are 2 m apart. How strong is the total field exactly in the middle?"
+            },
+            {
+              "id": "em.u1.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Charges of \u002B5 and -5 nanocoulombs are 2 m apart. Each gives a field of 45 N/C in the middle. How strong is the total field there, in N/C?"
+            },
+            {
+              "id": "em.u1.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Charge is spread evenly over a ring. How strong is the field in its center?"
+            },
+            {
+              "id": "em.u1.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "How do you add the fields of two charges?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "em.u1.s4",
+          "title": "Charges on the move",
+          "practice": [
+            {
+              "id": "em.u1.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "q = 0.01 C, E = 300 N/C and m = 0.5 kg. What is the acceleration, in m/s^2?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "em.u1.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A charge starts from rest with the acceleration 8 m/s^2. How far does it get in 3 seconds, in meters?"
+            },
+            {
+              "id": "em.u1.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A dust grain weighs 6 * 10^-5 N and floats in a field of 3000 N/C. What is its charge, in nanocoulombs?"
+            },
+            {
+              "id": "em.u1.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The field between two plates becomes 5 times as strong. By which factor does the acceleration of a charge grow?"
+            },
+            {
+              "id": "em.u1.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "An electron flies into a field that points down. Which way is it pushed?"
+            },
+            {
+              "id": "em.u1.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does it mean if field lines lie close together?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "em.u1.exam",
+        "questions": [
+          {
+            "id": "em.u1.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Two charges push each other with 18 N. Their distance becomes 3 times as large. What is the force now, in newtons?"
+          },
+          {
+            "id": "em.u1.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "E = 400 N/C. What is the force on a charge of 0.05 C, in newtons?"
+          },
+          {
+            "id": "em.u1.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Two equal metal balls with \u002B9 and -3 microcoulombs touch and share their charge. How many microcoulombs does each one have then?"
+          },
+          {
+            "id": "em.u1.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "The field of a point charge is 160 N/C at 1 m. How strong is it at 4 m, in N/C?"
+          },
+          {
+            "id": "em.u1.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Two charges give the fields (5, 0) and (0, 12) at a point. How strong is the total field?"
+          },
+          {
+            "id": "em.u1.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "q = 0.002 C, E = 1000 N/C and m = 0.1 kg. What is the acceleration, in m/s^2?"
+          }
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "title": "Gauss, potential and capacitors",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "em.u2.s0",
+          "title": "Gauss\u0027s law",
+          "practice": [
+            {
+              "id": "em.u2.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A field of 50 N/C crosses an area of 2 m^2 at a right angle. What is the flux?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "em.u2.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A closed box contains charges of \u002B7, -3 and \u002B1 microcoulombs. Which total charge counts in Gauss\u0027s law, in microcoulombs?"
+            },
+            {
+              "id": "em.u2.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The flux out of a sphere around a charge is 600. You take a sphere with twice the radius. What is the flux now?"
+            },
+            {
+              "id": "em.u2.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The flux out of a closed surface is 900. You double the charge inside. What is it now?"
+            },
+            {
+              "id": "em.u2.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A charge sits outside a closed box. What is its total flux through the box?"
+            },
+            {
+              "id": "em.u2.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why doesn\u0027t the field of a very large flat sheet get weaker with distance?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "em.u2.s1",
+          "title": "Inside a conductor",
+          "practice": [
+            {
+              "id": "em.u2.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "How strong is the field inside a solid piece of copper at rest?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "em.u2.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The field right outside a charged metal ball with the radius 1 m is 90 N/C. How strong is it 3 m from its center, in N/C?"
+            },
+            {
+              "id": "em.u2.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A charge of \u002B4 microcoulombs hangs inside a neutral metal shell. How many microcoulombs gather on the inner surface of the shell?"
+            },
+            {
+              "id": "em.u2.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A metal shell carries \u002B10 microcoulombs, and a charge of \u002B4 hangs inside it. How many microcoulombs are on its outer surface?"
+            },
+            {
+              "id": "em.u2.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why is a car a good place in a thunderstorm?"
+            },
+            {
+              "id": "em.u2.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Where does the extra charge of a metal object sit?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "em.u2.s2",
+          "title": "Voltage",
+          "practice": [
+            {
+              "id": "em.u2.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A charge of 2 C passes through a 12 V battery. How much energy does it get, in joules?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "em.u2.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Two plates are 0.01 m apart, with a voltage of 50 V. How strong is the field, in V/m?"
+            },
+            {
+              "id": "em.u2.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The potential of a point charge is 60 V at 2 m. What is it at 6 m, in volts?"
+            },
+            {
+              "id": "em.u2.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "V(x) = 40 - 5x, in volts. How strong is the field E = -V\u0027(x), in V/m?"
+            },
+            {
+              "id": "em.u2.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "You move along a path, and the potential never changes. How does the path lie?"
+            },
+            {
+              "id": "em.u2.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A bird sits on a high-voltage wire, and nothing happens. Why?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "em.u2.s3",
+          "title": "Capacitors",
+          "practice": [
+            {
+              "id": "em.u2.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A capacitor of 5 microfarads is charged to 12 V. How many microcoulombs does it hold?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "em.u2.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A capacitor holds 30 microcoulombs at 6 V. What is its capacitance, in microfarads?"
+            },
+            {
+              "id": "em.u2.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "4 and 12 microfarads are in series. What is the total, in microfarads?"
+            },
+            {
+              "id": "em.u2.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The plates of a capacitor move to half their distance. By which factor does its capacitance grow?"
+            },
+            {
+              "id": "em.u2.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Two capacitors are in parallel. What do they have in common?"
+            },
+            {
+              "id": "em.u2.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "How do you build a capacitor that holds more charge per volt?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "em.u2.s4",
+          "title": "Energy in a field",
+          "practice": [
+            {
+              "id": "em.u2.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "C = 2 F and V = 3 V. How much energy is stored, in joules?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "em.u2.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "You double the voltage of a capacitor. By which factor does its energy grow?"
+            },
+            {
+              "id": "em.u2.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "C = 50 microfarads and V = 2000 V. How much energy is stored, in joules?"
+            },
+            {
+              "id": "em.u2.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A flash uses 6 joules in 0.002 seconds. What is its power, in watts?"
+            },
+            {
+              "id": "em.u2.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why is the energy 1/2 C V^2, and not C V^2?"
+            },
+            {
+              "id": "em.u2.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Where is the energy of a charged capacitor?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "em.u2.exam",
+        "questions": [
+          {
+            "id": "em.u2.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A charge of 3 C passes through a 5 V battery. How much energy does it get, in joules?"
+          },
+          {
+            "id": "em.u2.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A closed surface contains charges of \u002B6, -4 and -5 microcoulombs. Which total charge counts in Gauss\u0027s law, in microcoulombs?"
+          },
+          {
+            "id": "em.u2.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Two plates are 0.05 m apart, with a voltage of 100 V. How strong is the field, in V/m?"
+          },
+          {
+            "id": "em.u2.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "3 and 6 microfarads are in parallel. What is the total, in microfarads?"
+          },
+          {
+            "id": "em.u2.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "10 and 10 microfarads are in series. What is the total, in microfarads?"
+          },
+          {
+            "id": "em.u2.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "C = 4 F and V = 5 V. How much energy is stored, in joules?"
+          }
+        ]
+      }
+    },
+    {
+      "number": 3,
+      "title": "Circuits",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "em.u3.s0",
+          "title": "Current and resistance",
+          "practice": [
+            {
+              "id": "em.u3.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "9 V across 3 ohms. What is the current, in amperes?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "em.u3.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A current of 2 A flows for 60 seconds. How many coulombs pass?"
+            },
+            {
+              "id": "em.u3.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A lamp draws 0.5 A at 230 V. What is its resistance, in ohms?"
+            },
+            {
+              "id": "em.u3.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A wire has 6 ohms. Another one of the same metal is twice as long, and its cross-section is 3 times as large. How many ohms does it have?"
+            },
+            {
+              "id": "em.u3.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What is a current of 1 ampere?"
+            },
+            {
+              "id": "em.u3.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "You double the voltage across a resistor. What happens to the current?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "em.u3.s1",
+          "title": "Power and energy",
+          "practice": [
+            {
+              "id": "em.u3.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A phone charger gives 5 V and 2 A. What is its power, in watts?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "em.u3.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "3 A flow through 4 ohms. How much heat is made per second, in watts?"
+            },
+            {
+              "id": "em.u3.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A 100 W lamp burns for 10 hours. How many kilowatt-hours is that?"
+            },
+            {
+              "id": "em.u3.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The same power is sent with 10 times the voltage, so with a tenth of the current. Which part of the heat loss I^2 R is left?"
+            },
+            {
+              "id": "em.u3.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why do power lines use such high voltages?"
+            },
+            {
+              "id": "em.u3.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does a fuse do?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "em.u3.s2",
+          "title": "Series and parallel",
+          "practice": [
+            {
+              "id": "em.u3.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "4 and 8 ohms are in series. What is the total, in ohms?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "em.u3.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "12 and 4 ohms are in parallel. What is the total, in ohms?"
+            },
+            {
+              "id": "em.u3.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "2 and 4 ohms are in series at 12 V. What is the voltage across the 4 ohms?"
+            },
+            {
+              "id": "em.u3.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "6 and 12 ohms are in parallel at 12 V. What is the total current, in amperes?"
+            },
+            {
+              "id": "em.u3.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "One lamp in an old chain of lights breaks, and all of them go out. How are they wired?"
+            },
+            {
+              "id": "em.u3.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "You plug one more lamp into the same power strip. What happens to the total resistance?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "em.u3.s3",
+          "title": "Kirchhoff\u0027s laws",
+          "practice": [
+            {
+              "id": "em.u3.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "5 A flow into a junction, and 2 A leave through one wire. How many amperes leave through the other one?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "em.u3.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A 12 V battery drives a current through 1, 2 and 3 ohms in one loop. What is the current, in amperes?"
+            },
+            {
+              "id": "em.u3.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Batteries with 9 V and 3 V work against each other in a loop with 2 ohms. What is the current, in amperes?"
+            },
+            {
+              "id": "em.u3.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "I1 = I2 \u002B I3, I2 = 2 I3 and I1 = 6 A. What is I3, in amperes?"
+            },
+            {
+              "id": "em.u3.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Where does the junction rule come from?"
+            },
+            {
+              "id": "em.u3.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Where does the loop rule come from?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "em.u3.s4",
+          "title": "Filling a capacitor",
+          "practice": [
+            {
+              "id": "em.u3.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "R = 2000 ohms and C = 0.003 F. What is the time constant, in seconds?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "em.u3.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A capacitor with 8 V is emptied through a resistor. What is its voltage after one time constant? Give the exact answer, in volts."
+            },
+            {
+              "id": "em.u3.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A 12 V battery charges a capacitor through a resistor. What is its voltage after a very long time, in volts?"
+            },
+            {
+              "id": "em.u3.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A 10 V battery charges an empty capacitor through 5 ohms. What is the current at the very start, in amperes?"
+            },
+            {
+              "id": "em.u3.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "You make R twice as large. What happens to the charging?"
+            },
+            {
+              "id": "em.u3.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why does the current fall while a capacitor is charging?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "em.u3.exam",
+        "questions": [
+          {
+            "id": "em.u3.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "24 V across 8 ohms. What is the current, in amperes?"
+          },
+          {
+            "id": "em.u3.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A motor draws 5 A at 12 V. What is its power, in watts?"
+          },
+          {
+            "id": "em.u3.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "10 and 15 ohms are in parallel. What is the total, in ohms?"
+          },
+          {
+            "id": "em.u3.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "5 and 10 ohms are in series at 30 V. What is the voltage across the 10 ohms?"
+          },
+          {
+            "id": "em.u3.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "R = 500 ohms and C = 0.004 F. What is the time constant, in seconds?"
+          },
+          {
+            "id": "em.u3.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "7 A flow into a junction. 1 A and 2 A leave through two wires. How many amperes leave through the third one?"
+          }
+        ]
+      }
+    },
+    {
+      "number": 4,
+      "title": "Magnetism",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "em.u4.s0",
+          "title": "Force on a moving charge",
+          "practice": [
+            {
+              "id": "em.u4.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "q = 0.02 C flies with 100 m/s straight across a field of 3 T. How large is the force, in newtons?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "em.u4.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A charge flies exactly along the magnetic field lines. How large is the magnetic force, in newtons?"
+            },
+            {
+              "id": "em.u4.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A charge that flies straight across a field feels 8 N. How many newtons does it feel if it flies at 30 degrees to the field?"
+            },
+            {
+              "id": "em.u4.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "q = 2, v = (3, 0, 0) and B = (0, 4, 0). What is the third number of the force q v cross B?"
+            },
+            {
+              "id": "em.u4.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "How much work does a magnetic field do on a flying charge?"
+            },
+            {
+              "id": "em.u4.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A charge lies still in a strong magnetic field. What happens?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "em.u4.s1",
+          "title": "Circles in a field",
+          "practice": [
+            {
+              "id": "em.u4.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "m = 0.01 kg, v = 50 m/s, q = 0.1 C and B = 5 T. What is the radius, in meters?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "em.u4.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A charge flies in a circle with the radius 4 m. You double the field. What is the radius now, in meters?"
+            },
+            {
+              "id": "em.u4.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A charge flies 3 times as fast in the same field. By which factor does the radius grow?"
+            },
+            {
+              "id": "em.u4.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Two atoms have the same charge and speed, but one is 1.5 times as heavy. The light one flies with a radius of 10 cm. What is the radius of the heavy one, in cm?"
+            },
+            {
+              "id": "em.u4.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Does a charge that circles in a magnetic field get faster?"
+            },
+            {
+              "id": "em.u4.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "How does a mass spectrometer tell atoms apart?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "em.u4.s2",
+          "title": "Wires and motors",
+          "practice": [
+            {
+              "id": "em.u4.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "10 A flow through 0.5 m of wire, straight across a field of 0.2 T. How large is the force, in newtons?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "em.u4.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A coil has 100 turns with an area of 0.02 m^2, and 2 A flow in a field of 0.5 T. What is the largest torque, in newton meters?"
+            },
+            {
+              "id": "em.u4.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A wire feels a force of 3 N. You double the current and halve the field. What is the force now, in newtons?"
+            },
+            {
+              "id": "em.u4.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A wire feels 12 N when it runs straight across the field. How many newtons does it feel when it runs along the field?"
+            },
+            {
+              "id": "em.u4.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why does a simple motor have to switch the direction of its current?"
+            },
+            {
+              "id": "em.u4.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does an electric motor do?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "em.u4.s3",
+          "title": "Currents make fields",
+          "practice": [
+            {
+              "id": "em.u4.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The field of a wire is 12 microteslas at a distance of 1 cm. How strong is it at 3 cm, in microteslas?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "em.u4.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "50 A flow through a wire. B = 2 * 10^-7 * I/r. How strong is the field at 0.1 m, in microteslas?"
+            },
+            {
+              "id": "em.u4.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A loop goes around three wires: 5 A and 4 A run up, and 3 A run down. Which current counts in Ampere\u0027s law, in amperes?"
+            },
+            {
+              "id": "em.u4.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A wire has a field of 30 microteslas at your place. Now the current doubles, and you go twice as far away. How strong is the field, in microteslas?"
+            },
+            {
+              "id": "em.u4.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What do the magnetic field lines around a straight wire look like?"
+            },
+            {
+              "id": "em.u4.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Two parallel wires carry currents in opposite directions. What do they do?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "em.u4.s4",
+          "title": "Coils and magnets",
+          "practice": [
+            {
+              "id": "em.u4.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A coil has 300 turns on 0.5 m. What is n, the number of turns per meter?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "em.u4.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The field in a coil is 4 mT. You double the current and also the turns per meter. How strong is it now, in mT?"
+            },
+            {
+              "id": "em.u4.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A coil gives 0.002 T, and an iron core makes it 500 times as strong. How many teslas is that?"
+            },
+            {
+              "id": "em.u4.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A coil gives 3 mT with 2 A. How strong is the field with 6 A, in mT?"
+            },
+            {
+              "id": "em.u4.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "You cut a bar magnet in half. What do you get?"
+            },
+            {
+              "id": "em.u4.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why does an iron core make an electromagnet so much stronger?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "em.u4.exam",
+        "questions": [
+          {
+            "id": "em.u4.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "q = 0.01 C flies with 300 m/s straight across a field of 2 T. How large is the force, in newtons?"
+          },
+          {
+            "id": "em.u4.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "m = 0.02 kg, v = 30 m/s, q = 0.1 C and B = 2 T. What is the radius of the circle, in meters?"
+          },
+          {
+            "id": "em.u4.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "4 A flow through 2 m of wire, straight across a field of 0.5 T. How large is the force, in newtons?"
+          },
+          {
+            "id": "em.u4.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "The field of a wire is 24 microteslas at a distance of 2 cm. How strong is it at 8 cm, in microteslas?"
+          },
+          {
+            "id": "em.u4.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A coil has 800 turns on 0.4 m. What is n, the number of turns per meter?"
+          },
+          {
+            "id": "em.u4.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "30 A flow through a wire. B = 2 * 10^-7 * I/r. How strong is the field at 0.02 m, in microteslas?"
+          }
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "title": "Induction",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "em.u5.s0",
+          "title": "Magnetic flux",
+          "practice": [
+            {
+              "id": "em.u5.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A field of 2 T goes straight through a loop of 3 m^2. What is the flux, in webers?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "em.u5.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The flux through a loop is 8 Wb when it faces the field. What is it after a turn by 60 degrees, in webers?"
+            },
+            {
+              "id": "em.u5.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A loop stands edge-on to the field. What is the flux through it, in webers?"
+            },
+            {
+              "id": "em.u5.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A square loop with the side 2 m faces a field of 0.5 T. What is the flux, in webers?"
+            },
+            {
+              "id": "em.u5.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which of these does not change the flux through a loop?"
+            },
+            {
+              "id": "em.u5.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "When is the flux through a loop the largest?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "em.u5.s1",
+          "title": "Faraday\u0027s law",
+          "practice": [
+            {
+              "id": "em.u5.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The flux through one loop grows from 2 to 8 Wb in 3 seconds. How large is the voltage, in volts?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "em.u5.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A coil has 50 turns, and the flux changes by 0.2 Wb per second. How large is the voltage, in volts?"
+            },
+            {
+              "id": "em.u5.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The flux through a loop is t^2 webers. How large is the voltage at t = 4, in volts?"
+            },
+            {
+              "id": "em.u5.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "You push a magnet into a coil 5 times as fast. By which factor does the voltage grow?"
+            },
+            {
+              "id": "em.u5.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A strong magnet lies still inside a coil. How large is the voltage?"
+            },
+            {
+              "id": "em.u5.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "How can you get more voltage from the same magnet?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "em.u5.s2",
+          "title": "Lenz\u0027s law",
+          "practice": [
+            {
+              "id": "em.u5.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A loop with 4 ohms gets an induced voltage of 12 V. What is the current, in amperes?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "em.u5.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A bar of 0.5 m slides with 6 m/s across a field of 2 T. The voltage is BLv. How large is it, in volts?"
+            },
+            {
+              "id": "em.u5.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "You pull a loop out of a field with a force of 5 N, at 2 m/s. How much electric power appears in it, in watts?"
+            },
+            {
+              "id": "em.u5.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "An induced current of 2 A flows through 3 ohms. How much power becomes heat, in watts?"
+            },
+            {
+              "id": "em.u5.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A strong magnet falls through a copper pipe. What happens?"
+            },
+            {
+              "id": "em.u5.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why must an induced current work against the change?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "em.u5.s3",
+          "title": "Generators and transformers",
+          "practice": [
+            {
+              "id": "em.u5.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A transformer has 20 V on 100 turns, and 500 turns on the output side. What is the output voltage, in volts?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "em.u5.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A generator has N = 10, B = 0.5 T, A = 0.1 m^2 and w = 100. What is its highest voltage, in volts?"
+            },
+            {
+              "id": "em.u5.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A transformer turns 200 V into 10 V, and 0.5 A flow on the input side. How many amperes can flow on the output side?"
+            },
+            {
+              "id": "em.u5.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "You turn a generator 3 times as fast. By which factor does its highest voltage grow?"
+            },
+            {
+              "id": "em.u5.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why doesn\u0027t a transformer work with a battery?"
+            },
+            {
+              "id": "em.u5.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does a generator do?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "em.u5.s4",
+          "title": "Inductors",
+          "practice": [
+            {
+              "id": "em.u5.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "L = 3 H, and the current grows by 2 A per second. How large is the voltage, in volts?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "em.u5.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "L = 4 H and I = 5 A. How much energy is in the coil, in joules?"
+            },
+            {
+              "id": "em.u5.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "L = 2 H and R = 10 ohms. What is the time constant L/R, in seconds?"
+            },
+            {
+              "id": "em.u5.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "L = 0.01 H and C = 0.0001 F. What is w = 1/sqrt(LC)?"
+            },
+            {
+              "id": "em.u5.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "You suddenly switch off the current through a coil. What does the coil do?"
+            },
+            {
+              "id": "em.u5.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Energy swings between a coil and a capacitor. Which other system works just like that?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "em.u5.exam",
+        "questions": [
+          {
+            "id": "em.u5.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A field of 3 T goes straight through a loop of 0.5 m^2. What is the flux, in webers?"
+          },
+          {
+            "id": "em.u5.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "The flux through a coil with 20 turns changes by 0.3 Wb in 2 seconds. How large is the voltage, in volts?"
+          },
+          {
+            "id": "em.u5.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A bar of 2 m slides with 4 m/s across a field of 0.5 T. The voltage is BLv. How large is it, in volts?"
+          },
+          {
+            "id": "em.u5.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A transformer has 240 V on 400 turns, and 20 turns on the output side. What is the output voltage, in volts?"
+          },
+          {
+            "id": "em.u5.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "L = 2 H and I = 3 A. How much energy is in the coil, in joules?"
+          },
+          {
+            "id": "em.u5.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "The flux through a loop is 5t^2 webers. How large is the voltage at t = 2, in volts?"
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "title": "Maxwell\u0027s equations and waves",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "em.u6.s0",
+          "title": "Four equations",
+          "practice": [
+            {
+              "id": "em.u6.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the total magnetic flux out of any closed surface?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "em.u6.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A current of 3 A charges a capacitor. How large is the displacement current between its plates, in amperes?"
+            },
+            {
+              "id": "em.u6.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A magnetic flux of 7 Wb enters a closed box through one side. How many webers leave through the other sides together?"
+            },
+            {
+              "id": "em.u6.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The electric field between two plates grows 10 times as fast as before. By which factor does the magnetic field around it grow?"
+            },
+            {
+              "id": "em.u6.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What did Maxwell add to Ampere\u0027s law?"
+            },
+            {
+              "id": "em.u6.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which law says that there are no single magnetic poles?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "em.u6.s1",
+          "title": "Waves of light",
+          "practice": [
+            {
+              "id": "em.u6.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A radio wave has the frequency 150 MHz. What is its wavelength, in meters?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "em.u6.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Wi-Fi can use 2.5 GHz, which is 2.5 * 10^9 Hz. What is the wavelength, in centimeters?"
+            },
+            {
+              "id": "em.u6.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Light needs 500 seconds from the sun to the Earth. How far is that, in millions of kilometers?"
+            },
+            {
+              "id": "em.u6.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A wave has the wavelength 6 m. What is its frequency, in MHz?"
+            },
+            {
+              "id": "em.u6.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does an electromagnetic wave need to travel?"
+            },
+            {
+              "id": "em.u6.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which of these has the shortest wavelength?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "em.u6.s2",
+          "title": "What waves carry",
+          "practice": [
+            {
+              "id": "em.u6.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A lamp gives 36 W/m^2 at a distance of 1 m. How much is it at 3 m, in W/m^2?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "em.u6.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A wave has E = 600 V/m. How large is B = E/c, in microteslas?"
+            },
+            {
+              "id": "em.u6.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The field E of a wave becomes 3 times as large. By which factor does its intensity grow?"
+            },
+            {
+              "id": "em.u6.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A solar panel has 3 m^2 and an efficiency of 20%. The sun brings 1000 W/m^2. What is its power, in watts?"
+            },
+            {
+              "id": "em.u6.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "How do E and B lie in an electromagnetic wave?"
+            },
+            {
+              "id": "em.u6.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Your phone is ten times as far from the cell tower as before, with nothing in between. How much of the signal is left?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "em.u6.s3",
+          "title": "Light meets matter",
+          "practice": [
+            {
+              "id": "em.u6.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A glass has n = 1.5. How fast is light in it, in units of 10^8 m/s?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "em.u6.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Light comes from air into a material with n = 2, at an angle with the sine 0.8. What is the sine of the angle inside?"
+            },
+            {
+              "id": "em.u6.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Total reflection starts at the angle whose sine is 1/n. What is that sine for n = 1.25?"
+            },
+            {
+              "id": "em.u6.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Light needs 10 nanoseconds for a way through air. How many nanoseconds does it need for the same way in glass with n = 1.5?"
+            },
+            {
+              "id": "em.u6.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why does light bend when it enters water?"
+            },
+            {
+              "id": "em.u6.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "How does a glass fiber keep the light inside?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "em.u6.s4",
+          "title": "Using the waves",
+          "practice": [
+            {
+              "id": "em.u6.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The wavelength is 3 m. How long is an antenna of half a wavelength, in meters?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "em.u6.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A radar echo comes back after 0.0004 seconds. How far away is the airplane, in kilometers?"
+            },
+            {
+              "id": "em.u6.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A station sends with 75 MHz. How long is half a wavelength, in meters?"
+            },
+            {
+              "id": "em.u6.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A car drives toward a radar, and the echo time falls by 0.2 microseconds. How many meters closer is it now?"
+            },
+            {
+              "id": "em.u6.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "You can look into a microwave oven, but the microwaves can\u0027t get out. Why?"
+            },
+            {
+              "id": "em.u6.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Your phone loses its signal in an elevator. Why?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "em.u6.exam",
+        "questions": [
+          {
+            "id": "em.u6.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A radio wave has the frequency 60 MHz. What is its wavelength, in meters?"
+          },
+          {
+            "id": "em.u6.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A lamp gives 64 W/m^2 at a distance of 1 m. How much is it at 4 m, in W/m^2?"
+          },
+          {
+            "id": "em.u6.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A material has n = 1.2. How fast is light in it, in units of 10^8 m/s?"
+          },
+          {
+            "id": "em.u6.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A radar echo comes back after 0.0001 seconds. How far away is the airplane, in kilometers?"
+          },
+          {
+            "id": "em.u6.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A wave has E = 900 V/m. How large is B = E/c, in microteslas?"
+          },
+          {
+            "id": "em.u6.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Light comes from air into glass with n = 1.5, at an angle with the sine 0.9. What is the sine of the angle inside?"
+          }
+        ]
+      }
+    }
+  ]
+}

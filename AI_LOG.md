@@ -685,4 +685,8 @@ a skill map from 0 to 5, one question at a time, spaced review and a final asses
    after every kind of answer than the model before, and all 710 tests pass.
 6. Had Quill read the model in Calculus 1: where unasked skills start, which skill a review takes, whether a 4 is earned yet, and the
    chance of passing the final.
-
+7. Tried three more ideas and kept one: a 4 that the model doubts waits for one more question, not two, because every extra
+   question made some simulated learners give up. A fast track for strong learners and a model twice as wide didn't pay.
+8. Made the simulators, the trainer and the app work for any course of story mode, and trained a model for each of the other
+   eight courses, so Quill reads along in all nine. Tests: 734 of 734 pass without Unity. Not tried yet: Unity's own test run,
+   the emulator and a headset.

@@ -34,10 +34,11 @@ Newest first.
   heard first tries only.
 - The model was retrained on 120,000 simulated learners, 24,000 of whom study with Quill, and it has learned what each kind
   is worth: a right answer with a hint, or right after an explanation, is easier than one from memory and says less.
-- In Calculus 1, Quill reads the model: skills the placement didn't ask about start where the model puts them, a review
+- Quill reads the model: skills the placement didn't ask about start where the model puts them, a review
   takes the skill it rates lowest, a 4 waits until it agrees (at most one more answer), and before an unlikely final it
   offers the weakest skill once more. The skill map shows each estimate, and each answer shows how it moved.
-- Other courses work as before: the model doesn't know them yet.
+- Every course of story mode has a student model of its own now, trained the same way on that course, so Quill reads along in
+  all nine. The course map's pass chances and smart practice are still for Calculus 1 only.
 
 ### Talking with the class
 

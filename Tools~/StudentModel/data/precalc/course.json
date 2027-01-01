@@ -1,0 +1,1708 @@
+{
+  "id": "precalc",
+  "title": "Pre-calculus",
+  "grade": 70,
+  "units": [
+    {
+      "number": 1,
+      "title": "Lines and rate of change",
+      "quizAfter": [
+        2,
+        5
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "precalc.u1.s0",
+          "title": "Slope: rise over run",
+          "practice": [
+            {
+              "id": "precalc.u1.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the slope of the line through (2, 1) and (6, 9)."
+            }
+          ],
+          "pool": [
+            {
+              "id": "precalc.u1.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the slope of the line through (-1, 4) and (3, 2)."
+            },
+            {
+              "id": "precalc.u1.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the slope of the line through (0, 5) and (4, 5)."
+            },
+            {
+              "id": "precalc.u1.s0.q2",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A line goes down as you move to the right. Its slope is..."
+            },
+            {
+              "id": "precalc.u1.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What is the slope of the vertical line x = 3?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "precalc.u1.s1",
+          "title": "The equation y = mx \u002B b",
+          "practice": [
+            {
+              "id": "precalc.u1.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Write the equation of the line with slope 3 and y-intercept -1. y = ?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "precalc.u1.s1.q0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "In y = -2x \u002B 5, what does the 5 tell you?"
+            },
+            {
+              "id": "precalc.u1.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "For the line y = 4x - 7, find y when x = 3."
+            },
+            {
+              "id": "precalc.u1.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the slope of the line 2y = 6x \u002B 4?"
+            },
+            {
+              "id": "precalc.u1.s1.q3",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A line has slope -1/2 and crosses the y-axis at 4. y = ?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "precalc.u1.s2",
+          "title": "The line through two points",
+          "practice": [
+            {
+              "id": "precalc.u1.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the line through (2, 5) and (4, 11). y = ?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "precalc.u1.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the line through (0, -2) with slope 4. y = ?"
+            },
+            {
+              "id": "precalc.u1.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the line through (-1, 6) and (2, 0). y = ?"
+            },
+            {
+              "id": "precalc.u1.s2.q2",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which line is parallel to y = 3x \u002B 1?"
+            },
+            {
+              "id": "precalc.u1.s2.q3",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A line is perpendicular to y = 2x \u002B 5. What is its slope?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "precalc.u1.s3",
+          "title": "Rate of change with units",
+          "practice": [
+            {
+              "id": "precalc.u1.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A tank holds 50 L and drains at a steady rate. After 4 minutes it holds 38 L. What is the rate of change, in L per minute?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "precalc.u1.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "You walk 6 m away from the board in 4 s at a steady pace. What is your speed in m/s?"
+            },
+            {
+              "id": "precalc.u1.s3.q1",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A phone plan costs C = 15n \u002B 20 dollars for n months. What does the 15 mean?"
+            },
+            {
+              "id": "precalc.u1.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A candle is 20 cm tall and burns down 2.5 cm per hour. How tall is it after 6 hours, in cm?"
+            },
+            {
+              "id": "precalc.u1.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A distance-time graph is a horizontal line. What is happening?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "precalc.u1.s4",
+          "title": "Average rate of change of a curve",
+          "practice": [
+            {
+              "id": "precalc.u1.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = x^2 \u002B 1. Find the average rate of change from x = 0 to x = 2."
+            }
+          ],
+          "pool": [
+            {
+              "id": "precalc.u1.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = x^3. Find the average rate of change on [1, 2]."
+            },
+            {
+              "id": "precalc.u1.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A ball\u0027s height is h(t) = 20t - 5t^2 metres. Find its average velocity from t = 1 to t = 3 seconds, in m/s."
+            },
+            {
+              "id": "precalc.u1.s4.q2",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The average rate of change of f on [a, b] is the slope of..."
+            },
+            {
+              "id": "precalc.u1.s4.q3",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = sqrt(x). Find the average rate of change on [1, 9]."
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "key": "precalc.u1.s5",
+          "title": "From secant to tangent",
+          "practice": [
+            {
+              "id": "precalc.u1.s5.p0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "f(x) = x^2 at x = 1: h = 0.1 gives 2.1, h = 0.01 gives 2.01, h = 0.001 gives 2.001. What is the instantaneous rate of change at x = 1?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "precalc.u1.s5.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = x^2. Find the average rate of change on [3, 3.1]."
+            },
+            {
+              "id": "precalc.u1.s5.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = 3x \u002B 1 is a line. What is its average rate of change on [2, 2.001]?"
+            },
+            {
+              "id": "precalc.u1.s5.q2",
+              "typed": false,
+              "choices": 4,
+              "prompt": "As Q slides toward P along a smooth curve, the secant line through P and Q..."
+            },
+            {
+              "id": "precalc.u1.s5.q3",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = x^2. The average rate of change on [2, 2 \u002B h] works out to 4 \u002B h. What does it head to as h shrinks to 0?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "precalc.u1.exam",
+        "questions": [
+          {
+            "id": "precalc.u1.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Find the slope of the line through (-2, 3) and (4, -9)."
+          },
+          {
+            "id": "precalc.u1.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Find the equation of the line through (1, 4) and (3, 10). y = ?"
+          },
+          {
+            "id": "precalc.u1.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Find the line through the origin perpendicular to y = -x/3 \u002B 2. y = ?"
+          },
+          {
+            "id": "precalc.u1.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A car is 40 km from home at 1 pm and 160 km from home at 3 pm, driving steadily. What is its rate of change in km per hour?"
+          },
+          {
+            "id": "precalc.u1.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "f(x) = x^2 - 4x. Find the average rate of change on [1, 5]."
+          },
+          {
+            "id": "precalc.u1.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "f(x) = 2x^2. Shrink the interval [1, 1 \u002B h] to estimate the instantaneous rate of change at x = 1."
+          },
+          {
+            "id": "precalc.u1.exam.x6",
+            "typed": true,
+            "choices": 0,
+            "prompt": "What is the slope of the line 3x \u002B 2y = 12?"
+          },
+          {
+            "id": "precalc.u1.exam.x7",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Find the equation of the line through (-1, 5) with slope 2. y = ?"
+          },
+          {
+            "id": "precalc.u1.exam.x8",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Find the line through (2, 1) parallel to y = -4x \u002B 3. y = ?"
+          },
+          {
+            "id": "precalc.u1.exam.x9",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A tank holds 90 L after 5 minutes and 60 L after 20 minutes, draining steadily. What is its rate of change, in L per minute?"
+          },
+          {
+            "id": "precalc.u1.exam.x10",
+            "typed": true,
+            "choices": 0,
+            "prompt": "f(x) = x^3 - x. Find the average rate of change on [0, 2]."
+          },
+          {
+            "id": "precalc.u1.exam.x11",
+            "typed": true,
+            "choices": 0,
+            "prompt": "f(x) = x^2 \u002B x. Shrink the interval [2, 2 \u002B h] to estimate the instantaneous rate of change at x = 2."
+          }
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "title": "Functions and graphs",
+      "quizAfter": [
+        2,
+        4
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "precalc.u2.s0",
+          "title": "What a function does",
+          "practice": [
+            {
+              "id": "precalc.u2.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = 2x^2 - 3. Find f(4)."
+            }
+          ],
+          "pool": [
+            {
+              "id": "precalc.u2.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = x^2 \u002B 5x. Find f(-2)."
+            },
+            {
+              "id": "precalc.u2.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "g(x) = (x \u002B 7)/(x - 1). Find g(3)."
+            },
+            {
+              "id": "precalc.u2.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = x^2 \u002B 1. Write out f(x \u002B 1)."
+            },
+            {
+              "id": "precalc.u2.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A vertical line crosses a graph in two points. What does that tell you?"
+            },
+            {
+              "id": "precalc.u2.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The point (2, 7) is on the graph of f. Which equation says the same?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "precalc.u2.s1",
+          "title": "Domain and range",
+          "practice": [
+            {
+              "id": "precalc.u2.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = 5/(x - 4). Which number is not in the domain?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "precalc.u2.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = sqrt(2x - 10). What is the smallest number in the domain?"
+            },
+            {
+              "id": "precalc.u2.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = 1/(x^2 - 9). Which two numbers are not in the domain?"
+            },
+            {
+              "id": "precalc.u2.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = x^2 \u002B 6. What is the smallest number in the range?"
+            },
+            {
+              "id": "precalc.u2.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What is the domain of f(x) = sqrt(x)?"
+            },
+            {
+              "id": "precalc.u2.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The graph of f reaches every height from -1 up to 4, and no others. What is -1 \u003C= y \u003C= 4?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "precalc.u2.s2",
+          "title": "Moving graphs",
+          "practice": [
+            {
+              "id": "precalc.u2.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The lowest point of y = x^2 is at x = 0. At which x is the lowest point of y = (x - 5)^2?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "precalc.u2.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The lowest point of y = (x \u002B 3)^2 - 8 is at which height y?"
+            },
+            {
+              "id": "precalc.u2.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Shift y = x^2 up by 4 and right by 1. y = ?"
+            },
+            {
+              "id": "precalc.u2.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The point (3, 10) is on y = f(x). What is y at x = 3 on the graph of y = 2f(x) - 1?"
+            },
+            {
+              "id": "precalc.u2.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "How does the graph of y = f(x \u002B 2) differ from y = f(x)?"
+            },
+            {
+              "id": "precalc.u2.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "How does the graph of y = -f(x) differ from y = f(x)?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "precalc.u2.s3",
+          "title": "Chaining functions",
+          "practice": [
+            {
+              "id": "precalc.u2.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = 3x and g(x) = x \u002B 4. Find f(g(2))."
+            }
+          ],
+          "pool": [
+            {
+              "id": "precalc.u2.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = 3x and g(x) = x \u002B 4. Find g(f(2))."
+            },
+            {
+              "id": "precalc.u2.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = x^2 and g(x) = 2x \u002B 1. Write f(g(x)) in terms of x."
+            },
+            {
+              "id": "precalc.u2.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = sqrt(x) and g(x) = x^2 \u002B 9. Find f(g(4))."
+            },
+            {
+              "id": "precalc.u2.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "h(x) = sin(x^2). Which function is the inside?"
+            },
+            {
+              "id": "precalc.u2.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "In f(g(x)), which function works first?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "precalc.u2.s4",
+          "title": "Inverse functions",
+          "practice": [
+            {
+              "id": "precalc.u2.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = x \u002B 9. What is the inverse function of f?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "precalc.u2.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = 5x - 2. What is the inverse function of f?"
+            },
+            {
+              "id": "precalc.u2.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(4) = 11 and f has an inverse. What does the inverse give for the input 11?"
+            },
+            {
+              "id": "precalc.u2.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = x^3 \u002B 1. What does the inverse of f give for the input 28?"
+            },
+            {
+              "id": "precalc.u2.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "How do the graphs of f and its inverse lie to each other?"
+            },
+            {
+              "id": "precalc.u2.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why has f(x) = x^2 no inverse on all real numbers?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "precalc.u2.exam",
+        "questions": [
+          {
+            "id": "precalc.u2.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "f(x) = x^2 - 3x \u002B 1. Find f(-1)."
+          },
+          {
+            "id": "precalc.u2.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "f(x) = 2x - 1 and g(x) = x^2. Find f(g(3))."
+          },
+          {
+            "id": "precalc.u2.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "f(x) = 4x \u002B 8. What is the inverse function of f?"
+          },
+          {
+            "id": "precalc.u2.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "f(x) = sqrt(12 - 3x). What is the largest number in the domain?"
+          },
+          {
+            "id": "precalc.u2.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Shift y = x^2 left by 3 and down by 5. y = ?"
+          },
+          {
+            "id": "precalc.u2.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "f(x) = 1/x and g(x) = x \u002B 2. Write f(g(x)) in terms of x."
+          }
+        ]
+      }
+    },
+    {
+      "number": 3,
+      "title": "Algebra for calculus",
+      "quizAfter": [
+        1,
+        4
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "precalc.u3.s0",
+          "title": "Powers and roots",
+          "practice": [
+            {
+              "id": "precalc.u3.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x^3 * x^4 = x^n. What is n?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "precalc.u3.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is 2^(-3)?"
+            },
+            {
+              "id": "precalc.u3.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is 27^(2/3)?"
+            },
+            {
+              "id": "precalc.u3.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "1/sqrt(x) = x^n. What is n?"
+            },
+            {
+              "id": "precalc.u3.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What is (x^3)^2?"
+            },
+            {
+              "id": "precalc.u3.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which one is the same as x^(3/2), for x \u003E 0?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "precalc.u3.s1",
+          "title": "Factoring",
+          "practice": [
+            {
+              "id": "precalc.u3.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x^2 \u002B 7x \u002B 12 = (x \u002B a)(x \u002B b). What are a and b?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "precalc.u3.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Solve x^2 - 2x - 15 = 0 by factoring. What are the two solutions?"
+            },
+            {
+              "id": "precalc.u3.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Divide x^2 - 49 by x - 7. What is left?"
+            },
+            {
+              "id": "precalc.u3.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "3x^2 - 12x = 3x(x - a). What is a?"
+            },
+            {
+              "id": "precalc.u3.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Factor x^2 - 25."
+            },
+            {
+              "id": "precalc.u3.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why is factoring useful for solving an equation like (x - 2)(x \u002B 6) = 0?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "precalc.u3.s2",
+          "title": "Fractions with x",
+          "practice": [
+            {
+              "id": "precalc.u3.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Simplify (x^2 \u002B 5x)/x."
+            }
+          ],
+          "pool": [
+            {
+              "id": "precalc.u3.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Simplify (x^2 - x - 6)/(x - 3)."
+            },
+            {
+              "id": "precalc.u3.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Write 1/x \u002B 2 as one fraction."
+            },
+            {
+              "id": "precalc.u3.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is (1/3) divided by (2/9)?"
+            },
+            {
+              "id": "precalc.u3.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which one is (x \u002B 6)/6?"
+            },
+            {
+              "id": "precalc.u3.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "In (x - 1)(x \u002B 4)/(x - 1), why may x - 1 cancel?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "precalc.u3.s3",
+          "title": "Quadratic equations",
+          "practice": [
+            {
+              "id": "precalc.u3.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x^2 \u002B 6x \u002B 5 = 0. What is the discriminant b^2 - 4ac?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "precalc.u3.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Solve 2x^2 \u002B x - 6 = 0."
+            },
+            {
+              "id": "precalc.u3.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "At which x does the parabola y = x^2 - 8x \u002B 3 turn?"
+            },
+            {
+              "id": "precalc.u3.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "For which c has x^2 \u002B 10x \u002B c = 0 exactly one solution?"
+            },
+            {
+              "id": "precalc.u3.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The discriminant of a quadratic equation is negative. How many real solutions are there?"
+            },
+            {
+              "id": "precalc.u3.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Where does a parabola turn, compared with its two zeros?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "precalc.u3.s4",
+          "title": "The difference quotient",
+          "practice": [
+            {
+              "id": "precalc.u3.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = x^2. The fraction (f(5 \u002B h) - f(5))/h simplifies to a \u002B h. What is a?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "precalc.u3.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = 4x \u002B 7. What is (f(x \u002B h) - f(x))/h, whatever x and h are?"
+            },
+            {
+              "id": "precalc.u3.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = x^2 \u002B 3x. What does (f(1 \u002B h) - f(1))/h head to when h shrinks to 0?"
+            },
+            {
+              "id": "precalc.u3.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "(sqrt(x) - 3)(sqrt(x) \u002B 3) = x - a. What is a?"
+            },
+            {
+              "id": "precalc.u3.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "In (f(x \u002B h) - f(x))/h, what is h?"
+            },
+            {
+              "id": "precalc.u3.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why don\u0027t we simply put h = 0 into (f(x \u002B h) - f(x))/h?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "precalc.u3.exam",
+        "questions": [
+          {
+            "id": "precalc.u3.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "What is 16^(3/4)?"
+          },
+          {
+            "id": "precalc.u3.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Solve x^2 \u002B 3x - 10 = 0."
+          },
+          {
+            "id": "precalc.u3.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Simplify (x^2 - 1)/(x \u002B 1)."
+          },
+          {
+            "id": "precalc.u3.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "At which x does the parabola y = 2x^2 \u002B 12x \u002B 1 turn?"
+          },
+          {
+            "id": "precalc.u3.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "f(x) = x^2. The fraction (f(-4 \u002B h) - f(-4))/h simplifies to a \u002B h. What is a?"
+          },
+          {
+            "id": "precalc.u3.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Write 3/x - 1 as one fraction."
+          }
+        ]
+      }
+    },
+    {
+      "number": 4,
+      "title": "Polynomials and rational functions",
+      "quizAfter": [
+        2,
+        4
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "precalc.u4.s0",
+          "title": "The shape of a polynomial",
+          "practice": [
+            {
+              "id": "precalc.u4.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the degree of y = 4x^2 - 7x^5 \u002B 3x?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "precalc.u4.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "How many times can the graph of a polynomial of degree 6 turn at most?"
+            },
+            {
+              "id": "precalc.u4.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y = 3x^4 - 50x^3. Where does y go when x gets very large and negative?"
+            },
+            {
+              "id": "precalc.u4.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y = -x^3 \u002B 20x^2. Where does y go when x gets very large?"
+            },
+            {
+              "id": "precalc.u4.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which polynomial has both ends pointing up?"
+            },
+            {
+              "id": "precalc.u4.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why does the leading term decide what happens far from 0?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "precalc.u4.s1",
+          "title": "Zeros and factors",
+          "practice": [
+            {
+              "id": "precalc.u4.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What are the zeros of y = (x - 4)(x \u002B 6)?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "precalc.u4.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What are the zeros of y = x^3 - 9x?"
+            },
+            {
+              "id": "precalc.u4.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y = (x - 2)^2 (x \u002B 5). At which zero does the graph touch the x-axis without crossing it?"
+            },
+            {
+              "id": "precalc.u4.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A parabola y = a(x - 1)(x - 5) goes through (0, 10). What is a?"
+            },
+            {
+              "id": "precalc.u4.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The graph of a polynomial meets the x-axis at x = 7. Which factor must it have?"
+            },
+            {
+              "id": "precalc.u4.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does the graph of y = (x \u002B 2)^3 (x - 1)^2 do at x = 1?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "precalc.u4.s2",
+          "title": "Dividing polynomials",
+          "practice": [
+            {
+              "id": "precalc.u4.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the remainder when x^2 \u002B 3x \u002B 4 is divided by x - 1?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "precalc.u4.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the remainder when x^3 - 2x \u002B 5 is divided by x \u002B 2?"
+            },
+            {
+              "id": "precalc.u4.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Divide 2x^2 \u002B 7x \u002B 3 by x \u002B 3."
+            },
+            {
+              "id": "precalc.u4.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "For which k is x - 2 a factor of x^2 \u002B kx - 10?"
+            },
+            {
+              "id": "precalc.u4.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "f(5) = 0 for a polynomial f. What does that tell you?"
+            },
+            {
+              "id": "precalc.u4.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A polynomial of degree 5 is divided by one of degree 2. What is the degree of the result?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "precalc.u4.s3",
+          "title": "Holes and vertical asymptotes",
+          "practice": [
+            {
+              "id": "precalc.u4.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Where is the vertical asymptote of y = 3/(x - 8)? x = ?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "precalc.u4.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y = (x^2 - 9)/(x - 3) has a hole at x = 3. At which height y is the hole?"
+            },
+            {
+              "id": "precalc.u4.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y = (x \u002B 1)/((x \u002B 1)(x - 6)). At which x is the vertical asymptote?"
+            },
+            {
+              "id": "precalc.u4.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y = 1/(x - 2). Where does y go when x comes to 2 from the right?"
+            },
+            {
+              "id": "precalc.u4.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What makes a hole in the graph of a rational function?"
+            },
+            {
+              "id": "precalc.u4.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why does a graph shoot up or down near a vertical asymptote?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "precalc.u4.s4",
+          "title": "Horizontal asymptotes",
+          "practice": [
+            {
+              "id": "precalc.u4.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y = (4x \u002B 1)/(2x - 7). Which number does y head to for very large x?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "precalc.u4.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y = (5x \u002B 3)/(x^2 \u002B 1). Which number does y head to for very large x?"
+            },
+            {
+              "id": "precalc.u4.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y = (9x^3 - x)/(3x^3 \u002B 8). Which number does y head to for very large x?"
+            },
+            {
+              "id": "precalc.u4.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y = x^3/(x^2 \u002B 4). Where does y go for very large x?"
+            },
+            {
+              "id": "precalc.u4.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "y = (ax^2 \u002B 1)/(5x^2 - 3) heads to 4. What is a?"
+            },
+            {
+              "id": "precalc.u4.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Can a graph cross its horizontal asymptote?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "precalc.u4.exam",
+        "questions": [
+          {
+            "id": "precalc.u4.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "What are the zeros of y = x^3 - x^2 - 6x?"
+          },
+          {
+            "id": "precalc.u4.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "What is the remainder when x^4 - 3x^2 \u002B 2 is divided by x - 2?"
+          },
+          {
+            "id": "precalc.u4.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "y = (10x^2 - 3)/(4x^2 \u002B x). Which number does y head to for very large x?"
+          },
+          {
+            "id": "precalc.u4.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "y = (x^2 \u002B x - 6)/(x - 2) has a hole at x = 2. At which height y is the hole?"
+          },
+          {
+            "id": "precalc.u4.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "At which two values of x has y = 7/(x^2 - 3x - 4) vertical asymptotes?"
+          },
+          {
+            "id": "precalc.u4.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Divide x^2 - 3x - 28 by x \u002B 4."
+          }
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "title": "Exponentials and logs",
+      "quizAfter": [
+        1,
+        4
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "precalc.u5.s0",
+          "title": "Growth that multiplies",
+          "practice": [
+            {
+              "id": "precalc.u5.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y = 50 * 3^t. What is y at t = 2?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "precalc.u5.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A town grows by 8% each year. By which factor is it multiplied each year?"
+            },
+            {
+              "id": "precalc.u5.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A car worth 20000 dollars loses 10% of its value each year. What is it worth after 2 years?"
+            },
+            {
+              "id": "precalc.u5.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A medicine has a half-life of 6 hours. You start with 80 mg. How many mg are left after 18 hours?"
+            },
+            {
+              "id": "precalc.u5.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What is special about exponential growth?"
+            },
+            {
+              "id": "precalc.u5.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "y = 200 * 0.7^t. What happens as t grows?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "precalc.u5.s1",
+          "title": "The number e",
+          "practice": [
+            {
+              "id": "precalc.u5.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is e^0?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "precalc.u5.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "e^2 * e^3 = e^n. What is n?"
+            },
+            {
+              "id": "precalc.u5.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y = 40e^(-0.2t). What is y at t = 0?"
+            },
+            {
+              "id": "precalc.u5.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "500 dollars grow at 4% a year, paid continuously. After t years there are 500e^(kt) dollars. What is k?"
+            },
+            {
+              "id": "precalc.u5.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which number is e closest to?"
+            },
+            {
+              "id": "precalc.u5.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "(1 \u002B 1/n)^n is worked out for larger and larger n. What does it head to?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "precalc.u5.s2",
+          "title": "What a logarithm is",
+          "practice": [
+            {
+              "id": "precalc.u5.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is log_2(32)?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "precalc.u5.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is log_3(1/9)?"
+            },
+            {
+              "id": "precalc.u5.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is ln(e^7)?"
+            },
+            {
+              "id": "precalc.u5.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "log_5(x) = 2. What is x?"
+            },
+            {
+              "id": "precalc.u5.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does log_b(x) ask?"
+            },
+            {
+              "id": "precalc.u5.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why has log(-4) no real value?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "precalc.u5.s3",
+          "title": "Rules for logs",
+          "practice": [
+            {
+              "id": "precalc.u5.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is log(20) \u002B log(5)? (base 10)"
+            }
+          ],
+          "pool": [
+            {
+              "id": "precalc.u5.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is log_2(48) - log_2(3)?"
+            },
+            {
+              "id": "precalc.u5.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "ln(x^6) = n * ln(x) for x \u003E 0. What is n?"
+            },
+            {
+              "id": "precalc.u5.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "ln(2) is about 0.693. What is ln(8), to two decimals?"
+            },
+            {
+              "id": "precalc.u5.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which one is ln(3x)?"
+            },
+            {
+              "id": "precalc.u5.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why do logs turn multiplying into adding?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "precalc.u5.s4",
+          "title": "Solving with logs",
+          "practice": [
+            {
+              "id": "precalc.u5.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Solve e^x = 10. Give the exact answer or two decimals."
+            }
+          ],
+          "pool": [
+            {
+              "id": "precalc.u5.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Solve 3 * 2^x = 24."
+            },
+            {
+              "id": "precalc.u5.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Solve ln(x) = 0."
+            },
+            {
+              "id": "precalc.u5.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Money grows as e^(0.07t). After how many years has it doubled? Give two decimals."
+            },
+            {
+              "id": "precalc.u5.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What is a good first step to solve 4 * e^(3x) = 20?"
+            },
+            {
+              "id": "precalc.u5.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why does taking the log help when x is in an exponent?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "precalc.u5.exam",
+        "questions": [
+          {
+            "id": "precalc.u5.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "What is log_4(64)?"
+          },
+          {
+            "id": "precalc.u5.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Solve 2 * 5^x = 250."
+          },
+          {
+            "id": "precalc.u5.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A sample of 160 g has a half-life of 5 years. How many g are left after 20 years?"
+          },
+          {
+            "id": "precalc.u5.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Solve e^(2x) = 9. Give the exact answer or two decimals."
+          },
+          {
+            "id": "precalc.u5.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "What is log(5) \u002B log(2)? (base 10)"
+          },
+          {
+            "id": "precalc.u5.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "300 bacteria grow by 20% each hour. How many are there after 2 hours?"
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "title": "Trig and the unit circle",
+      "quizAfter": [
+        2,
+        4
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "precalc.u6.s0",
+          "title": "Radians",
+          "practice": [
+            {
+              "id": "precalc.u6.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "How many radians are 90 degrees?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "precalc.u6.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "How many degrees are 2pi/3 radians?"
+            },
+            {
+              "id": "precalc.u6.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A wheel with radius 3 m turns by 2 radians. How far does it roll, in m?"
+            },
+            {
+              "id": "precalc.u6.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "An arc of 10 cm lies on a circle with radius 4 cm. How large is the angle, in radians?"
+            },
+            {
+              "id": "precalc.u6.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What is an angle of 1 radian?"
+            },
+            {
+              "id": "precalc.u6.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "How many radians is a full turn?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "precalc.u6.s1",
+          "title": "Sine and cosine on the circle",
+          "practice": [
+            {
+              "id": "precalc.u6.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is cos(0)?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "precalc.u6.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is sin(3pi/2)?"
+            },
+            {
+              "id": "precalc.u6.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is cos(pi/3)?"
+            },
+            {
+              "id": "precalc.u6.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is sin(5pi/6)?"
+            },
+            {
+              "id": "precalc.u6.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What is the sine of an angle on the unit circle?"
+            },
+            {
+              "id": "precalc.u6.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Where on the unit circle are sine and cosine both negative?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "precalc.u6.s2",
+          "title": "Triangles and tangent",
+          "practice": [
+            {
+              "id": "precalc.u6.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A right triangle has the hypotenuse 10, and the side opposite the angle is 6. What is the sine of the angle?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "precalc.u6.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A right triangle has the two short sides 5 and 12. How long is the hypotenuse?"
+            },
+            {
+              "id": "precalc.u6.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "sin(t) = 3/5 and cos(t) = 4/5. What is tan(t)?"
+            },
+            {
+              "id": "precalc.u6.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "You stand 30 m from a tower and see its top at an angle of 60 degrees. How high is it above your eyes, in m? Give the exact answer or two decimals."
+            },
+            {
+              "id": "precalc.u6.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What is the tangent of an angle, seen as a line?"
+            },
+            {
+              "id": "precalc.u6.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why has tan(pi/2) no value?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "precalc.u6.s3",
+          "title": "Waves",
+          "practice": [
+            {
+              "id": "precalc.u6.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the amplitude of y = 7 cos(4t)?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "precalc.u6.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the period of y = sin(4t)?"
+            },
+            {
+              "id": "precalc.u6.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the largest value of y = 5 sin(t) \u002B 2?"
+            },
+            {
+              "id": "precalc.u6.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A wave y = sin(Bt) has the period 1. What is B?"
+            },
+            {
+              "id": "precalc.u6.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "y = sin(Bt). What happens to the graph when B gets larger?"
+            },
+            {
+              "id": "precalc.u6.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The water in a harbor is between 1 m and 5 m deep over the day. What is the amplitude of that wave?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "precalc.u6.s4",
+          "title": "Identities and equations",
+          "practice": [
+            {
+              "id": "precalc.u6.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "sin(t) = 0.6 and t is between 0 and pi/2. What is cos(t)?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "precalc.u6.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is sin(1.3)^2 \u002B cos(1.3)^2?"
+            },
+            {
+              "id": "precalc.u6.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "sin(t) = 3/5 and cos(t) = 4/5. What is sin(2t)?"
+            },
+            {
+              "id": "precalc.u6.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Solve cos(t) = 0 for t between 0 and 2pi."
+            },
+            {
+              "id": "precalc.u6.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Where does sin^2 \u002B cos^2 = 1 come from?"
+            },
+            {
+              "id": "precalc.u6.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "How many solutions has sin(t) = 0.3 in one full turn?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "precalc.u6.exam",
+        "questions": [
+          {
+            "id": "precalc.u6.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "How many radians are 150 degrees?"
+          },
+          {
+            "id": "precalc.u6.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "What is cos(2pi/3)?"
+          },
+          {
+            "id": "precalc.u6.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "What is tan(pi/4)?"
+          },
+          {
+            "id": "precalc.u6.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "What is the period of y = 3 sin(6t) \u002B 1?"
+          },
+          {
+            "id": "precalc.u6.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Solve sin(t) = 0 for t from 0 up to, but not including, 2pi."
+          },
+          {
+            "id": "precalc.u6.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "cos(t) = 5/13 and t is between 0 and pi/2. What is sin(t)?"
+          }
+        ]
+      }
+    }
+  ]
+}

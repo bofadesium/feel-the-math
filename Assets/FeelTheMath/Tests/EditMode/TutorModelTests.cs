@@ -283,7 +283,7 @@ namespace FeelTheMath.Tests.EditMode
         public void WhereTheModelDoesNotReachQuillGoesByTheRules()
         {
             var s = Session("stats.u1");
-            Assert.IsFalse(s.UsesModel, "the model knows Calculus 1 only");
+            Assert.IsFalse(s.UsesModel, "Calculus 1's model doesn't know Statistics");
             Assert.IsNaN(s.Estimate(0));
             Assert.IsNaN(s.FinalChance);
             Assert.AreEqual(-1, s.BeforeTheFinal);

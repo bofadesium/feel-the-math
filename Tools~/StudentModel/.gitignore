@@ -8,3 +8,7 @@ data/course-only.json
 data/sim_tutor.npz
 data/tutor-student-model.json
 data/round*-student-model.json
+data/*/sim.npz
+data/*/sim_tutor.npz
+data/*/tutor-student-model.json
+data/*/report.md

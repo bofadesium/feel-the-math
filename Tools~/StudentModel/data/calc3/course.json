@@ -1,0 +1,1663 @@
+{
+  "id": "calc3",
+  "title": "Calculus 3",
+  "grade": 80,
+  "units": [
+    {
+      "number": 1,
+      "title": "Vectors and space",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "calc3.u1.s0",
+          "title": "Vectors",
+          "practice": [
+            {
+              "id": "calc3.u1.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the length of the vector (3, 4)?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc3.u1.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the length of the vector (2, 3, 6)?"
+            },
+            {
+              "id": "calc3.u1.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "a = (1, 4, 2) and b = (3, -1, 5). What is the second number of a \u002B b?"
+            },
+            {
+              "id": "calc3.u1.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "How far apart are the points (1, 2, 3) and (4, 6, 3)?"
+            },
+            {
+              "id": "calc3.u1.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What is -2 times a vector?"
+            },
+            {
+              "id": "calc3.u1.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What is a unit vector?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "calc3.u1.s1",
+          "title": "The dot product",
+          "practice": [
+            {
+              "id": "calc3.u1.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is (2, 3) dot (4, 1)?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc3.u1.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is (1, -2, 3) dot (5, 1, 2)?"
+            },
+            {
+              "id": "calc3.u1.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "For which k are (3, k) and (4, -6) perpendicular?"
+            },
+            {
+              "id": "calc3.u1.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "a has the length 4, b has the length 5, and the angle between them is 60 degrees. What is a dot b?"
+            },
+            {
+              "id": "calc3.u1.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "a dot b = 0, and neither is the zero vector. What does that say?"
+            },
+            {
+              "id": "calc3.u1.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What kind of thing is a dot b?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "calc3.u1.s2",
+          "title": "The cross product",
+          "practice": [
+            {
+              "id": "calc3.u1.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "a and b are perpendicular, with the lengths 3 and 5. How long is a cross b?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc3.u1.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "(2, 0, 0) cross (0, 3, 0) points straight up. What is its third number?"
+            },
+            {
+              "id": "calc3.u1.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the area of the parallelogram spanned by (1, 2, 0) and (3, 1, 0)?"
+            },
+            {
+              "id": "calc3.u1.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the first number of (1, 2, 3) cross (4, 5, 6)?"
+            },
+            {
+              "id": "calc3.u1.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "a cross b is the zero vector, and neither a nor b is. What does that say?"
+            },
+            {
+              "id": "calc3.u1.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "How is b cross a related to a cross b?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "calc3.u1.s3",
+          "title": "Lines and planes",
+          "practice": [
+            {
+              "id": "calc3.u1.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A line starts at (1, 2, 3) and runs along (2, 0, 1). What is x at t = 4?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc3.u1.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The plane x \u002B 2y \u002B 3z = d goes through (1, 1, 2). What is d?"
+            },
+            {
+              "id": "calc3.u1.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "At which t does the line (t, 2t, 5 - t) meet the floor z = 0?"
+            },
+            {
+              "id": "calc3.u1.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "How far is the plane 2x \u002B 2y \u002B z = 9 from the origin? Divide 9 by the length of the normal."
+            },
+            {
+              "id": "calc3.u1.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which vector is perpendicular to the plane 4x - y \u002B 2z = 7?"
+            },
+            {
+              "id": "calc3.u1.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "You know three points of a plane. How do you get its normal vector?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "calc3.u1.s4",
+          "title": "Surfaces",
+          "practice": [
+            {
+              "id": "calc3.u1.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x, y) = x^2 \u002B 3y. What is f(2, 1)?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc3.u1.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the radius of the level curve of z = x^2 \u002B y^2 at the height 25?"
+            },
+            {
+              "id": "calc3.u1.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the radius of the sphere x^2 \u002B y^2 \u002B z^2 = 49?"
+            },
+            {
+              "id": "calc3.u1.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A sphere is (x - 1)^2 \u002B (y \u002B 2)^2 \u002B z^2 = 16. What is the y of its center?"
+            },
+            {
+              "id": "calc3.u1.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "On a contour map, the lines lie very close together. What does that mean?"
+            },
+            {
+              "id": "calc3.u1.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which surface is a saddle?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "calc3.u1.exam",
+        "questions": [
+          {
+            "id": "calc3.u1.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "What is the length of the vector (2, -1, 2)?"
+          },
+          {
+            "id": "calc3.u1.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "What is (3, 1, 2) dot (1, 4, -1)?"
+          },
+          {
+            "id": "calc3.u1.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "What is the third number of (1, 2, 0) cross (3, 4, 0)?"
+          },
+          {
+            "id": "calc3.u1.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "The plane 3x - y \u002B z = d goes through (2, 1, 4). What is d?"
+          },
+          {
+            "id": "calc3.u1.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "For which k are (1, 2, k) and (4, 1, -2) perpendicular?"
+          },
+          {
+            "id": "calc3.u1.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "How far is the point (4, 4, 7) from the origin?"
+          }
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "title": "Curves and motion in space",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "calc3.u2.s0",
+          "title": "Position and velocity",
+          "practice": [
+            {
+              "id": "calc3.u2.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "r(t) = (t^2, 3t). What is the first number of the velocity at t = 4?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc3.u2.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "r(t) = (3t, 4t, 0). What is the speed?"
+            },
+            {
+              "id": "calc3.u2.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "r(t) = (t, t^2, t^3). What is the third number of r\u0027(2)?"
+            },
+            {
+              "id": "calc3.u2.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The velocity is (2t, 1, 0) and r(0) = (5, 0, 0). What is the first number of r(3)?"
+            },
+            {
+              "id": "calc3.u2.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which way does the velocity point?"
+            },
+            {
+              "id": "calc3.u2.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What is the difference between velocity and speed?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "calc3.u2.s1",
+          "title": "Acceleration",
+          "practice": [
+            {
+              "id": "calc3.u2.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "r(t) = (t^3, 5t). What is the first number of the acceleration at t = 2?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc3.u2.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "You drive at 10 m/s around a curve with the radius 50 m. How large is your acceleration to the center, in m/s^2?"
+            },
+            {
+              "id": "calc3.u2.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "v = (3, 4) and a = (5, 10). How large is the part of a along v? That is a dot v, divided by |v|."
+            },
+            {
+              "id": "calc3.u2.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "v = (0, 2) and a = (6, 3). How large is the part of a across v?"
+            },
+            {
+              "id": "calc3.u2.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "You drive in a circle at constant speed. Is there an acceleration?"
+            },
+            {
+              "id": "calc3.u2.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "a dot v = 0 all the time. What does that mean?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "calc3.u2.s2",
+          "title": "The length of a curve",
+          "practice": [
+            {
+              "id": "calc3.u2.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The speed along a curve is 7 all the time. How long is the curve from t = 0 to t = 3?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc3.u2.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "r(t) = (2t, 3t, 6t). How long is the curve from t = 0 to t = 2?"
+            },
+            {
+              "id": "calc3.u2.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "r(t) = (5 cos t, 5 sin t). How long is the curve from t = 0 to t = pi?"
+            },
+            {
+              "id": "calc3.u2.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The speed along a curve is 2t. How long is the curve from t = 0 to t = 6?"
+            },
+            {
+              "id": "calc3.u2.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "You run along the same curve twice as fast. What happens to its length?"
+            },
+            {
+              "id": "calc3.u2.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What do you integrate to get the length of a curve?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "calc3.u2.s3",
+          "title": "Curvature",
+          "practice": [
+            {
+              "id": "calc3.u2.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the curvature of a circle with radius 4?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc3.u2.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A curve has the curvature 0.2 at a point. What is the radius of the circle that fits it best there?"
+            },
+            {
+              "id": "calc3.u2.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the curvature of y = 3x^2 at x = 0?"
+            },
+            {
+              "id": "calc3.u2.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "|v| = 2 and |v cross a| = 12. What is the curvature?"
+            },
+            {
+              "id": "calc3.u2.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What is the curvature of a straight line?"
+            },
+            {
+              "id": "calc3.u2.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which of these bends the most?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "calc3.u2.s4",
+          "title": "Ahead, toward the bend, and up",
+          "practice": [
+            {
+              "id": "calc3.u2.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The velocity is (3, 4). What is the first number of the unit tangent T?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc3.u2.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The velocity is (2, 1, 2). What is the second number of the unit tangent T?"
+            },
+            {
+              "id": "calc3.u2.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "T is the unit tangent and N the unit normal of a curve. What is T dot N?"
+            },
+            {
+              "id": "calc3.u2.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "T and N are perpendicular and have the length 1. How long is T cross N?"
+            },
+            {
+              "id": "calc3.u2.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "You drive through a left turn. Where does the unit normal N point?"
+            },
+            {
+              "id": "calc3.u2.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A curve stays flat on the floor. What does its binormal B do?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "calc3.u2.exam",
+        "questions": [
+          {
+            "id": "calc3.u2.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "r(t) = (t^2, t^3). What is the second number of the velocity at t = 3?"
+          },
+          {
+            "id": "calc3.u2.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "r(t) = (6t, 8t, 1). What is the speed?"
+          },
+          {
+            "id": "calc3.u2.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "r(t) = (4 cos t, 4 sin t, 3t). How long is the curve from t = 0 to t = 2pi?"
+          },
+          {
+            "id": "calc3.u2.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "What is the curvature of y = x^2/10 at x = 0?"
+          },
+          {
+            "id": "calc3.u2.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A train takes a curve with the radius 200 m at 30 m/s. How large is its acceleration to the center, in m/s^2?"
+          },
+          {
+            "id": "calc3.u2.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A ball has the acceleration (0, -10), and its velocity at t = 0 is (5, 20). What is the second number of its velocity at t = 3?"
+          }
+        ]
+      }
+    },
+    {
+      "number": 3,
+      "title": "Partial derivatives and the gradient",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "calc3.u3.s0",
+          "title": "Partial derivatives",
+          "practice": [
+            {
+              "id": "calc3.u3.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x, y) = x^3 \u002B 5y. What is f_x?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc3.u3.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x, y) = x^2 y^3. What is f_y?"
+            },
+            {
+              "id": "calc3.u3.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x, y) = 4xy \u002B y^2. What is f_x at the point (1, 2)?"
+            },
+            {
+              "id": "calc3.u3.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x, y) = sin(xy). What is f_x?"
+            },
+            {
+              "id": "calc3.u3.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does f_x(2, 5) = 3 mean?"
+            },
+            {
+              "id": "calc3.u3.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "You differentiate x^2 y with respect to y. What do you do with x^2?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "calc3.u3.s1",
+          "title": "Second partials and tangent planes",
+          "practice": [
+            {
+              "id": "calc3.u3.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x, y) = x^2 y^2. What is f_xy?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc3.u3.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(3, 1) = 10, and there f_x = 2 and f_y = -1. What is f(3.1, 1.3) about?"
+            },
+            {
+              "id": "calc3.u3.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x, y) = x^3 y. What is f_xx?"
+            },
+            {
+              "id": "calc3.u3.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x, y) = xy. Its tangent plane at (2, 3) is z = 6 \u002B 3(x - 2) \u002B c(y - 3). What is c?"
+            },
+            {
+              "id": "calc3.u3.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "f_xy = 7x for a smooth function. What is f_yx?"
+            },
+            {
+              "id": "calc3.u3.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does the tangent plane do near its point?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "calc3.u3.s2",
+          "title": "The chain rule",
+          "practice": [
+            {
+              "id": "calc3.u3.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f_x = 2, f_y = 5, dx/dt = 3 and dy/dt = 1. What is df/dt?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc3.u3.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f = x^2 \u002B y^2. At some moment x = 3, y = 4, dx/dt = 1 and dy/dt = 2. What is df/dt?"
+            },
+            {
+              "id": "calc3.u3.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f = xy with x = t and y = t^2. What is df/dt, in terms of t?"
+            },
+            {
+              "id": "calc3.u3.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "It gets warmer by 4 degrees per km to the east, and colder by 1 degree per km to the north. You move 10 km/h east and 20 km/h north. By how many degrees per hour does it get warmer for you?"
+            },
+            {
+              "id": "calc3.u3.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "f depends on x, y and z, and all three depend on t. How many products has df/dt?"
+            },
+            {
+              "id": "calc3.u3.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why do the products in the chain rule add up?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "calc3.u3.s3",
+          "title": "The gradient",
+          "practice": [
+            {
+              "id": "calc3.u3.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x, y) = x^2 \u002B 5y. What is the first number of the gradient at (3, 1)?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc3.u3.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The gradient at a point is (3, 4). What is the steepest slope there?"
+            },
+            {
+              "id": "calc3.u3.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x, y) = x y^2. What is the second number of the gradient at (2, 3)?"
+            },
+            {
+              "id": "calc3.u3.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x, y) = 5x \u002B 12y. How steep is the steepest way up?"
+            },
+            {
+              "id": "calc3.u3.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Where does the gradient of f point?"
+            },
+            {
+              "id": "calc3.u3.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "You walk along a contour line. Which angle does the gradient have with your path?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "calc3.u3.s4",
+          "title": "Slopes in any direction",
+          "practice": [
+            {
+              "id": "calc3.u3.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The gradient is (2, 7). What is the slope in the direction (0, 1)?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc3.u3.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The gradient is (5, 10). What is the slope in the direction (3/5, 4/5)?"
+            },
+            {
+              "id": "calc3.u3.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The gradient is (10, 0). You walk along (3, 4), which isn\u0027t a unit vector yet. What is the slope?"
+            },
+            {
+              "id": "calc3.u3.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The steepest slope at a point is 8. What is the slope at 60 degrees to the gradient?"
+            },
+            {
+              "id": "calc3.u3.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "In which direction is the slope 0?"
+            },
+            {
+              "id": "calc3.u3.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why must the direction be a unit vector?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "calc3.u3.exam",
+        "questions": [
+          {
+            "id": "calc3.u3.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "f(x, y) = x^2 y \u002B y^3. What is f_y?"
+          },
+          {
+            "id": "calc3.u3.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "f(x, y) = x^2 y. What is f_x at (3, 2)?"
+          },
+          {
+            "id": "calc3.u3.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "The gradient at a point is (6, -8). What is the steepest slope there?"
+          },
+          {
+            "id": "calc3.u3.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "The gradient is (4, 3). What is the slope in the direction (4/5, 3/5)?"
+          },
+          {
+            "id": "calc3.u3.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "f_x = 3, f_y = -2, dx/dt = 4 and dy/dt = 5. What is df/dt?"
+          },
+          {
+            "id": "calc3.u3.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "f(1, 1) = 4, and there f_x = 3 and f_y = 2. What is f(1.1, 0.9) about?"
+          }
+        ]
+      }
+    },
+    {
+      "number": 4,
+      "title": "Highs, lows and constraints",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "calc3.u4.s0",
+          "title": "Critical points",
+          "practice": [
+            {
+              "id": "calc3.u4.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x, y) = x^2 - 6x \u002B y^2. What is the x of its critical point?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc3.u4.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x, y) = x^2 \u002B xy \u002B y^2 - 3x. Solve 2x \u002B y = 3 and x \u002B 2y = 0. What is x?"
+            },
+            {
+              "id": "calc3.u4.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x, y) = 10y - y^2 - x^2. What is the y of its critical point?"
+            },
+            {
+              "id": "calc3.u4.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the smallest value of f(x, y) = x^2 \u002B y^2 - 2x - 8y?"
+            },
+            {
+              "id": "calc3.u4.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What is true at a peak of a smooth surface?"
+            },
+            {
+              "id": "calc3.u4.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "At (0, 0), z = x^2 - y^2 has f_x = 0 and f_y = 0. What is there?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "calc3.u4.s1",
+          "title": "The second derivative test",
+          "practice": [
+            {
+              "id": "calc3.u4.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f_xx = 2, f_yy = 5 and f_xy = 3. What is D?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc3.u4.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x, y) = x^2 \u002B 4xy \u002B y^2. What is D at (0, 0)?"
+            },
+            {
+              "id": "calc3.u4.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x, y) = 3x^2 \u002B y^2. What is D?"
+            },
+            {
+              "id": "calc3.u4.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f_xx = 4, f_yy = 9 and D = 0. What is f_xy, if it is positive?"
+            },
+            {
+              "id": "calc3.u4.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "D = 8 and f_xx = -2 at a critical point. What is there?"
+            },
+            {
+              "id": "calc3.u4.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "D = -5 at a critical point. What is there?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "calc3.u4.s2",
+          "title": "Highest and lowest on a region",
+          "practice": [
+            {
+              "id": "calc3.u4.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x, y) = x \u002B 2y on the square with x and y from 0 to 3. What is the highest value?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc3.u4.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x, y) = x^2 \u002B y^2 on the disk x^2 \u002B y^2 \u003C= 25. What is the highest value?"
+            },
+            {
+              "id": "calc3.u4.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x, y) = xy on the square with x and y from 0 to 4. What is the highest value?"
+            },
+            {
+              "id": "calc3.u4.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x, y) = 5 - x^2 - y^2 on the square with x and y from -1 to 1. What is the lowest value?"
+            },
+            {
+              "id": "calc3.u4.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Where can the highest value on a closed region be?"
+            },
+            {
+              "id": "calc3.u4.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A function is continuous on a closed disk. Has it a highest value there?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "calc3.u4.s3",
+          "title": "Lagrange multipliers",
+          "practice": [
+            {
+              "id": "calc3.u4.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the largest value of xy with x \u002B y = 12?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc3.u4.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the largest value of x \u002B y on the circle x^2 \u002B y^2 = 8?"
+            },
+            {
+              "id": "calc3.u4.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the smallest value of x^2 \u002B y^2 on the line x \u002B y = 6?"
+            },
+            {
+              "id": "calc3.u4.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A rectangle has the perimeter 20. What is the largest area it can have?"
+            },
+            {
+              "id": "calc3.u4.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does the Lagrange condition say about the gradients of f and g at the best point?"
+            },
+            {
+              "id": "calc3.u4.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A budget limits f, and at the best point lambda = 3. What does that mean?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "calc3.u4.s4",
+          "title": "Walking downhill",
+          "practice": [
+            {
+              "id": "calc3.u4.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "You are at x = 3, the slope is 4, and the step size is 0.5. What is the next x?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc3.u4.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = x^2, from x = 10 with the step size 0.1. What is the next x?"
+            },
+            {
+              "id": "calc3.u4.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x, y) = x^2 \u002B 3y^2, from (1, 2) with the step size 0.1. What is the next y?"
+            },
+            {
+              "id": "calc3.u4.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(x) = (x - 4)^2, from x = 0 with the step size 0.25. What is the next x?"
+            },
+            {
+              "id": "calc3.u4.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why does gradient descent step against the gradient?"
+            },
+            {
+              "id": "calc3.u4.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What can go wrong with a step size that is far too large?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "calc3.u4.exam",
+        "questions": [
+          {
+            "id": "calc3.u4.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "f(x, y) = x^2 \u002B y^2 - 10x \u002B 4y. What is the y of its critical point?"
+          },
+          {
+            "id": "calc3.u4.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "f_xx = 6, f_yy = 1 and f_xy = 2. What is D?"
+          },
+          {
+            "id": "calc3.u4.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "What is the largest value of xy with x \u002B y = 20?"
+          },
+          {
+            "id": "calc3.u4.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "f(x, y) = 2x \u002B y on the square with x and y from 0 to 5. What is the highest value?"
+          },
+          {
+            "id": "calc3.u4.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "f(x) = x^2, from x = 6 with the step size 0.25. What is the next x in gradient descent?"
+          },
+          {
+            "id": "calc3.u4.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "What is the smallest value of f(x, y) = x^2 \u002B y^2 - 6x \u002B 5?"
+          }
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "title": "Multiple integrals",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "calc3.u5.s0",
+          "title": "Double integrals",
+          "practice": [
+            {
+              "id": "calc3.u5.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Integrate the constant 5 over a rectangle of 2 by 3. What do you get?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc3.u5.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Integrate x \u002B y for x from 0 to 2 and y from 0 to 2."
+            },
+            {
+              "id": "calc3.u5.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Integrate 6x^2 y for x from 0 to 1 and y from 0 to 2."
+            },
+            {
+              "id": "calc3.u5.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Integrate xy for x from 0 to 2 and y from 0 to 4."
+            },
+            {
+              "id": "calc3.u5.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does the double integral of 1 over a region give?"
+            },
+            {
+              "id": "calc3.u5.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "In the inner integral over y, what do you do with x?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "calc3.u5.s1",
+          "title": "Regions with slanted edges",
+          "practice": [
+            {
+              "id": "calc3.u5.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Integrate 1 over the triangle with x from 0 to 4 and y from 0 to x."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc3.u5.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Integrate y for x from 0 to 3 and y from 0 to x."
+            },
+            {
+              "id": "calc3.u5.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Integrate 2x for x from 0 to 1 and y from x^2 to 1."
+            },
+            {
+              "id": "calc3.u5.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A region lies between y = x^2 and y = 3x. How long is its slice at x = 1?"
+            },
+            {
+              "id": "calc3.u5.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A triangle has x from 0 to 1 and y from 0 to x. You swap the order. From where to where does x go, for a fixed y?"
+            },
+            {
+              "id": "calc3.u5.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which limits of a double integral may contain a variable?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "calc3.u5.s2",
+          "title": "Polar coordinates",
+          "practice": [
+            {
+              "id": "calc3.u5.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is x^2 \u002B y^2 at the distance r = 5 from the center?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc3.u5.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Integrate 1 over a disk with radius 2. Give the exact answer."
+            },
+            {
+              "id": "calc3.u5.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Integrate x^2 \u002B y^2 over the disk with radius 1. Give the exact answer."
+            },
+            {
+              "id": "calc3.u5.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A ring goes from r = 1 to r = 3. What is its area? Give the exact answer."
+            },
+            {
+              "id": "calc3.u5.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What is a tiny piece of area dA in polar coordinates?"
+            },
+            {
+              "id": "calc3.u5.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "When are polar coordinates a good idea?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "calc3.u5.s3",
+          "title": "Triple integrals",
+          "practice": [
+            {
+              "id": "calc3.u5.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A box of 2 by 3 by 4 has the density 5 everywhere. What is its mass?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc3.u5.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Integrate xyz over the cube with x, y and z from 0 to 2."
+            },
+            {
+              "id": "calc3.u5.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the volume of a cylinder with radius 2 and height 5? Give the exact answer."
+            },
+            {
+              "id": "calc3.u5.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the volume of a ball with radius 3? Give the exact answer."
+            },
+            {
+              "id": "calc3.u5.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "You integrate the density over a solid. What do you get?"
+            },
+            {
+              "id": "calc3.u5.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which coordinates suit a ball best?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "calc3.u5.s4",
+          "title": "Averages and balance",
+          "practice": [
+            {
+              "id": "calc3.u5.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The integral of f over a region is 24, and its area is 8. What is the average of f?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc3.u5.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the average of x over the square with x and y from 0 to 6?"
+            },
+            {
+              "id": "calc3.u5.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A plate has the mass 5, and the integral of x times density is 20. What is the x of its center of mass?"
+            },
+            {
+              "id": "calc3.u5.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Two small weights: 1 kg at x = 0 and 3 kg at x = 8. What is the x of the center of mass?"
+            },
+            {
+              "id": "calc3.u5.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A plate looks the same left and right of the line x = 2. What do you know?"
+            },
+            {
+              "id": "calc3.u5.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What is the center of mass of a thing?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "calc3.u5.exam",
+        "questions": [
+          {
+            "id": "calc3.u5.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Integrate 4xy for x from 0 to 1 and y from 0 to 3."
+          },
+          {
+            "id": "calc3.u5.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Integrate 1 for x from 0 to 2 and y from 0 to x^2."
+          },
+          {
+            "id": "calc3.u5.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Integrate 1 over a quarter of a disk with radius 4. Give the exact answer."
+          },
+          {
+            "id": "calc3.u5.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Integrate x \u002B y \u002B z over the cube with x, y and z from 0 to 1."
+          },
+          {
+            "id": "calc3.u5.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "What is the average of xy over the square with x and y from 0 to 4?"
+          },
+          {
+            "id": "calc3.u5.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Integrate x^2 \u002B y^2 over the disk with radius 2. Give the exact answer."
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "title": "Vector fields and the big theorems",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "calc3.u6.s0",
+          "title": "Vector fields",
+          "practice": [
+            {
+              "id": "calc3.u6.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "F = (x \u002B y, 3x). What is the first number of the arrow at (2, 1)?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc3.u6.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "F = (ky, 5x). For which k is F conservative?"
+            },
+            {
+              "id": "calc3.u6.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "F = (2x, 3) is the gradient of a function f(x, y). What is f?"
+            },
+            {
+              "id": "calc3.u6.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "F = (y, -x). How long is the arrow at (3, 4)?"
+            },
+            {
+              "id": "calc3.u6.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What is a potential of a field F?"
+            },
+            {
+              "id": "calc3.u6.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "F = (-y, x) runs around the origin in circles. Is it conservative?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "calc3.u6.s1",
+          "title": "Line integrals",
+          "practice": [
+            {
+              "id": "calc3.u6.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A constant force (4, 0) acts on a straight way from (0, 0) to (5, 2). How much work is that?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc3.u6.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A field has the potential f = xy. What is the line integral from (1, 1) to (3, 4)?"
+            },
+            {
+              "id": "calc3.u6.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "F = (y, x) along r(t) = (t, t), for t from 0 to 2. What is the line integral?"
+            },
+            {
+              "id": "calc3.u6.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A conservative force moves something once around a circle, back to the start. How much work is that?"
+            },
+            {
+              "id": "calc3.u6.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A force is perpendicular to your path all the way. How much work does it do?"
+            },
+            {
+              "id": "calc3.u6.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "When does a line integral depend only on the two ends of the path?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "calc3.u6.s2",
+          "title": "Green\u0027s theorem",
+          "practice": [
+            {
+              "id": "calc3.u6.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "F = (0, 3x). What is Q_x - P_y?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc3.u6.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "F = (-y, x) once around a square with the side 2, counterclockwise. What is the line integral?"
+            },
+            {
+              "id": "calc3.u6.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "F = (y^2, x). What is Q_x - P_y at y = 2?"
+            },
+            {
+              "id": "calc3.u6.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Q_x - P_y = 5 everywhere. What is the line integral once around a region with the area 6, counterclockwise?"
+            },
+            {
+              "id": "calc3.u6.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does Green\u0027s theorem connect?"
+            },
+            {
+              "id": "calc3.u6.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "You go around the loop clockwise instead. What changes?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "calc3.u6.s3",
+          "title": "Flux through a surface",
+          "practice": [
+            {
+              "id": "calc3.u6.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A field of 3 goes straight through an area of 4. What is the flux?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc3.u6.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A field of 8 meets an area of 5 at 60 degrees to its normal. What is the flux?"
+            },
+            {
+              "id": "calc3.u6.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The plane z = 2x \u002B 2y lies over a floor of area 4. What is the area of that piece of the plane?"
+            },
+            {
+              "id": "calc3.u6.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A field of 2 points straight out everywhere on a sphere with radius 3. What is the flux? Give the exact answer."
+            },
+            {
+              "id": "calc3.u6.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The wind blows, but the flux through a window is 0. How can that be?"
+            },
+            {
+              "id": "calc3.u6.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which part of a field counts for the flux through a surface?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "calc3.u6.s4",
+          "title": "Divergence, curl and two theorems",
+          "practice": [
+            {
+              "id": "calc3.u6.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "F = (2x, 3y, z). What is the divergence?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc3.u6.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "F = (x^2, y, 4). What is the divergence at x = 3?"
+            },
+            {
+              "id": "calc3.u6.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The divergence is 2 everywhere. What is the flux out of a box with the volume 10?"
+            },
+            {
+              "id": "calc3.u6.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "F = (-y, x, 0). The third number of its curl is Q_x - P_y. What is it?"
+            },
+            {
+              "id": "calc3.u6.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The divergence at a point is positive. What is there?"
+            },
+            {
+              "id": "calc3.u6.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does Stokes\u0027 theorem connect?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "calc3.u6.exam",
+        "questions": [
+          {
+            "id": "calc3.u6.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A field has the potential f = x^2 \u002B y. What is the line integral from (0, 0) to (3, 2)?"
+          },
+          {
+            "id": "calc3.u6.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "F = (x, y, 2z). What is the divergence?"
+          },
+          {
+            "id": "calc3.u6.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "F = (3y, 8x). What is Q_x - P_y?"
+          },
+          {
+            "id": "calc3.u6.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Q_x - P_y = 2 everywhere. What is the line integral once around a circle with radius 3, counterclockwise? Give the exact answer."
+          },
+          {
+            "id": "calc3.u6.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "The divergence is 3 everywhere. What is the flux out of a ball with radius 2? Give the exact answer."
+          },
+          {
+            "id": "calc3.u6.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A field of 10 meets an area of 3 at 60 degrees to its normal. What is the flux?"
+          }
+        ]
+      }
+    }
+  ]
+}

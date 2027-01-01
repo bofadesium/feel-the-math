@@ -141,6 +141,34 @@ against 0.682, error 0.096 against 0.098), but it is 2.6 times the size and work
 The first round of training, without the count weights and without a loss on the skill being asked, trusted a right answer
 right after an explanation too much (0.62 after a right retest, against 0.51 hidden knowledge) and wasn't shipped.
 
+## Every course of story mode
+
+Quill teaches all nine courses of story mode, so each of the other eight has a model of its own:
+`Resources/StudentModel/<id>-student-model.json` (precalc, stats, calc2, calc3, linalg1, linalg2, ode, em). The app loads one
+when a course first needs it, saves its answers apart from Calculus 1's, and Quill reads it as above. The course map's pass
+chances and smart practice still use Calculus 1's model only.
+
+Each is trained the same way, on that course: `FTM_COURSE=<id>` makes the simulators and the trainer use
+`data/<id>/course.json` (exported with `dotnet run --project "Tools~/CourseExport" -- <path> <id>`), its units, and its grade in
+story mode (70%, 80% or 90%). In those courses each unit builds on the one before, and no section counts as hands-on. 24,000
+learners take the course and 12,000 study it with Quill; nobody explains to the class there yet. On held-out learners of Quill's, against Quill's rules for
+the skills the placement didn't ask about:
+
+| Course | Next-answer AUC, first tries | Error against hidden knowledge | Placement: unasked skills against hidden knowledge |
+| --- | --- | --- | --- |
+| Calculus 2 (`calc2`) | 0.681 | 0.091 | 0.68 (0.35 by the rules) |
+| Pre-calculus (`precalc`) | 0.684 | 0.095 | 0.62 (0.37 by the rules) |
+| Statistics (`stats`) | 0.677 | 0.097 | asks about every skill |
+| Calculus 3 (`calc3`) | 0.679 | 0.090 | asks about every skill |
+| Linear Algebra 1 (`linalg1`) | 0.680 | 0.091 | asks about every skill |
+| Linear Algebra 2 (`linalg2`) | 0.688 | 0.082 | asks about every skill |
+| Differential Equations (`ode`) | 0.692 | 0.083 | asks about every skill |
+| Applied Electromagnetism (`em`) | 0.692 | 0.083 | asks about every skill |
+
+Topics with five lessons get a placement question about every skill, so there the model doesn't place anything. The
+simulation knows only how a course is built (units, lessons, how many questions and of which kind), not what the questions
+say, so courses built the same way get the same learners: the last two are such a pair.
+
 ## How it's trained, and what was tried
 
 This is about the model before **Teach the class**. The present one uses the same settings, and is also told the kind of
