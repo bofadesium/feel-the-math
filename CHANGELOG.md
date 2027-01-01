@@ -8,12 +8,14 @@ Newest first.
 
 - **Feel the Math > Build Phone APK** makes an app for ordinary Android phones (Android 10 or newer), without a headset. The lesson's
   text is a column on the left, and a camera frames the board and the 3D objects beside it.
-- One finger taps, drags and turns 3D graphs. Two fingers zoom and look around. **Zoom to keys** brings the keypad close, and a round
-  stick appears in the lessons where you walk.
+- One finger taps, drags and turns 3D graphs. Two fingers zoom and look around. **Zoom to keys** brings the keypad close, also in the
+  3D graphing calculator, and a round stick appears in the lessons where you walk.
 - The 3D graphing calculator has an upright layout for the phone, with the keypad, your graphs and the sliders in the left column.
 - Every instruction that names a trigger, a stick or a button of the controller asks for a tap, a finger or the round stick there.
 - The PICO app is built as before. The phone app has its own id, so both can be installed.
-- Not tried yet: a real phone.
+- Small print is larger there: the numbers on the axes, the dashboard of the ride and the sign inside a graph.
+- After a walk, the next page is straight ahead again.
+- Tried as a flat window in the PICO Emulator. Not tried yet: a real phone.
 
 ### The Dark Observatory
 

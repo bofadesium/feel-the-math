@@ -300,7 +300,7 @@ unity build . --target Android --execute-method FeelTheMath.EditorTools.FeelTheM
 ```
 
 Math, course, model, speech, ride, graphing and phone tests (698) run without Unity (`dotnet test "Tools~/MathsTests"`) and as Unity EditMode
-tests (`FeelTheMath.Tests.EditMode`). There, 119 more open every screen of every lesson and check the text, the lines, the keypad,
+tests (`FeelTheMath.Tests.EditMode`). There, 124 more open every screen of every lesson and check the text, the lines, the keypad,
 the lecture hall, the ride, walking on a graph and long speech. To try later units without mastering earlier ones, press
 **Open every unit** on the menu.
 
@@ -320,11 +320,12 @@ The lesson's text is a column on the left; the board and the 3D objects fill the
 | Drag a 3D graph | Turns it |
 | Two fingers | Pinch to zoom, drag to look around; **Fit** goes back to the whole lesson |
 | **Lesson** / **Calculator** | Opens and closes the left column |
-| **Zoom to keys** | Brings the keypad close enough for a thumb |
+| **Zoom to keys** | Brings the keypad close enough for a thumb, also in the 3D graphing calculator |
 | Round stick, bottom right | Walks, or moves x closer; only in the lessons that need it |
 
 It has its own app id (`com.bofadesium.feelthemath.phone`), so it installs beside the PICO app, and the PICO app is built as before.
-The phone code runs only with `FTM_PHONE`, which only this build sets. Status: the math tests pass; it has not run on a phone yet.
+The phone code runs only with `FTM_PHONE`, which only this build sets. Status: all tests pass, and it was
+tried as a flat window in the PICO Emulator; it has not run on a phone yet.
 
 ## How it's built
 

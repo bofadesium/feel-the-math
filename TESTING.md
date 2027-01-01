@@ -211,16 +211,17 @@ tests check that the C# model gives the same numbers as the Python one it was tr
 an estimate and wrong ones lower it, that saved answers rebuild the same estimates, and that smart practice goes for
 your weakest section.
 
-119 more tests need Unity 6000.3.30f1 (**Window > General > Test Runner > EditMode**, which also lists 4 of Sunny
-Backyard, the other game in this repository: 821 in all). They open every step
+124 more tests need Unity 6000.3.30f1 (**Window > General > Test Runner > EditMode**, which also lists 4 of Sunny
+Backyard, the other game in this repository: 826 in all). They open every step
 of every lesson and check that text stays on its panel and clear of other text, that curves face you, and that the
 keypad can type each kind of graph and every answer. Thirteen of them check the lecture hall: that desks and boards stand
 outside the area you can walk in, that the light turns with the room, that writing stands out from the board, that the
 chalk touches the point you aim at, and that kept pages are readable, blank during tests, and slide without running into
 each other. Fifteen more cover the Pre-calculus lessons: the ride, walking on a graph and coming back to where you
 stood, that the signs out there face you, that you can see everything in the emulator's window, which answers count,
-*Squeeze the gap*, *Walk the graph*, the menu's tabs and the text on the board. Two open the phone version: its text must fit, and
-nothing may ask for a trigger or a controller.
+*Squeeze the gap*, *Walk the graph*, the menu's tabs and the text on the board. Seven open the phone version: its text must fit,
+nothing may ask for a trigger or a controller, **Zoom to keys** must show every key, and the left column and the view must be
+back in place after the 3D grapher and after a walk.
 
 ## 11. Story mode
 
@@ -257,5 +258,7 @@ newer and hold it sideways. It has its own icon beside the PICO app's.
 | Typing | In a practice question, tap **Zoom to keys** | The keypad fills the picture; a tap types one key |
 | Walking | Open *Walk it*, push the round stick up | You walk toward the board, and your graph is drawn |
 | 3D grapher | Open it from the menu, tap an example, drag the graph | The keypad and your graphs are on the left; the graph turns with your finger |
+| Typing a graph | There, tap **Zoom to keys** | The keys get larger and the graph stays beside them |
 | Riding | *Ride the slope*, then **Back** at the top left | You ride, and **Back** ends the ride |
+| Going back | Android's Back button or gesture in a lesson | One page back, and from the first page to the menu |
 | Leaving | Android's Back button or gesture on the menu | The app closes |

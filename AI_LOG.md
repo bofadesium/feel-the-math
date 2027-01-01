@@ -668,3 +668,15 @@ explain a concept to the class."
 6. Tests: 698 of 698 pass without Unity. All scripts, the build scripts and the Unity tests were type-checked, some of it against
    stand-ins for Unity's own code.
 7. Not tested yet: the Unity Editor, the phone build itself, an emulator, and a phone.
+
+**Then, on 2026-12-31, on the developer's PC:**
+
+1. Built the APK with Unity 6000.3.30f1 and ran it as a flat window in the PICO Emulator, because no phone emulator was installed there.
+   Went through the menu, a practice question, the tangent, walking, the ride, the 3D grapher, a walk inside a graph, Teach the
+   class and the first pages of Story mode, with taps, swipes and two-finger gestures sent from the PC.
+2. Found and fixed: after the 3D grapher the left column stayed black, because its camera was destroyed together with the
+   calculator it was showing; the first press of Android's Back did nothing; after a walk the next pages were seen from the side.
+3. Made small print larger on the phone, gave the 3D grapher **Zoom to keys**, hid that button where there are no keys, and
+   reworded the last sentences that asked a phone user to turn round. The build now puts the scene list and the render settings back.
+4. Two review agents read the changes and found three small faults, which are fixed. Five new Unity tests cover the fixes.
+5. Not tested yet: a real phone or a phone emulator, speaking on a phone, the exams, and the doodle board.
