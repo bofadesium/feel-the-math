@@ -30,6 +30,9 @@ namespace FeelTheMath.Tests.EditMode
             _kinds.Clear();
         }
 
+        [TearDown]
+        public void RulesPickReviews() => TutorSession.ModelPicksReviews = false;
+
         /// <summary>A lesson with Quill, whose answers go to the learner's model as in the app (Tutor.RecordAnswer).</summary>
         private TutorSession Session(string key = "calc1.u1", int seed = 1, bool model = true)
         {
@@ -223,6 +226,7 @@ namespace FeelTheMath.Tests.EditMode
         [Test]
         public void AReviewTakesTheSkillFromBeforeThatTheModelRatesLowest()
         {
+            TutorSession.ModelPicksReviews = true;
             Before("calc1.u1", i => i != 5);   // skill 6 went wrong every time before
             var s = Session();
             Place(s, true);
@@ -254,8 +258,28 @@ namespace FeelTheMath.Tests.EditMode
         }
 
         [Test]
+        public void InTheAppTheRulesPickTheReviewsEvenWithTheModel()
+        {
+            Assert.IsFalse(TutorSession.ModelPicksReviews);
+            Before("calc1.u1", i => i != 5);   // skill 6 went wrong every time before
+            var s = Session();
+            Place(s, true);
+            int review = -1;
+            for (int i = 0; i < 4; i++)
+            {
+                s.Next();
+                Assert.IsFalse(s.EarlyReview);
+                if (s.Ask == TutorAsk.Review) { review = s.Section; break; }
+                Answer(s, true);
+            }
+            Assert.AreEqual(4, review, "the first of those that waited longest, as by the rules alone");
+            Assert.IsFalse(s.ReviewByModel);
+        }
+
+        [Test]
         public void ASkillThatSlipsComesBackEarly()
         {
+            TutorSession.ModelPicksReviews = true;
             var s = Session();
             Place(s, true);
             s.Next();

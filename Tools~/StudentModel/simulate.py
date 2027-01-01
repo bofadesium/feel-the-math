@@ -58,6 +58,13 @@ KIND_NAMES = ["practice", "quiz", "unit test", "exam", "smart practice"]
 MASTERY = 0.8
 EXAM_PER_UNIT = 3
 TYPED_GUESS = 0.03
+# Three rates set against real students' answers (real_data.py, report-real.md): with the first guesses, one answer said
+# too little about the next (right after a wrong answer on the same skill: 0.55 simulated, 0.47 real; after a right one:
+# 0.71 against 0.77). Learners' gaps on single skills are wider, careless slips rarer, and seeing the answer after a
+# wrong try teaches no more than getting it right.
+KNACK_SD = 1.2          # spread of the per-skill head start or handicap, in logits (was 0.7)
+SLIP_BETA = (2, 60)     # careless mistakes per learner, mean 3% (was beta(2, 28), mean 7%)
+WRONG_FEEDBACK = 0.10   # what the feedback after a wrong first answer teaches, as after a right one (was 0.18)
 
 
 @dataclass
@@ -174,11 +181,11 @@ def make_learner(course: Course, rng: np.random.Generator) -> Learner:
         ability=float(rng.normal(0, 1)),
         learn_rate=float(np.exp(rng.normal(math.log(0.42), 0.4))),
         forget_rate=float(np.exp(rng.normal(math.log(0.04), 0.6))),
-        slip=float(rng.beta(2, 28)),
+        slip=float(rng.beta(*SLIP_BETA)),
         prior=prior.copy(),
         k=prior.copy(),
         # Real learners have uneven gaps: some sections click, some hide a misconception.
-        knack=rng.normal(0.0, 0.7, n) - 1.0 * (rng.random(n) < 0.1),
+        knack=rng.normal(0.0, KNACK_SD, n) - 1.0 * (rng.random(n) < 0.1),
         learn_mult=np.exp(rng.normal(0.0, 0.4, n)),
         persistence=float(rng.beta(14, 1.2)),
     )
@@ -322,8 +329,8 @@ class Session:
             lg.truth.append(true_skill_probs(self.c, self.w, L))
         if self.observer is not None:
             self.observer(s, q, int(ok), gap, kind)
-        # Seeing the right answer and the reason teaches, a wrong answer a little more.
-        learn(self.c, L, s, feedback * (0.18 if not ok else 0.10))
+        # Seeing the right answer and the reason teaches.
+        learn(self.c, L, s, feedback * (WRONG_FEEDBACK if not ok else 0.10))
         self._tick_time()
         return ok
 

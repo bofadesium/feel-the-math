@@ -38,3 +38,4 @@ Tools~/**/obj/
 .utmp/
 MemoryCaptures/
 *.log
+Tools~/StudentModel/data/old/

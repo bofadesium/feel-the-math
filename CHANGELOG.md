@@ -34,9 +34,15 @@ Newest first.
   heard first tries only.
 - The model was retrained on 120,000 simulated learners, 24,000 of whom study with Quill, and it has learned what each kind
   is worth: a right answer with a hint, or right after an explanation, is easier than one from memory and says less.
-- Quill reads the model: skills the placement didn't ask about start where the model puts them, a review
-  takes the skill it rates lowest and comes early when one slips, a 4 waits until it agrees (at most one more answer), and before an unlikely final it
+- Quill reads the model: skills the placement didn't ask about start where the model puts them, a 4 waits until it agrees
+  (at most one more answer), and before an unlikely final it
   offers the weakest skill once more. The skill map shows each estimate, and each answer shows how it moved.
+- **Checked on real students' answers** (the public ASSISTments 2009 data, 4,027 students): the app's kind of model predicts
+  the next answer better than plain knowledge tracing (AUC 0.758 against 0.741) and ties a simpler model that knows each
+  question's difficulty (0.761). The simulator's answers said too little about the next one, so three of its rates were set
+  against the real answers and the Calculus 1 model was retrained (error against hidden knowledge 0.109, was 0.121).
+- With those rates, reviews picked by the model (the weakest skill, early when one slips) gave deeper knowledge but fewer
+  units passed, so the rules pick the reviews again; `TutorSession.ModelPicksReviews` turns the model's reviews back on.
 - Every course of story mode has a student model of its own now, trained the same way on that course, so Quill reads along in
   all nine. The course map's pass chances and **Smart practice** now appear for every course that has a model, too.
 

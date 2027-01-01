@@ -246,7 +246,8 @@ def summarise(p, course):
 
 def policy_rows(new, n, workers):
     variants = [("Quill by the rules alone", None, {}),
-                ("**Quill with the model (the app)**", new, {}),
+                ("**Quill with the model (the app)**", new, {"review": False}),
+                ("the same, and the model picks the reviews (off in the app)", new, {}),
                 ("only: unasked skills placed by the model", new, {"review": False, "four": False, "final": False}),
                 ("only: the review the model rates lowest", new, {"place": False, "four": False, "final": False}),
                 ("only: a 4 waits for the model", new, {"place": False, "review": False, "final": False}),

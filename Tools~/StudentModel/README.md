@@ -47,6 +47,46 @@ The answers the app records on the device (`Tutor`, saved with PlayerPrefs) use 
 log, including where each answer was given (practice, quiz, unit test, exam or smart practice), so real answers can
 replace or extend the simulated ones later.
 
+## Real students' answers
+
+Everything above is measured on simulated learners, so `real_data.py` checks the approach on a public log of real students
+practising math: the ASSISTments 2009-2010 skill builder data (corrected version) from the ASSISTments TestBed
+([data page](https://sites.google.com/site/assistmentsdata/home/2009-2010-assistment-data/skill-builder-data-2009-2010);
+Feng, Heffernan and Koedinger, 2009), 4,027 middle-school students and 282,927 first answers on 149 skills. Its terms
+don't allow passing the data on, so it isn't in this repository: download it and give its path (`--csv`). Results are in
+[report-real.md](report-real.md).
+
+Predicting the next answer of students left out of training (5 folds):
+
+| Model | AUC |
+| --- | --- |
+| Each skill's rate of right answers | 0.629 |
+| Bayesian knowledge tracing, per skill | 0.715 |
+| Performance factors analysis (right and wrong counts per skill) | 0.723 |
+| Plain deep knowledge tracing (GRU, 64 units) | 0.741 |
+| **The app's kind of model** (GRU with counts, question difficulty, a multiple-choice term, DKT+) | **0.758** |
+| Performance factors analysis with question difficulty and the multiple-choice term | 0.761 |
+
+So on real answers the app's model beats plain knowledge tracing and the usual baselines clearly, and ties the simplest
+model that knows how hard each question is: most of what it knows beyond plain DKT comes from the question difficulty and
+the counts, not from the network. That is a fair result for a small network on 4,000 students; it also says that a real
+log from the app, when there is one, could train a simpler model just as well.
+
+The same data checked the simulator. With its first rates, one answer said too little about the next: on typed answers,
+right after a wrong answer on the same skill the simulated learners were right 55% of the time (real students 47%), after a
+right one 71% (77%). Three rates changed (`simulate.py`): per-skill gaps are wider (a spread of 1.2 logits, was 0.7),
+careless slips rarer (3% on average, was 7%), and the feedback after a wrong first answer teaches as much as after a right
+one, not nearly twice as much. That brings the two to 49% and 74%, with the rate of right answers and the first answer on a
+skill unchanged. One difference is left: real students improve more from their first answer to their second (60% to 67%,
+the simulator 61% to 64%), perhaps because a skill builder teaches right inside its questions, where the app teaches
+before them. The populations differ (middle school against calculus), so the check is for rates of the wrong size, not
+for matching numbers. The data has no times, so forgetting couldn't be checked.
+
+The Calculus 1 model was retrained on learners simulated with the new rates. On 1,500 held-out learners of Quill's with
+the new rates, its error against hidden knowledge is 0.109 against 0.121 for the model before (next-answer AUC 0.705
+against 0.700); on learners with the old rates both are as good (0.099 against 0.098). The other eight courses' models are
+still trained with the old rates.
+
 ## Explanations
 
 Since **Teach the class**, most simulated learners also explain concepts (`simulate_explain.py`): after a unit, in the
@@ -101,7 +141,8 @@ Quill reads the model back where it covers the course (`ModelPolicy` in `simulat
 
 - A skill the placement didn't ask about starts where the model puts it (2 from 60%, 1 from 35%, else 0), from all
   answers so far, rather than one under the lower of its neighbours.
-- A review takes the skill from before that the model rates lowest, rather than the one that waited longest, and it comes
+- Only with `TutorSession.ModelPicksReviews` (off in the app since the rates were set against real answers, see below): a
+  review takes the skill from before that the model rates lowest, rather than the one that waited longest, and it comes
   early, without waiting for every fourth question, when one of them drops under 45%.
 - A 4 ("on your own") also needs an estimate of 60%: if not, one more right answer first, once.
 - When every skill is at the goal, the model gives the chance of passing the final. Under 50%, it offers one more question
@@ -230,6 +271,7 @@ python3 evaluate_policy.py     # compares ways of picking practice questions; wr
 python3 simulate_tutor.py      # 24,000 learners who study with Quill, 4 processes, about 20 minutes (data/sim_tutor.npz, 290 MB)
 python3 train_tutor.py         # all three groups, with JAX on the CPU, about 45 minutes; writes data/tutor-student-model.json
 python3 evaluate_tutor.py data/before.json data/tutor-student-model.json   # writes report-tutor.md
+python3 real_data.py --csv skill_builder_data_corrected.csv   # real students' answers (ASSISTments, not in the repo), about 25 minutes; writes report-real.md
 dotnet test "../MathsTests"    # checks that the C# model matches and behaves sensibly
 ```
 

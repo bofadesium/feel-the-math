@@ -690,3 +690,22 @@ a skill map from 0 to 5, one question at a time, spaced review and a final asses
 8. Made the simulators, the trainer and the app work for any course of story mode, and trained a model for each of the other
    eight courses, so Quill reads along in all nine. Tests: 734 of 734 pass without Unity. Not tried yet: Unity's own test run,
    the emulator and a headset.
+
+## Session — 2027-01-01: the student model against real students' answers
+
+**Prompt:** the coordinator's suggestion, under "do not stop until i say stop": check the model on real student answers.
+
+**What the agent did:**
+
+1. Took the public ASSISTments 2009-2010 skill builder data (4,027 students, 282,927 answers), whose terms allow analysis but
+   not passing it on, so it stays out of the repository (`real_data.py` takes its path).
+2. Compared the app's kind of model with five baselines over 5 folds of held-out students: it beats plain knowledge tracing
+   (AUC 0.758 against 0.741) and ties performance factors analysis with question difficulty (0.761).
+3. Fitted the same statistics to the simulator and found its answers said too little about the next one; set three rates
+   against the real answers (wider per-skill gaps, rarer slips, less learning from the feedback after a wrong answer).
+4. Simulated Calculus 1 again and retrained its model: error against hidden knowledge 0.109, was 0.121, on the new learners,
+   and as good as before on the old ones.
+5. With the new learners, the model's reviews cost about 8% of units passed for deeper knowledge, so the rules pick the
+   reviews again (`TutorSession.ModelPicksReviews`, off). Tests: 736 of 736 without Unity.
+6. On tom's PC: 860 of 860 Unity tests on the commit before, two lessons with Quill in the PICO Emulator, and a 29-second
+   1080x1920 demo video.

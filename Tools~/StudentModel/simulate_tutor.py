@@ -438,7 +438,9 @@ class ModelPolicy:
 
     PLACE_ONE, PLACE_TWO, FOUR_AT, HOLD_AT_MOST, FINAL_BELOW = 0.35, 0.6, 0.6, 1, 0.5
 
-    def __init__(self, mastery, place=True, review=True, four=True, final=True):
+    # review: the model picks the reviews (TutorSession.ModelPicksReviews), off in the app since the simulator's rates were
+    # set against real answers: deeper knowledge, but fewer units passed (report-tutor.md).
+    def __init__(self, mastery, place=True, review=False, four=True, final=True):
         self.mastery, self.use = mastery, {"place": place, "review": review, "four": four, "final": final}
 
     def placed(self, quill: Quill, section: int):
@@ -619,7 +621,7 @@ class Pupil(sim.Session):
             stay = self.rng.random() < p_stay
             return stay, p_stay
         knew = min(1.0, slip * know / max(1e-6, 1.0 - p))   # a slip
-        holds = self.L.knack[int(self.c.q_skill[q])] < -1.2 if int(self.c.q_skill[q]) < self.c.n_section_skills else False
+        holds = self.L.knack[int(self.c.q_skill[q])] < -1.2 * sim.KNACK_SD / 0.7 if int(self.c.q_skill[q]) < self.c.n_section_skills else False
         p_switch = 0.85 * knew + (0.2 if holds else 0.5) * (1.0 - knew)
         switch = self.rng.random() < p_switch
         return not switch, p_switch

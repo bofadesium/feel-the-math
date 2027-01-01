@@ -53,7 +53,7 @@ namespace FeelTheMath.Learning.Story
     /// Every answer goes out through <see cref="Answered"/>, with its kind, for the student model. Where the model covers the
     /// course, the tutor also reads it (as <c>ModelPolicy</c> in <c>Tools~/StudentModel/simulate_tutor.py</c>, which has the
     /// same rules): a skill the placement didn't ask about starts where the model puts it; a review takes the skill from
-    /// before that the model rates lowest; a 4 waits until the model agrees, for at most <see cref="HoldAtMost"/> more right
+    /// before that the model rates lowest (only with <see cref="ModelPicksReviews"/>, off in the app); a 4 waits until the model agrees, for at most <see cref="HoldAtMost"/> more right
     /// answers; and when the final looks unlikely, the weakest skill can come once more first.
     /// </para>
     /// </summary>
@@ -65,6 +65,13 @@ namespace FeelTheMath.Learning.Story
         /// <summary>With the model: a skill from before under this estimate is reviewed now, without waiting for every fourth question.</summary>
         public const double EarlyReviewBelow = 0.45;
         public const int HoldAtMost = 1;
+        /// <summary>
+        /// Whether the model picks the reviews (the skill from before it rates lowest, and early reviews under
+        /// <see cref="EarlyReviewBelow"/>). Off: the rules pick them even with the model. On learners simulated with rates set
+        /// against real students' answers (Tools~/StudentModel/report-real.md), the model's reviews gave deeper knowledge at
+        /// the first final (0.693 against 0.675) but 8% fewer units passed, because learners gave up sooner.
+        /// </summary>
+        public static bool ModelPicksReviews = false;
 
         private readonly StoryTopic _topic;
         private readonly StoryProgress _progress;
@@ -286,7 +293,7 @@ namespace FeelTheMath.Learning.Story
         {
             var before = Enumerable.Range(0, Skills.Count).Where(i => i != Record.Focus && Skills[i].Level >= 3).ToList();
             if (before.Count == 0) return -1;
-            if (_model == null) return before.OrderBy(i => Seen(i, 0)).First();
+            if (_model == null || !ModelPicksReviews) return before.OrderBy(i => Seen(i, 0)).First();
             var fresh = before.Where(i => _count - Seen(i, -100) >= 2 * ReviewEvery).ToList();
             ReviewByModel = true;
             return (fresh.Count > 0 ? fresh : before).OrderBy(Estimate).ThenBy(i => Seen(i, 0)).First();
@@ -295,7 +302,7 @@ namespace FeelTheMath.Learning.Story
         /// <summary>With the model, at least two questions after the last review: a skill from before is under <see cref="EarlyReviewBelow"/>.</summary>
         private bool SlippingBefore()
         {
-            if (_model == null || _count - _lastReview < 2) return false;
+            if (_model == null || !ModelPicksReviews || _count - _lastReview < 2) return false;
             var before = Enumerable.Range(0, Skills.Count).Where(i => i != Record.Focus && Skills[i].Level >= 3).ToList();
             return before.Count > 0 && before.Min(Estimate) < EarlyReviewBelow;
         }
