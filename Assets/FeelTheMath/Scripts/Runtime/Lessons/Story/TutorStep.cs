@@ -11,7 +11,7 @@ namespace FeelTheMath.Lessons.Story
     /// A lesson with Professor Quill, who asks instead of explaining: first a few questions to find out where to start, then
     /// one question at a time about one skill, with the skill map beside it. <see cref="TutorSession"/> decides what is
     /// asked and what an answer is worth; this step only shows it. Everything is saved after each answer, and every answer
-    /// goes to the student model with its kind. Where the model covers the course (Calculus 1), Quill reads it too, and the
+    /// goes to the student model with its kind. Where a model covers the course (every story course has one), Quill reads it too, and the
     /// skill map shows its estimates.
     /// </summary>
     public sealed class TutorStep : LessonStep
