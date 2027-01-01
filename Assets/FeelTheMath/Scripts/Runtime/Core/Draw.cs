@@ -10,6 +10,9 @@ namespace FeelTheMath.Core
     {
         public static Palette Palette;
 
+        /// <summary>Text as the learner has to read it: on a phone, "pull the trigger" becomes "tap" (<see cref="Learning.Phone.PhoneWords"/>).</summary>
+        public static string Words(string text) => PhoneMode.On ? Learning.Phone.PhoneWords.For(text) : text;
+
         /// <summary>World-space text. <paramref name="height"/> is the capital-letter height in metres.</summary>
         public static TextMesh Text(Transform parent, string text, Vector3 localPos, float height, Color color,
                                     TextAnchor anchor = TextAnchor.MiddleCenter)
@@ -25,7 +28,7 @@ namespace FeelTheMath.Core
                 ? TextAlignment.Left : (anchor == TextAnchor.MiddleRight || anchor == TextAnchor.UpperRight || anchor == TextAnchor.LowerRight
                     ? TextAlignment.Right : TextAlignment.Center);
             tm.color = color;
-            tm.text = text;
+            tm.text = Words(text);
             go.GetComponent<MeshRenderer>().sharedMaterial = Palette.TextMaterial;
             return tm;
         }
@@ -166,6 +169,7 @@ namespace FeelTheMath.Core
         private static string Wrap(string text, Func<string, bool> fits)
         {
             if (string.IsNullOrEmpty(text)) return string.Empty;
+            text = Words(text);   // before the lines are broken: a sentence is found only in one piece
             var sb = new StringBuilder();
             foreach (var paragraph in text.Split('\n'))
             {
@@ -249,17 +253,18 @@ namespace FeelTheMath.Core
         public void Axes(string xLabel, string yLabel, double gridX = 1, double gridY = 1, bool numbers = true)
         {
             const float lw = 0.004f, gw = 0.003f;   // thinner grid lines break into dashes at reading distance
+            float number = PhoneMode.On ? 0.033f : 0.026f;   // a phone shows the whole board no larger than a hand
             for (double gx = Math.Ceiling(Domain.xMin / gridX) * gridX; gx <= Domain.xMax + 1e-9; gx += gridX)
             {
                 Draw.Line(Root, Palette.Grid, gw, Local(gx, Domain.yMin, 0.5f), Local(gx, Domain.yMax, 0.5f));
                 if (numbers && Math.Abs(gx) > 1e-9)
-                    Draw.Text(Root, Draw.F(gx, gridX < 1 ? 1 : 0), Local(gx, Math.Max(Domain.yMin, Math.Min(0, Domain.yMax))) + new Vector3(0, -0.035f, 0), 0.026f, Palette.Muted);
+                    Draw.Text(Root, Draw.F(gx, gridX < 1 ? 1 : 0), Local(gx, Math.Max(Domain.yMin, Math.Min(0, Domain.yMax))) + new Vector3(0, PhoneMode.On ? -0.041f : -0.035f, 0), number, Palette.Muted);
             }
             for (double gy = Math.Ceiling(Domain.yMin / gridY) * gridY; gy <= Domain.yMax + 1e-9; gy += gridY)
             {
                 Draw.Line(Root, Palette.Grid, gw, Local(Domain.xMin, gy, 0.5f), Local(Domain.xMax, gy, 0.5f));
                 if (numbers && Math.Abs(gy) > 1e-9)
-                    Draw.Text(Root, Draw.F(gy, gridY < 1 ? 1 : 0), Local(Math.Max(Domain.xMin, Math.Min(0, Domain.xMax)), gy) + new Vector3(-0.03f, 0, 0), 0.026f, Palette.Muted, TextAnchor.MiddleRight);
+                    Draw.Text(Root, Draw.F(gy, gridY < 1 ? 1 : 0), Local(Math.Max(Domain.xMin, Math.Min(0, Domain.xMax)), gy) + new Vector3(-0.03f, 0, 0), number, Palette.Muted, TextAnchor.MiddleRight);
             }
             double ax = Math.Max(Domain.yMin, Math.Min(0, Domain.yMax));
             double ay = Math.Max(Domain.xMin, Math.Min(0, Domain.xMax));

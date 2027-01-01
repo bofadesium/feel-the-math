@@ -3,7 +3,9 @@
     "rootNamespace": "FeelTheMath.EditorTools",
     "references": [
         "FeelTheMath.Runtime",
-        "FeelTheMath.Maths"
+        "FeelTheMath.Maths",
+        "Unity.XR.Management",
+        "Unity.XR.Management.Editor"
     ],
     "includePlatforms": [
         "Editor"

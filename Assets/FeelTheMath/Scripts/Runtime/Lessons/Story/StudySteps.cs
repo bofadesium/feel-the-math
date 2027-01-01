@@ -55,6 +55,8 @@ namespace FeelTheMath.Lessons.Story
         public override string Instructions => _page.Instructions;
         public override string Readout => _page.Readout.Length == 0 ? StoryMode.Status : $"{_page.Readout}     ·     {StoryMode.Status}";
         public override bool OnBackPressed() => _page.OnBackPressed();
+        public override Thumbstick Thumbstick => _page.Thumbstick;
+        public override bool PhonePoints(LessonContext ctx, List<Vector3> points) => _page.PhonePoints(ctx, points);
         /// <summary>What B would lose comes first, even when it is time for a break.</summary>
         public override string Hint => (_page as StoryPracticeStep)?.HoldHint ?? (Clock.BreakDue ? $"{StoryRules.StudyMinutes} minutes are up. Next: time to doodle." : _page.Hint ?? "Next goes on, Back goes to the page before.");
 

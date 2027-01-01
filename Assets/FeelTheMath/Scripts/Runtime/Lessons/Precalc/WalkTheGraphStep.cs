@@ -27,6 +27,7 @@ namespace FeelTheMath.Lessons.Precalc
         private bool _running;
         private string _readout;
 
+        public override Thumbstick Thumbstick => Thumbstick.Walk;
         public override string Title => "Walk the graph";
         public override string Instructions =>
             "Match the pale line with your blue trace. Time runs to the right. Height is your distance from the board.\n\n" +
@@ -90,7 +91,7 @@ namespace FeelTheMath.Lessons.Precalc
                 _rows[i].color = Palette.Text;
                 _rows[i].text = $"{from}-{to} s   {action}\nTarget {Rate(WalkTheGraphMath.TargetSlope(from, to))}";
             }
-            _prompt.text = "Press the trigger";
+            _prompt.text = Draw.Words("Press the trigger");
         }
 
         private void ShowStart(float distance)
@@ -158,7 +159,7 @@ namespace FeelTheMath.Lessons.Precalc
             }
 
             Completed = matches == Parts.Length;
-            _prompt.text = Completed ? "All three matched!" : "Press trigger to retry";
+            _prompt.text = Completed ? "All three matched!" : Draw.Words("Press trigger to retry");
             if (Completed) _readout = "You matched the rise, the flat line and the fall.";
         }
 

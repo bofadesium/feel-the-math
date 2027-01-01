@@ -71,6 +71,7 @@ namespace FeelTheMath.Lessons.Teaching
         public override string Instructions =>
             $"{_concept.Question}\n\nTurn to the class and explain it as if nobody there has had calculus: everyday examples, no formulas.\n\n" +
             "The students nod when an idea comes across. When you're done, someone asks about what is missing. If you don't know, go back to the source and explain it again.";
+        public override bool PhonePoints(LessonContext ctx, List<Vector3> points) => _lectern != null && _lectern.PhonePoints(_bubble, points);
         /// <summary>Back leads to the list of concepts.</summary>
         public override int BackTo => 0;
 
@@ -329,6 +330,7 @@ namespace FeelTheMath.Lessons.Teaching
         /// <param name="prompt">What a student is to say when the class can really talk, or null for just the text.</param>
         private void Say(string text, ClassTalk.Prompt? prompt = null)
         {
+            _ctx.Phone?.Reframe(false);   // away from the keyboard: the question is above it
             if (!Live || prompt == null) { _class?.Hush(); Show(text); TextToSpeech.Say(text, _students == null ? 1 : _students.Voice); return; }
             TextToSpeech.Hush();
             _class.Say(prompt.Value, text, _students == null ? new Vector3(0, 1.6f, -4) : _students.Asker, _students == null ? 1 : _students.Voice, Show, YourTurn);

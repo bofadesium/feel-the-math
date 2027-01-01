@@ -22,6 +22,7 @@ namespace FeelTheMath.Lessons.Calc1
         private float _t0, _nextSample, _travelled, _maxSpeed, _lastD = float.NaN;
         private double _d, _v;
 
+        public override Thumbstick Thumbstick => Thumbstick.Walk;
         public override string Title => "Speed is a slope";
         public override string Instructions =>
             "Walk toward the board, stop, then walk back (or push the left stick / W and S).\n\n" +

@@ -35,6 +35,7 @@ namespace FeelTheMath.Core
         private readonly List<WorldButton> _keys = new List<WorldButton>();
         private readonly Func<string, string> _preview;
         private readonly List<char> _typed = new List<char>();
+        private readonly PhoneCloseUp _closeUp;   // only on a phone
         private bool _locked, _disposed, _listening;
         private string _soFar = "";   // the words that came in since it listens
         private Action _then;         // the button that was pressed while it listened
@@ -87,6 +88,7 @@ namespace FeelTheMath.Core
             _keys.Add(AddKey(palette, "Clear", new Vector3(cx + KeyPitchX * 0.75f - 0.005f, y4, -0.01f), 1.5f, Clear)); cx += KeyPitchX * 1.5f;
             _keys.Add(AddKey(palette, "arc", new Vector3(cx + KeyW / 2, y4, -0.01f), 1, () => Insert("arc"))); cx += KeyPitchX;   // arc, then sin(: arcsin(
             _speak = AddKey(palette, "Speak", new Vector3(cx + KeyPitchX - 0.005f, y4, -0.01f), 2, ToggleSpeech); cx += KeyPitchX * 2;
+            _closeUp = PhoneCloseUp.Mark(Root, new Rect(-0.02f, -Height - 0.01f, Width + 0.04f, Height + 0.03f));
             _submit = AddKey(palette, submitLabel, new Vector3(cx + KeyPitchX - 0.005f, y4, -0.01f), 2, Submit);
             _keys.Add(_speak); _keys.Add(_submit);
 
@@ -247,7 +249,7 @@ namespace FeelTheMath.Core
         /// <summary>One line under the answer box; long ones shrink to stay on the pad.</summary>
         private static void SetLine(TextMesh line, string text)
         {
-            line.text = text;
+            line.text = text = Draw.Words(text);
             line.characterSize = (text.Length > 72 ? 0.019f : 0.024f) * 14f / line.fontSize;
         }
 
@@ -275,7 +277,7 @@ namespace FeelTheMath.Core
                 if (kb != null)
                 {
                     if (kb.backspaceKey.wasPressedThisFrame) Backspace();
-                    if (kb.deleteKey.wasPressedThisFrame || kb.escapeKey.wasPressedThisFrame) Clear();
+                    if (kb.deleteKey.wasPressedThisFrame || (kb.escapeKey.wasPressedThisFrame && !PhoneMode.On)) Clear();   // a phone's Back is Escape
                     if (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame) Submit();
                     if (!_textEventsSeen && chars.Count == 0) TypeFromKeys(kb);
                 }
@@ -369,6 +371,7 @@ namespace FeelTheMath.Core
         {
             PlayerInput.TextEntryActive = !_locked && !_disposed && _active == this;
             foreach (var k in _keys) if (k) k.Interactable = !_locked;
+            if (_closeUp) _closeUp.enabled = !_locked;
             if (_locked && _listening) StopSpeech();
         }
 

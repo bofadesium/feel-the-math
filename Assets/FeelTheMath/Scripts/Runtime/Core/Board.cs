@@ -59,7 +59,7 @@ namespace FeelTheMath.Core
 
         /// <summary>One line across the top; a long one gets smaller letters.</summary>
         public string Title { set => Draw.Fit(_title, value, Size.x, 0.05f, 0.03f, maxLines: 1); }
-        public string Readout { set => _readout.text = value; }
+        public string Readout { set => _readout.text = Draw.Words(value); }
 
         /// <summary>A plot occupying a fraction of the board (0..1 coordinates, origin bottom-left).</summary>
         public Plot2D AddPlot(string name, Rect boardFraction, Rect mathDomain)
@@ -135,11 +135,23 @@ namespace FeelTheMath.Core
             if (_label) _label.color = Interactable ? Palette.Text : Palette.Muted;
         }
 
+        /// <summary>The button a ray hits, or null.</summary>
+        internal static WorldButton At(Ray ray) => Physics.Raycast(ray, out var info, 10f) ? info.collider.GetComponent<WorldButton>() : null;
+
+        private static WorldButton _touched;
+
         /// <summary>Hover + press handling for all buttons from one pointer. Returns true if a button took the trigger.</summary>
         public static bool Process(PlayerInput input)
         {
-            WorldButton hit = null;
-            if (Physics.Raycast(input.PointerRay, out var info, 10f)) hit = info.collider.GetComponent<WorldButton>();
+            WorldButton hit;
+            if (input.Phone == null) hit = At(input.ButtonRay);
+            else
+            {
+                // A finger is wider than a ray, and a button lights up only while it is touched.
+                if (input.TriggerDown) { _touched = At(input.ButtonRay); if (_touched == null) _touched = input.Phone.NearButton(); }
+                else if (!input.TriggerHeld) _touched = null;
+                hit = _touched;
+            }
             foreach (var b in All) b.SetHover(b == hit && b.Interactable);
             if (hit != null && hit.Interactable && input.TriggerDown)
             {
@@ -160,6 +172,8 @@ namespace FeelTheMath.Core
         private const float W = 0.95f, H = 1.05f, Margin = 0.05f;
         private const float HeaderTop = H / 2 - 0.097f, BodyTop = H / 2 - 0.2f, BodyBottom = -H / 2 + 0.195f;   // the hint line starts below BodyBottom
         private const float HeaderHeight = 0.042f, BodyHeight = 0.026f;
+        /// <summary>The panel with its frame, metres.</summary>
+        public static readonly Vector2 Outside = new Vector2(W + 0.06f, H + 0.06f);
 
         public InstructionPanel(Transform stage, Vector3 localPos, Vector3 lookFrom, Palette palette, Action onNext, Action onBack)
         {
@@ -189,7 +203,7 @@ namespace FeelTheMath.Core
             _progress.text = progress;
         }
 
-        public string Hint { set => _hint.text = value; }
+        public string Hint { set => _hint.text = Draw.Words(value); }
         public void SetVisible(bool visible) => Root.gameObject.SetActive(visible);
     }
 }

@@ -79,7 +79,7 @@ namespace FeelTheMath.Core
         /// <summary>0 = no tunnel; 1 = strongest (about an 80 degree clear circle in the middle).</summary>
         public void SetTunnel(float strength)
         {
-            strength = Mathf.Clamp01(strength);
+            strength = PhoneMode.On ? 0 : Mathf.Clamp01(strength);   // a phone is a small window already: nothing moves at the edges of your eyes
             _tunnel.SetActive(strength > 0.01f);
             if (strength > 0.01f) SetRings(Mathf.Lerp(ClearWhenOff, ClearWhenFull, strength));
         }
