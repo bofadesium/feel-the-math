@@ -84,8 +84,8 @@ for matching numbers. The data has no times, so forgetting couldn't be checked.
 
 The Calculus 1 model was retrained on learners simulated with the new rates. On 1,500 held-out learners of Quill's with
 the new rates, its error against hidden knowledge is 0.109 against 0.121 for the model before (next-answer AUC 0.705
-against 0.700); on learners with the old rates both are as good (0.099 against 0.098). The other eight courses' models are
-still trained with the old rates.
+against 0.700); on learners with the old rates both are as good (0.099 against 0.098). The other eight courses' models
+were retrained the same way, and their errors fell by 10% to 12% ([table](#every-course-of-story-mode)).
 
 ## Explanations
 
@@ -226,18 +226,19 @@ Each is trained the same way, on that course: `FTM_COURSE=<id>` makes the simula
 story mode (70%, 80% or 90%). In those courses each unit builds on the one before, and no section counts as hands-on. 48,000
 learners take the course and 24,000 study it with Quill (half as many gave every course a slightly worse model, by about
 0.002 AUC and 0.002 error); nobody explains to the class there yet. On held-out learners of Quill's, against Quill's rules for
-the skills the placement didn't ask about:
+the skills the placement didn't ask about. All eight were retrained with the rates set against real answers; "was" is the
+model before, on the same 1,500 learners with the new rates:
 
 | Course | Next-answer AUC, first tries | Error against hidden knowledge | Placement: unasked skills against hidden knowledge |
 | --- | --- | --- | --- |
-| Calculus 2 (`calc2`) | 0.683 | 0.090 | 0.68 (0.35 by the rules) |
-| Pre-calculus (`precalc`) | 0.687 | 0.093 | 0.62 (0.37 by the rules) |
-| Statistics (`stats`) | 0.679 | 0.095 | asks about every skill |
-| Calculus 3 (`calc3`) | 0.681 | 0.088 | asks about every skill |
-| Linear Algebra 1 (`linalg1`) | 0.682 | 0.089 | asks about every skill |
-| Linear Algebra 2 (`linalg2`) | 0.690 | 0.080 | asks about every skill |
-| Differential Equations (`ode`) | 0.694 | 0.081 | asks about every skill |
-| Applied Electromagnetism (`em`) | 0.694 | 0.081 | asks about every skill |
+| Calculus 2 (`calc2`) | 0.714 (was 0.708) | 0.099 (was 0.111) | 0.58 (0.30 by the rules) |
+| Pre-calculus (`precalc`) | 0.709 (was 0.704) | 0.104 (was 0.117) | 0.55 (0.35 by the rules) |
+| Statistics (`stats`) | 0.705 (was 0.700) | 0.101 (was 0.113) | asks about every skill |
+| Calculus 3 (`calc3`) | 0.711 (was 0.707) | 0.097 (was 0.109) | asks about every skill |
+| Linear Algebra 1 (`linalg1`) | 0.714 (was 0.710) | 0.096 (was 0.108) | asks about every skill |
+| Linear Algebra 2 (`linalg2`) | 0.718 (was 0.713) | 0.089 (was 0.101) | asks about every skill |
+| Differential Equations (`ode`) | 0.719 (was 0.715) | 0.089 (was 0.101) | asks about every skill |
+| Applied Electromagnetism (`em`) | 0.719 (was 0.715) | 0.089 (was 0.101) | asks about every skill |
 
 Topics with five lessons get a placement question about every skill, so there the model doesn't place anything. The
 simulation knows only how a course is built (units, lessons, how many questions and of which kind), not what the questions

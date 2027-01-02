@@ -740,3 +740,5 @@ a skill map from 0 to 5, one question at a time, spaced review and a final asses
    reviews again (`TutorSession.ModelPicksReviews`, off). Tests: 736 of 736 without Unity.
 6. On tom's PC: 860 of 860 Unity tests on the commit before, two lessons with Quill in the PICO Emulator, and a 29-second
    1080x1920 demo video.
+7. Retrained the other eight courses' models with the new rates: errors 10% to 12% smaller on the same held-out learners.
+8. Merged main (the phone version) into the branch: 752 of 752 tests without Unity.

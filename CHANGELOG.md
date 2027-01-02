@@ -53,7 +53,8 @@ Newest first.
 - **Checked on real students' answers** (the public ASSISTments 2009 data, 4,027 students): the app's kind of model predicts
   the next answer better than plain knowledge tracing (AUC 0.758 against 0.741) and ties a simpler model that knows each
   question's difficulty (0.761). The simulator's answers said too little about the next one, so three of its rates were set
-  against the real answers and the Calculus 1 model was retrained (error against hidden knowledge 0.109, was 0.121).
+  against the real answers and all nine models were retrained (error against hidden knowledge in Calculus 1 0.109, was 0.121;
+  10% to 12% smaller in the other eight).
 - With those rates, reviews picked by the model (the weakest skill, early when one slips) gave deeper knowledge but fewer
   units passed, so the rules pick the reviews again; `TutorSession.ModelPicksReviews` turns the model's reviews back on.
 - Every course of story mode has a student model of its own now, trained the same way on that course, so Quill reads along in
