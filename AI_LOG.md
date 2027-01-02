@@ -650,6 +650,37 @@ explain a concept to the class."
    recognizer because it is three times as fast on the CPU, and a student now says thank you with the whole idea, in a sentence.
 7. Not tested yet: a headset, a real voice, and any concept other than derivatives with the real server.
 
+## Session — 2026-12-30: a version for Android phones
+
+**Developer prompt:** "Can you make the Feel the Math work on my phone?", then "send an apk version as well".
+
+**What the agent did:**
+
+1. Read this as: the same app on an ordinary Android phone, with fingers and without a headset, as a second APK that leaves the PICO
+   build alone.
+2. Kept the lessons as they are. They read one pointer with a trigger, so the phone gives them one: a finger. A new view splits the
+   screen into the lesson's text and the room, and frames the board and the 3D objects by itself. The 3D grapher got an upright console.
+3. Put the phone's rules (what fingers mean, framing, other words for "trigger" and "B") into plain C# with 16 tests. One of them reads
+   the text in the app's source and fails when a lesson asks a phone for a controller.
+4. Added **Build Phone APK**. It starts no XR loader, builds a temporary copy of the scene without the XR rig, uses its own app id, and
+   puts the project's settings back.
+5. Merged the conversation with the class into it when that reached main. On a phone, the camera goes back to the bubble when a student speaks.
+6. Tests: 698 of 698 pass without Unity. All scripts, the build scripts and the Unity tests were type-checked, some of it against
+   stand-ins for Unity's own code.
+7. Not tested yet: the Unity Editor, the phone build itself, an emulator, and a phone.
+
+**Then, on 2026-12-31, on the developer's PC:**
+
+1. Built the APK with Unity 6000.3.30f1 and ran it as a flat window in the PICO Emulator, because no phone emulator was installed there.
+   Went through the menu, a practice question, the tangent, walking, the ride, the 3D grapher, a walk inside a graph, Teach the
+   class and the first pages of Story mode, with taps, swipes and two-finger gestures sent from the PC.
+2. Found and fixed: after the 3D grapher the left column stayed black, because its camera was destroyed together with the
+   calculator it was showing; the first press of Android's Back did nothing; after a walk the next pages were seen from the side.
+3. Made small print larger on the phone, gave the 3D grapher **Zoom to keys**, hid that button where there are no keys, and
+   reworded the last sentences that asked a phone user to turn round. The build now puts the scene list and the render settings back.
+4. Two review agents read the changes and found three small faults, which are fixed. Five new Unity tests cover the fixes.
+5. Not tested yet: a real phone or a phone emulator, speaking on a phone, the exams, and the doodle board.
+
 ## Session — 2026-12-31: a tutor in story mode
 
 **Developer prompt:** "Incorporate this skill as a story/career mode option", with a file that describes a Socratic tutor: placement,

@@ -51,6 +51,8 @@ namespace FeelTheMath.Lessons.Story
             : _part == Part.Rules ? $"An exam about \"{_topic.Title}\".\n\nRead the rules on the board. When you are ready, press Begin and turn to the class."
             : "The class asks, and you explain. Speak, or type on the lectern.\n\nWhen you don't know something, press I don't know: that is better than guessing for long.";
 
+        public override bool PhonePoints(LessonContext ctx, List<Vector3> points) => _part != Part.Rules && _part != Part.Results && _lectern != null && _lectern.PhonePoints(_bubble, points);
+
         private string Where => $"Story mode  ·  {_topic.Course.Title}";
 
         public override void Enter(LessonContext ctx)
@@ -176,6 +178,7 @@ namespace FeelTheMath.Lessons.Story
             Vector3 speaker = _students == null ? new Vector3(0, 1.8f, 4) : _side.InverseTransformPoint(_ctx.StepRoot.TransformPoint(_students.Asker));
             if (eye.z > speaker.z - 1) eye = new Vector3(0, eye.y, 0);
             _bubble.Show(text, eye, speaker);
+            _ctx.Phone?.Reframe(false);   // away from the keyboard: the question is above it
             TextToSpeech.Say(text, _students == null ? 1 : _students.Voice);
         }
 

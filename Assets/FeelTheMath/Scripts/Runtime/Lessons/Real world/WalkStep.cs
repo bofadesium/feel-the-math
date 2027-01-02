@@ -48,6 +48,16 @@ namespace FeelTheMath.Lessons.RealWorld
             return v == 0 ? Draw.F(0) : v > 0 ? "+" + Draw.F(v) : Draw.F(v);
         }
 
+        public override Thumbstick Thumbstick => Thumbstick.Walk;
+
+        /// <summary>The arrows go along with the learner. The gates don't: they pass by on the way to the board.</summary>
+        public override bool PhonePoints(LessonContext ctx, List<Vector3> points)
+        {
+            if (_ahead == null) return false;
+            foreach (float x in new[] { -0.3f, 0.3f }) points.Add(_ahead.TransformPoint(new Vector3(x, -0.08f, 0)));
+            return true;
+        }
+
         public override void Enter(LessonContext ctx)
         {
             _ctx = ctx;

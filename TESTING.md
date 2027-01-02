@@ -203,7 +203,7 @@ This hasn't been tried on a real headset yet.
 dotnet test "Tools~/MathsTests"
 ```
 
-Expected: 736 tests pass. They cover the math (derivatives, Riemann sums, Simpson's rule, volumes of revolution,
+Expected: 752 tests pass. They cover the math (derivatives, Riemann sums, Simpson's rule, volumes of revolution,
 speed and acceleration from samples, the real-world situations, the slope ride), the 3D graph reader, its surfaces and how you walk and balls roll on them, the answer checker (typed and spoken maths), how the app hands sound to its speech recognizer and unpacks
 its model, the mastery rules, and every question in all three courses. Each typed answer key is checked against its own answer, and over 80 answers in each
 calculus course and 33 in Pre-calculus are verified numerically. The student-model
@@ -211,15 +211,17 @@ tests check that the C# model gives the same numbers as the Python one it was tr
 an estimate and wrong ones lower it, that saved answers rebuild the same estimates, and that smart practice goes for
 your weakest section.
 
-121 more tests need Unity 6000.3.30f1 (**Window > General > Test Runner > EditMode**, which also lists 4 of Sunny
-Backyard, the other game in this repository: 861 in all). They open every step
+128 more tests need Unity 6000.3.30f1 (**Window > General > Test Runner > EditMode**, which also lists 4 of Sunny
+Backyard, the other game in this repository: 884 in all). They open every step
 of every lesson and check that text stays on its panel and clear of other text, that curves face you, and that the
 keypad can type each kind of graph and every answer. Thirteen of them check the lecture hall: that desks and boards stand
 outside the area you can walk in, that the light turns with the room, that writing stands out from the board, that the
 chalk touches the point you aim at, and that kept pages are readable, blank during tests, and slide without running into
 each other. Fifteen more cover the Pre-calculus lessons: the ride, walking on a graph and coming back to where you
 stood, that the signs out there face you, that you can see everything in the emulator's window, which answers count,
-*Squeeze the gap*, *Walk the graph*, the menu's tabs and the text on the board.
+*Squeeze the gap*, *Walk the graph*, the menu's tabs and the text on the board. Seven open the phone version: its text must fit,
+nothing may ask for a trigger or a controller, **Zoom to keys** must show every key, and the left column and the view must be
+back in place after the 3D grapher and after a walk.
 
 ## 11. Story mode
 
@@ -251,3 +253,21 @@ the bench below it.
 | Start again | Press **Start the story over** twice | Credits, grades and passes are as in the beginning. The free courses keep their progress |
 
 Leaving an exam early records nothing. The study clock stands still during exams.
+
+## 12. On an Android phone
+
+Install `FeelTheMath-phone.apk` (see [Build from source](README.md#on-an-android-phone-without-a-headset)) on a phone with Android 10 or
+newer and hold it sideways. It has its own icon beside the PICO app's.
+
+| Try | Do | Expected |
+| --- | --- | --- |
+| Menu | Tap a lesson | It opens: its text on the left, the board on the right |
+| Tangent | Drag the point on the curve with one finger | The tangent and its slope follow the finger |
+| Look around | Pinch, then drag with two fingers; tap **Fit** | The picture zooms and turns; **Fit** shows the whole lesson again |
+| Typing | In a practice question, tap **Zoom to keys** | The keypad fills the picture; a tap types one key |
+| Walking | Open *Walk it*, push the round stick up | You walk toward the board, and your graph is drawn |
+| 3D grapher | Open it from the menu, tap an example, drag the graph | The keypad and your graphs are on the left; the graph turns with your finger |
+| Typing a graph | There, tap **Zoom to keys** | The keys get larger and the graph stays beside them |
+| Riding | *Ride the slope*, then **Back** at the top left | You ride, and **Back** ends the ride |
+| Going back | Android's Back button or gesture in a lesson | One page back, and from the first page to the menu |
+| Leaving | Android's Back button or gesture on the menu | The app closes |

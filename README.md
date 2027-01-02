@@ -315,10 +315,33 @@ In the Editor, run **Feel the Math > Set Up Project** once (makes the scene, mat
 unity build . --target Android --execute-method FeelTheMath.EditorTools.FeelTheMathBuilder.BuildApk --output Builds/FeelTheMath.apk --android-export-type apk
 ```
 
-Math, course, model, speech, ride and graphing tests (701) run without Unity (`dotnet test "Tools~/MathsTests"`) and as Unity EditMode
-tests (`FeelTheMath.Tests.EditMode`). There, 117 more open every screen of every lesson and check the text, the lines, the keypad,
+Math, course, model, speech, ride, graphing and phone tests (752) run without Unity (`dotnet test "Tools~/MathsTests"`) and as Unity EditMode
+tests (`FeelTheMath.Tests.EditMode`). There, 128 more open every screen of every lesson and check the text, the lines, the keypad,
 the lecture hall, the ride, walking on a graph and long speech. To try later units without mastering earlier ones, press
 **Open every unit** on the menu.
+
+### On an Android phone, without a headset
+
+**Feel the Math > Build Phone APK** makes the same lessons for an ordinary phone with Android 10 or newer:
+
+```powershell
+unity build . --target Android --execute-method FeelTheMath.EditorTools.PhoneBuilder.BuildApk --output Builds/FeelTheMath-phone.apk --android-export-type apk
+```
+
+The lesson's text is a column on the left; the board and the 3D objects fill the rest of the screen.
+
+| On the phone | What it does |
+| --- | --- |
+| Tap a button, drag a point or a slider | One finger is the pointer and its trigger |
+| Drag a 3D graph | Turns it |
+| Two fingers | Pinch to zoom, drag to look around; **Fit** goes back to the whole lesson |
+| **Lesson** / **Calculator** | Opens and closes the left column |
+| **Zoom to keys** | Brings the keypad close enough for a thumb, also in the 3D graphing calculator |
+| Round stick, bottom right | Walks, or moves x closer; only in the lessons that need it |
+
+It has its own app id (`com.bofadesium.feelthemath.phone`), so it installs beside the PICO app, and the PICO app is built as before.
+The phone code runs only with `FTM_PHONE`, which only this build sets. Status: all tests pass, and it was
+tried as a flat window in the PICO Emulator; it has not run on a phone yet.
 
 ## How it's built
 
@@ -339,7 +362,9 @@ Assets/FeelTheMath/
                         Graphing/GraphEntry (reads a graph line: surface, curve, space curve or point, with sliders),
                         Graphing/SurfaceMesh (a surface's triangles, cut along the cube where it leaves it),
                         Graphing/SurfaceMotion (walking on a surface, and balls that roll down it).
+                        Phone/ (what fingers mean, how the picture frames a lesson, and the phone's words for the controller's).
   Scripts/Runtime/
+    Phone/            The phone app's screen: the left column, the camera, the flat buttons and the round stick.
     Core/             App shell: lesson runner, module and course catalog, input (controller / mouse / gaze),
                       board, plots, UI.
                         Assessment: AnswerPad (keypad and speech), QuestionView, practice and quiz steps, ExamStep.

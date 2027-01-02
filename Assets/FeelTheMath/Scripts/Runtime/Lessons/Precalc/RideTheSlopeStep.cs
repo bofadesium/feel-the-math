@@ -150,7 +150,7 @@ namespace FeelTheMath.Lessons.Precalc
                 case Stage.Countdown:
                     _comfort.SetFade(1 - _clock / FadeTime);
                     int left = Mathf.CeilToInt(CountdownTime - _clock);
-                    _dash.text = $"slope {Slopes[_ride].name}\n\n{(_watch ? "watch the car and the ball" : _slope == 0 ? "flat track" : "look down to see the track")}\nstarting in {left}\nB stops the ride";
+                    _dash.text = Draw.Words($"slope {Slopes[_ride].name}\n\n{(_watch ? "watch the car and the ball" : _slope == 0 ? "flat track" : "look down to see the track")}\nstarting in {left}\nB stops the ride");
                     if (_clock >= CountdownTime) Next(Stage.Moving);
                     break;
                 case Stage.Moving:
@@ -317,9 +317,15 @@ namespace FeelTheMath.Lessons.Precalc
             Vector3 fromYou = _watch ? new Vector3(-1.9f * side, -0.65f, 0) : new Vector3(0.42f * side, -0.36f, 1f);
             var dash = new GameObject("Dashboard").transform;
             dash.SetParent(_watch ? _world : _car, false);
+            float large = _watch ? 1 : 0.8f;
+            if (PhoneMode.On)   // small print on a small screen: larger, and as much further from the track; lower where you look down steeply
+            {
+                fromYou += _watch ? new Vector3(0, -0.1f, 0) : new Vector3(0.09f * side, -0.06f * Mathf.Abs((float)_slope), 0);
+                large *= 1.42f;
+            }
             dash.localPosition = you + fromYou;
             dash.localRotation = Quaternion.LookRotation(fromYou);
-            if (!_watch) dash.localScale = Vector3.one * 0.8f;
+            dash.localScale = Vector3.one * large;
             Draw.Shape(PrimitiveType.Cube, dash, new Vector3(0, 0, 0.02f), new Vector3(0.62f, 0.32f, 0.02f), p.Unlit(Palette.BoardColor));
             _dash = Draw.Text(dash, "", Vector3.zero, 0.026f, Palette.Text);
 
@@ -359,8 +365,8 @@ namespace FeelTheMath.Lessons.Precalc
         {
             // Riding: stand in the car facing down the track. Watching: stand on the ground beside the track's
             // middle, facing it, so the whole slope and the triangle are in view.
-            if (_watch) _ctx.Input.CarryTo(_world.TransformPoint(new Vector3(WatchFrom * Side, 0, (float)SlopeRide.Run(_slope) / 2)), -_world.right * Side);
-            else _ctx.Input.CarryTo(_car.position, _world.forward);
+            if (_watch) _ctx.Input.CarryTo(_world.TransformPoint(new Vector3(WatchFrom * Side, 0, (float)SlopeRide.Run(_slope) / 2)), -_world.right * Side, lookDown: -4);
+            else _ctx.Input.CarryTo(_car.position, _world.forward, lookDown: 8 + 0.55f * (float)SlopeRide.Angle(_slope) * Mathf.Rad2Deg);   // a steep track runs down past your toes
             _lastCarWorld = _car.position;
         }
 

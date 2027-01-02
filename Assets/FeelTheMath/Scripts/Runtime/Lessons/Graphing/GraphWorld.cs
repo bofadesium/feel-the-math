@@ -20,7 +20,8 @@ namespace FeelTheMath.Lessons.Graphing
         public const float WorldHalf = 6f;
         /// <summary>Walking speed along the ground itself, metres a second: climbing never makes you rise faster.</summary>
         public const float WalkSpeed = 1.0f;
-        private const float FadeTime = 0.35f, HintTime = 9f, BallRadius = 0.14f, PanelWidth = 0.46f, PanelScale = 0.7f;
+        private const float FadeTime = 0.35f, HintTime = 9f, BallRadius = 0.14f, PanelWidth = 0.46f;
+        private static float PanelScale => PhoneMode.On ? 1.05f : 0.7f;   // small print on a small screen
         private const int MaxBalls = 3;
 
         private enum Stage { None, FadeOut, Inside, FadeHome, FadeIn }
@@ -188,7 +189,7 @@ namespace FeelTheMath.Lessons.Graphing
             double fx = _faceX, fy = _faceY;
             if (fx * fx + fy * fy < 1e-9) { fx = gx; fy = gy; }
             if (fx * fx + fy * fy < 1e-9) { fx = 0; fy = 1; }
-            _ctx.Input.CarryTo(_space.ToWorld(_x, _y, H(_x, _y)), _space.Pivot.TransformDirection(new Vector3((float)fx, 0, (float)fy)));
+            _ctx.Input.CarryTo(_space.ToWorld(_x, _y, H(_x, _y)), _space.Pivot.TransformDirection(new Vector3((float)fx, 0, (float)fy)), lookDown: 14);
         }
 
         // ------------------------------------------------------------------ every frame
@@ -279,7 +280,7 @@ namespace FeelTheMath.Lessons.Graphing
             for (int i = -1; i <= 1; i++)
             {
                 var (x, y, _) = _space.ToMath(at + halfWidth * i);
-                if (SurfaceMotion.Walkable(H, x, y, _range)) at.y = Mathf.Max(at.y, _space.ToWorld(x, y, H(x, y)).y + 0.17f);
+                if (SurfaceMotion.Walkable(H, x, y, _range)) at.y = Mathf.Max(at.y, _space.ToWorld(x, y, H(x, y)).y + 0.17f * PanelScale / 0.7f);
             }
             at.y = Mathf.Min(at.y, highest);
             return at;

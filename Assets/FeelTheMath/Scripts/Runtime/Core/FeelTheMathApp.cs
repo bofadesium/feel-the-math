@@ -28,11 +28,15 @@ namespace FeelTheMath.Core
         private Camera _camera;
         private int _seen;
         private float _sinceTurn = 9;   // seconds since the room last turned round
+        private PhoneView _phone;       // null in the headset
+
+        /// <summary>True while the learner stands before the class, with the board behind them.</summary>
+        public static bool FacingClass => Instance != null && Instance._facingClass;
 
         private void Awake()
         {
             Instance = this;
-            Application.targetFrameRate = 72;
+            Application.targetFrameRate = PhoneMode.On ? 60 : 72;
             var cam = Camera.main;
             if (cam == null)
             {
@@ -84,6 +88,7 @@ namespace FeelTheMath.Core
                 Panel = new InstructionPanel(stage, new Vector3(-1.4f, 1.45f, 1.75f), new Vector3(0, 1.6f, 0), palette, TryNext, TryBack),
             };
             _ctx.Pages = SlidingBoards.Build(stage, _ctx.Board, palette, input.transform, stepRoot);
+            if (PhoneMode.On) _ctx.Phone = input.Phone = _phone = PhoneView.Build(_ctx, cam, transform, () => Current);
             foreach (var course in ModuleCatalog.Courses) course.Progress.UnlockAll = EveryUnitOpen;
             Lessons.Story.StoryMode.Progress.UnlockAll = EveryUnitOpen;
         }
@@ -107,6 +112,7 @@ namespace FeelTheMath.Core
             _facingClass = theClass;
             Recenter();
             _sinceTurn = 0;
+            _phone?.Turned(theClass);
         }
 
         private void LateUpdate()
@@ -122,7 +128,7 @@ namespace FeelTheMath.Core
             var head = _ctx.Head;
             var rig = _ctx.Input.Rig;
             float floorY = rig != null ? rig.position.y : 0f;
-            var fwd = Vector3.ProjectOnPlane(head.forward, Vector3.up);
+            var fwd = _phone != null ? _phone.Ahead : Vector3.ProjectOnPlane(head.forward, Vector3.up);
             if (fwd.sqrMagnitude < 1e-4f) fwd = Vector3.forward;
             var turn = Quaternion.LookRotation(_facingClass ? -fwd.normalized : fwd.normalized, Vector3.up);
             var spot = new Vector3(0, 0, _facingClass ? LectureHall.TeacherZ : 0);
@@ -192,6 +198,7 @@ namespace FeelTheMath.Core
             _ctx.Pages.Hidden = false;
             EndStep();
             _module = null; _steps = null; _index = -1;
+            _phone?.Reframe(false);
             PlayerInput.TextEntryActive = false;
             _ctx.Board.ClearContent();
             _ctx.Board.Title = "Feel the Math";
@@ -431,6 +438,20 @@ namespace FeelTheMath.Core
             if (_ctx == null) return;
             Draw.Clear(_ctx.StepRoot);
             FaceClass(false);
+            BackToTheMiddle();
+        }
+
+        /// <summary>
+        /// Who walked in a step on a phone is still standing there, and has no legs to walk back with: the next page would be
+        /// seen from the side. The room comes to them instead. In the headset people choose themselves where they stand.
+        /// </summary>
+        private void BackToTheMiddle()
+        {
+            if (_phone == null) return;
+            var at = _ctx.Stage.InverseTransformPoint(_ctx.Head.position);
+            if (new Vector2(at.x, at.z).magnitude < 0.01f) return;
+            Recenter();
+            _phone.Reframe(true);
         }
 
         private void Update()
@@ -440,7 +461,11 @@ namespace FeelTheMath.Core
             bool canSee = _sinceTurn > 0.4f;   // a second press right after the room turned was meant for what stood there before
             if (canSee) WorldButton.Process(input);
 
-            if (_steps == null || _index < 0) return;
+            if (_steps == null || _index < 0)
+            {
+                if (_phone != null && input.BackDown) Application.Quit();   // Android's Back on the first page leaves an app
+                return;
+            }
             if (canSee && input.NextDown && !input.TriggerConsumed) { TryNext(); return; }
             if (canSee && input.BackDown && !input.TriggerConsumed) { if (Current == null || !Current.OnBackPressed()) TryBack(); return; }
 
