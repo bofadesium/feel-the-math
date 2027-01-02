@@ -252,7 +252,7 @@ namespace FeelTheMath.Tests
                 Set(s, "_chanceBefore", 2.0);
                 Call(Page, "ShowMap");
                 Assert.IsTrue(s.OneSkillWasNotEnough);
-                Assert.IsTrue(Written("Your last answer helped"), topic.Key);
+                Assert.IsTrue(Written("your chance is about the same"), topic.Key);
                 Check($"{topic.Key}, the map when one skill was not enough");
             }
             NoProblems();
