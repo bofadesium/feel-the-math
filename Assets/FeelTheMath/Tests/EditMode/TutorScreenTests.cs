@@ -214,6 +214,53 @@ namespace FeelTheMath.Tests
             NoProblems();
         });
 
+        /// <summary>The two pages on which the student model says most: a 4 it holds back, and the map when one skill more was not enough.</summary>
+        [Test, Timeout(900000)]
+        public void TextStaysInPlaceWhereTheStudentModelSaysMost() => ForgetfulTutor(() =>
+        {
+            BuildRoom();
+            foreach (var topic in AllTopics)
+            {
+                // ForgetfulTutor leaves Calculus 1 without a model, so the session gets a learner of its own here.
+                var json = Resources.Load<TextAsset>(Tutor.ModelResourceFor(topic.Course.Id));
+                var learner = new Learner(new StudentModel(json.text));
+                PlaceWithQuill(topic, false);
+                var s = Session;
+                Set(s, "_model", learner);
+                for (int i = 0; i < topic.Unit.Sections.Count; i++)
+                    foreach (var q in topic.Unit.Sections[i].AllQuestions)
+                    {
+                        s.Next();
+                        SetProperty(s, "Section", i);
+                        SetProperty(s, "Question", q);
+                        SetProperty(s, "Ask", TutorAsk.Review);
+                        SetProperty(s, "LevelBefore", 3);
+                        SetProperty(s, "Credits", 10);
+                        SetProperty(s, "Held", true);
+                        Set(Page, "_heard", q.IsTyped ? "" : "You said: " + q.Choices.OrderByDescending(c => c.Length).First());
+                        Set(Page, "_modelBefore", 0.55);
+                        Set(Page, "_modelAfter", 0.58);
+                        Call(Page, "After", TutorTurn.Right);
+                        Assert.IsTrue(Written("and a 4 takes"), q.Id);
+                        Check($"{q.Id}, a 4 held back");
+                    }
+                foreach (var skill in s.Skills) { SetProperty(skill, "Level", 4); SetProperty(skill, "Missed", 3); }
+                // The longest name is the most text. A chance of 2 before can't rise, and an estimate of 0 can't help but rise.
+                int longest = Enumerable.Range(0, s.Skills.Count).OrderByDescending(i => topic.Unit.Sections[i].Title.Length).First();
+                SetProperty(s, "OnceMore", longest);
+                SetProperty(s, "EstimateBefore", 0.0);
+                Set(s, "_chanceBefore", 2.0);
+                Call(Page, "ShowMap");
+                Assert.IsTrue(s.OneSkillWasNotEnough);
+                Assert.IsTrue(Written("Your last answer helped"), topic.Key);
+                Check($"{topic.Key}, the map when one skill was not enough");
+            }
+            NoProblems();
+        });
+
+        private bool Written(string words) => _ctx.Board.Root.GetComponentsInChildren<TextMesh>().Concat(_ctx.Panel.Root.GetComponentsInChildren<TextMesh>())
+            .Any(t => t.text.Replace("\n", " ").Contains(words));
+
         private static void SetProperty(object o, string name, object value) => o.GetType().GetProperty(name, Hidden).SetValue(o, value);
     }
 }

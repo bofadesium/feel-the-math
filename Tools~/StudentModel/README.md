@@ -205,6 +205,11 @@ makes learners know more at the first final (0.68 against 0.66) with fewer final
 fewer topics are passed, in two sets of learners. A lower bar for the 4 there (50%) halves both the gain and the cost, so the
 app keeps one bar for every course.
 
+One right answer rarely moves the chance to pass much: the final asks about every skill. On 160 held-out learners each of
+Calculus 1, Calculus 2, Linear Algebra 1 and 2, with the chance under 50%, a right review answer left it no higher in whole
+percent in 62 to 84% of cases. The simulated learners' true chance moves as little (0.001 to 0.002 on average, the model's
+0.000 to 0.004), so the estimate isn't wrong, and the app explains it on the map instead of changing the number.
+
 A fast track didn't help either: letting one right answer from memory raise a level where the model is at least 65%, 70%,
 75%, 80%, 85% or 90% sure changed nothing beyond the noise (`ModelPolicy.FAST_AT`, off).
 

@@ -203,7 +203,7 @@ This hasn't been tried on a real headset yet.
 dotnet test "Tools~/MathsTests"
 ```
 
-Expected: 752 tests pass. They cover the math (derivatives, Riemann sums, Simpson's rule, volumes of revolution,
+Expected: 753 tests pass. They cover the math (derivatives, Riemann sums, Simpson's rule, volumes of revolution,
 speed and acceleration from samples, the real-world situations, the slope ride), the 3D graph reader, its surfaces and how you walk and balls roll on them, the answer checker (typed and spoken maths), how the app hands sound to its speech recognizer and unpacks
 its model, the mastery rules, and every question in all three courses. Each typed answer key is checked against its own answer, and over 80 answers in each
 calculus course and 33 in Pre-calculus are verified numerically. The student-model
@@ -211,8 +211,8 @@ tests check that the C# model gives the same numbers as the Python one it was tr
 an estimate and wrong ones lower it, that saved answers rebuild the same estimates, and that smart practice goes for
 your weakest section.
 
-128 more tests need Unity 6000.3.30f1 (**Window > General > Test Runner > EditMode**, which also lists 4 of Sunny
-Backyard, the other game in this repository: 884 in all). They open every step
+129 more tests need Unity 6000.3.30f1 (**Window > General > Test Runner > EditMode**, which also lists 4 of Sunny
+Backyard, the other game in this repository: 886 in all). They open every step
 of every lesson and check that text stays on its panel and clear of other text, that curves face you, and that the
 keypad can type each kind of graph and every answer. Thirteen of them check the lecture hall: that desks and boards stand
 outside the area you can walk in, that the light turns with the room, that writing stands out from the board, that the
@@ -248,7 +248,7 @@ the bench below it.
 | An estimate moves | Answer a question | The page after it ends with "Student model, "...": 48% to 61%." A right answer right after an explanation moves it less |
 | Reviews with the model | After some levels of 3 or more, keep answering | Every fourth question a skill from before, the one that waited longest, as by the rules alone (the model's reviews are off: `TutorSession.ModelPicksReviews`) |
 | A 4 held back | Answer right until a skill would reach 4, with wrong answers to it before (in the lesson or the exams) | "The student model isn't sure yet that you can do it on your own: 57%, and a 4 takes 60%", and one more question before the 4 |
-| Before the final | Bring every skill to the goal | The map gives the model's chance to pass the final. Under 50% there is a **Once more first** button, for the weakest skill |
+| Before the final | Bring every skill to the goal | The map gives the model's chance to pass the final. Under 50% there is a **Once more first** button, for the weakest skill. If a right answer there leaves the chance as it was, the map says what it did raise and why the chance stayed |
 | After 50 minutes | Keep studying, then press **Next** | The doodle board. **Go on >** leads to the page after the one you were on |
 | Start again | Press **Start the story over** twice | Credits, grades and passes are as in the beginning. The free courses keep their progress |
 

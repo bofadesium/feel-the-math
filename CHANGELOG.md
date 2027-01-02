@@ -57,6 +57,7 @@ Newest first.
   10% to 12% smaller in the other eight).
 - With those rates, reviews picked by the model (the weakest skill, early when one slips) gave deeper knowledge but fewer
   units passed, so the rules pick the reviews again; `TutorSession.ModelPicksReviews` turns the model's reviews back on.
+- When a right answer in **Once more first** doesn't raise the chance to pass, the map now says what it did raise and why.
 - Every course of story mode has a student model of its own now, trained the same way on that course, so Quill reads along in
   all nine. The course map's pass chances and **Smart practice** now appear for every course that has a model, too.
 

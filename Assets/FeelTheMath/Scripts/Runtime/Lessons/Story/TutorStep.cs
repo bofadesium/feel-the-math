@@ -172,7 +172,8 @@ namespace FeelTheMath.Lessons.Story
                 : $"Next: {NameOf(Record.Focus)}. Or press another skill.";
             int again = ready ? _session.BeforeTheFinal : -1;
             if (ready && _session.UsesModel)
-                next += $" The student model gives you {Percent(_session.FinalChance)}" + (again >= 0 ? $", and would look at \"{NameOf(again)}\" once more first." : ".");
+                next += $" The student model gives you {Percent(_session.FinalChance)}" + (again >= 0 ? $", and would look at \"{NameOf(again)}\" once more first." : ".") +
+                        (_session.OneSkillWasNotEnough ? $" Your last answer helped: \"{NameOf(_session.OnceMore)}\" went from {Percent(_session.EstimateBefore)} to {Percent(_session.Estimate(_session.OnceMore))}. But the final asks about every skill, so one of them moves your chance only a little." : "");
             Write(next, Left + 0.62f, -0.43f, 0.95f, 0.028f, Palette.Text, maxTall: 0.2f, smallest: 0.022f);
             _goOn = ready ? Final : teach ? (Action)Teach : NextQuestion;
             Button(ready ? "Final questions" : teach ? "To the class" : "Go on", 0.55f, -0.52f, 0.55f, _goOn, 0.14f).Ready = true;

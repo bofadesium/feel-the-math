@@ -85,6 +85,7 @@ namespace FeelTheMath.Learning.Story
         private Question _main;      // the question that a step back leads away from
         private TutorAsk _mainAsk;
         private int _wrong, _count, _explainedAt = -10, _explained = -1, _reviewFirst = -1, _lastReview = -100;
+        private double _chanceBefore;
         private bool _retest, _excused;   // excused: the learner asked for the answer
         private bool _again;              // another try at a question, after the simpler one
 
@@ -148,7 +149,24 @@ namespace FeelTheMath.Learning.Story
         public int BeforeTheFinal => _model == null || FinalChance >= FinalBelow ? -1 : Enumerable.Range(0, Skills.Count).OrderBy(Estimate).First();
 
         /// <summary>The next question is about this skill, as a review (before the final).</summary>
-        public void ReviewFirst(int skill) { _reviewFirst = skill; _retest = false; }
+        public void ReviewFirst(int skill)
+        {
+            _reviewFirst = skill;
+            _retest = false;
+            OnceMore = _model == null ? -1 : skill;
+            if (_model != null) (EstimateBefore, _chanceBefore) = (Estimate(skill), FinalChance);
+        }
+
+        /// <summary>The skill that came once more before the final (<see cref="ReviewFirst"/>), until the question after it. Else -1.</summary>
+        public int OnceMore { get; private set; } = -1;
+        /// <summary>The estimate of <see cref="OnceMore"/> before that question.</summary>
+        public double EstimateBefore { get; private set; }
+        /// <summary>
+        /// That question helped its skill, but the chance to pass, in whole percent, is no higher. One skill of many moves it
+        /// little, and the other estimates move a bit with every answer, so this is common and the learner should hear why.
+        /// </summary>
+        public bool OneSkillWasNotEnough => OnceMore >= 0 && Whole(Estimate(OnceMore)) > Whole(EstimateBefore) && Whole(FinalChance) <= Whole(_chanceBefore);
+        private static double Whole(double p) => Math.Round(100 * p);
 
         // ---------------------------------------------------------------- what is being asked
 
@@ -258,6 +276,7 @@ namespace FeelTheMath.Learning.Story
             _excused = _again = Held = ReviewByModel = EarlyReview = false;
             Hint = null;
             _main = null;
+            if (_reviewFirst < 0) OnceMore = -1;
             var before = Question;
             if (_retest) { _retest = false; Ask = TutorAsk.Retest; }   // the same skill, from another side
             else
