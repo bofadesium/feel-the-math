@@ -106,10 +106,32 @@ namespace FeelTheMath.Learning.Story
                 concepts.AddRange(model.Concepts.Where(c => c.SkillKey.StartsWith(topic.Key + ".", StringComparison.Ordinal)).Select(c => new TrainedPrompt(model, c)));
             var prompts = new List<OralPrompt> { Fresh(concepts, p => p.Id).First() };
             foreach (var t in Fresh(topic.Talk.Terms, t => TermId(topic, t) + ".say").Take(2))
-                prompts.Add(new OralPrompt(OralKind.Term, t.AsQuestion, t.Ideas.ToArray()) { Id = TermId(topic, t) + ".say" });
+                prompts.Add(AsPrompt(topic, t));
             prompts.Add(Fresh(topic.Talk.Prompts.Where(p => p.Kind == OralKind.Application), p => p.Id).First());
             foreach (var p in prompts) Remember(p.Id);
             return new OralExam(prompts);
+        }
+
+        internal static OralPrompt AsPrompt(StoryTopic topic, Term t) => new OralPrompt(OralKind.Term, t.AsQuestion, t.Ideas.ToArray()) { Id = TermId(topic, t) + ".say" };
+
+        // ---------------------------------------------------------------- the tutor
+
+        /// <summary>One question about a section, from its practice and its pool, one that was asked least often.</summary>
+        /// <param name="typed">Typed or multiple choice; the other kind comes when the section has none of it.</param>
+        /// <param name="not">A question that must not come again right away.</param>
+        public Question DrawFor(StoryTopic topic, int section, bool typed, Question not = null)
+        {
+            var q = Fresh(topic.Unit.Sections[section].AllQuestions.Where(x => x != not), x => x.Id).OrderBy(x => x.IsTyped != typed).First();
+            Remember(q.Id);
+            return q;
+        }
+
+        /// <summary>A question that takes the whole topic together.</summary>
+        public Question DrawWhole(StoryTopic topic)
+        {
+            var q = Fresh(topic.Unit.ExamPool, x => x.Id).First();
+            Remember(q.Id);
+            return q;
         }
     }
 }

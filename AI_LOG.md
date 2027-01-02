@@ -680,3 +680,65 @@ explain a concept to the class."
    reworded the last sentences that asked a phone user to turn round. The build now puts the scene list and the render settings back.
 4. Two review agents read the changes and found three small faults, which are fixed. Five new Unity tests cover the fixes.
 5. Not tested yet: a real phone or a phone emulator, speaking on a phone, the exams, and the doodle board.
+
+## Session — 2026-12-31: a tutor in story mode
+
+**Developer prompt:** "Incorporate this skill as a story/career mode option", with a file that describes a Socratic tutor: placement,
+a skill map from 0 to 5, one question at a time, spaced review and a final assessment.
+
+**What the agent did:**
+
+1. Read the file as a description of a game mode, and built it into every topic of story mode as **Learn with Quill**.
+2. The skills are the lessons of a topic, and the questions are the ones the app already has, so it works offline and without a
+   language model. What a tutor would make up on the spot became rules: a simpler question from the same lesson, the explanation with
+   gaps, another answer held against the learner's.
+3. Every wrong pick is doubted, so about half of the right ones are, too. Otherwise the doubt would give the answer away.
+4. Chose, for each of the 295 skills, the word or question that the learner explains to the class for a 5.
+5. Tests: 701 of 701 pass without Unity, and 826 of 826 in Unity, 23 of them new. One opens every page of the tutor with every question.
+6. Played one topic in the PICO Emulator, from the first question to the final. Not tested yet: a headset, and the class part with a
+   real voice.
+
+## Session — 2027-01-01: the student model learns from Quill
+
+**Developer prompt:** "train the knowledge-tracing model and incorporate the skill into it too", and later "do not stop until i say stop".
+
+**What the agent did:**
+
+1. Read the tutor skill again as a description of evidence: a placement, narrower questions, hints, reviews without warning, and
+   levels that need answers from memory. Until then the student model heard only Quill's first tries, as smart practice.
+2. Gave the model eight new kinds of answer, one for each of those moments, and had the app send every answer with its kind.
+3. Ported Quill's rules to Python line by line and checked the port against the app's own tutor tests, then simulated 24,000
+   learners who study Calculus 1 with Quill. Right after an explanation a learner can often repeat it without knowing it; the
+   simulation has that, because it is what makes a right answer there worth less.
+4. torch could not be installed in the cloud machine, so it wrote the trainer again with JAX, and trained on 120,000 learners.
+5. The first round trusted a right answer right after an explanation too much, and three new tests caught it. The second round
+   gave each kind of answer its own weight in the counts and a loss on the skill being asked; it is closer to what learners know
+   after every kind of answer than the model before, and all 710 tests pass.
+6. Had Quill read the model in Calculus 1: where unasked skills start, which skill a review takes, whether a 4 is earned yet, and the
+   chance of passing the final.
+7. Tried three more ideas and kept one: a 4 that the model doubts waits for one more question, not two, because every extra
+   question made some simulated learners give up. A fast track for strong learners and a model twice as wide didn't pay.
+8. Made the simulators, the trainer and the app work for any course of story mode, and trained a model for each of the other
+   eight courses, so Quill reads along in all nine. Tests: 734 of 734 pass without Unity. Not tried yet: Unity's own test run,
+   the emulator and a headset.
+
+## Session — 2027-01-01: the student model against real students' answers
+
+**Prompt:** the coordinator's suggestion, under "do not stop until i say stop": check the model on real student answers.
+
+**What the agent did:**
+
+1. Took the public ASSISTments 2009-2010 skill builder data (4,027 students, 282,927 answers), whose terms allow analysis but
+   not passing it on, so it stays out of the repository (`real_data.py` takes its path).
+2. Compared the app's kind of model with five baselines over 5 folds of held-out students: it beats plain knowledge tracing
+   (AUC 0.758 against 0.741) and ties performance factors analysis with question difficulty (0.761).
+3. Fitted the same statistics to the simulator and found its answers said too little about the next one; set three rates
+   against the real answers (wider per-skill gaps, rarer slips, less learning from the feedback after a wrong answer).
+4. Simulated Calculus 1 again and retrained its model: error against hidden knowledge 0.109, was 0.121, on the new learners,
+   and as good as before on the old ones.
+5. With the new learners, the model's reviews cost about 8% of units passed for deeper knowledge, so the rules pick the
+   reviews again (`TutorSession.ModelPicksReviews`, off). Tests: 736 of 736 without Unity.
+6. On tom's PC: 860 of 860 Unity tests on the commit before, two lessons with Quill in the PICO Emulator, and a 29-second
+   1080x1920 demo video.
+7. Retrained the other eight courses' models with the new rates: errors 10% to 12% smaller on the same held-out learners.
+8. Merged main (the phone version) into the branch: 752 of 752 tests without Unity.

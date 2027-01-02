@@ -1,0 +1,1936 @@
+{
+  "id": "calc2",
+  "title": "Calculus 2",
+  "grade": 80,
+  "units": [
+    {
+      "number": 1,
+      "title": "Integrals review",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "calc2.u1.s0",
+          "title": "Accumulation and Riemann sums",
+          "practice": [
+            {
+              "id": "calc2.u1.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A tank fills at r(t) litres per minute, with r(0) = 1, r(3) = 5 and r(6) = 6. Use a left Riemann sum with the two intervals shown to estimate the water added from t = 0 to t = 6."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u1.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "r(0) = 2, r(2) = 4 and r(4) = 7 (litres per minute). Estimate the litres added from t = 0 to t = 4 with a trapezoidal sum over the two intervals."
+            },
+            {
+              "id": "calc2.u1.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the right Riemann sum of f(x) = 1/x on [1, 3] with 2 equal rectangles."
+            },
+            {
+              "id": "calc2.u1.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the midpoint sum of f(x) = sqrt(x) on [0, 8] with 2 equal rectangles."
+            },
+            {
+              "id": "calc2.u1.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "f is increasing and concave up on [a, b]. Its trapezoidal sum is..."
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "calc2.u1.s1",
+          "title": "Sigma notation and the definite integral",
+          "practice": [
+            {
+              "id": "calc2.u1.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Evaluate the sum from k = 0 to 3 of 2^k."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u1.s1.q0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which integral equals lim n-\u003Einf of the sum from i = 1 to n of sqrt(2 \u002B 3i/n) * (3/n)?"
+            },
+            {
+              "id": "calc2.u1.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the right Riemann sum of f(x) = x^2 on [0, 1] with n = 4."
+            },
+            {
+              "id": "calc2.u1.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Evaluate the sum from i = 1 to 5 of (i^2 - i)."
+            },
+            {
+              "id": "calc2.u1.s1.q3",
+              "typed": true,
+              "choices": 0,
+              "prompt": "lim n-\u003Einf of the sum from i = 1 to n of (2i/n)(2/n) is a definite integral. What is its value?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "calc2.u1.s2",
+          "title": "The fundamental theorem and accumulation functions",
+          "practice": [
+            {
+              "id": "calc2.u1.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "F(x) = integral from 2 to x of (t^3 - t) dt. Find F\u0027(x)."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u1.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find d/dx of the integral from 0 to sin(x) of t^2 dt."
+            },
+            {
+              "id": "calc2.u1.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find d/dx of the integral from x to 5 of e^(2t) dt."
+            },
+            {
+              "id": "calc2.u1.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "g(x) = integral from 0 to x of (t - 3) dt. At what x does g have a relative minimum?"
+            },
+            {
+              "id": "calc2.u1.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "g(x) = integral from 0 to x of f(t) dt. Where is g concave up?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "calc2.u1.s3",
+          "title": "Properties of definite integrals",
+          "practice": [
+            {
+              "id": "calc2.u1.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "integral from 0 to 6 of f(x) dx = 10 and integral from 0 to 4 of f(x) dx = 7. Find integral from 4 to 6 of f(x) dx."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u1.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "integral from 1 to 3 of f(x) dx = 4 and integral from 1 to 3 of g(x) dx = -1. Find integral from 1 to 3 of (2f(x) - 3g(x)) dx."
+            },
+            {
+              "id": "calc2.u1.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Use geometry: integral from 0 to 4 of (4 - x) dx."
+            },
+            {
+              "id": "calc2.u1.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Use geometry: integral from -3 to 3 of |x| dx."
+            },
+            {
+              "id": "calc2.u1.s3.q3",
+              "typed": true,
+              "choices": 0,
+              "prompt": "integral from 3 to 3 of e^(x^2) dx"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "calc2.u1.s4",
+          "title": "Antiderivatives of common functions",
+          "practice": [
+            {
+              "id": "calc2.u1.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the indefinite integral of (4x^3 - 6x \u002B 2) dx."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u1.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the indefinite integral of (1/x \u002B sec(x)^2) dx."
+            },
+            {
+              "id": "calc2.u1.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the indefinite integral of 3/sqrt(x) dx."
+            },
+            {
+              "id": "calc2.u1.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the indefinite integral of (2e^x - 5sin(x)) dx."
+            },
+            {
+              "id": "calc2.u1.s4.q3",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the indefinite integral of 1/(1 \u002B x^2) dx."
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "key": "calc2.u1.s5",
+          "title": "Definite integrals of common functions",
+          "practice": [
+            {
+              "id": "calc2.u1.s5.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "integral from 1 to 4 of 3sqrt(x) dx"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u1.s5.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "integral from 0 to pi/4 of sec(x)^2 dx"
+            },
+            {
+              "id": "calc2.u1.s5.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "integral from 0 to ln(2) of e^x dx"
+            },
+            {
+              "id": "calc2.u1.s5.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "integral from 1 to 2 of 1/x^2 dx"
+            },
+            {
+              "id": "calc2.u1.s5.q3",
+              "typed": true,
+              "choices": 0,
+              "prompt": "integral from -1 to 1 of (x^3 \u002B 2) dx"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "calc2.u1.exam",
+        "questions": [
+          {
+            "id": "calc2.u1.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "integral from 0 to 3 of (x^2 - 2x) dx"
+          },
+          {
+            "id": "calc2.u1.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Find d/dx of the integral from 1 to x^3 of ln(t) dt."
+          },
+          {
+            "id": "calc2.u1.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Find the indefinite integral of (x^2 \u002B 1/x^2) dx."
+          },
+          {
+            "id": "calc2.u1.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Find the left Riemann sum of f(x) = 2^x on [0, 3] with 3 equal rectangles."
+          },
+          {
+            "id": "calc2.u1.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "integral from 0 to 8 of f(x) dx = 12 and integral from 5 to 8 of f(x) dx = 9. Find integral from 0 to 5 of f(x) dx."
+          },
+          {
+            "id": "calc2.u1.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "integral from 0 to pi/3 of sin(x) dx"
+          }
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "title": "Integration techniques",
+      "quizAfter": [
+        1,
+        3,
+        5
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "calc2.u2.s0",
+          "title": "u-substitution",
+          "practice": [
+            {
+              "id": "calc2.u2.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the indefinite integral of 3x^2 (x^3 \u002B 5)^4 dx."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u2.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the indefinite integral of cos(x)/sin(x) dx."
+            },
+            {
+              "id": "calc2.u2.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the indefinite integral of x e^(-x^2) dx."
+            },
+            {
+              "id": "calc2.u2.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "integral from 0 to 2 of x/(x^2 \u002B 1) dx"
+            },
+            {
+              "id": "calc2.u2.s0.q3",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the indefinite integral of ln(x)/x dx."
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "calc2.u2.s1",
+          "title": "Long division and completing the square",
+          "practice": [
+            {
+              "id": "calc2.u2.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the indefinite integral of (x \u002B 5)/(x \u002B 2) dx."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u2.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the indefinite integral of 1/(x^2 \u002B 4x \u002B 5) dx."
+            },
+            {
+              "id": "calc2.u2.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the indefinite integral of 1/(x^2 - 4x \u002B 13) dx."
+            },
+            {
+              "id": "calc2.u2.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the indefinite integral of (x^2 \u002B 1)/(x - 1) dx."
+            },
+            {
+              "id": "calc2.u2.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "To integrate 1/(x^2 \u002B 6x \u002B 10), the first step is to..."
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "calc2.u2.s2",
+          "title": "Trigonometric identities",
+          "practice": [
+            {
+              "id": "calc2.u2.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the indefinite integral of cos(x)^2 dx."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u2.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the indefinite integral of tan(x)^2 dx."
+            },
+            {
+              "id": "calc2.u2.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the indefinite integral of sin(x)^3 dx."
+            },
+            {
+              "id": "calc2.u2.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "integral from 0 to pi of sin(x)^2 dx"
+            },
+            {
+              "id": "calc2.u2.s2.q3",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the indefinite integral of sin(x)cos(x) dx."
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "calc2.u2.s3",
+          "title": "Trigonometric substitution",
+          "practice": [
+            {
+              "id": "calc2.u2.s3.p0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which substitution suits the integral of sqrt(9 - x^2) dx?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u2.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the indefinite integral of 1/sqrt(9 - x^2) dx."
+            },
+            {
+              "id": "calc2.u2.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the indefinite integral of 1/(x^2 \u002B 25) dx."
+            },
+            {
+              "id": "calc2.u2.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "integral from 0 to 1 of 1/sqrt(4 - x^2) dx"
+            },
+            {
+              "id": "calc2.u2.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "With x = 2tan(theta), sqrt(4 \u002B x^2) becomes..."
+            },
+            {
+              "id": "calc2.u2.s3.q4",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Use x = sin(theta) to evaluate the integral from 0 to 1 of sqrt(1 - x^2) dx."
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "calc2.u2.s4",
+          "title": "Integration by parts",
+          "practice": [
+            {
+              "id": "calc2.u2.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the indefinite integral of x cos(x) dx."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u2.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the indefinite integral of ln(x) dx."
+            },
+            {
+              "id": "calc2.u2.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the indefinite integral of x e^(2x) dx."
+            },
+            {
+              "id": "calc2.u2.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "integral from 0 to 1 of x e^x dx"
+            },
+            {
+              "id": "calc2.u2.s4.q3",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the indefinite integral of x^2 e^x dx."
+            },
+            {
+              "id": "calc2.u2.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "For the integral of x ln(x) dx, the best choice of u is..."
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "key": "calc2.u2.s5",
+          "title": "Partial fractions",
+          "practice": [
+            {
+              "id": "calc2.u2.s5.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the indefinite integral of 1/(x(x \u002B 1)) dx."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u2.s5.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the indefinite integral of 3/((x - 1)(x \u002B 2)) dx."
+            },
+            {
+              "id": "calc2.u2.s5.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the indefinite integral of (5x - 1)/((x \u002B 1)(x - 2)) dx."
+            },
+            {
+              "id": "calc2.u2.s5.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "integral from 2 to 3 of 1/(x^2 - 1) dx"
+            },
+            {
+              "id": "calc2.u2.s5.q3",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Write 4/(x^2 - 4) as A/(x - 2) \u002B B/(x \u002B 2). What is A?"
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "key": "calc2.u2.s6",
+          "title": "Improper integrals",
+          "practice": [
+            {
+              "id": "calc2.u2.s6.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "integral from 1 to inf of 1/x^3 dx"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u2.s6.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "integral from 1 to inf of 1/sqrt(x) dx. Type the value, or inf if it grows without bound."
+            },
+            {
+              "id": "calc2.u2.s6.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "integral from 0 to inf of e^(-2x) dx"
+            },
+            {
+              "id": "calc2.u2.s6.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "integral from 0 to 1 of 1/sqrt(x) dx"
+            },
+            {
+              "id": "calc2.u2.s6.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "For which p does the integral from 1 to inf of 1/x^p dx converge?"
+            },
+            {
+              "id": "calc2.u2.s6.q4",
+              "typed": true,
+              "choices": 0,
+              "prompt": "integral from 0 to inf of 1/(1 \u002B x^2) dx"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "calc2.u2.exam",
+        "questions": [
+          {
+            "id": "calc2.u2.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Find the indefinite integral of x sin(x) dx."
+          },
+          {
+            "id": "calc2.u2.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Find the indefinite integral of 2x/(x^2 \u002B 9) dx."
+          },
+          {
+            "id": "calc2.u2.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Find the indefinite integral of 2/(x^2 - 1) dx."
+          },
+          {
+            "id": "calc2.u2.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "integral from 1 to e of ln(x) dx"
+          },
+          {
+            "id": "calc2.u2.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "integral from 2 to inf of 1/x^2 dx"
+          },
+          {
+            "id": "calc2.u2.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "integral from 0 to pi/2 of cos(x)^2 dx"
+          }
+        ]
+      }
+    },
+    {
+      "number": 3,
+      "title": "Differential equations",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "calc2.u3.s0",
+          "title": "Differential equations and their solutions",
+          "practice": [
+            {
+              "id": "calc2.u3.s0.p0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which function solves dy/dx = -y?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u3.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y = e^(kx) solves y\u0027 = 5y. What is k?"
+            },
+            {
+              "id": "calc2.u3.s0.q1",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Does y = sin(2x) solve y\u0027\u0027 = -4y?"
+            },
+            {
+              "id": "calc2.u3.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y = x^2 \u002B C solves dy/dx = 2x and passes through (1, 4). What is C?"
+            },
+            {
+              "id": "calc2.u3.s0.q3",
+              "typed": true,
+              "choices": 0,
+              "prompt": "For which r \u003E 0 does y = e^(rx) solve y\u0027\u0027 - 9y = 0?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "calc2.u3.s1",
+          "title": "Slope fields",
+          "practice": [
+            {
+              "id": "calc2.u3.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What slope is drawn at the point (1, 3) in the slope field for dy/dx = x \u002B y?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u3.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What slope is drawn at the point (2, -1) in the slope field for dy/dx = xy?"
+            },
+            {
+              "id": "calc2.u3.s1.q1",
+              "typed": false,
+              "choices": 4,
+              "prompt": "In a slope field, the dashes in each vertical column are all parallel: the slope changes only from left to right. Which equation fits?"
+            },
+            {
+              "id": "calc2.u3.s1.q2",
+              "typed": false,
+              "choices": 4,
+              "prompt": "For dy/dx = y(3 - y), what does the solution that starts at y = 1 do?"
+            },
+            {
+              "id": "calc2.u3.s1.q3",
+              "typed": true,
+              "choices": 0,
+              "prompt": "dy/dx = 2y - 6 has one constant solution y = c. What is c?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "calc2.u3.s2",
+          "title": "Euler\u0027s method",
+          "practice": [
+            {
+              "id": "calc2.u3.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "dy/dx = x \u002B y with y(0) = 1. Use one Euler step of size 0.1 to estimate y(0.1)."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u3.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "dy/dx = 2x with y(1) = 3. Use two Euler steps of size 0.5 to estimate y(2)."
+            },
+            {
+              "id": "calc2.u3.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "dy/dx = y with y(0) = 2. Use two Euler steps of size 0.5 to estimate y(1)."
+            },
+            {
+              "id": "calc2.u3.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "dy/dx = x - y with y(0) = 0. Use two Euler steps of size 1 to estimate y(2)."
+            },
+            {
+              "id": "calc2.u3.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The solution curve is concave up. Euler\u0027s method estimates of it..."
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "calc2.u3.s3",
+          "title": "Separation of variables",
+          "practice": [
+            {
+              "id": "calc2.u3.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Solve dy/dx = 3x^2 with y(0) = 5. Find y."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u3.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Solve dy/dx = 2y with y(0) = 3. Find y."
+            },
+            {
+              "id": "calc2.u3.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Solve dy/dx = xy with y(0) = 1. Find y."
+            },
+            {
+              "id": "calc2.u3.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Solve dy/dx = x/y with y(0) = 3 and y \u003E 0. Find y."
+            },
+            {
+              "id": "calc2.u3.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Separating the variables in dy/dx = y cos(x) gives..."
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "calc2.u3.s4",
+          "title": "Exponential models",
+          "practice": [
+            {
+              "id": "calc2.u3.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "dP/dt = 0.2P and P(0) = 100. Find P(10)."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u3.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A population grows by dP/dt = kP and doubles every 5 years. Find k."
+            },
+            {
+              "id": "calc2.u3.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A substance has a half-life of 10 years. Starting from 80 g, how many grams are left after 30 years?"
+            },
+            {
+              "id": "calc2.u3.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027 = ky, y(0) = 4 and y(1) = 12. Find y(2)."
+            },
+            {
+              "id": "calc2.u3.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Newton\u0027s law of cooling, dT/dt = -k(T - 20) with k \u003E 0, says..."
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "key": "calc2.u3.s5",
+          "title": "Logistic models",
+          "practice": [
+            {
+              "id": "calc2.u3.s5.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "dP/dt = 0.3P(1 - P/600). What is the carrying capacity?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u3.s5.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "dP/dt = 0.3P(1 - P/600). At what population is P growing fastest?"
+            },
+            {
+              "id": "calc2.u3.s5.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "dP/dt = 2P(1 - P/50) and P(0) = 10. Find lim t-\u003Einf of P(t)."
+            },
+            {
+              "id": "calc2.u3.s5.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "dP/dt = 0.01P(200 - P). How fast is P growing when P = 100?"
+            },
+            {
+              "id": "calc2.u3.s5.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A logistic population starts above its carrying capacity. Over time it..."
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "calc2.u3.exam",
+        "questions": [
+          {
+            "id": "calc2.u3.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "dy/dx = x \u002B 2y with y(0) = 1. Use two Euler steps of size 0.5 to estimate y(1)."
+          },
+          {
+            "id": "calc2.u3.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Solve dy/dx = 4y with y(0) = 2. Find y."
+          },
+          {
+            "id": "calc2.u3.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A population follows dP/dt = 0.04P(1 - P/2500). What is its carrying capacity?"
+          },
+          {
+            "id": "calc2.u3.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A sample decays exponentially with a half-life of 6 hours. What fraction of it remains after 18 hours?"
+          },
+          {
+            "id": "calc2.u3.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Solve dy/dx = 6x^2 with y(1) = 0. Find y."
+          },
+          {
+            "id": "calc2.u3.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "What slope is drawn at (3, 2) in the slope field for dy/dx = x^2 - y^2?"
+          }
+        ]
+      }
+    },
+    {
+      "number": 4,
+      "title": "Applications of integrals",
+      "quizAfter": [
+        2,
+        4,
+        6
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "calc2.u4.s0",
+          "title": "Average value of a function",
+          "practice": [
+            {
+              "id": "calc2.u4.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the average value of f(x) = 2x \u002B 1 on [1, 5]."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u4.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the average value of sin(x) on [0, pi]."
+            },
+            {
+              "id": "calc2.u4.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the average value of f(x) = 1/x on [1, e]."
+            },
+            {
+              "id": "calc2.u4.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the average value of f(x) = x^3 on [0, 2]."
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "calc2.u4.s1",
+          "title": "Straight-line motion",
+          "practice": [
+            {
+              "id": "calc2.u4.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "v(t) = 3t^2 m/s. How far does the particle move from t = 0 to t = 2, in metres?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u4.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "v(t) = t - 2 m/s on [0, 4]. Find the displacement."
+            },
+            {
+              "id": "calc2.u4.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "v(t) = t - 2 m/s on [0, 4]. Find the total distance travelled."
+            },
+            {
+              "id": "calc2.u4.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "a(t) = 6t, v(0) = 1 and x(0) = 0. Find x(2)."
+            },
+            {
+              "id": "calc2.u4.s1.q3",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A particle starts at x(0) = 5 and moves with v(t) = cos(t). Find x(pi/2)."
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "calc2.u4.s2",
+          "title": "Accumulation in context",
+          "practice": [
+            {
+              "id": "calc2.u4.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Water flows into a tank at r(t) = 4t litres per minute. The tank holds 10 L at t = 0. How many litres are in it at t = 3?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u4.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "People enter a store at 30 per hour and leave at 10t per hour, for 0 \u003C= t \u003C= 4 hours. Find the net change in the number of people inside."
+            },
+            {
+              "id": "calc2.u4.s2.q1",
+              "typed": false,
+              "choices": 4,
+              "prompt": "R(t) is the rate oil leaks from a tank, in gallons per hour. What does the integral from 2 to 5 of R(t) dt mean?"
+            },
+            {
+              "id": "calc2.u4.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A 3 m rod has density 6x^2 kg per metre at x metres from one end. Find its mass, in kg."
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "calc2.u4.s3",
+          "title": "Area between curves",
+          "practice": [
+            {
+              "id": "calc2.u4.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the area between y = 2x and y = x^2."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u4.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the area between y = 4 - x^2 and the x-axis."
+            },
+            {
+              "id": "calc2.u4.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the area between x = y^2 and x = y \u002B 2, using horizontal strips."
+            },
+            {
+              "id": "calc2.u4.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the total area enclosed by y = x^3 and y = x."
+            },
+            {
+              "id": "calc2.u4.s3.q3",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the area between y = e^x and y = 1 from x = 0 to x = 1."
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "calc2.u4.s4",
+          "title": "Volume with cross sections",
+          "practice": [
+            {
+              "id": "calc2.u4.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The base of a solid is the region under y = sqrt(x) on [0, 4]. Cross sections perpendicular to the x-axis are squares. Find the volume."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u4.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The base is the region under y = x on [0, 2]. Cross sections perpendicular to the x-axis are semicircles with their diameters in the base. Find the volume."
+            },
+            {
+              "id": "calc2.u4.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The base is the region under y = sqrt(x) on [0, 4]. Cross sections perpendicular to the x-axis are equilateral triangles. Find the volume."
+            },
+            {
+              "id": "calc2.u4.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The base is the region between y = 1 - x^2 and the x-axis. Cross sections perpendicular to the x-axis are squares. Find the volume."
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "key": "calc2.u4.s5",
+          "title": "The disc method",
+          "practice": [
+            {
+              "id": "calc2.u4.s5.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Revolve y = x^2, 0 \u003C= x \u003C= 1, around the x-axis. Find the volume."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u4.s5.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Revolve y = sqrt(x), 0 \u003C= x \u003C= 9, around the x-axis. Find the volume."
+            },
+            {
+              "id": "calc2.u4.s5.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The region bounded by y = x^2, the y-axis and y = 4 (x \u003E= 0) is revolved around the y-axis. Find the volume."
+            },
+            {
+              "id": "calc2.u4.s5.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The region between y = x^2 and y = 1 is revolved around the line y = 1. Find the volume."
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "key": "calc2.u4.s6",
+          "title": "The washer method",
+          "practice": [
+            {
+              "id": "calc2.u4.s6.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The region between y = sqrt(x) and y = x is revolved around the x-axis. Find the volume."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u4.s6.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The region between y = x and y = x^2 is revolved around the line y = -1. Find the volume."
+            },
+            {
+              "id": "calc2.u4.s6.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The region between y = 2 and y = x^2 \u002B 1 is revolved around the x-axis. Find the volume."
+            },
+            {
+              "id": "calc2.u4.s6.q2",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A washer has outer radius R and inner radius r. Its area is..."
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "key": "calc2.u4.s7",
+          "title": "Arc length",
+          "practice": [
+            {
+              "id": "calc2.u4.s7.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the length of y = 2x \u002B 1 from x = 0 to x = 3."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u4.s7.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the length of y = (2/3)x^(3/2) from x = 0 to x = 8."
+            },
+            {
+              "id": "calc2.u4.s7.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the length of y = x^(3/2) from x = 0 to x = 4."
+            },
+            {
+              "id": "calc2.u4.s7.q2",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which integral gives the length of y = x^2 from x = 0 to x = 1?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "calc2.u4.exam",
+        "questions": [
+          {
+            "id": "calc2.u4.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Find the average value of f(x) = 3x^2 on [0, 2]."
+          },
+          {
+            "id": "calc2.u4.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Find the area between y = x and y = x^2."
+          },
+          {
+            "id": "calc2.u4.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Revolve y = e^x, 0 \u003C= x \u003C= 1, around the x-axis. Find the volume."
+          },
+          {
+            "id": "calc2.u4.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "v(t) = 4 - 2t m/s on [0, 3]. Find the total distance travelled, in metres."
+          },
+          {
+            "id": "calc2.u4.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "The region between y = 1 and y = x^2 is revolved around the x-axis. Find the volume."
+          },
+          {
+            "id": "calc2.u4.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Find the length of y = 3x - 2 from x = 1 to x = 5."
+          }
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "title": "Parametric equations, polar coordinates, and vector-valued functions",
+      "quizAfter": [
+        2,
+        4
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "calc2.u5.s0",
+          "title": "Parametric equations and dy/dx",
+          "practice": [
+            {
+              "id": "calc2.u5.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x = t^2 \u002B 1 and y = t^3. Find dy/dx in terms of t."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u5.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x = 2t \u002B 1 and y = t^2. Find dy/dx at t = 3."
+            },
+            {
+              "id": "calc2.u5.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x = cos(t) and y = sin(t). Find dy/dx in terms of t."
+            },
+            {
+              "id": "calc2.u5.s0.q2",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does x = 3cos(t), y = 3sin(t), 0 \u003C= t \u003C= 2pi trace?"
+            },
+            {
+              "id": "calc2.u5.s0.q3",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A ball is thrown along x = 10t, y = 10t - 5t^2 (metres, seconds). At what time t \u003E 0 does it land?"
+            },
+            {
+              "id": "calc2.u5.s0.q4",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A ball follows x = 10t, y = 10t - 5t^2. At what time is it highest?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "calc2.u5.s1",
+          "title": "Second derivatives of parametric equations",
+          "practice": [
+            {
+              "id": "calc2.u5.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x = 2t and y = t^3. Find d^2y/dx^2 in terms of t."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u5.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x = t^2 and y = t^4, t \u003E 0. Find d^2y/dx^2."
+            },
+            {
+              "id": "calc2.u5.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x = 2t and y = t^2 \u002B t. Find d^2y/dx^2."
+            },
+            {
+              "id": "calc2.u5.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x = e^t and y = t. Find d^2y/dx^2 in terms of t."
+            },
+            {
+              "id": "calc2.u5.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "At a point of a parametric curve, d^2y/dx^2 \u003E 0. There the curve is..."
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "calc2.u5.s2",
+          "title": "Arc length of parametric curves",
+          "practice": [
+            {
+              "id": "calc2.u5.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x = 5t and y = 12t for 0 \u003C= t \u003C= 1. Find the arc length."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u5.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x = 2cos(t) and y = 2sin(t) for 0 \u003C= t \u003C= pi. Find the arc length."
+            },
+            {
+              "id": "calc2.u5.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x = t^2 and y = (2/3)t^3 for 0 \u003C= t \u003C= 1. Find the arc length."
+            },
+            {
+              "id": "calc2.u5.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x = e^t cos(t) and y = e^t sin(t) for 0 \u003C= t \u003C= 1. Find the arc length."
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "calc2.u5.s3",
+          "title": "Vector-valued functions and planar motion",
+          "practice": [
+            {
+              "id": "calc2.u5.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "r(t) = \u003Ct^2, t^3\u003E. Find the speed at t = 1."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u5.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "r(t) = \u003C3t, 4t^2\u003E. Find the speed at t = 1."
+            },
+            {
+              "id": "calc2.u5.s3.q1",
+              "typed": false,
+              "choices": 4,
+              "prompt": "An object moves along r(t) = \u003Ccos(t), sin(t)\u003E. Its acceleration vector points..."
+            },
+            {
+              "id": "calc2.u5.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A particle\u0027s velocity is v(t) = \u003C2t, 1\u003E and it starts at (0, 0). What is its x-coordinate at t = 3?"
+            },
+            {
+              "id": "calc2.u5.s3.q3",
+              "typed": true,
+              "choices": 0,
+              "prompt": "r(t) = \u003Ct^2, 2t\u003E. Find the slope dy/dx of the path at t = 2."
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "calc2.u5.s4",
+          "title": "Polar functions",
+          "practice": [
+            {
+              "id": "calc2.u5.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The polar point (r, theta) = (4, pi/3). What is its x-coordinate?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u5.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The polar point (r, theta) = (6, pi/6). What is its y-coordinate?"
+            },
+            {
+              "id": "calc2.u5.s4.q1",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What curve is r = 2cos(theta)?"
+            },
+            {
+              "id": "calc2.u5.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the slope dy/dx of the polar curve r = theta at theta = pi/2."
+            },
+            {
+              "id": "calc2.u5.s4.q3",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The point (0, 5) is written in polar form with r = 5. What is theta, between 0 and 2pi?"
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "key": "calc2.u5.s5",
+          "title": "Area of polar regions",
+          "practice": [
+            {
+              "id": "calc2.u5.s5.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the area enclosed by the cardioid r = 1 \u002B cos(theta)."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u5.s5.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the area of one petal of r = sin(2theta), traced for 0 \u003C= theta \u003C= pi/2."
+            },
+            {
+              "id": "calc2.u5.s5.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the area inside r = 2 and outside r = 1."
+            },
+            {
+              "id": "calc2.u5.s5.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the area swept out by r = theta for 0 \u003C= theta \u003C= pi."
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "key": "calc2.u5.s6",
+          "title": "Arc length of polar curves",
+          "practice": [
+            {
+              "id": "calc2.u5.s6.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the length of r = 3 from theta = 0 to theta = 2pi."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u5.s6.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the length of the cardioid r = 1 \u002B cos(theta), 0 \u003C= theta \u003C= 2pi."
+            },
+            {
+              "id": "calc2.u5.s6.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the length of r = e^theta from theta = 0 to theta = 1."
+            },
+            {
+              "id": "calc2.u5.s6.q2",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which integral gives the length of r = 2sin(theta) for 0 \u003C= theta \u003C= pi?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "calc2.u5.exam",
+        "questions": [
+          {
+            "id": "calc2.u5.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "x = t^2 \u002B 1 and y = 2t^3. Find dy/dx at t = 2."
+          },
+          {
+            "id": "calc2.u5.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "x = 6t and y = 8t for 0 \u003C= t \u003C= 1. Find the arc length."
+          },
+          {
+            "id": "calc2.u5.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "r(t) = \u003C2t, t^2\u003E. Find the speed at t = 2."
+          },
+          {
+            "id": "calc2.u5.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Find the area enclosed by r = 4sin(theta), 0 \u003C= theta \u003C= pi."
+          },
+          {
+            "id": "calc2.u5.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "The polar point (r, theta) = (10, pi/6). What is its y-coordinate?"
+          },
+          {
+            "id": "calc2.u5.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "x = t^3 and y = t^2. Find dy/dx in terms of t."
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "title": "Series",
+      "quizAfter": [
+        2,
+        4,
+        6
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "calc2.u6.s0",
+          "title": "Convergent and divergent series",
+          "practice": [
+            {
+              "id": "calc2.u6.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The partial sums of a series are S_n = 3 - 1/n. What does the series converge to?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u6.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the sum from n = 1 to inf of (1/(n \u002B 1) - 1/(n \u002B 2))."
+            },
+            {
+              "id": "calc2.u6.s0.q1",
+              "typed": false,
+              "choices": 4,
+              "prompt": "lim n-\u003Einf of a_n = 1/2. What can you say about the sum of a_n?"
+            },
+            {
+              "id": "calc2.u6.s0.q2",
+              "typed": false,
+              "choices": 4,
+              "prompt": "lim n-\u003Einf of a_n = 0. What can you say about the sum of a_n?"
+            },
+            {
+              "id": "calc2.u6.s0.q3",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The partial sums of a series are S_n = n/(2n \u002B 1). What is the sum of the series?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "calc2.u6.s1",
+          "title": "Geometric series",
+          "practice": [
+            {
+              "id": "calc2.u6.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the sum from n = 0 to inf of (1/3)^n."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u6.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the sum 6 \u002B 3 \u002B 3/2 \u002B 3/4 \u002B ..."
+            },
+            {
+              "id": "calc2.u6.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the sum from n = 1 to inf of 5(2/5)^n."
+            },
+            {
+              "id": "calc2.u6.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the sum from n = 0 to inf of (3/2)^n. Type the value, or inf if it grows without bound."
+            },
+            {
+              "id": "calc2.u6.s1.q3",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Write the repeating decimal 0.777... as a fraction."
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "calc2.u6.s2",
+          "title": "The integral test and p-series",
+          "practice": [
+            {
+              "id": "calc2.u6.s2.p0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Does the sum from n = 1 to inf of 1/n^1.1 converge?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u6.s2.q0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Does the sum from n = 1 to inf of 1/sqrt(n) converge?"
+            },
+            {
+              "id": "calc2.u6.s2.q1",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Apply the integral test to the sum from n = 2 to inf of 1/(n ln(n))."
+            },
+            {
+              "id": "calc2.u6.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The sum of 1/n^p is the harmonic series for which p?"
+            },
+            {
+              "id": "calc2.u6.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The harmonic series 1 \u002B 1/2 \u002B 1/3 \u002B 1/4 \u002B ..."
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "calc2.u6.s3",
+          "title": "Comparison tests",
+          "practice": [
+            {
+              "id": "calc2.u6.s3.p0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which series is the best comparison for the sum of 1/(n^2 \u002B 5)?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u6.s3.q0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Does the sum from n = 1 to inf of 1/(2n \u002B 3) converge?"
+            },
+            {
+              "id": "calc2.u6.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "To limit-compare a_n = (3n \u002B 1)/(n^3 \u002B 2) with b_n = 1/n^2, find lim n-\u003Einf of a_n/b_n."
+            },
+            {
+              "id": "calc2.u6.s3.q2",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Does the sum of sin(n)^2/n^2 converge?"
+            },
+            {
+              "id": "calc2.u6.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Does the sum of 2^n/(3^n \u002B 1) converge?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "calc2.u6.s4",
+          "title": "Alternating series",
+          "practice": [
+            {
+              "id": "calc2.u6.s4.p0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The sum of (-1)^(n\u002B1)/n is..."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u6.s4.q0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The sum of (-1)^n/n^2 is..."
+            },
+            {
+              "id": "calc2.u6.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The sum from n = 1 to inf of (-1)^(n\u002B1)/n^2 is estimated with its first 4 terms. By the alternating series error bound, the error is at most..."
+            },
+            {
+              "id": "calc2.u6.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "e^(-1) = 1 - 1 \u002B 1/2 - 1/6 \u002B 1/24 - ... is estimated with its first 3 terms. Bound the error."
+            },
+            {
+              "id": "calc2.u6.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Does the sum of (-1)^n n/(n \u002B 1) converge?"
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "key": "calc2.u6.s5",
+          "title": "The ratio test",
+          "practice": [
+            {
+              "id": "calc2.u6.s5.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "For the sum of 2^n/n^2, find L = lim n-\u003Einf of |a_(n\u002B1)/a_n|."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u6.s5.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "For the sum of 5^n/n!, find L."
+            },
+            {
+              "id": "calc2.u6.s5.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "For the sum of n!/2^n, find L. Type a number, or inf if the ratio grows without bound."
+            },
+            {
+              "id": "calc2.u6.s5.q2",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The ratio test gives L = 1 for the sum of 1/n^2. This means..."
+            },
+            {
+              "id": "calc2.u6.s5.q3",
+              "typed": true,
+              "choices": 0,
+              "prompt": "For the sum of n/4^n, find L."
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "key": "calc2.u6.s6",
+          "title": "Taylor and Maclaurin polynomials",
+          "practice": [
+            {
+              "id": "calc2.u6.s6.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Write the degree-2 Maclaurin polynomial of e^(2x)."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u6.s6.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f\u0027\u0027\u0027(0) = 12. What is the coefficient of x^3 in the Maclaurin polynomial of f?"
+            },
+            {
+              "id": "calc2.u6.s6.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Write the degree-3 Maclaurin polynomial of sin(x)."
+            },
+            {
+              "id": "calc2.u6.s6.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Use the degree-2 Maclaurin polynomial of cos(x) to estimate cos(0.2)."
+            },
+            {
+              "id": "calc2.u6.s6.q3",
+              "typed": true,
+              "choices": 0,
+              "prompt": "|f\u0027\u0027\u0027(x)| \u003C= 3 on [0, 1]. Bound the error of the degree-2 Maclaurin polynomial of f at x = 1."
+            },
+            {
+              "id": "calc2.u6.s6.q4",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Write the degree-2 Taylor polynomial of ln(x) centred at x = 1."
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "key": "calc2.u6.s7",
+          "title": "Power series",
+          "practice": [
+            {
+              "id": "calc2.u6.s7.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the radius of convergence of the sum of x^n/3^n."
+            }
+          ],
+          "pool": [
+            {
+              "id": "calc2.u6.s7.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the radius of convergence of the sum of x^n/n!. Type a number, or inf if it converges for every x."
+            },
+            {
+              "id": "calc2.u6.s7.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "1/(1 \u002B x^2) = sum of (-1)^n x^(2n). What is its radius of convergence?"
+            },
+            {
+              "id": "calc2.u6.s7.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the sum from n = 0 to inf of 1/n!."
+            },
+            {
+              "id": "calc2.u6.s7.q3",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the sum from n = 0 to inf of (-1)^n pi^(2n)/(2n)!."
+            },
+            {
+              "id": "calc2.u6.s7.q4",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Write the first three nonzero terms of the Maclaurin series of x e^x."
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "calc2.u6.exam",
+        "questions": [
+          {
+            "id": "calc2.u6.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Find the sum from n = 0 to inf of 4(1/2)^n."
+          },
+          {
+            "id": "calc2.u6.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Find the sum from n = 1 to inf of (1/n - 1/(n \u002B 2))."
+          },
+          {
+            "id": "calc2.u6.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Find the radius of convergence of the sum of (x - 2)^n/5^n."
+          },
+          {
+            "id": "calc2.u6.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "For the ratio test on the sum of n^2/4^n, find L."
+          },
+          {
+            "id": "calc2.u6.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Write the degree-4 Maclaurin polynomial of cos(x)."
+          },
+          {
+            "id": "calc2.u6.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "The sum of (-1)^(n\u002B1)/n^3 is estimated by its first 2 terms. Bound the error."
+          }
+        ]
+      }
+    }
+  ]
+}

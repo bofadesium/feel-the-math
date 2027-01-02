@@ -338,7 +338,7 @@ class Teacher(sim.Session):
         for i, s in enumerate(secs):
             if self.quit:
                 return
-            self.study(s, (unit, i) in sim.HANDS_ON)
+            self.study(s, (unit, i) in self.c.hands_on)
             for q in c.practice[s]:
                 self.practice_until_right(q)
             if self.habit == 2 and s in c.ideas and not self.quit and rng.random() < 0.7:

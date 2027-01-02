@@ -43,12 +43,28 @@ UNIT_PREREQS = {1: [], 2: [1], 3: [2], 4: [2, 3], 5: [2, 3], 6: [1, 2, 3], 7: [3
 # Sections with a hands-on 3D activity in the app (unit, 0-based section): see Calc1CourseModules.Activities.
 HANDS_ON = {(1, 0), (2, 0), (4, 1), (5, 2), (6, 1), (7, 1), (8, 5)}
 
+# The course to simulate: Calculus 1 unless FTM_COURSE names another course of story mode (calc2, stats, ...), whose
+# export is data/<id>/course.json. An environment variable, so that the worker processes get it too. For another course
+# each unit builds on the one before, and no section counts as hands-on.
+COURSE = os.environ.get("FTM_COURSE", "calc1")
+
+
+def course_dir(course_id: str = COURSE) -> str:
+    return os.path.join(HERE, "data") if course_id == "calc1" else os.path.join(HERE, "data", course_id)
+
 KIND_PRACTICE, KIND_QUIZ, KIND_TEST, KIND_EXAM, KIND_SMART = 0, 1, 2, 3, 4
 KIND_NAMES = ["practice", "quiz", "unit test", "exam", "smart practice"]
 
 MASTERY = 0.8
 EXAM_PER_UNIT = 3
 TYPED_GUESS = 0.03
+# Three rates set against real students' answers (real_data.py, report-real.md): with the first guesses, one answer said
+# too little about the next (right after a wrong answer on the same skill: 0.55 simulated, 0.47 real; after a right one:
+# 0.71 against 0.77). Learners' gaps on single skills are wider, careless slips rarer, and seeing the answer after a
+# wrong try teaches no more than getting it right.
+KNACK_SD = 1.2          # spread of the per-skill head start or handicap, in logits (was 0.7)
+SLIP_BETA = (2, 60)     # careless mistakes per learner, mean 3% (was beta(2, 28), mean 7%)
+WRONG_FEEDBACK = 0.10   # what the feedback after a wrong first answer teaches, as after a right one (was 0.18)
 
 
 @dataclass
@@ -68,6 +84,11 @@ class Course:
     exam_pool: dict[int, list[int]]         # unit -> exam question indices
     quiz_after: dict[int, list[int]]
     titles: list[str]
+    course_id: str = "calc1"
+    units: list[int] = field(default_factory=lambda: list(range(1, 9)))
+    prereqs: dict[int, list[int]] = field(default_factory=lambda: dict(UNIT_PREREQS))
+    hands_on: set = field(default_factory=lambda: set(HANDS_ON))
+    grade: int = 70                         # story mode's grade for the course's exams
 
     @property
     def n_skills(self) -> int:
@@ -78,7 +99,8 @@ class Course:
         return sum(len(v) for v in self.section_skills.values())
 
 
-def load_course(path: str = os.path.join(HERE, "data", "course.json")) -> Course:
+def load_course(path: str | None = None) -> Course:
+    path = path or os.path.join(course_dir(), "course.json")
     with open(path, encoding="utf-8") as f:
         c = json.load(f)
     skills, skill_unit, skill_section, titles = [], [], [], []
@@ -109,8 +131,12 @@ def load_course(path: str = os.path.join(HERE, "data", "course.json")) -> Course
             practice[idx] = [add_q(q, idx) for q in s["practice"]]
             pool[idx] = [add_q(q, idx) for q in s["pool"]]
         exam_pool[n] = [add_q(q, exam_skill[n]) for q in u["exam"]["questions"]]
+    units = sorted(section_skills)
+    calc1 = c.get("id", "calc1") == "calc1"
+    prereqs = UNIT_PREREQS if calc1 else {u: ([units[i - 1]] if i else []) for i, u in enumerate(units)}
     return Course(skills, np.array(skill_unit), np.array(skill_section), section_skills, exam_skill,
-                  questions, np.array(q_skill), np.array(q_choices), practice, pool, exam_pool, quiz_after, titles)
+                  questions, np.array(q_skill), np.array(q_choices), practice, pool, exam_pool, quiz_after, titles,
+                  c.get("id", "calc1"), units, prereqs, HANDS_ON if calc1 else set(), int(c.get("grade", 70)))
 
 
 @dataclass
@@ -124,7 +150,7 @@ class World:
     def make(course: Course, rng: np.random.Generator) -> "World":
         sd = rng.normal(0.0, 0.45, course.n_skills)
         # Later units are a little harder on average; the exam skills are harder still.
-        sd += 0.06 * (course.skill_unit - 4.5)
+        sd += 0.06 * (course.skill_unit - np.mean(course.units))
         sd[course.skill_section < 0] += 0.35
         qd = sd[course.q_skill] + rng.normal(0.0, 0.35, len(course.questions)) + np.where(course.q_choices == 0, 0.3, 0.0)
         return World(sd, qd)
@@ -155,11 +181,11 @@ def make_learner(course: Course, rng: np.random.Generator) -> Learner:
         ability=float(rng.normal(0, 1)),
         learn_rate=float(np.exp(rng.normal(math.log(0.42), 0.4))),
         forget_rate=float(np.exp(rng.normal(math.log(0.04), 0.6))),
-        slip=float(rng.beta(2, 28)),
+        slip=float(rng.beta(*SLIP_BETA)),
         prior=prior.copy(),
         k=prior.copy(),
         # Real learners have uneven gaps: some sections click, some hide a misconception.
-        knack=rng.normal(0.0, 0.7, n) - 1.0 * (rng.random(n) < 0.1),
+        knack=rng.normal(0.0, KNACK_SD, n) - 1.0 * (rng.random(n) < 0.1),
         learn_mult=np.exp(rng.normal(0.0, 0.4, n)),
         persistence=float(rng.beta(14, 1.2)),
     )
@@ -223,7 +249,7 @@ def readiness(course: Course, L: Learner, skill: int) -> float:
     parts = []
     if sec > 0:
         parts.append(L.k[skill - 1])
-    for pu in UNIT_PREREQS[unit]:
+    for pu in course.prereqs[unit]:
         parts.append(float(np.mean(L.k[course.section_skills[pu]])))
     if not parts:
         return 1.0
@@ -303,8 +329,8 @@ class Session:
             lg.truth.append(true_skill_probs(self.c, self.w, L))
         if self.observer is not None:
             self.observer(s, q, int(ok), gap, kind)
-        # Seeing the right answer and the reason teaches, a wrong answer a little more.
-        learn(self.c, L, s, feedback * (0.18 if not ok else 0.10))
+        # Seeing the right answer and the reason teaches.
+        learn(self.c, L, s, feedback * (WRONG_FEEDBACK if not ok else 0.10))
         self._tick_time()
         return ok
 
@@ -344,7 +370,7 @@ class Session:
 
     def smart_practice(self, n: int) -> None:
         """Free practice on random skills the learner has started: exploration data for the model."""
-        started = [s for u in range(1, 9) if self._started(u) for s in self.c.section_skills[u]]
+        started = [s for u in self.c.units if self._started(u) for s in self.c.section_skills[u]]
         if not started:
             return
         for _ in range(n):
@@ -360,7 +386,7 @@ class Session:
     def run(self) -> Log:
         c, rng = self.c, self.rng
         self.started_units: set[int] = set()
-        for unit in range(1, 9):
+        for unit in self.c.units:
             if self.quit:
                 break
             self.started_units.add(unit)
@@ -390,9 +416,9 @@ class Session:
                 self.review(unit)
             if rng.random() < 0.35 and not self.quit:
                 self.smart_practice(int(rng.integers(4, 12)))
-        if len(self.mastered) == 8 and not self.quit:
+        if len(self.mastered) == len(self.c.units) and not self.quit:
             for _ in range(3):
-                qs = [q for u in range(1, 9) for q in rng.permutation(c.exam_pool[u])[:EXAM_PER_UNIT]]
+                qs = [q for u in c.units for q in rng.permutation(c.exam_pool[u])[:EXAM_PER_UNIT]]
                 if self.scored(qs, KIND_EXAM) >= 0.7 or self.quit:
                     break
                 self.smart_practice(int(rng.integers(8, 20)))
@@ -406,7 +432,7 @@ class Session:
         for i, s in enumerate(secs):
             if self.quit:
                 return
-            self.study(s, (unit, i) in HANDS_ON)
+            self.study(s, (unit, i) in self.c.hands_on)
             for q in c.practice[s]:
                 self.practice_until_right(q)
             if i in quizzes:
@@ -480,7 +506,7 @@ def main() -> None:
                     help="also log the training learners' hidden knowledge, for train.py --truth-weight (about 120 bytes per answer)")
     ap.add_argument("--truth-students", type=int, default=600, help="extra held-out learners logged with their hidden knowledge")
     ap.add_argument("--seed", type=int, default=7)
-    ap.add_argument("--out", default=os.path.join(HERE, "data", "sim.npz"))
+    ap.add_argument("--out", default=os.path.join(course_dir(), "sim.npz"))
     a = ap.parse_args()
 
     course = load_course()

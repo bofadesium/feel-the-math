@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using FeelTheMath.Core;
 using FeelTheMath.Learning.Story;
 
@@ -47,6 +48,25 @@ namespace FeelTheMath.Lessons.Story
         /// <param name="page">Which of the lesson's pages to open; see <see cref="StudyPlan"/>.</param>
         public static void Study(StoryTopic topic, int page = 0) =>
             App.StartModule(new StoryPages($"story.{topic.Key}.study", topic.Title, () => Show(topic), new StudyPlan(topic).Pages), page);
+
+        /// <summary>The lesson with the tutor.</summary>
+        public static void Learn(StoryTopic topic, string news = null, int raised = -1) =>
+            App.StartModule(new StoryPages($"story.{topic.Key}.tutor", topic.Title, () => Show(topic), new TutorStep(topic, news, raised)));
+
+        /// <summary>The learner explains a skill to the class, and then goes back to the tutor.</summary>
+        public static void TeachSkill(StoryTopic topic, OralPrompt prompt) =>
+            App.StartModule(new StoryPages($"story.{topic.Key}.teach", topic.Title, () => Learn(topic), new VerbalExamStep(topic, new[] { prompt }, exam => Taught(topic, exam))));
+
+        private static void Taught(StoryTopic topic, OralExam exam)
+        {
+            var session = new TutorSession(topic, Progress, Exams);
+            bool all = session.Taught(exam);
+            var missing = exam.Answers.SelectMany(a => a.Prompt.Ideas.Where((_, i) => a.Marks[i] == OralMark.Missing)).Select(i => "- " + i.Idea);
+            string skill = topic.Unit.Sections[session.Section].Title;
+            Learn(topic, all ? $"Every idea came across. \"{skill}\" is at 5: you could teach it.\n\n+{session.Credits} credits"
+                             : $"Some of it was missing:\n\n{string.Join("\n", missing)}\n\nAnswer another question about \"{skill}\", and then explain it once more.",
+                  all ? session.Section : -1);
+        }
 
         public static void Take(StoryTopic topic, StoryExam exam) =>
             App.StartModule(new StoryPages($"story.{topic.Key}.{exam}", topic.Title, () => Show(topic),

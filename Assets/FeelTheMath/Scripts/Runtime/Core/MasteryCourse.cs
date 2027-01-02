@@ -42,7 +42,7 @@ namespace FeelTheMath.Core
         public ILessonModule CreateUnitTest(int unit) => new UnitModule(this, _course.Unit(unit), testOnly: true);
         public ILessonModule CreateChallenge() => new ChallengeModule(this);
 
-        // ------------------------------------------------------------------ the trained student model (Calculus 1 only so far)
+        // ------------------------------------------------------------------ the trained student model of the course
 
         public bool HasStudentModel => Tutor.Covers(Id);
         public ILessonModule CreateSmartPractice() => HasStudentModel ? new SmartPracticeModule(this) : null;
@@ -50,14 +50,14 @@ namespace FeelTheMath.Core
         public double UnitPassChance(int unit)
         {
             if (!HasStudentModel || !Tutor.HasAnswersIn(Id, unit)) return -1;
-            return Tutor.Learner.UnitTestPassChance(_course.Unit(unit));
+            return Tutor.For(Id).UnitTestPassChance(_course.Unit(unit));
         }
 
         /// <summary>What the model says about a unit, for the end of a unit: pass chance and weakest sections.</summary>
         private string ModelSummary(Unit unit)
         {
             if (!HasStudentModel || !Tutor.HasAnswersIn(Id, unit.Number)) return "";
-            var m = Tutor.Learner.UnitMastery(unit);
+            var m = Tutor.For(Id).UnitMastery(unit);
             var weak = Enumerable.Range(0, m.Length).OrderBy(i => m[i]).Take(2)
                 .Select(i => $"{unit.Sections[i].Title} ({SmartPractice.Percent(m[i])})");
             return $"\n\nThe student model gives you a {SmartPractice.Percent(StudentModel.PassChance(m))} chance of mastering the unit test right now. " +
@@ -169,7 +169,7 @@ namespace FeelTheMath.Core
             public IReadOnlyList<LessonStep> CreateSteps() => new LessonStep[]
             {
                 new SkillReportStep(_owner._course, _owner.UnitLabel, Open),
-                new SmartPracticeStep(Open),
+                new SmartPracticeStep(Open, _owner.Id),
             };
         }
 

@@ -1,0 +1,1663 @@
+{
+  "id": "stats",
+  "title": "Statistics",
+  "grade": 70,
+  "units": [
+    {
+      "number": 1,
+      "title": "Describing data",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "stats.u1.s0",
+          "title": "Mean and median",
+          "practice": [
+            {
+              "id": "stats.u1.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the mean of 4, 8, 9 and 11."
+            }
+          ],
+          "pool": [
+            {
+              "id": "stats.u1.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the median of 7, 1, 12, 5 and 3."
+            },
+            {
+              "id": "stats.u1.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find the median of 2, 6, 10 and 20."
+            },
+            {
+              "id": "stats.u1.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Five nights had a mean of 6 clear hours. How many clear hours were that in all?"
+            },
+            {
+              "id": "stats.u1.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Most houses in a street cost about 300000 dollars, and one costs 9 million. What describes a typical house better?"
+            },
+            {
+              "id": "stats.u1.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Every number in a list grows by 10. What happens to the mean?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "stats.u1.s1",
+          "title": "Spread",
+          "practice": [
+            {
+              "id": "stats.u1.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the range of 12, 5, 21 and 9?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "stats.u1.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A whole population is 2, 4, 4, 4, 5, 5, 7, 9. Its mean is 5. What is its standard deviation?"
+            },
+            {
+              "id": "stats.u1.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A sample is 5, 8, 11. What is its standard deviation?"
+            },
+            {
+              "id": "stats.u1.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The variance of a list is 49. What is its standard deviation?"
+            },
+            {
+              "id": "stats.u1.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "All numbers in a list are the same. What is the standard deviation?"
+            },
+            {
+              "id": "stats.u1.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Two machines fill bags with 500 g on average. Machine A has a standard deviation of 2 g, B of 15 g. What does that say?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "stats.u1.s2",
+          "title": "Shape",
+          "practice": [
+            {
+              "id": "stats.u1.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A histogram has bars with the heights 3, 8, 6 and 3. How many numbers are in the data?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "stats.u1.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A histogram shows 50 nights. The bar for clear nights has the height 15. What fraction of the nights was clear?"
+            },
+            {
+              "id": "stats.u1.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Bars with the heights 2, 5, 9 and 4 stand for 0-10, 10-20, 20-30 and 30-40. How many numbers are above 20?"
+            },
+            {
+              "id": "stats.u1.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "In a histogram of 40 grades, the bar for grades under 60 has the height 6. What percentage of the grades is that?"
+            },
+            {
+              "id": "stats.u1.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A histogram has a long tail to the right. What do you expect of the mean and the median?"
+            },
+            {
+              "id": "stats.u1.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does the height of a bar in a histogram show?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "stats.u1.s3",
+          "title": "Quartiles and box plots",
+          "practice": [
+            {
+              "id": "stats.u1.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The box of a box plot goes from 20 to 32. What is the interquartile range?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "stats.u1.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Q1 = 10 and Q3 = 18. Above which number is a value an outlier? Use 1.5 * IQR."
+            },
+            {
+              "id": "stats.u1.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Find Q1 of 2, 4, 6, 8, 10, 12, 14. Leave the median out of both halves."
+            },
+            {
+              "id": "stats.u1.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Your score beats 120 of 160 scores. Which percentile is that?"
+            },
+            {
+              "id": "stats.u1.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What share of the data lies inside the box of a box plot?"
+            },
+            {
+              "id": "stats.u1.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why is the interquartile range often a better measure than the range?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "stats.u1.s4",
+          "title": "z-scores and the bell curve",
+          "practice": [
+            {
+              "id": "stats.u1.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The mean is 50 and the standard deviation is 4. What is the z-score of 58?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "stats.u1.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The mean is 100 and the standard deviation is 15. Which value has the z-score -2?"
+            },
+            {
+              "id": "stats.u1.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Data follow a normal curve with mean 20 and standard deviation 3. About what percentage lies between 17 and 23?"
+            },
+            {
+              "id": "stats.u1.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Grades follow a normal curve with mean 500 and standard deviation 100. About what percentage is above 700?"
+            },
+            {
+              "id": "stats.u1.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Ana has a z-score of 1.5 in math and 0.5 in art. What does that say?"
+            },
+            {
+              "id": "stats.u1.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does a z-score of 0 mean?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "stats.u1.exam",
+        "questions": [
+          {
+            "id": "stats.u1.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Find the mean of 3, 5, 5, 7 and 10."
+          },
+          {
+            "id": "stats.u1.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Find the median of 14, 3, 9, 8, 21 and 10."
+          },
+          {
+            "id": "stats.u1.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "The mean is 72 and the standard deviation is 6. What is the z-score of 63?"
+          },
+          {
+            "id": "stats.u1.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Q1 = 45 and Q3 = 61. Below which number is a value an outlier? Use 1.5 * IQR."
+          },
+          {
+            "id": "stats.u1.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A sample is 5, 5, 5, 9. What is its standard deviation?"
+          },
+          {
+            "id": "stats.u1.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Bags weigh 500 g on average, with a standard deviation of 5 g, on a normal curve. About what percentage weighs between 490 g and 510 g?"
+          }
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "title": "Two variables",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "stats.u2.s0",
+          "title": "Scatterplots and correlation",
+          "practice": [
+            {
+              "id": "stats.u2.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "All dots lie exactly on a falling line. What is the correlation r?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "stats.u2.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "All dots lie exactly on the line y = 0.5x \u002B 3. What is the correlation r?"
+            },
+            {
+              "id": "stats.u2.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Height and weight have the correlation 0.7. Someone swaps the two axes. What is the correlation now?"
+            },
+            {
+              "id": "stats.u2.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Lengths in cm and weights have the correlation -0.4. The lengths are changed to inches. What is the correlation now?"
+            },
+            {
+              "id": "stats.u2.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which correlation shows the strongest linear trend?"
+            },
+            {
+              "id": "stats.u2.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The dots lie on a perfect U: y = x^2 for x from -5 to 5. What is r?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "stats.u2.s1",
+          "title": "The least-squares line",
+          "practice": [
+            {
+              "id": "stats.u2.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The line is y = 12 \u002B 3x. What does it predict for x = 6?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "stats.u2.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "r = 0.8, the standard deviation of x is 2, and that of y is 5. What is the slope of the least-squares line?"
+            },
+            {
+              "id": "stats.u2.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The mean of x is 10, the mean of y is 45, and the slope is 3. What is a in y = a \u002B 3x?"
+            },
+            {
+              "id": "stats.u2.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The air temperature is y = 20 - 6.5x degrees at a height of x km. What does the line predict at 2 km?"
+            },
+            {
+              "id": "stats.u2.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "y = 8 \u002B 1.5x predicts a taxi fare y in dollars from the distance x in km. What does the 1.5 mean?"
+            },
+            {
+              "id": "stats.u2.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does the least-squares line make as small as possible?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "stats.u2.s2",
+          "title": "Residuals",
+          "practice": [
+            {
+              "id": "stats.u2.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The line predicts 40, and the actual value is 37. What is the residual?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "stats.u2.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The line is y = 5 \u002B 2x. What is the residual of the dot (4, 16)?"
+            },
+            {
+              "id": "stats.u2.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "r = -0.6. What is r^2?"
+            },
+            {
+              "id": "stats.u2.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A rising line accounts for 49% of the variation in y. What is r?"
+            },
+            {
+              "id": "stats.u2.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The residuals of a line form a clear U. What does that tell you?"
+            },
+            {
+              "id": "stats.u2.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A residual is positive. Where is the dot?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "stats.u2.s3",
+          "title": "Cause or coincidence",
+          "practice": [
+            {
+              "id": "stats.u2.s3.p0",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Towns with more storks have more babies. What is the most likely reason?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "stats.u2.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "60 people test a new medicine. Half of them, picked at random, get a placebo. How many get the medicine?"
+            },
+            {
+              "id": "stats.u2.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The treated group improves by 14 points on average, the group without treatment by 9. How many points does the treatment seem to add?"
+            },
+            {
+              "id": "stats.u2.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "24 men and 36 women join an experiment. In each of the two groups, half get the treatment. How many women get it?"
+            },
+            {
+              "id": "stats.u2.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What can show that one thing causes another?"
+            },
+            {
+              "id": "stats.u2.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why does an experiment assign people to its groups at random?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "stats.u2.s4",
+          "title": "Two-way tables",
+          "practice": [
+            {
+              "id": "stats.u2.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "40 of the 50 students who studied passed. What share of them passed, as a decimal?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "stats.u2.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "30 cats and 50 dogs like a new food, 20 cats and 50 dogs don\u0027t. What share of the cats likes it, as a decimal?"
+            },
+            {
+              "id": "stats.u2.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Of 200 people 90 own a bike, and 36 of those also own a car. What share of the bike owners owns a car, as a decimal?"
+            },
+            {
+              "id": "stats.u2.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Of 100 people 45 drink tea and 60 are adults. If tea had nothing to do with age, how many adults would drink tea?"
+            },
+            {
+              "id": "stats.u2.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Of those who exercise, 20% are often ill. Of those who don\u0027t, 20% are, too. What does this table say?"
+            },
+            {
+              "id": "stats.u2.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "\u0022Of all dog owners, 70% walk every day.\u0022 Which group is the 70% a part of?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "stats.u2.exam",
+        "questions": [
+          {
+            "id": "stats.u2.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "r = 0.5, the standard deviation of x is 4, and that of y is 12. What is the slope of the least-squares line?"
+          },
+          {
+            "id": "stats.u2.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "The line is y = 100 - 4x. What is the residual of the dot (10, 55)?"
+          },
+          {
+            "id": "stats.u2.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "r = 0.9. What percentage of the variation in y does the line account for?"
+          },
+          {
+            "id": "stats.u2.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "The least-squares line is y = 7 \u002B 0.5x, and the mean of x is 20. What is the mean of y?"
+          },
+          {
+            "id": "stats.u2.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Of 150 nights 60 were windy, and 45 of the windy nights were clear. What share of the windy nights was clear, as a decimal?"
+          },
+          {
+            "id": "stats.u2.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "y = 2 \u002B 0.8x predicts y from x. By how much does the prediction grow when x grows by 10?"
+          }
+        ]
+      }
+    },
+    {
+      "number": 3,
+      "title": "Probability",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "stats.u3.s0",
+          "title": "Chances",
+          "practice": [
+            {
+              "id": "stats.u3.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "You roll a die. What is the probability of a 5 or a 6?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "stats.u3.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A bag has 3 red, 5 blue and 2 green balls. What is the probability of a ball that isn\u0027t blue?"
+            },
+            {
+              "id": "stats.u3.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The chance of rain is 0.35. What is the chance of no rain?"
+            },
+            {
+              "id": "stats.u3.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "You roll two dice. What is the probability that they add up to 7?"
+            },
+            {
+              "id": "stats.u3.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A fair coin came up heads five times in a row. What is the chance of heads next time?"
+            },
+            {
+              "id": "stats.u3.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does a probability of 0.9 mean?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "stats.u3.s1",
+          "title": "This or that",
+          "practice": [
+            {
+              "id": "stats.u3.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "P(A) = 0.5, P(B) = 0.3 and P(A and B) = 0.1. What is P(A or B)?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "stats.u3.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A and B can\u0027t happen together. P(A) = 0.25 and P(B) = 0.4. What is P(A or B)?"
+            },
+            {
+              "id": "stats.u3.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Of 100 students 60 do a sport, 30 make music, and 15 do both. How many do at least one of the two?"
+            },
+            {
+              "id": "stats.u3.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "P(A) = 0.6, P(B) = 0.5 and P(A or B) = 0.8. What is P(A and B)?"
+            },
+            {
+              "id": "stats.u3.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why does the addition rule take away P(A and B)?"
+            },
+            {
+              "id": "stats.u3.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "You roll one die. Which two events are mutually exclusive?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "stats.u3.s2",
+          "title": "If you already know",
+          "practice": [
+            {
+              "id": "stats.u3.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "P(A and B) = 0.12 and P(B) = 0.4. What is P(A | B)?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "stats.u3.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "You roll a die and hear that the number is even. What is the probability that it is a 6?"
+            },
+            {
+              "id": "stats.u3.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "P(B) = 0.5 and P(A | B) = 0.6. What is P(A and B)?"
+            },
+            {
+              "id": "stats.u3.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "You draw an ace from 52 cards and keep it. What is the probability that the next card is an ace, too?"
+            },
+            {
+              "id": "stats.u3.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does P(rain | clouds) mean?"
+            },
+            {
+              "id": "stats.u3.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which formula gives P(A | B)?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "stats.u3.s3",
+          "title": "Independent events",
+          "practice": [
+            {
+              "id": "stats.u3.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A and B are independent, with P(A) = 0.5 and P(B) = 0.2. What is P(A and B)?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "stats.u3.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "You roll a die twice. What is the probability of two sixes?"
+            },
+            {
+              "id": "stats.u3.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Each night is clear with probability 0.4, whatever the others are like. What is the probability of at least one clear night in two?"
+            },
+            {
+              "id": "stats.u3.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "P(A) = 0.3, P(B) = 0.5 and P(A and B) = 0.15. What is P(A | B)?"
+            },
+            {
+              "id": "stats.u3.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which two events are independent?"
+            },
+            {
+              "id": "stats.u3.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "P(A) = 0.5, P(B) = 0.5 and P(A and B) = 0.4. Are A and B independent?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "stats.u3.s4",
+          "title": "Trees and Bayes",
+          "practice": [
+            {
+              "id": "stats.u3.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "It rains with probability 0.3, and then a train is late with probability 0.2. What is the probability of rain and a late train?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "stats.u3.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "It rains with probability 0.3. The bus is late with probability 0.5 if it rains, and 0.1 if not. What is the probability that the bus is late?"
+            },
+            {
+              "id": "stats.u3.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "P(A | B) = 0.8, P(B) = 0.1 and P(A) = 0.2. What is P(B | A)?"
+            },
+            {
+              "id": "stats.u3.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Machine A makes 60% of all screws, and 2% of them are bad. Machine B makes the rest, and 5% of them are bad. What percentage of all screws is bad?"
+            },
+            {
+              "id": "stats.u3.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "How do you get the probability of one whole branch of a tree?"
+            },
+            {
+              "id": "stats.u3.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A test for a very rare illness is positive. Why is it often a false alarm?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "stats.u3.exam",
+        "questions": [
+          {
+            "id": "stats.u3.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "P(A) = 0.7, P(B) = 0.4 and P(A and B) = 0.25. What is P(A or B)?"
+          },
+          {
+            "id": "stats.u3.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A bag has 4 white and 6 black balls. You draw two without putting the first one back. What is the probability that both are white?"
+          },
+          {
+            "id": "stats.u3.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "An alarm works with probability 0.8. What is the probability that at least one of two independent alarms works?"
+          },
+          {
+            "id": "stats.u3.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "P(A and B) = 0.18 and P(A) = 0.6. What is P(B | A)?"
+          },
+          {
+            "id": "stats.u3.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "You roll a die. What is the probability that it isn\u0027t a 1?"
+          },
+          {
+            "id": "stats.u3.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "20% of all mails are spam. A filter stops 90% of the spam, and by mistake 10% of the rest. What percentage of all mails does it stop?"
+          }
+        ]
+      }
+    },
+    {
+      "number": 4,
+      "title": "Random variables and distributions",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "stats.u4.s0",
+          "title": "Expected value",
+          "practice": [
+            {
+              "id": "stats.u4.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "X is 0 with probability 0.5, and 8 with probability 0.5. What is the expected value?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "stats.u4.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "X is 1, 2 or 3, with the probabilities 0.2, 0.5 and p. What is p?"
+            },
+            {
+              "id": "stats.u4.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "X is 1 with probability 0.6, and 5 with probability 0.4. What is the expected value?"
+            },
+            {
+              "id": "stats.u4.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the expected value of one roll of a die?"
+            },
+            {
+              "id": "stats.u4.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A lottery ticket costs 2 dollars, and its expected win is 0.80 dollars. What happens if you buy 1000 tickets?"
+            },
+            {
+              "id": "stats.u4.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What is an expected value?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "stats.u4.s1",
+          "title": "Variance, and adding things up",
+          "practice": [
+            {
+              "id": "stats.u4.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "X has the standard deviation 3. What is its variance?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "stats.u4.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "X has the mean 10. What is the mean of 2X \u002B 5?"
+            },
+            {
+              "id": "stats.u4.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "X has the standard deviation 4. What is the standard deviation of 3X \u002B 100?"
+            },
+            {
+              "id": "stats.u4.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "X and Y are independent, with the standard deviations 6 and 8. What is the standard deviation of X \u002B Y?"
+            },
+            {
+              "id": "stats.u4.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "You add 5 to every value of X. What happens to the standard deviation?"
+            },
+            {
+              "id": "stats.u4.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "X and Y are independent. What is the variance of X - Y?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "stats.u4.s2",
+          "title": "Counting successes",
+          "practice": [
+            {
+              "id": "stats.u4.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "You make 20 tries with p = 0.3. How many successes do you expect?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "stats.u4.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "In how many ways can 2 successes fall into 4 tries?"
+            },
+            {
+              "id": "stats.u4.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "You toss 4 fair coins. What is the probability of exactly 2 heads?"
+            },
+            {
+              "id": "stats.u4.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "n = 100 and p = 0.5. What is the standard deviation of the number of successes?"
+            },
+            {
+              "id": "stats.u4.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which count is binomial?"
+            },
+            {
+              "id": "stats.u4.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why does the formula multiply by the number of ways?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "stats.u4.s3",
+          "title": "Waiting for a success",
+          "practice": [
+            {
+              "id": "stats.u4.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A try succeeds with probability 0.25. How many tries does the first success take on average?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "stats.u4.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "p = 0.5. What is the probability that the first success comes on try 3?"
+            },
+            {
+              "id": "stats.u4.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "p = 0.2. What is the probability that the first two tries both fail?"
+            },
+            {
+              "id": "stats.u4.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "p = 0.4. What is the probability that the first success comes on try 2?"
+            },
+            {
+              "id": "stats.u4.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "You rolled a die ten times without a six. What now?"
+            },
+            {
+              "id": "stats.u4.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does a geometric random variable count?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "stats.u4.s4",
+          "title": "The normal distribution",
+          "practice": [
+            {
+              "id": "stats.u4.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "X is normal with mean 40 and standard deviation 5. What percentage is below 40?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "stats.u4.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The area left of z = 1 is 0.841. What is the area right of it?"
+            },
+            {
+              "id": "stats.u4.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The area left of z = 0.5 is 0.691. What is the area between z = -0.5 and z = 0.5?"
+            },
+            {
+              "id": "stats.u4.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "X is normal with mean 60 and standard deviation 10. Which value has z = 1.5?"
+            },
+            {
+              "id": "stats.u4.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The height of a person is measured on a scale without gaps. What is the probability of exactly 170 cm, with endless zeros behind it?"
+            },
+            {
+              "id": "stats.u4.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A normal curve gets a larger standard deviation. What happens to it?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "stats.u4.exam",
+        "questions": [
+          {
+            "id": "stats.u4.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "X is 2 with probability 0.3, and 12 with probability 0.7. What is the expected value?"
+          },
+          {
+            "id": "stats.u4.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "You toss 5 fair coins. What is the probability of exactly 1 head?"
+          },
+          {
+            "id": "stats.u4.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "n = 400 and p = 0.2. What is the standard deviation of the number of successes?"
+          },
+          {
+            "id": "stats.u4.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "X and Y are independent, with the standard deviations 5 and 12. What is the standard deviation of X - Y?"
+          },
+          {
+            "id": "stats.u4.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A try succeeds with probability 0.1. How many tries does the first success take on average?"
+          },
+          {
+            "id": "stats.u4.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "The area left of z = 2 is 0.977. What percentage lies right of it?"
+          }
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "title": "Sampling and confidence intervals",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "stats.u5.s0",
+          "title": "Good and bad samples",
+          "practice": [
+            {
+              "id": "stats.u5.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A school has 800 students. You ask 40 at random, and 10 of them ride a bike. How many bike riders do you estimate in the whole school?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "stats.u5.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "You number 500 people and pick 25 at random. What is each person\u0027s chance to be picked, as a decimal?"
+            },
+            {
+              "id": "stats.u5.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "60% of a town are women. A stratified sample of 50 people keeps that share. How many of them are women?"
+            },
+            {
+              "id": "stats.u5.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "30 of 120 people in a random sample say yes. What is the sample proportion, as a decimal?"
+            },
+            {
+              "id": "stats.u5.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "You ask people in a gym, to find out how much sport the whole town does. What is wrong with that?"
+            },
+            {
+              "id": "stats.u5.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A survey is biased. What does a sample that is ten times larger do?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "stats.u5.s1",
+          "title": "From sample to sample",
+          "practice": [
+            {
+              "id": "stats.u5.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The standard deviation is 20 and n = 100. What is the standard error of the mean?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "stats.u5.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "p = 0.5 and n = 100. What is the standard error of the sample proportion?"
+            },
+            {
+              "id": "stats.u5.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "With n = 50 the standard error of a mean is 6. What is it with n = 200?"
+            },
+            {
+              "id": "stats.u5.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "p = 0.2 and n = 400. What is the standard error of the sample proportion, in percentage points?"
+            },
+            {
+              "id": "stats.u5.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does the standard error measure?"
+            },
+            {
+              "id": "stats.u5.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "You want half the standard error. How much larger must the sample be?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "stats.u5.s2",
+          "title": "The central limit theorem",
+          "practice": [
+            {
+              "id": "stats.u5.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A population has the mean 80. Around which number do the means of large random samples pile up?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "stats.u5.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A population has the standard deviation 14. About 95% of the means of samples of 49 lie within how much of the true mean? Use 2 standard errors."
+            },
+            {
+              "id": "stats.u5.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Waiting times have the mean 10 and the standard deviation 10 minutes. A sample of 100 has the mean 12. How many standard errors is that above 10?"
+            },
+            {
+              "id": "stats.u5.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "p = 0.1. How large must a sample be so that you expect 10 successes?"
+            },
+            {
+              "id": "stats.u5.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A population is strongly skewed. Which shape do the means of samples of 50 have?"
+            },
+            {
+              "id": "stats.u5.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What is the central limit theorem about?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "stats.u5.s3",
+          "title": "Confidence intervals",
+          "practice": [
+            {
+              "id": "stats.u5.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "An estimate is 64, and the margin of error is 3. What is the upper end of the interval?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "stats.u5.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A 95% confidence interval goes from 20 to 28. What is the margin of error?"
+            },
+            {
+              "id": "stats.u5.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The standard error is 5. What is the margin of error for 95%? Use z = 1.96."
+            },
+            {
+              "id": "stats.u5.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A confidence interval goes from 0.32 to 0.40. What is the estimate it was built around?"
+            },
+            {
+              "id": "stats.u5.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does \u002295% confident\u0022 mean?"
+            },
+            {
+              "id": "stats.u5.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "You want to be more confident, with the same sample. What happens to the interval?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "stats.u5.s4",
+          "title": "Means, and how many to ask",
+          "practice": [
+            {
+              "id": "stats.u5.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A sample has 16 values. How many degrees of freedom has its mean?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "stats.u5.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A sample of 25 has the standard deviation 15, and t = 2.064. What is the margin of error of its mean?"
+            },
+            {
+              "id": "stats.u5.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The standard deviation is 10, and the margin should be 2. How many values do you need for 95%? Use z = 1.96 and round up."
+            },
+            {
+              "id": "stats.u5.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The margin of error is 4 with n = 100. What is it with n = 400?"
+            },
+            {
+              "id": "stats.u5.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why do we use t instead of z for a mean?"
+            },
+            {
+              "id": "stats.u5.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What happens to t when the sample gets very large?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "stats.u5.exam",
+        "questions": [
+          {
+            "id": "stats.u5.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "The standard deviation is 30 and n = 36. What is the standard error of the mean?"
+          },
+          {
+            "id": "stats.u5.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "The standard error is 3 percentage points. What is the margin of error for 95%, in percentage points? Use z = 1.96."
+          },
+          {
+            "id": "stats.u5.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A confidence interval goes from 41 to 53. What is the estimate it was built around?"
+          },
+          {
+            "id": "stats.u5.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "p = 0.36 and n = 900. What is the standard error of the sample proportion, in percentage points?"
+          },
+          {
+            "id": "stats.u5.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "18 of 60 people in a random sample are left-handed. How many do you estimate among 1000 people?"
+          },
+          {
+            "id": "stats.u5.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "The margin of error is 6 with n = 50. What is it with n = 450?"
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "title": "Hypothesis tests",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "stats.u6.s0",
+          "title": "A claim on trial",
+          "practice": [
+            {
+              "id": "stats.u6.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A factory says that its bags hold 500 g on average, and you doubt it. H0: mean = ?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "stats.u6.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A friend claims to taste which of two drinks is which. H0 says it is just guessing: p = ?"
+            },
+            {
+              "id": "stats.u6.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "You suspect that a die shows too many sixes. H0: the probability of a six is p = ?"
+            },
+            {
+              "id": "stats.u6.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "One of 4 answers is right, and a student claims to do better than guessing. H0: p = ?"
+            },
+            {
+              "id": "stats.u6.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does the null hypothesis say?"
+            },
+            {
+              "id": "stats.u6.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "You suspect that a battery lasts less than the promised 10 hours on average. What is Ha?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "stats.u6.s1",
+          "title": "The p-value",
+          "practice": [
+            {
+              "id": "stats.u6.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "You suspect that a coin favors heads, and toss it 5 times: 5 heads. What is the p-value?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "stats.u6.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "z = 2, and the area right of it is 0.023. What is the p-value of a test in both directions?"
+            },
+            {
+              "id": "stats.u6.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Below which number must the p-value be to reject H0 at the 5% level?"
+            },
+            {
+              "id": "stats.u6.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Somebody names the right one of two cups 4 times in a row. How likely is that by guessing?"
+            },
+            {
+              "id": "stats.u6.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The p-value is 0.02 and alpha is 0.05. What do you do?"
+            },
+            {
+              "id": "stats.u6.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What is a p-value?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "stats.u6.s2",
+          "title": "Testing a proportion",
+          "practice": [
+            {
+              "id": "stats.u6.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "H0: p = 0.5. The sample share is 0.55, and the standard error is 0.025. What is z?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "stats.u6.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "H0: p = 0.2, with n = 100. What is the standard error, in percentage points?"
+            },
+            {
+              "id": "stats.u6.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "H0: p = 0.5. Of 64 people 40 say yes. What is z?"
+            },
+            {
+              "id": "stats.u6.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "H0: p = 0.1. Of 900 parts 117 are bad. What is z?"
+            },
+            {
+              "id": "stats.u6.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "z = 1.2 in a two-sided test at the 5% level. What do you conclude?"
+            },
+            {
+              "id": "stats.u6.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why does the standard error in this test use p0, and not the share in the sample?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "stats.u6.s3",
+          "title": "Testing a mean",
+          "practice": [
+            {
+              "id": "stats.u6.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The claim is 50. A sample of 36 has the mean 53 and s = 9. What is t?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "stats.u6.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The claim is 12. A sample of 16 has the mean 10 and s = 4. What is t?"
+            },
+            {
+              "id": "stats.u6.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "20 people are weighed before and after a diet, and their 20 differences are tested. How many degrees of freedom are there?"
+            },
+            {
+              "id": "stats.u6.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The means of two groups differ by 6 points, with a standard error of 2.4. What is t?"
+            },
+            {
+              "id": "stats.u6.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Ten people run once in old shoes and once in new ones. What do you test?"
+            },
+            {
+              "id": "stats.u6.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "With a million people, a diet that takes off 10 grams is \u0022significant\u0022. What does that mean?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "stats.u6.s4",
+          "title": "Errors, power and chi-square",
+          "practice": [
+            {
+              "id": "stats.u6.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "You test at the 5% level, and H0 is true. What is the probability of a false alarm?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "stats.u6.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A test misses a real effect with probability 0.2. What is its power?"
+            },
+            {
+              "id": "stats.u6.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A coin shows 60 heads and 40 tails. Expected are 50 and 50. What is chi-square?"
+            },
+            {
+              "id": "stats.u6.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "You do 100 tests at the 5% level, and H0 is true in all of them. How many false alarms do you expect?"
+            },
+            {
+              "id": "stats.u6.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A smoke alarm goes off because of a slice of toast. Which error is that?"
+            },
+            {
+              "id": "stats.u6.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "How does a test get more power?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "stats.u6.exam",
+        "questions": [
+          {
+            "id": "stats.u6.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "H0: p = 0.5. Of 100 people 65 say yes. What is z?"
+          },
+          {
+            "id": "stats.u6.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "The claim is 200. A sample of 25 has the mean 206 and s = 15. What is t?"
+          },
+          {
+            "id": "stats.u6.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Expected are 20, 20 and 20, observed are 26, 20 and 14. What is chi-square?"
+          },
+          {
+            "id": "stats.u6.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "The area right of z = 1.5 is 0.067. What is the p-value of a test in both directions?"
+          },
+          {
+            "id": "stats.u6.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A test has the power 0.9. What is the probability that it misses the effect?"
+          },
+          {
+            "id": "stats.u6.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "H0: p = 0.2. Of 400 people 96 say yes. What is z?"
+          }
+        ]
+      }
+    }
+  ]
+}

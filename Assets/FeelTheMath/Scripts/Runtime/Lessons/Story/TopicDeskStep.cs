@@ -80,6 +80,13 @@ namespace FeelTheMath.Lessons.Story
             }
             if (!passed) Passes(ctx, c, right, y + 0.015f, p.PassesLeft(_topic));
 
+            // The tutor.
+            var tutored = p.Tutored(_topic);
+            WorldButton.Create(c, "Learn with Quill", new Vector3(right + 0.26f, -0.335f, -0.02f), new Vector2(0.52f, 0.1f), ctx.Palette, () => StoryMode.Learn(_topic), 0.032f);
+            var tutor = Draw.Text(c, "", At(right + 0.56f, -0.335f), 0.025f, tutored.Passed ? Palette.Area : Palette.Muted, TextAnchor.MiddleLeft);
+            Draw.Fit(tutor, tutored.Passed ? $"Final passed. Skill map: {tutored.Percent}%." : tutored.Placed ? $"Go on. Skill map: {tutored.Percent}%."
+                : "Professor Quill asks one question at a time, until you can do it.", 0.47f, 0.025f, 0.022f, maxLines: 3);
+
             // The break.
             WorldButton.Create(c, "Doodle break", new Vector3(right + 0.26f, -0.475f, -0.02f), new Vector2(0.52f, 0.1f), ctx.Palette, () => StoryMode.Doodle(() => StoryMode.Show(_topic)), 0.032f).Ready = pause;
             var about = Draw.Text(c, "", At(right + 0.56f, -0.475f), 0.025f, Palette.Muted, TextAnchor.MiddleLeft);

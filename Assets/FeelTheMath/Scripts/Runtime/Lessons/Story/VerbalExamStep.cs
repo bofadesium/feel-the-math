@@ -20,6 +20,7 @@ namespace FeelTheMath.Lessons.Story
         private const float ConfirmSeconds = 5, DeafSeconds = 0.6f;
         private readonly StoryTopic _topic;
         private readonly IReadOnlyList<OralPrompt> _given;
+        private readonly Action<OralExam> _finished;
 
         private LessonContext _ctx;
         private Part _part;
@@ -38,11 +39,13 @@ namespace FeelTheMath.Lessons.Story
         private int _reviewPage;
 
         /// <param name="questions">What the class asks; null draws the questions anew for every try.</param>
-        public VerbalExamStep(StoryTopic topic, IReadOnlyList<OralPrompt> questions = null) { _topic = topic; _given = questions; }
+        /// <param name="finished">Set when this is part of a lesson with the tutor: it gets the answers, and there are no rules and no grade.</param>
+        public VerbalExamStep(StoryTopic topic, IReadOnlyList<OralPrompt> questions = null, Action<OralExam> finished = null) { _topic = topic; _given = questions; _finished = finished; }
 
-        public override string Title => StoryMode.NameOf(StoryExam.Oral);
+        private bool ForTutor => _finished != null;
+        public override string Title => ForTutor ? "Teach the class" : StoryMode.NameOf(StoryExam.Oral);
         public override bool LocksNavigation => _part == Part.Talk || _part == Part.Thanks;
-        public override string Hint => LocksNavigation ? "Exam in progress: use the buttons on the lectern." : _part == Part.Rules ? "Back leads to the topic." : "Next does what is green.";
+        public override string Hint => LocksNavigation ? (ForTutor ? "Use the buttons on the lectern." : "Exam in progress: use the buttons on the lectern.") : _part == Part.Rules ? "Back leads to the topic." : "Next does what is green.";
         public override string Instructions => _part == Part.Results
             ? "The board shows your grade and what came across. Green ideas counted. An orange one was missing: read it, it is what a good answer would have said."
             : _part == Part.Rules ? $"An exam about \"{_topic.Title}\".\n\nRead the rules on the board. When you are ready, press Begin and turn to the class."
@@ -56,7 +59,7 @@ namespace FeelTheMath.Lessons.Story
         {
             _ctx = ctx;
             SpeechToText.Prepare();   // most will want to speak
-            ShowRules();
+            if (ForTutor) Begin(); else ShowRules();
         }
 
         private void ShowRules()
@@ -80,14 +83,14 @@ namespace FeelTheMath.Lessons.Story
             _students = Students.Build(_ctx.StepRoot, _ctx.Room);
             float eyes = Mathf.Clamp(_ctx.Stage.InverseTransformPoint(_ctx.Head.position).y, 1.1f, 1.9f);
             _bubble = new SpeechBubble(_side, new Vector3(0, eyes + 0.66f, 3.4f), _ctx.Palette);
-            _lectern = new Lectern(_ctx, _ctx.StepRoot, new Pose(_side.localPosition, _side.localRotation), eyes, $"Verbal exam: {_topic.Title}", $"Hint: {StoryRules.HintPrice} credits", sentences: false)
+            _lectern = new Lectern(_ctx, _ctx.StepRoot, new Pose(_side.localPosition, _side.localRotation), eyes, $"{Title}: {_topic.Title}", $"Hint: {StoryRules.HintPrice} credits", sentences: false)
             {
                 OnDone = Press, OnSource = BuyHint, OnEnd = LeaveExam, EndLabel = LeaveLabel
             };
             _words = new OwnWords(_lectern, StoryWords.For(_topic.Course, Explainer.Model?.Words)) { Began = () => _students?.HandDown(), Done = Answered };
             _sureToLeave = false;
             _ctx.Board.ClearContent();
-            Draw.Text(_ctx.Board.Content, "Verbal exam: the class is behind you.", new Vector3(0, 0, -0.01f), 0.05f, Palette.Muted);
+            Draw.Text(_ctx.Board.Content, $"{Title}: the class is behind you.", new Vector3(0, 0, -0.01f), 0.05f, Palette.Muted);
             _ctx.Panel.Show(Title, Instructions, Where);
             _ctx.FaceClass(true);
             Debug.Log($"[FeelTheMath] Story exam {_topic.Key} Oral: {string.Join(", ", _exam.Answers.Select(a => a.Prompt.Id))}");
@@ -135,7 +138,7 @@ namespace FeelTheMath.Lessons.Story
             _words.Next();
             PlayerInput.TextEntryActive = false;
             _lectern.Prompt = "";
-            _lectern.Close("See how you did >");
+            _lectern.Close(ForTutor ? "Back to Quill >" : "See how you did >");
             _lectern.Aside("That was the last question", "", Palette.Text);
             _students?.Ask();
             Say("Thank you! That was our last question.");
@@ -166,7 +169,7 @@ namespace FeelTheMath.Lessons.Story
             Debug.Log("[FeelTheMath] Left the exam");
             TearDown();
             _part = Part.Rules;
-            StoryMode.Show(_topic);
+            if (ForTutor) StoryMode.Learn(_topic); else StoryMode.Show(_topic);
         }
 
         private void Say(string text)
@@ -184,6 +187,7 @@ namespace FeelTheMath.Lessons.Story
         private void ShowResults()
         {
             TearDown();
+            if (ForTutor) { _part = Part.Rules; _finished(_exam); return; }
             _result = StoryMode.Progress.Record(_topic, StoryExam.Oral, _exam.Right, _exam.Total);
             Debug.Log($"[FeelTheMath] Story exam {_topic.Key} Oral: {_result.Right}/{_result.Total}");
             _part = Part.Results;

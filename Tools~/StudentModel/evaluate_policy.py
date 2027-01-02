@@ -70,7 +70,7 @@ def pick_skill(policy, tracker: Tracker, candidates: list[int], rng, target: flo
         value = []
         for s, ms in zip(candidates, m):
             unit, sec = int(c.skill_unit[s]), int(c.skill_section[s])
-            pre = ([allm[s - 1]] if sec > 0 else []) + [float(np.mean(allm[c.section_skills[u]])) for u in sim.UNIT_PREREQS[unit]]
+            pre = ([allm[s - 1]] if sec > 0 else []) + [float(np.mean(allm[c.section_skills[u]])) for u in c.prereqs[unit]]
             ready = 0.35 + 0.65 * (float(np.mean(pre)) if pre else 1.0)
             value.append((1 - ms) * ready)
         return candidates[int(np.argmax(np.array(value) - penalty))]

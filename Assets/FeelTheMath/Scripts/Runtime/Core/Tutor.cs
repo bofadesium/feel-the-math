@@ -20,6 +20,29 @@ namespace FeelTheMath.Core
 
         private static Learner _learner;
         private static bool _loaded;
+        // The models of other courses (story mode, where Professor Quill reads them), by course id; null where there is none.
+        private static readonly Dictionary<string, Learner> _others = new Dictionary<string, Learner>();
+
+        /// <summary>The model file in Resources for a course: Calculus 1's, or StudentModel/&lt;id&gt;-student-model.</summary>
+        public static string ModelResourceFor(string courseId) => courseId == Unit.Calc1Key ? ModelResource : $"StudentModel/{courseId}-student-model";
+        private static string HistoryKeyFor(string courseId) => courseId == Unit.Calc1Key ? HistoryKey : $"FeelTheMath.{courseId}.answers";
+
+        /// <summary>The learner as the model of this course sees them, or null when the course has no model.</summary>
+        public static Learner For(string courseId)
+        {
+            if (courseId == null) return null;
+            if (courseId == Unit.Calc1Key) return Learner;
+            if (_others.TryGetValue(courseId, out var l)) return l;
+            l = LoadModel(ModelResourceFor(courseId), HistoryKeyFor(courseId), quiet: true);
+            _others[courseId] = l;
+            return l;
+        }
+
+        private static string CourseOf(string skillKey)
+        {
+            int dot = skillKey.IndexOf('.');
+            return dot > 0 ? skillKey.Substring(0, dot) : skillKey;
+        }
 
         /// <summary>The learner as the model sees them, or null when the model could not be loaded.</summary>
         public static Learner Learner
@@ -41,30 +64,43 @@ namespace FeelTheMath.Core
         private static void Load()
         {
             _loaded = true;
+            _learner = LoadModel(ModelResource, HistoryKey, quiet: false);
+        }
+
+        private static Learner LoadModel(string resource, string historyKey, bool quiet)
+        {
             try
             {
-                var asset = Resources.Load<TextAsset>(ModelResource);
-                if (asset == null) { Debug.LogWarning($"[FeelTheMath] Student model not found at Resources/{ModelResource}; running without it."); return; }
+                var asset = Resources.Load<TextAsset>(resource);
+                if (asset == null)
+                {
+                    if (!quiet) Debug.LogWarning($"[FeelTheMath] Student model not found at Resources/{resource}; running without it.");
+                    return null;
+                }
                 var model = new StudentModel(asset.text);
-                _learner = new Learner(model);
-                _learner.Load(PlayerPrefs.GetString(HistoryKey, ""));
-                Debug.Log($"[FeelTheMath] Student model loaded: {model.Skills.Count} skills, {model.Hidden} hidden units, {_learner.Answers.Count} saved answers replayed.");
+                var learner = new Learner(model);
+                learner.Load(PlayerPrefs.GetString(historyKey, ""));
+                Debug.Log($"[FeelTheMath] Student model {resource} loaded: {model.Skills.Count} skills, {model.Hidden} hidden units, {learner.Answers.Count} saved answers replayed.");
+                return learner;
             }
             catch (Exception e)
             {
-                Debug.LogError($"[FeelTheMath] Student model failed to load, running without it: {e.Message}");
-                _learner = null;
+                Debug.LogError($"[FeelTheMath] Student model {resource} failed to load, running without it: {e.Message}");
+                return null;
             }
         }
 
         /// <summary>
-        /// Records a graded first answer. Questions the model was not trained on (no skill key, or another course
-        /// such as Calculus 2) are ignored.
+        /// Records a graded answer with the model of its course. Questions no model was trained on (no skill key, or a
+        /// course without a model) are ignored.
         /// </summary>
         public static void RecordAnswer(Question q, bool correct, AnswerSource kind)
         {
-            if (q == null || string.IsNullOrEmpty(q.SkillKey) || Learner == null || !_learner.Model.KnowsSkill(q.SkillKey)) return;
-            var (before, after) = Record(new AnswerRecord(q.SkillKey, q.Id, correct, !q.IsTyped, Now, kind));
+            if (q == null || string.IsNullOrEmpty(q.SkillKey)) return;
+            string course = CourseOf(q.SkillKey);
+            var learner = For(course);
+            if (learner == null || !learner.Model.KnowsSkill(q.SkillKey)) return;
+            var (before, after) = Record(learner, HistoryKeyFor(course), new AnswerRecord(q.SkillKey, q.Id, correct, !q.IsTyped, Now, kind));
             Recorded?.Invoke(q, correct, before, after);
         }
 
@@ -75,20 +111,20 @@ namespace FeelTheMath.Core
         public static void RecordExplanation(ExplainConcept concept, IReadOnlyCollection<Explanation.Answer> answers, Func<Explanation.Answer, bool> fromReadySentence)
         {
             if (answers.Count == 0 || Learner == null || !_learner.Model.KnowsSkill(concept.SkillKey)) return;
-            foreach (var a in answers) Record(new AnswerRecord(concept.SkillKey, $"explain.{concept.Id}.{a.Point.Id}", a.Correct, fromReadySentence(a), Now, a.Kind), save: false);
-            Save();
+            foreach (var a in answers) Record(_learner, HistoryKey, new AnswerRecord(concept.SkillKey, $"explain.{concept.Id}.{a.Point.Id}", a.Correct, fromReadySentence(a), Now, a.Kind), save: false);
+            Save(_learner, HistoryKey);
         }
 
-        private static void Save()
+        private static void Save(Learner learner, string historyKey)
         {
-            PlayerPrefs.SetString(HistoryKey, _learner.Save());
+            PlayerPrefs.SetString(historyKey, learner.Save());
             PlayerPrefs.Save();
         }
 
-        private static (double before, double after) Record(AnswerRecord a, bool save = true)
+        private static (double before, double after) Record(Learner learner, string historyKey, AnswerRecord a, bool save = true)
         {
-            var (before, after) = _learner.Record(a);
-            if (save) Save();
+            var (before, after) = learner.Record(a);
+            if (save) Save(learner, historyKey);
             Debug.Log($"[FeelTheMath] Model: {a.QuestionId} {(a.Correct ? "right" : "wrong")} ({a.Kind}), {a.SkillKey} {before:P0} -> {after:P0}");
             return (before, after);
         }
@@ -102,15 +138,25 @@ namespace FeelTheMath.Core
             Debug.Log("[FeelTheMath] Model history cleared");
         }
 
-        /// <summary>Does the trained model cover this course? (It was trained on Calculus 1 only.)</summary>
-        public static bool Covers(string courseId) => Learner != null && _learner.Model.KnowsSkill(Unit.SectionSkillKey(1, 0, courseId));
+        /// <summary>Forgets every saved answer of one course's model.</summary>
+        public static void Reset(string courseId)
+        {
+            if (courseId == Unit.Calc1Key) { Reset(); return; }
+            PlayerPrefs.DeleteKey(HistoryKeyFor(courseId));
+            PlayerPrefs.Save();
+            if (_others.TryGetValue(courseId, out var l)) l?.Clear();
+        }
+
+        /// <summary>Does a trained model cover this course? (Calculus 1's, and those of story mode that have one.)</summary>
+        public static bool Covers(string courseId) => For(courseId)?.Model.KnowsSkill(Unit.SectionSkillKey(1, 0, courseId)) == true;
 
         /// <summary>Has the learner answered anything in this unit of a course yet?</summary>
         public static bool HasAnswersIn(string courseId, int unit)
         {
-            if (Learner == null) return false;
+            var learner = For(courseId);
+            if (learner == null) return false;
             string prefix = $"{courseId}.u{unit}.";
-            foreach (var a in _learner.Answers) if (a.SkillKey != null && a.SkillKey.StartsWith(prefix, StringComparison.Ordinal)) return true;
+            foreach (var a in learner.Answers) if (a.SkillKey != null && a.SkillKey.StartsWith(prefix, StringComparison.Ordinal)) return true;
             return false;
         }
     }

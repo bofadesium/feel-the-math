@@ -30,6 +30,37 @@ Newest first.
   board, with six chalks, an eraser, mirrors and undo.
 - **A 3D observatory** on the bench shows your progress: each finished course repairs one of its nine parts.
 
+### Learn with Quill, a tutor in story mode
+
+- Every topic has a second way to study: Professor Quill asks one question at a time. A few questions find out where you
+  stand, and a **skill map** with levels from 0 to 5 shows how far each skill is, on the board and as towers on the bench.
+- A wrong answer leads to a simpler question and then to a hint with gaps. The solution comes last, with another question about the
+  same idea behind it.
+- The tutor doubts answers, brings skills back without warning, and raises a level only after two right answers. For a 5 you explain
+  the skill to the class.
+- Final questions about all skills close the lesson. The three exams still open the next topic.
+
+### The student model learns from Quill
+
+- Every answer in **Learn with Quill** now reaches the student model with its kind: the placement, a question, the retest
+  right after an explanation, a review, the simpler question, the second try, a doubted answer and the final. Until now it
+  heard first tries only.
+- The model was retrained on 120,000 simulated learners, 24,000 of whom study with Quill, and it has learned what each kind
+  is worth: a right answer with a hint, or right after an explanation, is easier than one from memory and says less.
+- Quill reads the model: skills the placement didn't ask about start where the model puts them, a 4 waits until it agrees
+  (at most one more answer), and before an unlikely final it
+  offers the weakest skill once more. The skill map shows each estimate, and each answer shows how it moved.
+- **Checked on real students' answers** (the public ASSISTments 2009 data, 4,027 students): the app's kind of model predicts
+  the next answer better than plain knowledge tracing (AUC 0.758 against 0.741) and ties a simpler model that knows each
+  question's difficulty (0.761). The simulator's answers said too little about the next one, so three of its rates were set
+  against the real answers and all nine models were retrained (error against hidden knowledge in Calculus 1 0.109, was 0.121;
+  10% to 12% smaller in the other eight).
+- With those rates, reviews picked by the model (the weakest skill, early when one slips) gave deeper knowledge but fewer
+  units passed, so the rules pick the reviews again; `TutorSession.ModelPicksReviews` turns the model's reviews back on.
+- When a right answer in **Once more first** doesn't raise the chance to pass, the map now says what it did raise and why.
+- Every course of story mode has a student model of its own now, trained the same way on that course, so Quill reads along in
+  all nine. The course map's pass chances and **Smart practice** now appear for every course that has a model, too.
+
 ### Talking with the class
 
 - In **Teach the class**, a student can answer out loud to what you just said, and hear your answer without a button. This uses

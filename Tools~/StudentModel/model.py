@@ -7,10 +7,12 @@ particular next question it adds that question's difficulty, a boost when it is 
 per-skill forgetting term for the days since the last answer:
 
     logit(next right) = (Wo h + bo + wr log(1 + rights) + ww log(1 + wrongs)) [skill]
-                        + bq [question] + c_choice * is_choice + g [skill] * log(1 + days)
+                        + bq [question] + c_choice * is_choice + g [skill] * log(1 + days) + bk [kind]
 
-where rights and wrongs count the learner's earlier answers on that skill (as in performance factors analysis), so
-one weak section stands out even when the rest of the record is strong.
+where rights and wrongs count (each answer weighted by its kind, countRight / countWrong, where the model has them) the learner's earlier answers on that skill (as in performance factors analysis), so
+one weak section stands out even when the rest of the record is strong, and bk (models from train_tutor.py on) says how
+much easier an answer of that kind is, such as one with a hint from Professor Quill. The mastery estimate leaves out
+everything after the first line: it is the chance on a fresh typed question.
 
 This file has the plain numpy version, which is exactly what the C# runtime (Learning/StudentModel.cs) computes.
 """
@@ -60,10 +62,9 @@ class NumpyModel:
 
     def observe(self, st: dict, skill: int, correct: int, is_choice: int, gap_days: float, kind: int = 0) -> None:
         st["h"] = self.step(st["h"], self.input_vector(skill, correct, is_choice, gap_days, kind))
-        if correct:
-            st["right"][skill] += 1
-        else:
-            st["wrong"][skill] += 1
+        # How much an answer of this kind counts (countRight / countWrong, models from train_tutor.py's second round on).
+        w = self.p.get("kr" if correct else "kw")
+        st["right" if correct else "wrong"][skill] += w[kind] if w is not None and kind < len(w) else 1.0
 
     def skill_logits(self, st: dict) -> np.ndarray:
         p = self.p
@@ -72,9 +73,11 @@ class NumpyModel:
     def mastery(self, st: dict) -> np.ndarray:
         return sigmoid(self.skill_logits(st))
 
-    def p_next(self, st: dict, skill: int, question: int, is_choice: int, gap_days: float) -> float:
+    def p_next(self, st: dict, skill: int, question: int, is_choice: int, gap_days: float, kind: int = 0) -> float:
         p = self.p
         z = self.skill_logits(st)[skill] + p["bq"][question] + p["c_choice"][0] * is_choice + p["g"][skill] * math.log1p(gap_days)
+        if "bk" in p and kind < len(p["bk"]):
+            z += p["bk"][kind]
         return float(sigmoid(z))
 
 
@@ -91,4 +94,8 @@ def load_json(path: str) -> tuple[NumpyModel, dict]:
         "bq": np.array(j["bq"]), "g": np.array(j["g"]), "c_choice": np.array([j["cChoice"]]),
         "wr": np.array(j["wr"]), "ww": np.array(j["ww"]),
     }
+    if "bk" in j:
+        p["bk"] = np.array(j["bk"])
+    if "countRight" in j:
+        p["kr"], p["kw"] = np.array(j["countRight"]), np.array(j["countWrong"])
     return NumpyModel(p, S), j

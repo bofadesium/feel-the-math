@@ -1,0 +1,1663 @@
+{
+  "id": "ode",
+  "title": "Differential Equations",
+  "grade": 90,
+  "units": [
+    {
+      "number": 1,
+      "title": "First-order equations",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "ode.u1.s0",
+          "title": "Equations for functions",
+          "practice": [
+            {
+              "id": "ode.u1.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y = e^(kt) solves y\u0027 = 5y. What is k?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "ode.u1.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y = 4 \u002B C e^(-t), and y(0) = 10. What is C?"
+            },
+            {
+              "id": "ode.u1.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the order of y\u0027\u0027 \u002B 3y\u0027 = t?"
+            },
+            {
+              "id": "ode.u1.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y = t^3 solves t y\u0027 = k y. What is k?"
+            },
+            {
+              "id": "ode.u1.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What is the solution of a differential equation?"
+            },
+            {
+              "id": "ode.u1.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why does y\u0027 = 2y need a starting value?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "ode.u1.s1",
+          "title": "Slope fields and balance",
+          "practice": [
+            {
+              "id": "ode.u1.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the slope of y\u0027 = t \u002B 2y at t = 1 and y = 3?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "ode.u1.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What is the equilibrium of y\u0027 = 10 - 5y?"
+            },
+            {
+              "id": "ode.u1.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "What are the equilibria of y\u0027 = y(4 - y)?"
+            },
+            {
+              "id": "ode.u1.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027 = 3(y - 1). What is the slope at y = 5?"
+            },
+            {
+              "id": "ode.u1.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "y\u0027 = y - 3. What kind of equilibrium is y = 3?"
+            },
+            {
+              "id": "ode.u1.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "In a slope field, all lines at the height y = 2 are flat. What does that mean?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "ode.u1.s2",
+          "title": "Separating variables",
+          "practice": [
+            {
+              "id": "ode.u1.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027 = 3t^2 and y(0) = 2. What is y(2)?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "ode.u1.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027 = t/y and y(0) = 3. What is y(4)?"
+            },
+            {
+              "id": "ode.u1.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027 = y^2 and y(0) = 1. What is y(1/2)?"
+            },
+            {
+              "id": "ode.u1.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027 = 2ty and y(0) = 5. What is y(1)? Give the exact answer."
+            },
+            {
+              "id": "ode.u1.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which equation can be separated?"
+            },
+            {
+              "id": "ode.u1.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "You separate y\u0027 = 2ty. What is on the left side?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "ode.u1.s3",
+          "title": "Linear equations",
+          "practice": [
+            {
+              "id": "ode.u1.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027 \u002B 3y = 12. To which value does y go in the long run?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "ode.u1.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027 \u002B 2y = 6 and y(0) = 5. The solution is y = 3 \u002B C e^(-2t). What is C?"
+            },
+            {
+              "id": "ode.u1.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The integrating factor of y\u0027 \u002B 5y = t is e^(kt). What is k?"
+            },
+            {
+              "id": "ode.u1.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027 \u002B y/t = 4 and y(1) = 2. The integrating factor is t, so (ty)\u0027 = 4t. What is y(3)?"
+            },
+            {
+              "id": "ode.u1.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does the integrating factor do?"
+            },
+            {
+              "id": "ode.u1.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which equation is linear?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "ode.u1.s4",
+          "title": "Euler\u0027s method",
+          "practice": [
+            {
+              "id": "ode.u1.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027 = 2t, y(1) = 3 and h = 0.5. What is y after one step?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "ode.u1.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027 = y, y(0) = 4 and h = 0.25. What is y after one step?"
+            },
+            {
+              "id": "ode.u1.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027 = y \u002B t, y(0) = 2 and h = 1. What is y after two steps?"
+            },
+            {
+              "id": "ode.u1.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "With h = 0.1 the error is 0.08. About how large is it with h = 0.05?"
+            },
+            {
+              "id": "ode.u1.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "y\u0027 = y, and the solution bends upward. Is the result of Euler\u0027s method too small or too large?"
+            },
+            {
+              "id": "ode.u1.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why use Euler\u0027s method at all?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "ode.u1.exam",
+        "questions": [
+          {
+            "id": "ode.u1.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "What is the equilibrium of y\u0027 = 12 - 4y?"
+          },
+          {
+            "id": "ode.u1.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "y\u0027 = 4t^3 and y(0) = 1. What is y(2)?"
+          },
+          {
+            "id": "ode.u1.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "y\u0027 \u002B 4y = 20. To which value does y go in the long run?"
+          },
+          {
+            "id": "ode.u1.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "y\u0027 = 2y, y(0) = 3 and h = 0.5. What is y after one step of Euler\u0027s method?"
+          },
+          {
+            "id": "ode.u1.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "y\u0027 = 3t/y and y(0) = 2. What is y(2)?"
+          },
+          {
+            "id": "ode.u1.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "y = 5 \u002B C e^(-3t), and y(0) = 3. What is C?"
+          }
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "title": "Modelling with equations",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "ode.u2.s0",
+          "title": "Growth and decay",
+          "practice": [
+            {
+              "id": "ode.u2.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Bacteria double every 3 hours. There are 100 now. How many are there after 9 hours?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "ode.u2.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A substance has a half-life of 8 days. You have 160 grams. How many grams are left after 24 days?"
+            },
+            {
+              "id": "ode.u2.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027 = 0.1y, and y is 50 now. How fast does y grow now?"
+            },
+            {
+              "id": "ode.u2.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027 = ky, y(0) = 2 and y(1) = 6. What is y(3)?"
+            },
+            {
+              "id": "ode.u2.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "y\u0027 = -0.2y. What happens in the long run?"
+            },
+            {
+              "id": "ode.u2.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why does money with interest grow exponentially?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "ode.u2.s1",
+          "title": "Cooling",
+          "practice": [
+            {
+              "id": "ode.u2.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Tea with 90 degrees stands in a room with 20. The difference halves every 10 minutes. How warm is the tea after 10 minutes?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "ode.u2.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "T\u0027 = -0.1(T - 20), and T is 70 now. By how many degrees per minute does it change now?"
+            },
+            {
+              "id": "ode.u2.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "T\u0027 = -0.3(T - 22). To which temperature does T go in the long run?"
+            },
+            {
+              "id": "ode.u2.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Juice with 4 degrees stands in a room with 20. The difference halves every 15 minutes. How warm is it after 30 minutes?"
+            },
+            {
+              "id": "ode.u2.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "When does a cup of tea cool the fastest?"
+            },
+            {
+              "id": "ode.u2.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "T\u0027 = -k(T - 20). What does a larger k mean?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "ode.u2.s2",
+          "title": "Mixing tanks",
+          "practice": [
+            {
+              "id": "ode.u2.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "5 liters per minute flow in, with 3 grams of salt per liter. How many grams per minute come in?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "ode.u2.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A tank holds 50 liters with 100 grams of salt. 4 liters per minute flow out. How many grams per minute leave?"
+            },
+            {
+              "id": "ode.u2.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "S\u0027 = 12 - S/10. How many grams are in the tank in the long run?"
+            },
+            {
+              "id": "ode.u2.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A tank with 200 liters is fed with 3 g of salt per liter, and just as much flows out. How many grams are in it in the long run?"
+            },
+            {
+              "id": "ode.u2.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What is the rule behind every mixing problem?"
+            },
+            {
+              "id": "ode.u2.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "From now on only clean water flows into a salty tank, and just as much flows out. What happens to the salt?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "ode.u2.s3",
+          "title": "Falling through the air",
+          "practice": [
+            {
+              "id": "ode.u2.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "m = 2 kg, g = 10 m/s^2 and b = 4 kg/s. What is the terminal speed in m/s?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "ode.u2.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "v\u0027 = 10 - v/3. What is the terminal speed?"
+            },
+            {
+              "id": "ode.u2.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "v\u0027 = 10 - 0.5v. What is the acceleration at v = 8?"
+            },
+            {
+              "id": "ode.u2.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "v\u0027 = 10 - v/2, and you start from rest. What is your acceleration at the very start?"
+            },
+            {
+              "id": "ode.u2.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A skydiver falls with the terminal speed. What is the acceleration?"
+            },
+            {
+              "id": "ode.u2.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The parachute opens, and b becomes much larger. What happens to the terminal speed?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "ode.u2.s4",
+          "title": "Limits to growth",
+          "practice": [
+            {
+              "id": "ode.u2.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027 = 0.4y(1 - y/500). What is the carrying capacity?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "ode.u2.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027 = 0.4y(1 - y/600). At which y is the growth the fastest?"
+            },
+            {
+              "id": "ode.u2.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027 = 0.2y(1 - y/100). What is y\u0027 at y = 50?"
+            },
+            {
+              "id": "ode.u2.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027 = 0.3y(1 - y/80), and y starts at 120. To which value does y go?"
+            },
+            {
+              "id": "ode.u2.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A population starts above the carrying capacity. What happens?"
+            },
+            {
+              "id": "ode.u2.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which curve does logistic growth draw, if it starts small?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "ode.u2.exam",
+        "questions": [
+          {
+            "id": "ode.u2.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A sample halves every 6 hours. It starts with 400 atoms. How many are left after 18 hours?"
+          },
+          {
+            "id": "ode.u2.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Soup with 100 degrees stands in a room with 20. The difference halves every 12 minutes. How warm is it after 24 minutes?"
+          },
+          {
+            "id": "ode.u2.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "S\u0027 = 30 - S/5. How many grams are in the tank in the long run?"
+          },
+          {
+            "id": "ode.u2.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "m = 3 kg, g = 10 m/s^2 and b = 2 kg/s. What is the terminal speed in m/s?"
+          },
+          {
+            "id": "ode.u2.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "y\u0027 = 0.6y(1 - y/900). At which y is the growth the fastest?"
+          },
+          {
+            "id": "ode.u2.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "T\u0027 = -0.2(T - 25), and T is 75 now. By how many degrees per minute does it change now?"
+          }
+        ]
+      }
+    },
+    {
+      "number": 3,
+      "title": "Second-order linear equations",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "ode.u3.s0",
+          "title": "Try e^(rt)",
+          "practice": [
+            {
+              "id": "ode.u3.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027\u0027 - 3y\u0027 \u002B 2y = 0. What are the roots of the characteristic equation?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "ode.u3.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027\u0027 \u002B 5y\u0027 \u002B 4y = 0. What are the roots of the characteristic equation?"
+            },
+            {
+              "id": "ode.u3.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027\u0027 = 9y. What is the positive root of the characteristic equation?"
+            },
+            {
+              "id": "ode.u3.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The roots are -2 and 5, and the equation is y\u0027\u0027 \u002B by\u0027 \u002B cy = 0. What is c?"
+            },
+            {
+              "id": "ode.u3.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Both roots are negative. What does every solution do in the long run?"
+            },
+            {
+              "id": "ode.u3.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "u and w both solve y\u0027\u0027 \u002B 3y\u0027 \u002B 2y = 0. What solves it, too?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "ode.u3.s1",
+          "title": "Two starting values",
+          "practice": [
+            {
+              "id": "ode.u3.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y = A e^t \u002B B e^(-t), y(0) = 6 and y\u0027(0) = 2. What is A?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "ode.u3.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y = A e^(2t) \u002B B e^(5t), y(0) = 3 and y\u0027(0) = 9. What is B?"
+            },
+            {
+              "id": "ode.u3.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027\u0027 = 4y, y(0) = 3 and y\u0027(0) = 0. So y = A e^(2t) \u002B B e^(-2t). What is A?"
+            },
+            {
+              "id": "ode.u3.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027\u0027 = -10, y(0) = 0 and y\u0027(0) = 20. What is y(3)?"
+            },
+            {
+              "id": "ode.u3.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why does a second-order equation need two starting values?"
+            },
+            {
+              "id": "ode.u3.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "You throw a ball straight up. Which two facts fix its whole flight?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "ode.u3.s2",
+          "title": "Complex roots mean waves",
+          "practice": [
+            {
+              "id": "ode.u3.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027\u0027 \u002B 9y = 0 has the solutions cos(bt) and sin(bt), with a positive b. What is b?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "ode.u3.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027\u0027 \u002B 4y\u0027 \u002B 13y = 0 has the roots a \u002B bi and a - bi. What is a?"
+            },
+            {
+              "id": "ode.u3.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027\u0027 \u002B 2y\u0027 \u002B 17y = 0 has the roots a \u002B bi and a - bi. What is the positive b?"
+            },
+            {
+              "id": "ode.u3.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027\u0027 \u002B 4y = 0, y(0) = 3 and y\u0027(0) = 0. What is y(pi)?"
+            },
+            {
+              "id": "ode.u3.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The roots are 0.5 \u002B 3i and 0.5 - 3i. What does the solution do?"
+            },
+            {
+              "id": "ode.u3.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What is e^(i pi)?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "ode.u3.s3",
+          "title": "A double root",
+          "practice": [
+            {
+              "id": "ode.u3.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027\u0027 - 4y\u0027 \u002B 4y = 0. What is the double root?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "ode.u3.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027\u0027 \u002B 10y\u0027 \u002B cy = 0 has a double root. What is c?"
+            },
+            {
+              "id": "ode.u3.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y = (A \u002B Bt) e^(-2t), y(0) = 3 and y\u0027(0) = 0. What is B?"
+            },
+            {
+              "id": "ode.u3.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027\u0027 \u002B by\u0027 \u002B 16y = 0 has a double root, and b is positive. What is b?"
+            },
+            {
+              "id": "ode.u3.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "For y\u0027\u0027 \u002B by\u0027 \u002B cy = 0, b^2 - 4c is negative. What do the solutions do?"
+            },
+            {
+              "id": "ode.u3.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "r = -1 is a double root. What is the general solution?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "ode.u3.s4",
+          "title": "A push from outside",
+          "practice": [
+            {
+              "id": "ode.u3.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027\u0027 \u002B y\u0027 \u002B 4y = 20 has a constant as a particular solution. Which one?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "ode.u3.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027\u0027 \u002B y = 20e^(3t), and the guess is K e^(3t). What is K?"
+            },
+            {
+              "id": "ode.u3.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027\u0027 \u002B 2y\u0027 \u002B y = 6t, and the guess is at \u002B b. What is b?"
+            },
+            {
+              "id": "ode.u3.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027\u0027 \u002B 4y = 5 sin 3t, and the guess is K sin 3t. What is K?"
+            },
+            {
+              "id": "ode.u3.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "y\u0027\u0027 \u002B y = cos t. Why isn\u0027t A cos t \u002B B sin t a good guess?"
+            },
+            {
+              "id": "ode.u3.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "How do you get all solutions of an equation with a push?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "ode.u3.exam",
+        "questions": [
+          {
+            "id": "ode.u3.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "y\u0027\u0027 - y\u0027 - 6y = 0. What are the roots of the characteristic equation?"
+          },
+          {
+            "id": "ode.u3.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "y\u0027\u0027 \u002B 25y = 0 has the solutions cos(bt) and sin(bt), with a positive b. What is b?"
+          },
+          {
+            "id": "ode.u3.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "y = A e^t \u002B B e^(-2t), y(0) = 4 and y\u0027(0) = 1. What is A?"
+          },
+          {
+            "id": "ode.u3.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "y\u0027\u0027 \u002B 12y\u0027 \u002B cy = 0 has a double root. What is c?"
+          },
+          {
+            "id": "ode.u3.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "y\u0027\u0027 \u002B 5y\u0027 \u002B 6y = 18 has a constant as a particular solution. Which one?"
+          },
+          {
+            "id": "ode.u3.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "y\u0027\u0027 \u002B 6y\u0027 \u002B 10y = 0 has the roots a \u002B bi and a - bi. What is a?"
+          }
+        ]
+      }
+    },
+    {
+      "number": 4,
+      "title": "Oscillation and resonance",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "ode.u4.s0",
+          "title": "A mass on a spring",
+          "practice": [
+            {
+              "id": "ode.u4.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "k = 50 N/m and m = 2 kg. What is w?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "ode.u4.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027\u0027 \u002B 16y = 0. How long does one full swing take? Give the exact answer."
+            },
+            {
+              "id": "ode.u4.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "You want a mass to swing twice as fast. By which factor must k grow?"
+            },
+            {
+              "id": "ode.u4.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A swing has w = sqrt(g/L), with g = 10 and L = 2.5. What is w?"
+            },
+            {
+              "id": "ode.u4.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "You pull the spring twice as far before you let go. What happens to the time for one swing?"
+            },
+            {
+              "id": "ode.u4.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "You hang a heavier mass on the spring. What happens?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "ode.u4.s1",
+          "title": "Amplitude and energy",
+          "practice": [
+            {
+              "id": "ode.u4.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y = 6 cos t \u002B 8 sin t. What is the amplitude?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "ode.u4.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y = 5 cos 3t. What is the largest speed?"
+            },
+            {
+              "id": "ode.u4.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "k = 200 N/m, and you pull the spring 0.1 m. How much energy is in it, in joules?"
+            },
+            {
+              "id": "ode.u4.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A mass of 2 kg passes the middle at 3 m/s. How much energy is in the whole swing, in joules?"
+            },
+            {
+              "id": "ode.u4.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Where is the mass the fastest?"
+            },
+            {
+              "id": "ode.u4.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "There is no friction. What happens to the total energy of the swing?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "ode.u4.s2",
+          "title": "Damping",
+          "practice": [
+            {
+              "id": "ode.u4.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "m = 1 kg and k = 9 N/m. Which b gives critical damping?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "ode.u4.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027\u0027 \u002B 6y\u0027 \u002B 25y = 0. The swings fade like e^(-at). What is a?"
+            },
+            {
+              "id": "ode.u4.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027\u0027 \u002B 6y\u0027 \u002B 25y = 0. Without friction it would have w = 5. What is w with friction?"
+            },
+            {
+              "id": "ode.u4.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "m = 2 kg, and b = 8 kg/s is critical damping. What is k, in N/m?"
+            },
+            {
+              "id": "ode.u4.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "b^2 is larger than 4mk. What does the mass do after you let go?"
+            },
+            {
+              "id": "ode.u4.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why should the shock absorbers of a car be close to critical damping?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "ode.u4.s3",
+          "title": "Pushed again and again",
+          "practice": [
+            {
+              "id": "ode.u4.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027\u0027 \u002B 16y = 14 cos 3t. What is the amplitude of the steady wave?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "ode.u4.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027\u0027 \u002B 4y = 15 cos 3t. What is the amplitude of the steady wave?"
+            },
+            {
+              "id": "ode.u4.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027\u0027 \u002B 2y\u0027 \u002B 10y = cos(5t). With which w does it swing in the long run?"
+            },
+            {
+              "id": "ode.u4.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "k = 100 N/m, and you pull with a constant force of 20 N. How far does the spring stretch, in meters?"
+            },
+            {
+              "id": "ode.u4.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "There is friction, and you keep pushing. What is left after a long time?"
+            },
+            {
+              "id": "ode.u4.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "You push a swing very slowly, much slower than it would swing by itself. What does it do?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "ode.u4.s4",
+          "title": "Resonance",
+          "practice": [
+            {
+              "id": "ode.u4.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027\u0027 \u002B 49y = cos(wt). At which w is there resonance?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "ode.u4.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "m = 3 kg and k = 75 N/m. At which w is there resonance?"
+            },
+            {
+              "id": "ode.u4.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A circuit has L = 1 and C = 1/64. What is w = 1/sqrt(LC)?"
+            },
+            {
+              "id": "ode.u4.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027\u0027 \u002B y = 6 cos t has the solution K t sin t. What is K?"
+            },
+            {
+              "id": "ode.u4.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Soldiers stop marching in step on a bridge. Why?"
+            },
+            {
+              "id": "ode.u4.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What limits the swings at resonance in the real world?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "ode.u4.exam",
+        "questions": [
+          {
+            "id": "ode.u4.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "k = 48 N/m and m = 3 kg. What is w?"
+          },
+          {
+            "id": "ode.u4.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "y = 5 cos t \u002B 12 sin t. What is the amplitude?"
+          },
+          {
+            "id": "ode.u4.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "m = 1 kg and k = 16 N/m. Which b gives critical damping?"
+          },
+          {
+            "id": "ode.u4.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "y\u0027\u0027 \u002B 25y = 32 cos 3t. What is the amplitude of the steady wave?"
+          },
+          {
+            "id": "ode.u4.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "y\u0027\u0027 \u002B 100y = cos(wt). At which w is there resonance?"
+          },
+          {
+            "id": "ode.u4.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "w is 2pi. How long does one full swing take?"
+          }
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "title": "The Laplace transform",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "ode.u5.s0",
+          "title": "From t to s",
+          "practice": [
+            {
+              "id": "ode.u5.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "F(s) is the transform of f(t) = 1. What is F(4)?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "ode.u5.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "F(s) is the transform of e^(3t). What is F(5)?"
+            },
+            {
+              "id": "ode.u5.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "F(s) is the transform of sin 2t. What is F(4)?"
+            },
+            {
+              "id": "ode.u5.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "F(s) is the transform of 6t. What is F(2)?"
+            },
+            {
+              "id": "ode.u5.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Which function has the transform 1/(s - 7)?"
+            },
+            {
+              "id": "ode.u5.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What do you get when you apply the Laplace transform to a function of t?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "ode.u5.s1",
+          "title": "Derivatives become algebra",
+          "practice": [
+            {
+              "id": "ode.u5.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027 \u002B 3y = 0 and y(0) = 8. What is Y(1)?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "ode.u5.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y(0) = 7, and y\u0027 becomes sY - k. What is k?"
+            },
+            {
+              "id": "ode.u5.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027\u0027 \u002B 4y = 0, y(0) = 0 and y\u0027(0) = 6. What is Y(1)?"
+            },
+            {
+              "id": "ode.u5.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027 - y = 0 and y(0) = 3. What is Y(4)?"
+            },
+            {
+              "id": "ode.u5.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does differentiating become under the Laplace transform?"
+            },
+            {
+              "id": "ode.u5.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Where do the starting values go when you use the Laplace transform?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "ode.u5.s2",
+          "title": "There and back",
+          "practice": [
+            {
+              "id": "ode.u5.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Y = 4/(s - 3) belongs to y = 4e^(kt). What is k?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "ode.u5.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Y = 5/s \u002B 2/s^2. What is y(3)?"
+            },
+            {
+              "id": "ode.u5.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Y = 6/(s^2 \u002B 9). What is the amplitude of y(t)?"
+            },
+            {
+              "id": "ode.u5.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Y = 3/((s \u002B 1)^2 \u002B 9) belongs to y = e^(-t) sin(bt). What is b?"
+            },
+            {
+              "id": "ode.u5.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Y = 1/(s \u002B 5). What happens to y(t) in the long run?"
+            },
+            {
+              "id": "ode.u5.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What is the last step of the method?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "ode.u5.s3",
+          "title": "Splitting Y",
+          "practice": [
+            {
+              "id": "ode.u5.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "1/(s(s \u002B 2)) = A/s \u002B B/(s \u002B 2). What is A?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "ode.u5.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "10/((s - 1)(s \u002B 4)) = A/(s - 1) \u002B B/(s \u002B 4). What is A?"
+            },
+            {
+              "id": "ode.u5.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "(s \u002B 5)/((s \u002B 1)(s \u002B 2)) = A/(s \u002B 1) \u002B B/(s \u002B 2). What is B?"
+            },
+            {
+              "id": "ode.u5.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Y = 6/(s(s \u002B 3)) belongs to y = 2 - 2e^(-3t). To which value does y go in the long run?"
+            },
+            {
+              "id": "ode.u5.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "All poles of Y have negative real parts. What does y do in the long run?"
+            },
+            {
+              "id": "ode.u5.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Y has only the poles 2i and -2i. What kind of function is y?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "ode.u5.s4",
+          "title": "Switches and hammer blows",
+          "practice": [
+            {
+              "id": "ode.u5.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(t) = 4u(t - 3). What is f(5)?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "ode.u5.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(t) = 2u(t - 1) \u002B 3u(t - 4). What is f(2)?"
+            },
+            {
+              "id": "ode.u5.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "f(t) = u(t - 2) - u(t - 5). What is the integral of f from 0 to 10?"
+            },
+            {
+              "id": "ode.u5.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027 is an impulse with the strength 6 at t = 1, and y(0) = 2. What is y(3)?"
+            },
+            {
+              "id": "ode.u5.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does multiplying F(s) by e^(-3s) do to f(t)?"
+            },
+            {
+              "id": "ode.u5.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "You hit a bell once with a hammer. What describes the blow best?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "ode.u5.exam",
+        "questions": [
+          {
+            "id": "ode.u5.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "F(s) is the transform of e^(-2t). What is F(3)?"
+          },
+          {
+            "id": "ode.u5.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "y\u0027 \u002B 4y = 0 and y(0) = 10. What is Y(1)?"
+          },
+          {
+            "id": "ode.u5.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "F(s) is the transform of cos 3t. What is F(1)?"
+          },
+          {
+            "id": "ode.u5.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "Y = 7/s - 3/s^2. What is y(2)?"
+          },
+          {
+            "id": "ode.u5.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "12/((s \u002B 1)(s \u002B 5)) = A/(s \u002B 1) \u002B B/(s \u002B 5). What is A?"
+          },
+          {
+            "id": "ode.u5.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "f(t) = 5u(t - 2) - 5u(t - 6). What is the integral of f from 0 to 10?"
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "title": "Systems of equations",
+      "quizAfter": [
+        1,
+        3
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "key": "ode.u6.s0",
+          "title": "Two at once",
+          "practice": [
+            {
+              "id": "ode.u6.s0.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x\u0027 = 2x \u002B y. What is x\u0027 at x = 3 and y = 4?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "ode.u6.s0.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "y\u0027\u0027 \u002B 5y\u0027 \u002B 6y = 0 with v = y\u0027 becomes v\u0027 = -6y \u002B kv. What is k?"
+            },
+            {
+              "id": "ode.u6.s0.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x\u0027 = 8 - 2x and y\u0027 = x - y. What is y in the equilibrium?"
+            },
+            {
+              "id": "ode.u6.s0.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x\u0027 = y and y\u0027 = -9x give x\u0027\u0027 = kx. What is k?"
+            },
+            {
+              "id": "ode.u6.s0.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Why turn a second-order equation into a system?"
+            },
+            {
+              "id": "ode.u6.s0.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "x counts rabbits and y counts foxes, and x\u0027 = 2x - xy. What does -xy stand for?"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "key": "ode.u6.s1",
+          "title": "Eigenvalues solve it",
+          "practice": [
+            {
+              "id": "ode.u6.s1.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "Av = -2v. The solution of x\u0027 = Ax that starts at v is e^(kt) v. What is k?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "ode.u6.s1.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x\u0027 = Ax, and A has the rows (4, 1) and (2, 3). Which two numbers stand before t in the exponents?"
+            },
+            {
+              "id": "ode.u6.s1.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x = c1 e^(3t) (1, 1) \u002B c2 e^(-t) (1, -1) starts at (6, 2). What is c1?"
+            },
+            {
+              "id": "ode.u6.s1.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the rows (1, 3) and (1, -1). What is its positive eigenvalue?"
+            },
+            {
+              "id": "ode.u6.s1.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "A solution of x\u0027 = Ax starts exactly on an eigenvector. Which path does it take?"
+            },
+            {
+              "id": "ode.u6.s1.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The eigenvalues are 3 and -1. Which part do you see in the long run?"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "key": "ode.u6.s2",
+          "title": "The phase plane",
+          "practice": [
+            {
+              "id": "ode.u6.s2.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the rows (0, 1) and (-4, 0), and its eigenvalues solve k^2 = c. What is c?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "ode.u6.s2.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The eigenvalues are -1 \u002B 3i and -1 - 3i. How long does one turn of the spiral take? Give the exact answer."
+            },
+            {
+              "id": "ode.u6.s2.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The determinant of A is -6, and one eigenvalue is 2. What is the other?"
+            },
+            {
+              "id": "ode.u6.s2.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x\u0027 = x and y\u0027 = -y start at (2, 3). What is x * y at every later time?"
+            },
+            {
+              "id": "ode.u6.s2.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The eigenvalues are 2 and -3. What is the origin?"
+            },
+            {
+              "id": "ode.u6.s2.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The eigenvalues are 4i and -4i. What do the paths look like?"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "key": "ode.u6.s3",
+          "title": "Stable or not?",
+          "practice": [
+            {
+              "id": "ode.u6.s3.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the rows (-2, 3) and (1, -5). What is its trace?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "ode.u6.s3.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the rows (-1, k) and (2, -4). At which k does the determinant become 0, the border of stability?"
+            },
+            {
+              "id": "ode.u6.s3.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A has the rows (k, 1) and (-50, -3), and must have a negative trace. From which k on does that fail?"
+            },
+            {
+              "id": "ode.u6.s3.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "The eigenvalues are -0.5 and -4. After a long time the path comes closer like e^(-at). What is a?"
+            },
+            {
+              "id": "ode.u6.s3.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The trace is 3 and the determinant is 2. What is the equilibrium?"
+            },
+            {
+              "id": "ode.u6.s3.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "The determinant is negative. What is the equilibrium?"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "key": "ode.u6.s4",
+          "title": "When it isn\u0027t linear",
+          "practice": [
+            {
+              "id": "ode.u6.s4.p0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x\u0027 = x(4 - y) and y\u0027 = y(x - 2). What is x in the equilibrium where neither is 0?"
+            }
+          ],
+          "pool": [
+            {
+              "id": "ode.u6.s4.q0",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x\u0027 = 6x - 2xy and y\u0027 = xy - 5y. What is y in the equilibrium where neither is 0?"
+            },
+            {
+              "id": "ode.u6.s4.q1",
+              "typed": true,
+              "choices": 0,
+              "prompt": "x\u0027 = x^2 - y. What is the partial derivative of the right side with respect to x, at x = 3?"
+            },
+            {
+              "id": "ode.u6.s4.q2",
+              "typed": true,
+              "choices": 0,
+              "prompt": "A swing obeys y\u0027\u0027 = -sin y. Close to y = 0, sin y is about ky. What is k?"
+            },
+            {
+              "id": "ode.u6.s4.q3",
+              "typed": false,
+              "choices": 4,
+              "prompt": "What does the matrix of partial derivatives give you at an equilibrium?"
+            },
+            {
+              "id": "ode.u6.s4.q4",
+              "typed": false,
+              "choices": 4,
+              "prompt": "Foxes and rabbits go up and down in turns, again and again. What does their path look like in the phase plane?"
+            }
+          ]
+        }
+      ],
+      "exam": {
+        "key": "ode.u6.exam",
+        "questions": [
+          {
+            "id": "ode.u6.exam.x0",
+            "typed": true,
+            "choices": 0,
+            "prompt": "x\u0027 = 10 - 5x and y\u0027 = x - 2y. What is y in the equilibrium?"
+          },
+          {
+            "id": "ode.u6.exam.x1",
+            "typed": true,
+            "choices": 0,
+            "prompt": "x\u0027 = Ax, and A has the rows (2, 1) and (1, 2). What is the larger number before t in the exponents?"
+          },
+          {
+            "id": "ode.u6.exam.x2",
+            "typed": true,
+            "choices": 0,
+            "prompt": "A has the rows (-6, 2) and (1, -3). What is its determinant?"
+          },
+          {
+            "id": "ode.u6.exam.x3",
+            "typed": true,
+            "choices": 0,
+            "prompt": "x = c1 e^(2t) (1, 0) \u002B c2 e^t (1, 1) starts at (5, 3). What is c1?"
+          },
+          {
+            "id": "ode.u6.exam.x4",
+            "typed": true,
+            "choices": 0,
+            "prompt": "x\u0027 = 8x - 4xy and y\u0027 = xy - 3y. What is x in the equilibrium where neither is 0?"
+          },
+          {
+            "id": "ode.u6.exam.x5",
+            "typed": true,
+            "choices": 0,
+            "prompt": "y\u0027\u0027 \u002B 7y\u0027 \u002B 2y = 0 with v = y\u0027 becomes v\u0027 = ky - 7v. What is k?"
+          }
+        ]
+      }
+    }
+  ]
+}
